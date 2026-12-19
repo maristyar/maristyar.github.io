@@ -1,0 +1,27 @@
+.diplexer .reading-title > div { text-wrap:balance }
+.diplexer figure > a { display:block; cursor:zoom-in }
+.diplexer figure img { background:white }
+.diplexer table { width:100%; font-variant-numeric:tabular-nums }
+.diplexer table :is(th,td):not(:first-child) { text-align:right; min-width:0 }
+.diplexer .bacaan li { text-align:left; font-size:.92em }
+.bacaan a { color:var(--electric); text-decoration:underline; text-underline-offset:3px }
+#sapu { border-block:1px solid var(--line); padding:20px 0; font-size:15px; font-variant-numeric:tabular-nums }
+#sapu label,.hasil,.panjang div:first-child { display:flex; gap:8px; justify-content:space-between; align-items:baseline }
+#sapu label { font-weight:700 }
+#sapu output,#sapu small { font:inherit; letter-spacing:normal; text-transform:none }
+#sapu output { color:var(--electric) }
+#celah { display:block; height:38px; margin:0 }
+#sapu small { color:var(--muted); font-size:13px }
+.panjang { margin:10px 0 16px }
+.panjang strong { margin-left:auto }
+.segmen { display:flex; gap:3px; height:11px; margin-top:5px }
+.segmen i { flex:1; background:var(--electric); border-radius:2px }
+.panjang + .panjang i { background:var(--accent) }
+.hasil { font-size:14px; flex-wrap:wrap }
+.hasil b { margin-left:4px }
+@media(max-width:540px) {
+  html:has(.diplexer) { --bar:54px }
+  .diplexer .table-wrap :is(th,td) { padding:8px 4px }
+  #sapu { font-size:14px }
+  #sapu small { font-size:12px }
+}
