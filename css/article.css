@@ -48,8 +48,38 @@ li::marker { color:var(--electric); font-weight:800 }
 li > p { margin:.5em 0 }
 li > ul { padding-left:1.55em }
 figure { margin:24px 0 }
+article :is(figcaption,caption) {
+  font:400 13px/1.5 var(--body);
+  text-align:center; color:var(--muted); text-wrap:pretty;
+}
+article :is(figcaption,caption) strong {
+  color:var(--ink); font-weight:700; white-space:nowrap;
+}
+article figcaption { margin-top:10px }
+article caption { caption-side:top; padding-bottom:9px }
+.equation-number {
+  grid-column:3; justify-self:end; padding-left:8px; font:normal 1em/1.2 var(--display);
+  font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap;
+}
+.formula:target .equation-number { color:var(--electric) }
+.formula .mml-eqn-num { display:none }
 figure img { display:block; max-width:100%; height:auto; margin:auto }
-.formula { background:transparent; font-size:1.05em; margin:14px 0; padding:7px 0; text-align:center }
+.table-wrap { max-width:100%; overflow-x:auto; margin:20px 0; scrollbar-width:thin }
+.table-wrap table { margin:auto; border-collapse:collapse; font-size:.9em; line-height:1.45; font-variant-numeric:tabular-nums }
+.table-wrap :is(td,th) { padding:8px 12px; border-bottom:1px solid var(--line); text-align:left }
+.table-wrap th { background:#e6ecff; font-weight:800 }
+.table-wrap td { min-width:4em }
+.table-wrap td:has(br) { min-width:10em }
+.fourier .reading-title > div { text-wrap:balance }
+@media(max-width:540px) {
+  html:has(.fourier) { --bar:60px }
+  .table-wrap :is(td,th) { padding:7px 8px }
+}
+.formula {
+  display:grid; grid-template-columns:minmax(0,1fr) max-content minmax(max-content,1fr);
+  align-items:center; font-size:1.05em; margin:14px 0; padding:7px 0; text-align:center;
+}
+.formula > :first-child { grid-column:2 }
 .formula .katex { display:block; width:max-content; margin:auto }
 .formula math { display:block math; width:max-content; margin:0 }
 pre { overflow:auto; scrollbar-width:thin }

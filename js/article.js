@@ -1,5 +1,48 @@
 'use strict';
 
+// Urutan mengikuti posisi dalam artikel. Gunakan id tetap untuk rujukan silang.
+function numberIllustrations(article) {
+  let topic = '';
+  const counts = {Gambar:0, Tabel:0, Persamaan:0};
+  for (const item of article.querySelectorAll('h2,h3,figure,table,.formula')) {
+    if (item.matches('h2,h3')) {
+      topic = item.textContent.trim();
+      continue;
+    }
+    const equation = item.matches('.formula');
+    const table = item.matches('table');
+    const kind = equation ? 'Persamaan' : table ? 'Tabel' : 'Gambar';
+    const number = ++counts[kind];
+    item.id ||= kind.toLowerCase() + '-' + number;
+    if (equation) {
+      const label = document.createElement('span');
+      label.className = 'equation-number';
+      label.textContent = '(' + number + ')';
+      label.setAttribute('aria-hidden', 'true');
+      item.append(label);
+      item.setAttribute('role', 'group');
+      item.setAttribute('aria-label', 'Persamaan ' + number);
+      for (const ref of article.querySelectorAll('a.eq-ref[href="#' + CSS.escape(item.id) + '"]')) {
+        ref.textContent = label.textContent;
+        ref.setAttribute('aria-label', 'Persamaan ' + number);
+      }
+      continue;
+    }
+    const tag = table ? 'caption' : 'figcaption';
+    let caption = item.querySelector(':scope > ' + tag);
+    if (!caption) {
+      caption = document.createElement(tag);
+      caption.textContent = item.dataset.caption || item.querySelector('img')?.alt || topic;
+      if (table) item.prepend(caption);
+      else item.append(caption);
+    }
+    const prefix = document.createElement('strong');
+    prefix.textContent = kind + ' ' + number;
+    caption.prepend(prefix, caption.textContent.trim() ? '. ' : '');
+  }
+}
+numberIllustrations(document.querySelector('article'));
+
 const contents = document.querySelector('.contents');
 const compact = matchMedia('(max-width: 820px)');
 const links = [...contents.querySelectorAll('a')];
@@ -40,8 +83,17 @@ const formulas = [...document.querySelectorAll('.formula')];
 function fitMath() {
   const terms = formulas.map(box => box.firstElementChild);
   terms.forEach(term => { term.style.zoom = 1; });
-  const scales = formulas.map((box, i) => Math.min(1, (box.clientWidth - 2) / terms[i].scrollWidth));
+  const limits = formulas.map(box => box.clientWidth - box.lastElementChild.offsetWidth - 2);
+  // Allow for MathML glyph rounding when the browser scales long matrices.
+  const scales = formulas.map((box, i) => {
+    const ratio = limits[i] / terms[i].scrollWidth;
+    return ratio >= 1 ? 1 : ratio * 0.95;
+  });
   terms.forEach((term, i) => { term.style.zoom = scales[i]; });
+  const widths = terms.map(term => term.getBoundingClientRect().width);
+  terms.forEach((term, i) => {
+    if (widths[i] > limits[i]) term.style.zoom = scales[i] * (limits[i] - 8) / widths[i];
+  });
   syncContents();
 }
 let lastWidth;

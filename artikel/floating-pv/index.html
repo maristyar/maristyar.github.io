@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mengapa PLTS Terapung Tak Selalu Lebih Dingin — Maristya Rahmadiansyah</title>
+<link rel="icon" href="../../icons/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../css/game.css?v=2">
+<link rel="stylesheet" href="../../css/controls.css?v=4">
+<link rel="stylesheet" href="../../css/site-header.css">
+<link rel="stylesheet" href="../../css/article.css?v=8">
+<script defer src="../../js/article.js?v=6"></script>
+<link rel="stylesheet" href="../../css/navigation.css?v=1">
+<link rel="stylesheet" href="solar.css?v=2">
+<script defer src="angin.js?v=2"></script>
+<meta name="description" content="Seberapa besar pengaruh angin terhadap pendinginan panel surya terapung? Menelusuri data Florida dan simulasi energi di Waduk Cirata dan Sutami.">
+</head>
+<body id="awal" class="solar">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        <span>Artikel</span>
+      </a></header>
+<div class="reading-title">
+  <div aria-hidden="true">Mengapa PLTS Terapung <span>Tak Selalu Lebih Dingin<b>.</b></span></div>
+  <a href="../../karya.html#artikel">← Artikel</a>
+</div>
+<main>
+<div class="title">
+<h1>Mengapa PLTS Terapung <em>Tak Selalu Lebih Dingin</em><b>.</b></h1>
+<div class="byline">Maristya Rahmadiansyah · 2026</div>
+</div>
+<aside><details class="contents" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><a class="level-2" href="#angin-barat">Angin yang nyaris selalu dari barat</a>
+<a class="level-2" href="#panas">Ke mana panas panel pergi?</a>
+<a class="level-2" href="#angin-setara">Kalau anginnya sama kencang</a>
+<a class="level-2" href="#suhu">Mengapa hasilnya bisa berbalik?</a>
+<a class="level-2" href="#sensor">Satu panel, tiga sensor</a>
+<a class="level-2" href="#waduk">Bagaimana dengan Cirata dan Sutami?</a>
+<a class="level-2" href="#pengukuran">Di mana saya akan memasang sensor?</a>
+<a class="level-2" href="#sumber">Data dan bacaan</a></nav></details></aside>
+<article>
+<p>Di Orlando, panel surya yang mengapung di atas air lebih dingin 0,34 °C daripada panel di darat. Di Altamonte, hasilnya berbalik. Panel terapung justru lebih panas 0,18 °C.</p>
+<p>Kalau saya hanya mengambil data dari Orlando, mudah sekali menyimpulkan bahwa air membantu mendinginkan panel. Lalu, apa yang terjadi di Altamonte?</p>
+<p>Untuk mencari jawabannya, saya membandingkan tiga pembangkit listrik tenaga surya (PLTS) di Florida. Petunjuk pertama muncul saat saya memeriksa alat pengukur angin. Selama berbulan-bulan, angin di salah satu lokasi nyaris selalu tercatat bertiup dari barat.</p>
+
+<h2 id="angin-barat">Angin yang nyaris selalu dari barat</h2>
+<p>Saya menggunakan <a href="https://doi.org/10.25984/2441306">data terbuka UCF–FSEC</a> periode 2021–2024. Dua pembangkit terapung yang saya teliti berbeda jauh ukurannya. Kapasitas sistem Orlando hanya 31,5 kWp, sedangkan Altamonte mencapai 959,9 kWp. Sebagai pembanding, saya memakai PLTS darat berkapasitas 7 kWp di Florida Solar Energy Center (FSEC), Cocoa.</p>
+<p>Sejak Februari 2023, antara 73% dan 100% catatan angin bulanan di PLTS terapung Orlando menunjukkan arah barat. Pada saat yang sama, perbandingan kecepatan angin di atas air terhadap darat melonjak. Semula keduanya hampir sama. Tiba-tiba angin di atas air terbaca hingga 4,5 kali lebih kencang.</p>
+<p>Untungnya, ada anemometer lain di darat, sekitar 100 meter dari instalasi terapung itu. Alat tersebut tidak merekam lonjakan serupa. Perbandingan ini membantu saya mengenali kerusakan sensor di Orlando. Di Cocoa, saya menemukan masalah lain. Dari Januari 2021 hingga Maret 2022, alat pengukur angin berkali-kali terpaku pada 0 atau 0,95 m/s.</p>
+<p>Saya menyisihkan catatan angin yang bermasalah. Rekaman suhu pada waktu yang sama tetap bisa dipakai untuk pertanyaan yang tidak memerlukan data angin. Untuk memperkirakan pelepasan panas, saya memakai rata-rata sepuluh menit saat iradiansi pada bidang panel melebihi 400 W/m² dan berubah kurang dari 10% dari interval sebelumnya.</p>
+<div class="table-wrap"><table>
+<caption>Data yang tersisa untuk menghitung pelepasan panas setelah pemeriksaan sensor dan penyaringan cuaca</caption>
+<thead><tr><th>Lokasi</th><th>Data angin siang yang dibuang</th><th>Interval yang lolos</th></tr></thead>
+<tbody><tr><td>Orlando</td><td>70,9%</td><td>3.488</td></tr>
+<tr><td>Altamonte</td><td>0,1%</td><td>14.764</td></tr>
+<tr><td>Cocoa</td><td>34,6%</td><td>10.003</td></tr></tbody></table></div>
+<p>Di Orlando, hampir tiga dari empat catatan angin siang hari harus saya sisihkan. Kalau semuanya dipakai, hasil perhitungan justru memberi kesan bahwa angin yang lebih kencang sedikit menghambat pelepasan panas.</p>
+
+<h2 id="panas">Ke mana panas panel pergi?</h2>
+<p>Sebagian energi matahari yang diserap panel menjadi listrik. Sisanya memanaskan panel. Ketika suhu sudah relatif stabil, panas yang masuk harus seimbang dengan panas yang dilepas. Dari neraca ini, kita bisa memperkirakan seberapa jauh suhu sel naik di atas suhu udara.</p>
+<div class="formula"><span class="katex"><math display="block"><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>−</mo><msub><mi>T</mi><mi>a</mi></msub><mo>=</mo><mfrac><mrow><mi>α</mi><mi>G</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo>)</mo></mrow><mi>U</mi></mfrac></mrow></math></span></div>
+<p>Di sini, <i>T<sub>c</sub></i> adalah suhu sel dan <i>T<sub>a</sub></i> suhu udara. Besaran <i>G</i> menyatakan daya matahari yang datang per meter persegi, <i>α</i> menyatakan fraksi yang diserap, dan <i>η</i> menyatakan efisiensi konversi. Perhatikan penyebutnya, <i>U</i>, koefisien kehilangan panas. Makin besar nilainya, makin kecil kenaikan suhu sel untuk beban panas yang sama.</p>
+<p>Misalnya, saat panel menerima 800 W/m², menyerap 90% di antaranya, dan memiliki efisiensi 20%, panas yang perlu dilepas dalam model ini sebesar 576 W/m². Jika <i>U</i> naik dari 24 menjadi 32 W/(m²·K), sel yang tadinya 24 °C di atas suhu udara kini hanya 18 °C di atasnya. Selisihnya 6 °C.</p>
+<p>Angin ikut menentukan nilai <i>U</i>. Dalam model termal PVsyst, hubungannya dapat ditulis sederhana.</p>
+<div class="formula"><span class="katex"><math display="block"><mrow><mi>U</mi><mo>=</mo><msub><mi>U</mi><mi>c</mi></msub><mo>+</mo><msub><mi>U</mi><mi>v</mi></msub><mi>v</mi></mrow></math></span></div>
+<p><i>U<sub>c</sub></i> menyatakan pelepasan panas saat udara tenang. Setiap kenaikan kecepatan angin <i>v</i> sebesar 1 m/s menambah nilai <i>U</i> sebesar <i>U<sub>v</sub></i> secara numerik. Saya memperkirakan kedua koefisien itu dari data lapangan dengan mengikuti metode <a href="https://doi.org/10.1051/epjpv/2024020">Nysted dan rekan-rekan</a>.</p>
+<p>Sensor menempel di belakang modul, sedangkan bagian yang mengubah cahaya menjadi listrik berada di dalamnya. Untuk memperkirakan suhu sel, saya menambahkan koreksi yang sebanding dengan iradiansi. Koreksinya 3 °C pada 1.000 W/m² dan 1,5 °C pada 500 W/m².</p>
+
+<h2 id="angin-setara">Kalau anginnya sama kencang</h2>
+<p>Coba geser pengatur di bawah ini. Mulailah dari kondisi tanpa angin, lalu naikkan kecepatannya perlahan. Ketiga sistem diberi kecepatan angin yang sama agar kita bisa melihat pengaruh karakteristik panel dan pemasangannya.</p>
+<div id="uji-angin">
+<label for="kecepatan">Kecepatan angin <output id="nilai-angin" for="kecepatan">1,5 m/s</output></label>
+<input type="range" id="kecepatan" min="0" max="3" step="0.1" value="1.5" aria-describedby="unit-angin">
+<div class="table-wrap"><table>
+<caption>Koefisien dari data Florida dan nilai U pada kecepatan angin pilihan Anda</caption>
+<thead><tr><th>Lokasi</th><th>U<sub>c</sub></th><th>U<sub>v</sub></th><th>U</th></tr></thead>
+<tbody><tr data-uc="22.30" data-uv="2.18"><td>Orlando</td><td>22,30</td><td>2,18</td><td>25,6</td></tr>
+<tr data-uc="20.74" data-uv="2.19"><td>Altamonte</td><td>20,74</td><td>2,19</td><td>24,0</td></tr>
+<tr data-uc="22.75" data-uv="1.24"><td>Cocoa</td><td>22,75</td><td>1,24</td><td>24,6</td></tr></tbody></table></div>
+<p class="note" id="unit-angin">Satuan U dan U<sub>c</sub> adalah W/(m²·K), sedangkan U<sub>v</sub> menggunakan W·s/(m³·K). Kolom terakhir memperlihatkan hasil model, dibulatkan ke satu angka desimal.</p>
+</div>
+<p>Saat udara tenang, panel darat di Cocoa paling mudah melepaskan panas. Sekitar 0,5 m/s, Orlando mulai menyusul. Altamonte baru menyamai Cocoa pada sekitar 2,1 m/s. Kedua sistem terapung lebih responsif terhadap angin, tetapi keduanya membutuhkan kondisi yang berbeda untuk melampaui sistem darat.</p>
+<figure><a href="angin.png"><img src="angin.png" width="1507" height="931" alt="Garis U untuk dua sistem terapung lebih curam daripada garis sistem darat."></a><figcaption>Hubungan kecepatan angin dan pelepasan panas. Simbol pada garis menunjukkan kondisi rata-rata tiap lokasi saat iradiansi melebihi 400 W/m².</figcaption></figure>
+<p>Di lapangan, kita tidak bisa menyetel angin. Saat matahari cukup kuat, rata-rata angin di Orlando hanya 1,23 m/s dan di Altamonte 1,49 m/s. Di Cocoa angkanya 2,40 m/s. Masukkan kecepatan masing-masing ke persamaan kedua. Nilai <i>U</i> ketiganya menjadi berdekatan, sekitar 25,0 di Orlando, 24,0 di Altamonte, dan 25,7 W/(m²·K) di Cocoa.</p>
+<p>Angka titik potong tadi juga punya batas. Pada dua lokasi terapung, rentang kecepatan angin antara persentil pertama dan ke-99 hanya 1,94 dan 2,76 m/s. Kecepatan angin sendiri hanya menjelaskan 5–19% variasi <i>U</i> di ketiga lokasi. Saat saya mengelompokkan angin per 0,5 m/s dan memakai nilai median tiap kelompok, koefisien angin Orlando berubah dari 2,18 menjadi 3,17. Karena itu saya memperlakukan angka tersebut sebagai perkiraan untuk sistem ini.</p>
+
+<h2 id="suhu">Mengapa hasilnya bisa berbalik?</h2>
+<p>Untuk membandingkan suhu, saya memasangkan catatan yang waktunya sama dan hanya mengambil interval ketika kedua lokasi menerima lebih dari 400 W/m². Lalu saya menghitung dua rata-rata. Yang pertama memberi setiap interval bobot yang sama. Yang kedua memberi bobot lebih besar pada saat panel menerima lebih banyak cahaya.</p>
+<div class="formula"><span class="katex"><math display="block"><mrow><mi mathvariant="normal">IWAT</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>G</mi><mi>i</mi></msub><msub><mi>T</mi><mrow><mi>m</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>G</mi><mi>i</mi></msub></mrow></mfrac></mrow></math></span></div>
+<p>Rata-rata kedua ini disebut <i>irradiance-weighted average temperature</i> (IWAT). Jika satu interval menerima 800 W/m² dan interval lain 400 W/m², suhu modul pada interval pertama mendapat bobot dua kali lebih besar. Cara ini memberi gambaran suhu yang lebih relevan bagi produksi listrik.</p>
+<div class="table-wrap"><table>
+<caption>Selisih suhu modul terapung terhadap modul darat di Cocoa. Nilai negatif berarti modul terapung lebih dingin.</caption>
+<thead><tr><th>Besaran</th><th>Orlando</th><th>Altamonte</th></tr></thead>
+<tbody><tr><td>Pasangan waktu</td><td>2.732</td><td>11.478</td></tr>
+<tr><td>Rata-rata biasa</td><td>−0,57 °C</td><td>−0,18 °C</td></tr>
+<tr><td>Rata-rata tertimbang (IWAT)</td><td>−0,34 °C</td><td>+0,18 °C</td></tr>
+<tr><td>Kenaikan suhu di atas suhu udara</td><td>+0,13 °C</td><td>+0,16 °C</td></tr></tbody></table></div>
+<p>Perhatikan kolom Altamonte. Dengan rata-rata biasa, panel terapung tampak sedikit lebih dingin. Begitu jam yang lebih cerah mendapat bobot lebih besar, tanda selisihnya berbalik. Itulah asal angka +0,18 °C di awal tulisan ini.</p>
+<p>Baris terakhir memberi petunjuk lain. Di kedua lokasi terapung, selisih antara suhu modul dan udara di sekelilingnya justru sedikit lebih besar daripada di Cocoa. Udara yang lebih sejuk di atas air bisa membuat suhu modul lebih rendah meskipun modul itu sendiri tidak lebih efektif membuang panas.</p>
+<figure><a href="suhu.png"><img src="suhu.png" width="1940" height="741" loading="lazy" alt="Histogram selisih suhu berpusat di dekat nol. Pada iradiansi tinggi, koefisien Ross di Cocoa turun lebih tajam."></a><figcaption>Perbandingan Altamonte dan Cocoa pada waktu yang sama. Grafik kanan menunjukkan kenaikan suhu modul per satuan iradiansi, yang dikenal sebagai koefisien Ross.</figcaption></figure>
+<p>Perlu diingat, ketiga pembangkit ini berada di lokasi yang berbeda dan memakai jenis modul yang berbeda. Memasangkan waktu pengamatan membantu perbandingan, tetapi belum cukup untuk memisahkan pengaruh air dari seluruh perbedaan tersebut.</p>
+
+<h2 id="sensor">Satu panel, tiga sensor</h2>
+<p>Di Orlando, masing-masing dari lima modul yang dipantau memiliki tiga sensor suhu. Ketika saya membandingkan hasil antarsensor, selisih suhu tertimbangnya mencapai <strong>7,6 °C</strong>. Itu lebih dari 20 kali selisih 0,34 °C yang saya temukan antara Orlando dan Cocoa.</p>
+<p>Posisi modul pun ikut berperan. Di tengah susunan panel Orlando, suhu tertimbang mencapai 55,0 °C. Di sisi tenggara, angkanya 49,7 °C. Arah datangnya angin juga berkaitan dengan pelepasan panas. Pada kecepatan yang sama, 3 m/s, model untuk angin dari timur laut menghasilkan <i>U</i> sebesar 34,9 W/(m²·K). Untuk angin dari barat daya, nilainya hanya 25,7 W/(m²·K). Data angin per arah lebih terbatas, sehingga perbandingan ini perlu dibaca dengan hati-hati.</p>
+<p>Lalu, berapa banyak listrik yang dipertaruhkan? Ketika sel silikon memanas, tegangan rangkaian terbukanya turun. Dalam model dioda yang saya gunakan, kenaikan suhu dari 25 ke 50 °C menurunkan daya maksimum menjadi sekitar 91,9% dari nilai awal.</p>
+<figure><a href="daya.png"><img src="daya.png" width="1475" height="895" loading="lazy" alt="Tegangan rangkaian terbuka, faktor pengisian, dan daya maksimum relatif turun saat suhu sel naik."></a><figcaption>Pengaruh suhu sel silikon terhadap tegangan, faktor pengisian, dan daya maksimum menurut model dioda.</figcaption></figure>
+<p>Pendinginan 0,34 °C di Orlando setara dengan tambahan daya sekitar 0,11–0,14%, bergantung pada model yang digunakan. Sebaliknya, jika dua sensor dengan selisih 7,6 °C dipakai bergantian untuk mewakili seluruh sistem, estimasi dayanya bisa berbeda sekitar 3% dengan koefisien daya −0,4% per °C. Memilih sensor mana yang dianggap mewakili pembangkit ternyata bisa lebih menentukan hasil perhitungan daripada efek pendinginan yang sedang dicari.</p>
+
+<h2 id="waduk">Bagaimana dengan Cirata dan Sutami?</h2>
+<p>Bagian ini berangkat dari pertanyaan berbeda. Jika sistem dengan karakteristik termal seperti di Florida menghadapi cuaca di Waduk Cirata dan Sutami, berapa banyak energi yang bisa dihasilkan? Untuk menjawabnya, saya menggunakan data cuaca per jam dari <a href="https://power.larc.nasa.gov/">NASA POWER</a> selama 2019–2023.</p>
+<p>Saat iradiansi horizontal global melebihi 400 W/m², angin di Cirata paling sering datang dari timur (28%) dan timur laut (23%). Di Sutami, hampir separuhnya datang dari tenggara (47%). Estimasi kecepatan rata-rata pada ketinggian 1,5 meter di atas air mencapai 2,4 m/s di Cirata dan 2,7 m/s di Sutami.</p>
+<figure><a href="arah.png"><img src="arah.png" width="1310" height="732" loading="lazy" alt="Angin dominan dari timur dan timur laut di Cirata serta tenggara di Sutami."></a><figcaption>Distribusi arah dan kecepatan angin di Cirata dan Sutami pada jam dengan penyinaran kuat, berdasarkan NASA POWER 2019–2023.</figcaption></figure>
+<p>Saya memodelkan panel menghadap utara dengan kemiringan 12° dan efisiensi 20%. Iradiansi pada bidang panel dihitung dengan model Hay–Davies. Kecepatan angin dari ketinggian 10 meter disesuaikan ke 1,5 meter untuk sistem terapung dan 2 meter untuk sistem darat. Dari suhu sel yang dihasilkan, saya menghitung energi listrik arus searah (DC) per kWp menggunakan PVWatts.</p>
+<p>Untuk perbandingan pertama, saya memakai koefisien sistem terapung dan darat yang dihitung dengan metode yang sama di Florida. Kemudian saya mengganti keduanya dengan koefisien dari studi Nysted di Sri Lanka dan nilai bawaan PVsyst untuk panel darat dengan bagian belakang terbuka.</p>
+<div class="table-wrap"><table>
+<caption>Tambahan energi DC per kWp dalam simulasi. Setiap baris memakai pasangan model termal yang berbeda.</caption>
+<thead><tr><th>Terapung / darat</th><th>Cirata</th><th>Sutami</th></tr></thead>
+<tbody><tr><td>Orlando / Cocoa</td><td>+0,43%</td><td>+0,55%</td></tr>
+<tr><td>Altamonte / Cocoa</td><td>+0,07%</td><td>+0,15%</td></tr>
+<tr><td>Nysted / PVsyst</td><td>+0,83%</td><td>+1,17%</td></tr></tbody></table></div>
+<p>Di Sutami, misalnya, perkiraan tambahan energi naik dari 0,55% menjadi 1,17% hanya dengan mengganti pasangan koefisien. Cuacanya sama. Yang berubah adalah asumsi tentang cara panel melepaskan panas.</p>
+<p>Bagaimana jika kita mempertahankan satu acuan untuk semua skenario? Pada grafik berikut, garis nol mewakili panel darat standar PVsyst. Pilih waduk untuk melihat pengaruh setiap konfigurasi.</p>
+<div id="skenario">
+<div class="waduk" role="group" aria-label="Pilih waduk"><button type="button" aria-pressed="true">Cirata</button><button type="button" aria-pressed="false">Sutami</button></div>
+<figure><div class="bars" aria-live="polite"></div><figcaption>Selisih energi spesifik DC terhadap panel darat terbuka PVsyst. Batang ke kiri menandakan energi lebih rendah, batang ke kanan lebih tinggi.</figcaption></figure>
+<noscript><a href="energi.png">Lihat grafik kedua waduk</a></noscript>
+</div>
+<p>Di Cirata, misalnya, sistem Orlando berada 0,30% di bawah acuan PVsyst. Sistem darat Cocoa berada lebih jauh di bawahnya, yaitu 0,73%. Jadi Orlando bisa berada di sisi negatif grafik sekaligus unggul sekitar 0,43% terhadap Cocoa. Dua hasil itu menjawab pertanyaan yang berbeda.</p>
+<p class="note">Angka untuk Cirata dan Sutami adalah hasil simulasi, bukan pengukuran produksi di kedua waduk. Perhitungan berhenti di sisi DC dan belum memperhitungkan rugi inverter, kabel, kotoran, atau ketidakseragaman modul.</p>
+
+<h2 id="pengukuran">Di mana saya akan memasang sensor?</h2>
+<p>Kalau mendapat kesempatan mengukur langsung di Cirata, saya ingin memulai dari dua tempat yang berjauhan dalam satu hamparan panel. Satu di tepi yang pertama kali terkena angin timur, satu lagi di tengah. Di kedua tempat itu, saya akan mengukur suhu belakang modul dan angin setinggi panel, lalu membandingkannya dengan modul serupa di darat pada waktu yang sama.</p>
+<p>Yang ingin saya ketahui adalah berapa banyak aliran udara yang masih mencapai bagian tengah setelah melewati deretan panel. Kalau selisih suhu antara tepi dan tengah ternyata lebih besar daripada selisih antara air dan darat, pertanyaan desainnya pun berubah. Berapa jarak antarbaris yang perlu disisakan agar angin bisa lewat?</p>
+
+<h2 id="sumber">Data dan bacaan</h2>
+<ul class="references">
+<li>Matam dkk. (2024). <a href="https://doi.org/10.25984/2441306">High-Resolution Floating Solar PV Data from Multiple Sites</a>. U.S. Department of Energy, OEDI. Data lapangan Florida, lisensi CC BY 4.0.</li>
+<li><a href="https://power.larc.nasa.gov/">NASA POWER</a>. Data per jam 2019–2023 untuk Cirata (6,705° LS, 107,33° BT) dan Sutami (8,16° LS, 112,45° BT).</li>
+<li>Nysted dkk. (2024). <a href="https://doi.org/10.1051/epjpv/2024020">Floating photovoltaics: modelled and experimental operating temperatures and the impact of wind speed and direction</a>. <i>EPJ Photovoltaics</i>, 15, 23.</li>
+<li>Dörenkämper dkk. (2021). <a href="https://doi.org/10.1016/j.solener.2020.11.029">The cooling effect of floating PV in two different climate zones: a comparison of field test data from the Netherlands and Singapore</a>. <i>Solar Energy</i>, 214, 239–247.</li>
+<li>Green, M. A. (1982). <i>Solar Cells: Operating Principles, Technology, and System Applications</i>. Prentice-Hall.</li>
+</ul>
+</article>
+</main>
+<footer><a href="../../karya.html#artikel">← Semua artikel</a><a href="#awal">Kembali ke atas ↑</a></footer>
+</body></html>

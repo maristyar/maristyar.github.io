@@ -55,7 +55,6 @@ html { scrollbar-gutter:stable }
 .filters a[aria-current],.filters a:hover,#top:hover,#clear { color:var(--electric) }
 .filters a[aria-current]::after { content:""; position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:5px; height:5px; border-radius:50%; background:var(--accent) }
 #year { display:inline-block; width:3.1em; text-align:center; font-variant-numeric:tabular-nums }
-.catalog-tools select { border:0; background:transparent; color:var(--ink); font:700 14px var(--body); cursor:pointer; min-height:40px }
 #category { display:none }
 .search { gap:7px; width:clamp(112px,13vw,175px); min-width:0 }
 .search svg { flex:none }
@@ -84,7 +83,7 @@ html { scrollbar-gutter:stable }
 
 @media(max-width:1000px) {
   .filters { display:none }
-  #category { display:block; color:var(--electric); margin-right:auto }
+  #category { display:block; margin-right:auto }
   .search { width:30% }
   #catalog section { display:block }
   #catalog article,.more { margin-top:22px }
@@ -95,9 +94,14 @@ html { scrollbar-gutter:stable }
   .timeline { width:100%; max-width:440px; margin-top:24px }
   .scholar { font-size:13px; gap:4px 10px }
 
-  .catalog-tools { gap:10px; font-size:13px }
-  .catalog-tools select { font-size:13px }
-  .search { flex:1; max-width:220px; gap:4px }
+  .catalog-tools {
+    display:grid; grid-template-columns:auto auto minmax(0,1fr) auto;
+    column-gap:clamp(12px,10vw - 19px,28px); font-size:13px;
+  }
+  #category { margin-right:0 }
+  #year { width:auto }
+  .search { width:100%; gap:5px }
+  .search input { width:100%; padding:0 }
   .search svg { width:16px }
   #catalog article { display:block }
   .more { margin-left:0 }
@@ -107,11 +111,12 @@ html { scrollbar-gutter:stable }
 }
 @media(max-width:480px) {
 
-  .catalog-tools { gap:5px }
+  #category-label { max-width:clamp(68px,60vw - 124px,116px); white-space:normal; line-height:1.15; text-wrap:balance }
   #top { width:28px }
   .search svg { display:none }
   .search input { font-size:16px }
-  .search input::placeholder { font-size:12px }
+  .search input:placeholder-shown::-webkit-search-cancel-button { display:none }
+  .search input::placeholder { font-size:13px }
 
 }
 @media(prefers-reduced-motion:reduce) {
@@ -133,23 +138,27 @@ html { scrollbar-gutter:stable }
 .picker summary::-webkit-details-marker { display:none }
 .picker[open] summary,.picker summary:hover { color:var(--electric) }
 .picker[open] svg { transform:rotate(180deg) }
-#choices {
-  position:absolute; top:100%; right:0; width:238px; padding:8px;
+.options {
+  position:absolute; top:calc(100% + 4px); left:0; width:min(258px, 84vw); padding:8px;
   display:grid; grid-template-columns:repeat(3,1fr); gap:4px;
   background:white; border:1px solid var(--line); border-radius:14px;
   box-shadow:0 10px 28px #0b173819; max-height:50svh; overflow:auto;
 }
-#choices button { justify-content:center; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums }
+.options button { justify-content:center; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums }
+#choices { width:min(240px, 20vw + 132px) }
 #choices button:first-child { grid-column:1/-1 }
-#choices button:hover { background:var(--paper); color:var(--electric) }
-#choices button[aria-pressed=true] { color:white; background:var(--electric) }
+.options button:hover { background:var(--paper); color:var(--electric) }
+.options button[aria-pressed=true] { color:white; background:var(--electric) }
 #catalog .full-list { color:var(--electric); margin-top:0 }
 #catalog .full-list::after { content:"→" }
 #catalog .full-list:hover::after { transform:translateX(3px) }
-@media(max-width:1000px) {
-  .picker { position:static }
-  #choices { right:0 }
+#categories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.options button { font-size:14px; line-height:1.2; padding:6px }
+.picker summary svg { flex:none }
+@media(min-width:481px) {
+  #category-label { white-space:nowrap }
 }
+.picker:has(button[value]:not([value=""]):not([value="#semua"])[aria-pressed=true]) summary { color:var(--electric) }
 @media(max-width:940px) {
 
   .academic { --slot:40px }
@@ -186,4 +195,48 @@ html { scrollbar-gutter:stable }
 }
 @media(max-width:700px) {
   .closing { flex-direction:column; align-items:flex-start; gap:14px }
+}
+
+/* Ringkasan kategori. Baris terakhir mengisi ruang yang tersisa saat difilter. */
+#catalog.overview {
+  display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 30px;
+}
+#catalog.overview section {
+  flex:1 1 calc((100% - 28px)/3); min-width:0; margin:0;
+  display:flex; flex-direction:column; gap:0;
+  background:white; border:1px solid #0b173815; border-radius:16px;
+  padding:20px clamp(16px,1.7vw,24px) 6px;
+}
+#catalog.overview h2 { font-size:clamp(24px,2vw,28px); line-height:1.12 }
+#catalog.overview article { display:block; margin:0; padding:13px 0 }
+#catalog.overview article:not([hidden]) ~ article { border-top:1px solid #0b173815 }
+.overview .meta { display:flex; align-items:baseline; gap:8px; margin:0 0 4px; padding:0; font-size:12px }
+.overview .meta time { font-size:13px }
+.archive .overview h3 {
+  font:700 15px/1.38 var(--body); margin:0; letter-spacing:-.01em;
+  overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:3; overflow:hidden;
+}
+.overview h3:focus-within { overflow:visible; -webkit-line-clamp:unset }
+#catalog.overview p { display:none }
+#catalog.overview .full-list { margin:auto 0 0; font-size:13px }
+#catalog.overview [data-category="artikel"] {
+  background:#e9efff; border-color:#d5e0ff;
+}
+#catalog.overview [data-category="artikel"] h3 a { color:var(--electric) }
+#catalog.overview [data-category="artikel"] h3 a:is(:hover,:focus-visible) { color:var(--ink) }
+#catalog.overview [data-category="artikel"] p { color:var(--ink) }
+#catalog.overview :is([data-category="artikel"],[data-category="lab"]) h3 {
+  font:400 23px/1.18 var(--display); letter-spacing:-.025em;
+}
+#catalog.overview :is([data-category="artikel"],[data-category="lab"]) p {
+  display:block; margin-top:7px; line-height:1.5;
+}
+@media(max-width:960px) {
+  #catalog.overview section { flex-basis:calc((100% - 14px)/2) }
+}
+@media(max-width:640px) {
+  #catalog.overview { flex-flow:column nowrap; gap:12px }
+  #catalog.overview section { flex:none; padding-top:16px }
+  #catalog.overview article { padding:10px 0 }
 }

@@ -4,38 +4,68 @@ const sections = [...document.querySelectorAll('[data-category]')];
 const links = [...document.querySelectorAll('.filters a')];
 const query = document.querySelector('#query');
 const clear = document.querySelector('#clear');
-const picker = document.querySelector('.picker');
+const pickers = document.querySelectorAll('.picker');
 const choices = document.querySelector('#choices');
 const yearLabel = document.querySelector('#year');
-const categorySelect = document.querySelector('#category');
+const categorySelect = document.querySelector('#category summary');
+const categoryLabel = document.querySelector('#category-label');
+const categories = document.querySelector('#categories');
 const toolbar = document.querySelector('.catalog-tools');
-for (const link of links) categorySelect.add(new Option(link.textContent, link.hash));
+for (const link of links) {
+  const button = document.createElement('button');
+  button.value = link.hash;
+  button.textContent = link.textContent;
+  categories.append(button);
+}
 function revealResults() {
   if (toolbar.getBoundingClientRect().top <= 1) {
     const start = document.querySelector('.summary').getBoundingClientRect().top - toolbar.offsetHeight;
     window.scrollBy({top: start, behavior: 'instant'});
   }
 }
-categorySelect.onchange = () => { location.hash = categorySelect.value; };
-function closePicker() {
-  picker.open = false;
-  picker.querySelector('summary').focus({preventScroll:true});
+function alignOptions(picker) {
+  const panel = picker.querySelector('.options');
+  const left = picker.offsetLeft;
+  const centered = (picker.offsetWidth - panel.offsetWidth) / 2;
+  const offset = Math.max(-left, Math.min(centered, toolbar.clientWidth - left - panel.offsetWidth));
+  panel.style.left = offset + 'px';
 }
-choices.addEventListener('click', event => {
-  if (!event.target.matches('button')) return;
-  activeYear = event.target.value;
-  closePicker();
-  refresh();
+
+const resize = new ResizeObserver(() => {
+  for (const picker of pickers) if (picker.open) alignOptions(picker);
 });
-document.addEventListener('click', event => {
-  if (!picker.contains(event.target)) picker.open = false;
-});
-picker.addEventListener('focusout', event => {
-  if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
-});
-picker.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closePicker();
-});
+resize.observe(toolbar);
+for (const picker of pickers) {
+  resize.observe(picker);
+  const summary = picker.querySelector('summary');
+  function closePicker() {
+    picker.open = false;
+    summary.focus({preventScroll:true});
+  }
+  picker.addEventListener('toggle', () => {
+    if (picker.open) alignOptions(picker);
+  });
+  picker.addEventListener('click', event => {
+    const option = event.target.closest('button');
+    if (!option) return;
+    closePicker();
+    if (categories.contains(option)) {
+      location.hash = option.value;
+    } else {
+      activeYear = option.value;
+      refresh();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener('focusout', event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closePicker();
+  });
+}
 document.querySelector('#top').onclick = () => {
   document.querySelector('.brand').focus({preventScroll:true});
   window.scrollTo({top:0});
@@ -85,17 +115,15 @@ const buttons = [...new Set(works.map(w => w.year))].sort().map(year => {
   return button;
 });
 
-const labels = {
-  publication: 'publikasi', copyright: 'paten dan hak cipta',
-  projects: 'proyek', lab: 'eksperimen', artikel: 'artikel'
-};
+const catalog = document.querySelector('#catalog');
 for (const section of sections) {
   const key = section.dataset.category;
   const items = works.filter(w => w.category === key).sort((a,b) => b.year - a.year);
   const more = document.createElement('a');
   more.className = 'more full-list';
   more.href = '#' + key;
-  more.textContent = 'Lihat semua ' + labels[key] + ' (' + items.length + ')';
+  more.textContent = 'Lihat semua (' + items.length + ')';
+  more.setAttribute('aria-label', 'Lihat semua ' + section.querySelector('h2').textContent.toLowerCase() + ' (' + items.length + ')');
   more.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     activeYear = '';
@@ -125,7 +153,11 @@ function render() {
   for (const option of choices.children) {
     option.setAttribute('aria-pressed', option.value === activeYear);
   }
-  categorySelect.value = current.hash;
+  categoryLabel.textContent = current.textContent;
+  categorySelect.setAttribute('aria-label', 'Kategori: ' + current.textContent);
+  for (const option of categories.children) {
+    option.setAttribute('aria-pressed', option.value === current.hash);
+  }
   for (const button of buttons) {
     const total = inCategory.filter(w => w.year === button.value).length;
     button.setAttribute('aria-pressed', activeYear === button.value);
@@ -134,11 +166,12 @@ function render() {
     drawPeak(button.querySelector('canvas'), total);
   }
   const overview = category === 'semua';
+  catalog.classList.toggle('overview', overview);
   let shown = 0;
   for (const section of sections) {
     const key = section.dataset.category;
     const items = results.filter(w => w.category === key).sort((a,b) => b.year - a.year);
-    const visible = overview ? items.slice(0, 3) : items;
+    const visible = overview ? items.slice(0, Number(section.dataset.preview || 3)) : items;
     shown += visible.length;
     for (const w of works.filter(w => w.category === key)) w.node.hidden = !visible.includes(w);
     section.hidden = !visible.length && !(key === category && !section.querySelector('article'));
@@ -165,7 +198,19 @@ function refresh() {
   render();
 }
 query.addEventListener('input', refresh);
-window.addEventListener('hashchange', refresh);
+function switchCategory() {
+  const previous = links.find(link => link.hasAttribute('aria-current'));
+  refresh();
+  if (previous?.hasAttribute('aria-current')) return;
+  catalog.classList.remove('entering');
+  // Mulai ulang transisi bila pengunjung berpindah kategori dengan cepat.
+  void catalog.offsetWidth;
+  catalog.classList.add('entering');
+}
+catalog.addEventListener('animationend', event => {
+  if (event.target === catalog) catalog.classList.remove('entering');
+});
+window.addEventListener('hashchange', switchCategory);
 document.querySelectorAll('.timeline, .catalog-tools, .summary').forEach(el => el.hidden = false);
 render();
 

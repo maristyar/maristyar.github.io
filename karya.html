@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maristya Rahmadiansyah</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/game.css?v=2">
+  <link rel="stylesheet" href="css/portfolio.css?v=18">
+  <link rel="stylesheet" href="css/controls.css?v=4">
+  <link rel="stylesheet" href="css/site-header.css">
+  <script defer src="js/portfolio.js?v=11"></script>
+  <link rel="stylesheet" href="css/navigation.css?v=1">
+</head>
+<body class="archive">
+  <header class="site-header">
+    <a class="brand" href="./#play"><img src="icons/scientist.svg?v=3" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
+    <nav class="academic" aria-label="Profil akademik dan profesional">
+      <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 0l12 9-4.5 3.5a8.5 8.5 0 0 0-15 0Z"/><circle cx="12" cy="16.4" r="7"/></svg>
+      </a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58127596600" target="_blank" rel="noopener noreferrer" aria-label="Scopus" title="Scopus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="17" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="white">Sc</text></svg>
+      </a>
+      <a href="https://orcid.org/0000-0002-9278-9824" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><g fill="white"><circle cx="6.7" cy="6.2" r="1.15"/><path fill-rule="evenodd" d="M6 9h1.5v9H6zm4-3h4a6 6 0 0 1 0 12h-4zm1.6 1.5v9H14a4.5 4.5 0 0 0 0-9z"/></g></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zm7 0h4v2c3-4 9-3 9 4v8h-4v-7c0-5-5-5-5 0v7H9z"/></svg>
+      </a>
+      <a class="nav-link" href="./#play">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="mast">
+      <div><h1>Riset &amp; <span>Rekayasa</span><b>.</b></h1>
+        <div class="scholar" role="group" aria-label="Statistik Google Scholar">
+          <span><strong>20</strong> sitasi</span>
+          <span><strong>3</strong> h-index</span>
+          <span><strong>0</strong> i10-index</span>
+        </div>
+      </div>
+      <div class="timeline" hidden>
+        <div id="years" role="group" aria-label="Filter tahun"></div>
+      </div>
+    </div>
+    <div class="catalog-tools" hidden>
+      <nav class="filters" aria-label="Kategori karya">
+        <a href="#semua">Semua</a>
+        <a href="#publication">Publikasi</a>
+        <a href="#copyright">Paten dan Hak Cipta</a>
+        <a href="#projects">Proyek</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#lab">Lab</a>
+      </nav>
+      <details class="picker" id="category">
+        <summary><span id="category-label">Semua</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div class="options" id="categories" role="group" aria-label="Pilih kategori"></div>
+      </details>
+      <details class="picker">
+        <summary><span id="year">Tahun</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div class="options" id="choices" role="group" aria-label="Pilih tahun">
+          <button value="">Semua tahun</button>
+        </div>
+      </details>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" aria-label="Cari karya" placeholder="Cari karya">
+      </label>
+      <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    </div>
+    <div class="summary" hidden>
+      <span role="status" id="count"></span>
+      <button id="clear" hidden>Hapus filter ×</button>
+    </div>
+    <div id="catalog" class="overview">
+      <section data-category="publication">
+        <h2>Publikasi</h2>
+        <article>
+          <div class="meta"><time>2026</time> Jurnal</div>
+          <div>
+            <h3><a href="https://doi.org/10.62146/ijecbe.v4i1.226" target="_blank" rel="noopener noreferrer">Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection</a></h3>
+            <p>International Journal of Electrical, Computer, and Biomedical Engineering · 4(1)</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1007/978-3-032-25259-3_12" target="_blank" rel="noopener noreferrer">Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement</a></h3>
+            <p>ICNERE 2025 · Springer, 2026 · hlm. 135–142</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Jurnal</div>
+          <div>
+            <h3><a href="https://doi.org/10.55981/jet.596" target="_blank" rel="noopener noreferrer">Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem</a></h3>
+            <p>Jurnal Elektronika dan Telekomunikasi · 24(1) · hlm. 72–79</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICRAMET62801.2024.10809250" target="_blank" rel="noopener noreferrer">The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission</a></h3>
+            <p>ICRAMET 2024 · IEEE</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366558" target="_blank" rel="noopener noreferrer">Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication</a></h3>
+            <p>ICRAMET 2023 · IEEE</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366642" target="_blank" rel="noopener noreferrer">Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties</a></h3>
+            <p>ICRAMET 2023 · IEEE · hlm. 325–330</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/IC3INA60834.2023.10285745" target="_blank" rel="noopener noreferrer">Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles</a></h3>
+            <p>IC3INA 2023 · IEEE</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1088/1742-6596/2498/1/012038" target="_blank" rel="noopener noreferrer">Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia</a></h3>
+            <p>Journal of Physics: Conference Series · 2498 · 012038</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2022</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1109/ICITISEE57756.2022.10057689" target="_blank" rel="noopener noreferrer">Performance of Low-cost GPS-RTK for Navigating AGV Outdoors</a></h3>
+            <p>ICITISEE 2022 · IEEE</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2022</time> Konferensi</div>
+          <div>
+            <h3><a href="https://doi.org/10.1145/3575882.3575892" target="_blank" rel="noopener noreferrer">The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication</a></h3>
+            <p>IC3INA 2022 · ACM · hlm. 50–54</p>
+          </div>
+        </article>
+        <a class="more" href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Lihat publikasi di Google Scholar</a>
+      </section>
+      <section data-category="copyright">
+        <h2>Paten dan Hak Cipta</h2>
+        <article>
+          <div class="meta"><time>2026</time> Hak cipta</div>
+          <div>
+            <h3>FBG Tri-Axial Accelerometer Time-Series Dataset for Two-Dimensional Underwater Acoustic Source Localization</h3>
+            <p>EC002026067905 · 20 Mei 2026</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2026</time> Permohonan paten</div>
+          <div>
+            <h3><a href="https://www.dgip.go.id/index.php/berita-resmi/2935/download#page=143" target="_blank" rel="noopener noreferrer">Sistem dan Metode Lokalisasi Sumber Akustik Bawah Air Berbasis Physics-Informed Graph Neural Network Menggunakan Array Sensor Fiber Bragg Grating pada Lingkungan Perairan Terbatas</a></h3>
+            <p>P00202604674 · BRIN · Diumumkan 8 September 2026</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Hak cipta</div>
+          <div>
+            <h3>FertControlPro V02</h3>
+            <p>EC002025132927 · 16 September 2025</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Permohonan paten</div>
+          <div>
+            <h3><a href="https://dgip.go.id/berita-resmi/2440/download#page=97" target="_blank" rel="noopener noreferrer">Sistem Otomasi Berbasis Serat Optik untuk Pengisian Bahan Bakar di Pelabuhan</a></h3>
+            <p>P00202507136 · BRIN · Diajukan 30 Juli 2025</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Hak cipta</div>
+          <div>
+            <h3>PortStationPro V01 · PLC &amp; SCADA untuk pengawasan dan kendali stasiun pengisian bahan bakar di pelabuhan</h3>
+            <p>000665581 · EC00202490262 · 23 Agustus 2024</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Hak cipta</div>
+          <div>
+            <h3>FertControlPro V01 · PLC &amp; SCADA untuk penanganan bahan dan produk curah kering</h3>
+            <p>000649827 · 30 Juli 2024</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Permohonan paten</div>
+          <div>
+            <h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/da9760e8432ab3873eb4077be3244d08.pdf#page=77" target="_blank" rel="noopener noreferrer">Sistem dan Metode Komunikasi antara Pesawat Terbang Tanpa Awak dengan Stasiun Pengendali Darat Menggunakan Sarana Serat Optik Bawah Laut</a></h3>
+            <p>P00202406513 · BRIN · Diajukan 15 Juli 2024</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Permohonan paten</div>
+          <div>
+            <h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/cda006aba062f78a03153c78a6b22690.pdf#page=48" target="_blank" rel="noopener noreferrer">Sistem Penginderaan Multi Sensor Bawah Air Berbasis Kabel Hibrida Terintegrasi dengan Sistem Komunikasi Dua Stasiun Darat</a></h3>
+            <p>P00202405985 · BRIN · Diajukan 30 Juni 2024</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Hak cipta</div>
+          <div>
+            <h3>Perangkat lunak PLC &amp; SCADA untuk kendali dan pengawasan vacuum pan</h3>
+            <p>000556684 · 4 Desember 2023</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Hak cipta</div>
+          <div>
+            <h3>Perangkat lunak PLC &amp; SCADA untuk kendali dan pengawasan boiler berbahan bakar ampas tebu</h3>
+            <p>000556677 · 4 Desember 2023</p>
+          </div>
+        </article>
+        <a class="more" href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
+      </section>
+      <section data-category="projects">
+        <h2>Proyek</h2>
+        <article>
+          <div class="meta"><time>2024</time> Industri</div>
+          <div><h3>Export Urea Warehouse Construction Project</h3><p>Oktober 2022 – April 2024</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2024</time> Industri</div>
+          <div><h3>Phonska V Sub Warehouse Buffer Project</h3><p>Oktober 2022 – April 2024</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2023</time> Industri</div>
+          <div><h3>AKPI Terminal Development at JIIPE</h3><p>Desember 2023</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2021</time> Otomasi</div>
+          <div><h3>Filling Station On Shore Phase II</h3><p>Januari 2021</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2020</time> Otomasi</div>
+          <div><h3>Filling Station On Shore Phase I</h3><p>Juni – November 2020</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2020</time> Otomasi</div>
+          <div><h3>Real Time &amp; Automated CIP</h3><p>Oktober 2019 – Januari 2020</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2019</time> Sistem kendali</div>
+          <div><h3>Conveyor Control System</h3><p>November 2018 – Desember 2019</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2019</time> Otomasi</div>
+          <div><h3>Upgrading Operator Workstation for Frac 1 Plant</h3><p>Juli – November 2019</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2019</time> Pelatihan</div>
+          <div><h3>Wonderware System Platform Training</h3><p>Juli 2019</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2019</time> Sistem kendali</div>
+          <div><h3>Vacuum Pan Control System</h3><p>Januari – Juni 2019</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2018</time> Otomasi</div>
+          <div><h3>Terminal Automation System</h3><p>Oktober – November 2018</p></div>
+        </article>
+        <article>
+          <div class="meta"><time>2018</time> Sistem kendali</div>
+          <div><h3>Boiler Control System</h3><p>Oktober 2017 – September 2018</p></div>
+        </article>
+        <a class="more" href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
+      </section>
+      <section data-category="artikel" data-preview="1">
+        <h2>Artikel</h2>
+        <article>
+          <div class="meta"><time>2026</time> Energi surya</div>
+          <div>
+            <h3><a href="artikel/floating-pv/">Mengapa PLTS Terapung Tak Selalu Lebih Dingin</a></h3>
+            <p>Di satu lokasi, panel terapung lebih dingin. Di lokasi lain, justru lebih panas. Saya menelusuri data angin di Florida dan menguji apa artinya bagi Waduk Cirata dan Sutami.</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Pengolahan sinyal</div>
+          <div>
+            <h3><a href="artikel/algoritma-super-cepat-fourier-transform/">Algoritma Super Cepat Fourier Transform</a></h3>
+            <p>Mengapa FFT lebih cepat daripada menghitung DFT secara langsung? Saya menelusuri delapan sampel lewat diagram kupu-kupu, lalu mencoba FFT dan IFFT dengan Python.</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Pengolahan sinyal</div>
+          <div>
+            <h3><a href="artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">Analisis Spektrum Frekuensi dengan Fourier Transform</a></h3>
+            <p>Frekuensi apa saja yang menyusun sinyal yang dibaca sensor? Saya mulai dari gelombang kotak dan deret Fourier, lalu menghitung spektrum sinyal diskret dengan DFT.</p>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><time>2025</time> Deep learning</div>
+          <div>
+            <h3><a href="artikel/matematika-di-balik-deep-learning/">Matematika di Balik Deep Learning</a></h3>
+            <p>Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.</p>
+          </div>
+        </article>
+      </section>
+      <section data-category="lab" data-preview="1">
+        <h2>Lab</h2>
+        <article>
+          <div class="meta"><time>2026</time> Interaktif</div>
+          <div><h3><a href="./#play">From Noise to Knowledge</a></h3><p>Sapu gangguan pada pusaran partikel dan temukan pola yang tersembunyi.</p></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="closing">
+    <div>
+      <h2>Mari bertukar pikiran<span>.</span></h2>
+      <p>Saya mempelajari bagaimana perubahan cahaya dalam serat optik dapat membantu kita mendeteksi getaran di bawah air. Saya juga ingin mendengar cerita di balik riset Anda.</p>
+    </div>
+    <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">
+      Hubungi saya di LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</body>
+</html>
+
+
