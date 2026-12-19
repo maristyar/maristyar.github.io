@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maristya Rahmadiansyah</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <script defer src="js/music.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/game.css?v=2">
+  <link rel="stylesheet" href="css/profile.css?v=2">
+  <link rel="stylesheet" href="css/controls.css?v=4">
+  <script defer src="js/game.js?v=289"></script>
+</head>
+<body>
+<section id="play">
+<header>
+  <a class="brand" href="#play"><img src="icons/scientist.svg?v=3" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
+  <div class="tools">
+    <button id="music" aria-label="Musik latar" aria-pressed="false" title="Putar musik Orbit">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="off" d="m16 10 5 5m0-5-5 5"/>
+        <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+      </svg>
+    </button>
+    <a class="nav-link" href="#about">Profil<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <audio id="orbit" src="audio/orbit-v2.mp3" loop preload="none"></audio>
+</header>
+<main>
+<div class="copy">
+<div class="intro"><div class="tag mono" id="phase"></div>
+<h1><span>From <em>Noise</em></span> <span>to Knowledge</span></h1>
+<div id="copybox"><p id="instruction" aria-live="polite"></p></div></div>
+<div class="panel">
+<div class="row"><b id="label"></b><output id="value"></output></div>
+<div class="track"><div id="fill"></div></div>
+<div id="feedback" role="status"></div>
+<button class="primary" id="action"></button>
+</div></div>
+<figure>
+<canvas id="plot" tabindex="0" aria-label="Papan partikel. Gunakan panah untuk bergerak dan spasi untuk mengambil atau melepas. Saat menyusun pola, putar dengan panah lalu tekan Enter."></canvas>
+<div class="caption"><span id="figureLabel"></span><span class="cross" aria-hidden="true"></span></div>
+<div class="readout"><span id="counter" title="Awalnya 2&#185;&#178; sampel, masing-masing 1.024 untuk tiga warna dan noise"></span><span id="metric"></span></div>
+<div id="groups"></div>
+</figure>
+</main>
+<footer><div class="steps mono"><span><b>01</b> Filter</span><span><b>02</b> Cluster</span><span><b>03</b> Align</span><span><b>04</b> Discover</span></div>
+<div class="links">
+  <button class="nav-link" id="restart">Ulangi<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 1.6 7"/></svg></button>
+  <a class="nav-link" href="#about">Langsung ke profil<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</div></footer>
+</section>
+
+<section id="about" aria-labelledby="name">
+  <svg class="waves" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none">
+    <defs>
+      <path id="wave" d="M-60 80 C530 228 -225 530 395 852"/>
+      <g id="field" fill="none" stroke="var(--electric)" stroke-linecap="round">
+        <use href="#wave" transform="translate(-145 0) rotate(-8.0 110 400)" stroke-width="1.00" stroke-dasharray=".1 7" opacity="0.30"/>
+        <use href="#wave" transform="translate(-135 3) rotate(-7.2 110 400)" stroke-width="1.45" stroke-dasharray=".1 8" opacity="0.45"/>
+        <use href="#wave" transform="translate(-125 6) rotate(-6.4 110 400)" stroke-width="1.90" stroke-dasharray=".1 9" opacity="0.60"/>
+        <use href="#wave" transform="translate(-115 9) rotate(-5.6 110 400)" stroke-width="2.35" stroke-dasharray=".1 10" opacity="0.75"/>
+        <use href="#wave" transform="translate(-105 12) rotate(-4.8 110 400)" stroke-width="1.00" stroke-dasharray=".1 11" opacity="0.90"/>
+        <use href="#wave" transform="translate(-95 15) rotate(-4.0 110 400)" stroke-width="1.45" stroke-dasharray=".1 12" opacity="0.30"/>
+        <use href="#wave" transform="translate(-85 18) rotate(-3.2 110 400)" stroke-width="1.90" stroke-dasharray=".1 7" opacity="0.45"/>
+        <use href="#wave" transform="translate(-75 21) rotate(-2.4 110 400)" stroke-width="2.35" stroke-dasharray=".1 8" opacity="0.60"/>
+        <use href="#wave" transform="translate(-65 24) rotate(-1.6 110 400)" stroke-width="1.00" stroke-dasharray=".1 9" opacity="0.75"/>
+        <use href="#wave" transform="translate(-55 27) rotate(-0.8 110 400)" stroke-width="1.45" stroke-dasharray=".1 10" opacity="0.90"/>
+        <use href="#wave" transform="translate(-45 30) rotate(0.0 110 400)" stroke-width="1.90" stroke-dasharray=".1 11" opacity="0.30"/>
+        <use href="#wave" transform="translate(-35 33) rotate(0.8 110 400)" stroke-width="2.35" stroke-dasharray=".1 12" opacity="0.45"/>
+        <use href="#wave" transform="translate(-25 36) rotate(1.6 110 400)" stroke-width="1.00" stroke-dasharray=".1 7" opacity="0.60"/>
+        <use href="#wave" transform="translate(-15 39) rotate(2.4 110 400)" stroke-width="1.45" stroke-dasharray=".1 8" opacity="0.75"/>
+        <use href="#wave" transform="translate(-5 42) rotate(3.2 110 400)" stroke-width="1.90" stroke-dasharray=".1 9" opacity="0.90"/>
+        <use href="#wave" transform="translate(5 45) rotate(4.0 110 400)" stroke-width="2.35" stroke-dasharray=".1 10" opacity="0.30"/>
+        <use href="#wave" transform="translate(15 48) rotate(4.8 110 400)" stroke-width="1.00" stroke-dasharray=".1 11" opacity="0.45"/>
+        <use href="#wave" transform="translate(25 51) rotate(5.6 110 400)" stroke-width="1.45" stroke-dasharray=".1 12" opacity="0.60"/>
+        <use href="#wave" transform="translate(35 54) rotate(6.4 110 400)" stroke-width="1.90" stroke-dasharray=".1 7" opacity="0.75"/>
+        <use href="#wave" transform="translate(45 57) rotate(7.2 110 400)" stroke-width="2.35" stroke-dasharray=".1 8" opacity="0.90"/>
+        <use href="#wave" transform="translate(55 60) rotate(8.0 110 400)" stroke-width="1.00" stroke-dasharray=".1 9" opacity="0.30"/>
+        <use href="#wave" transform="translate(65 63) rotate(8.8 110 400)" stroke-width="1.45" stroke-dasharray=".1 10" opacity="0.45"/>
+        <use href="#wave" transform="translate(75 66) rotate(9.6 110 400)" stroke-width="1.90" stroke-dasharray=".1 11" opacity="0.60"/>
+        <use href="#wave" transform="translate(85 69) rotate(10.4 110 400)" stroke-width="2.35" stroke-dasharray=".1 12" opacity="0.75"/>
+        <use href="#wave" transform="translate(95 72) rotate(11.2 110 400)" stroke-width="1.00" stroke-dasharray=".1 7" opacity="0.90"/>
+      </g>
+    </defs>
+    <use href="#field"/>
+    <use href="#field" transform="translate(1440 800) rotate(180)"/>
+  </svg>
+  <div class="bio">
+    <h2 id="name">Maristya <em>Rahmadiansyah</em><span aria-hidden="true">.</span></h2>
+    <p>Saya ilmuwan di Badan Riset dan Inovasi Nasional (BRIN) yang tertarik pada fotonika dan analisis data. Saya meraih gelar sarjana Teknik Fisika dari Institut Teknologi Bandung dan kini menempuh studi magister Teknik Elektro di Universitas Indonesia.</p>
+  </div>
+  <a class="nav-link portfolio-link" href="portfolio.html">Lihat portofolio
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
+  <div class="contact">
+    <nav class="research" aria-label="Profil akademik">
+      <small>Publikasi &amp; riset</small>
+      <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="icons/google-scholar.svg" width="16" height="16" alt=""><span>Google Scholar</span></a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58127596600" target="_blank" rel="noopener noreferrer"><img src="icons/scopus.svg" width="16" height="16" alt=""><span>Scopus</span></a>
+      <a href="https://orcid.org/0000-0002-9278-9824" target="_blank" rel="noopener noreferrer"><img src="icons/orcid.svg" width="16" height="16" alt=""><span>ORCID</span></a>
+    </nav>
+    <nav class="social" aria-label="Jejaring sosial">
+      <small>Terhubung dengan saya</small>
+      <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer"><img src="icons/linkedin.svg" width="16" height="16" alt=""><span>LinkedIn</span></a>
+      <a href="https://www.instagram.com/maristyar/" target="_blank" rel="noopener noreferrer"><img src="icons/instagram.svg" width="16" height="16" alt=""><span>Instagram</span></a>
+      <a href="https://web.facebook.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="icons/facebook.svg" width="16" height="16" alt=""><span>Facebook</span></a>
+      <a href="https://x.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="icons/x.svg" width="16" height="16" alt=""><span>X</span></a>
+    </nav>
+  </div>
+  <a class="nav-link" id="cta" href="#play">Kembali ke awal<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</section>
+</body>
+</html>
