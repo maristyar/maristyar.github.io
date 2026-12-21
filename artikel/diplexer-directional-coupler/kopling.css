@@ -20,7 +20,6 @@
 .hasil { font-size:14px; flex-wrap:wrap }
 .hasil b { margin-left:4px }
 @media(max-width:540px) {
-  html:has(.diplexer) { --bar:54px }
   .diplexer .table-wrap :is(th,td) { padding:8px 4px }
   #sapu { font-size:14px }
   #sapu small { font-size:12px }

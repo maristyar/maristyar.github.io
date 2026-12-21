@@ -14,7 +14,7 @@ html {
   font: 16px var(--body);
 }
 body,p,h1,h2{margin:0}
-body{background:radial-gradient(ellipse at 75% 25%,#ffffff,transparent 56%)}
+
 a,button{color:inherit;cursor:pointer;text-decoration:none;font:inherit}
 button{background:none;border:0;padding:0}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--electric);outline-offset:4px}
@@ -32,12 +32,12 @@ main{display:grid;grid-template-columns:40% 60%;align-items:center;flex:1;paddin
 
 .copy{padding-left:4%;position:relative;z-index:1}
 
-.mono,small,output,.caption{font:700 12px var(--body);font-variant-numeric:tabular-nums;letter-spacing:1.3px;text-transform:uppercase}
+.mono,small,output{font:600 14px var(--body);font-variant-numeric:tabular-nums}
 
-.tag{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.tag{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .tag:before{content:'';background:var(--accent);width:8px;height:8px;border-radius:50%}
 
-h1,h2{font:normal clamp(50px,6.55vw,110px)/.97 var(--display);letter-spacing:-.067em;margin:25px 0 28px}
+h1,h2{font:normal clamp(50px,6.55vw,110px)/.97 var(--display);letter-spacing:-.067em;margin:16px 0 24px}
 em{color:var(--electric);font-weight:400}
 h1 span{display:block;white-space:nowrap}
 p{line-height:1.6;color:var(--muted);max-width:370px}
@@ -48,7 +48,7 @@ output{font-size:14px;color:var(--electric);font-weight:bold}
 
 input{width:100%;margin:10px 0 8px;cursor:ew-resize;accent-color:var(--electric);height:28px}
 
-.primary{background:var(--electric);color:white;border-radius:32px;padding:10px 18px;width:fit-content;min-width:146px;font-weight:bold;font-size:15px;min-height:44px;transition:background .2s}
+.primary{background:var(--electric);color:white;border-radius:10px;padding:10px 16px;width:fit-content;min-width:146px;font-weight:bold;font-size:15px;min-height:44px;transition:background .2s}
 .primary:hover{background:var(--ink)}
 .primary span{font-size:21px;line-height:1}
 
@@ -57,16 +57,15 @@ input{width:100%;margin:10px 0 8px;cursor:ew-resize;accent-color:var(--electric)
 figure{margin:0;position:relative;min-width:0}
 #plot{display:block;width:100%;height:clamp(430px,71svh,790px)}
 
-.caption,.readout{position:absolute;left:5%;right:3%;color:var(--muted);pointer-events:none}
-.caption{top:0;display:flex;justify-content:space-between}
-.readout{bottom:0;font:700 12px var(--body);font-variant-numeric:tabular-nums}
+.readout{position:absolute;left:5%;right:3%;color:var(--muted);pointer-events:none}
+.readout{bottom:0;font:600 13px var(--body);font-variant-numeric:tabular-nums}
 .cross{font-size:19px}
 .readout strong{color:var(--ink)}
 
 #plot{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 
-.track{height:5px;background:var(--line);margin:14px 0;border-radius:6px;overflow:hidden}
-#fill{height:100%;background:var(--electric);transition:width .1s}
+.track{height:4px;background:var(--line);margin:12px 0;border-radius:6px;overflow:hidden}
+#fill{height:100%;background:var(--electric);transform-origin:left;transform:scaleX(0)}
 
 #feedback{min-height:40px}
 .primary:disabled{opacity:.55}
@@ -78,8 +77,8 @@ footer{color:var(--muted)}
 .links{gap:26px}
 footer button:hover,footer a:hover,.active{color:var(--electric)}
 .steps{display:flex;gap:20px}
-.steps span{display:flex;align-items:center;gap:7px}
-.steps b{font:700 12px var(--body);font-variant-numeric:tabular-nums}
+.steps span{display:flex;align-items:center;gap:6px}
+.steps b{font:600 13px var(--body);font-variant-numeric:tabular-nums}
 
 [hidden]{display:none!important}
 
@@ -100,8 +99,8 @@ figure{order:2}
 h1{font-size:clamp(33px,7.9vw,62px);margin:12px 0;line-height:1.06}
 h1 span{display:inline;white-space:normal}
 p{font-size:14px;max-width:100%}
-.mono,.caption,.readout{font-size:10px;letter-spacing:.5px}
-.caption,.readout{left:0;right:0}
+.mono,.readout{font-size:12px}
+.readout{left:0;right:0}
 .steps{gap:10px}
 .steps b{display:none}
 .links{gap:12px}
@@ -130,9 +129,13 @@ input{margin:5px 0}
 
 #feedback{min-height:3em}
 
-.steps span{transition:color .45s}
+.steps span{transition:color .18s}
+.steps .active{color:var(--electric)}
+#play h1{letter-spacing:-.06em}
+#play h1 em{font-style:normal}
+#play .row b{font-weight:600}
 
-#fill{transition:width .23s ease-out}
+#fill{transition:transform .18s ease-out}
 
 #action{position:relative;overflow:hidden}
 

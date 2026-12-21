@@ -1,13 +1,16 @@
-html { --bar:54px; scroll-padding-top:calc(var(--bar) + 20px); scrollbar-gutter:stable }
+html { --bar:var(--header-height); scroll-padding-top:calc(var(--bar) + 20px); scrollbar-gutter:stable }
 .reading-title {
-  position:fixed; inset:0 0 auto; z-index:2; height:var(--bar);
+  position:fixed; inset:0 0 auto; z-index:4; height:var(--bar);
   display:flex; justify-content:space-between; gap:10px; align-items:center; padding-inline:max(5%, (100% - 1100px)/2);
   background:#f6f8ff; box-shadow:0 1px var(--line);
   font:clamp(17px,3.6vw,23px) var(--display); letter-spacing:-.035em;
   visibility:hidden;
 }
 .reading-title.visible { visibility:visible }
-.reading-title span { color:var(--electric); white-space:nowrap }
+.site-header:has(+ .reading-title.visible) { visibility:hidden }
+.reading-title > div { min-width:0; overflow:hidden; max-height:100%; overflow-wrap:anywhere }
+.reading-title a { flex:none }
+.reading-title span { color:var(--electric); white-space:normal }
 .reading-title a {
   display:flex; align-items:center; min-height:44px; white-space:nowrap;
   font:700 14px var(--body); letter-spacing:normal;
@@ -27,20 +30,21 @@ h1 em { font-style:normal }
 h1 b, .reading-title b { color:var(--accent); font-weight:400 }
 .byline { color:var(--muted); font-size:14px }
 aside { position:sticky; top:calc(var(--bar) + 20px); max-height:calc(100dvh - var(--bar) - 42px); overflow:auto; scrollbar-width:thin }
-summary { cursor:pointer; font-weight:800; font-size:14px; color:var(--electric); padding:6px 0 }
+summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--electric); padding:6px 0 }
 .contents summary { color:var(--ink); padding:0 0 12px; line-height:24px }
 .contents summary::marker { color:var(--electric) }
-.contents a { display:block; padding:5px 8px 5px 12px; font-size:14px; font-weight:700; line-height:1.4; border-left:2px solid var(--line) }
-.contents .level-3 { padding-left:25px; font-weight:500; color:var(--muted); font-size:13px }
+.contents a { display:block; padding:6px 8px 6px 12px; font-size:14px; font-weight:500; color:var(--muted); line-height:20px; border-left:2px solid var(--line) }
+.contents .level-3 { padding-left:24px; font-weight:500; color:var(--muted); font-size:13px }
 .contents a:hover,.contents a[aria-current] { color:var(--electric); border-color:currentColor }
-.contents a[aria-current] { border-color:var(--accent) }
+.contents a[aria-current] { border-color:var(--accent); font-weight:600 }
 article { min-width:0; font-size:16px; line-height:1.68 }
 article > :first-child { margin-top:0 }
 h2 { margin:1.5em 0 .55em; font-size:clamp(26px,3vw,34px); line-height:1.15; letter-spacing:-.04em }
 h3 { font-size:20px; margin:1.6em 0 .6em; line-height:1.35; letter-spacing:-.02em }
 h2 + h3 { margin-top:1em }
-p,li { color:var(--ink); max-width:none; font-size:inherit; line-height:inherit; overflow-wrap:anywhere; text-align:justify; text-justify:inter-word }
-p { margin:.85em 0 }
+p,li { color:var(--ink); max-width:none; font-size:inherit; line-height:inherit; overflow-wrap:anywhere; text-align:start; text-wrap:pretty }
+@media(min-width:821px) { article p,article li { text-align:justify; text-justify:inter-word } }
+p { margin:16px 0 }
 p a { color:var(--electric); text-decoration:underline }
 ul,ol { margin:.85em 0; padding-left:2.2em }
 li { padding-left:.35em; margin:.5em 0 }
@@ -72,7 +76,6 @@ figure img { display:block; max-width:100%; height:auto; margin:auto }
 .table-wrap td:has(br) { min-width:10em }
 .fourier .reading-title > div { text-wrap:balance }
 @media(max-width:540px) {
-  html:has(.fourier) { --bar:60px }
   .table-wrap :is(td,th) { padding:7px 8px }
 }
 .formula {
@@ -91,7 +94,17 @@ pre { overflow:auto; scrollbar-width:thin }
 .bar button { gap:6px; padding:0 10px; min-height:38px; color:#e2e9ff }
 .bar button[hidden] { display:none }
 .bar button:hover,.bar button:focus-visible { color:#ffb16a; outline-offset:-3px }
-.bar svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round }
+.bar .mr-icon { font-size:16px }
+.bar button:not(.copied) .mr-check, .bar button.copied .mr-copy { display:none }
+.reading-title a, footer a { gap:6px }
+.contents summary { display:flex; align-items:center; gap:6px; list-style:none }
+.contents summary::-webkit-details-marker { display:none }
+.contents summary::before { content:""; width:16px; height:16px; color:var(--electric); background-color:currentColor; -webkit-mask:url("../icons/ui/svg/expand.svg") center/contain no-repeat; mask:url("../icons/ui/svg/expand.svg") center/contain no-repeat; }
+.contents[open] summary::before, .contents details[open] summary::before { transform:rotate(180deg) }
+figure > a:has(> img) { display:block; position:relative; width:fit-content; max-width:100%; margin:auto; cursor:zoom-in }
+figure > a:has(> img)::after { content:""; position:absolute; top:8px; right:8px; width:20px; height:20px; color:var(--ink); background-color:currentColor; -webkit-mask:url("../icons/ui/svg/zoom.svg") center/contain no-repeat; mask:url("../icons/ui/svg/zoom.svg") center/contain no-repeat; }
+figure > a:has(> img)::before { content:""; position:absolute; inset:4px 4px auto auto; width:28px; height:28px; background:white; border-radius:6px }
+figure > a:has(> img):is(:hover,:focus-visible)::after { color:var(--electric) }
 pre { margin:0; padding:16px 18px; tab-size:4; white-space:pre; text-align:left; line-height:1.6; font-size:13.5px }
 code { font-family:Consolas,monospace }
 pre code { font-size:inherit }
@@ -106,8 +119,8 @@ p code,li code { font-size:.9em; color:#183fc0 }
 .output pre { background:#e6ecff; color:var(--ink); border-radius:8px; max-height:24rem }
 footer { border-top:1px solid var(--line); margin-bottom:16px }
 @media(max-width:820px) {
-  html { --bar:44px; scroll-padding-top:calc(var(--bar) + 62px) }
-  main { grid-template-columns:minmax(0,1fr); gap:18px; padding:18px 0 36px }
+  html { scroll-padding-top:calc(var(--bar) + 62px) }
+  main { grid-template-columns:minmax(0,1fr); gap:20px; padding:20px 0 36px }
   aside { top:var(--bar); z-index:1; max-height:65dvh; background:color-mix(in srgb,var(--electric) 4%,white); border-bottom:1px solid var(--line) }
   .contents summary { padding:10px 0 }
   .contents nav { padding:0 0 12px }

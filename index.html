@@ -7,26 +7,22 @@
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <script defer src="js/music.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
-  <link rel="stylesheet" href="css/game.css?v=2">
-  <link rel="stylesheet" href="css/profile.css?v=2">
-  <link rel="stylesheet" href="css/controls.css?v=4">
-  <script defer src="js/game.js?v=289"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/game.css?v=3">
+  <link rel="stylesheet" href="css/profile.css?v=20261222-2">
+  <link rel="stylesheet" href="css/controls.css?v=20261222">
+  <link rel="stylesheet" href="css/site-header.css?v=fixed1">
+  <script defer src="js/game.js?v=single1"></script>
   <link rel="stylesheet" href="css/navigation.css?v=1">
+<link rel="stylesheet" href="icons/ui/icons.css">
 </head>
 <body>
 <section id="play">
 <header>
   <a class="brand" href="#play"><img src="icons/scientist.svg?v=3" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
   <div class="tools">
-    <button id="music" aria-label="Musik latar" aria-pressed="false" title="Putar musik Orbit">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3z"/>
-        <path class="off" d="m16 10 5 5m0-5-5 5"/>
-        <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
-      </svg>
-    </button>
-    <a class="nav-link" href="#about">Profil<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    <button id="music" aria-label="Musik latar" aria-pressed="false" title="Putar musik Orbit"><i class="mr-icon mr-mute" aria-hidden="true"></i><i class="mr-icon mr-sound" aria-hidden="true"></i></button>
+    <a class="nav-link" href="#about">Profil<i class="mr-icon mr-arrow-down" aria-hidden="true"></i></a>
   </div>
   <audio id="orbit" src="audio/orbit-v2.mp3" loop preload="none"></audio>
 </header>
@@ -43,15 +39,14 @@
 </div></div>
 <figure>
 <canvas id="plot" tabindex="0" aria-label="Papan partikel. Gunakan panah untuk bergerak dan spasi untuk mengambil atau melepas. Saat menyusun pola, putar dengan panah lalu tekan Enter."></canvas>
-<div class="caption"><span id="figureLabel"></span><span class="cross" aria-hidden="true"></span></div>
 <div class="readout"><span id="counter" title="Awalnya 2&#185;&#178; sampel, masing-masing 1.024 untuk tiga warna dan noise"></span><span id="metric"></span></div>
 <div id="groups"></div>
 </figure>
 </main>
-<footer><div class="steps mono"><span><b>01</b> Filter</span><span><b>02</b> Cluster</span><span><b>03</b> Align</span><span><b>04</b> Discover</span></div>
+<footer><div class="steps mono"><span><b>01</b> Saring</span><span><b>02</b> Kelompokkan</span><span><b>03</b> Selaraskan</span><span><b>04</b> Temukan</span></div>
 <div class="links">
-  <button class="nav-link" id="restart">Ulangi<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 1.6 7"/></svg></button>
-  <a class="nav-link" href="#about">Langsung ke profil<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  <button class="nav-link" id="restart">Ulangi<i class="mr-icon mr-restart" aria-hidden="true"></i></button>
+  <a class="nav-link" href="#about">Langsung ke profil<i class="mr-icon mr-arrow-down" aria-hidden="true"></i></a>
 </div></footer>
 </section>
 
@@ -95,7 +90,7 @@
     <p>Saya ilmuwan di Badan Riset dan Inovasi Nasional (BRIN) yang tertarik pada fotonika dan analisis data. Saya meraih gelar sarjana Teknik Fisika dari Institut Teknologi Bandung dan kini menempuh studi magister Teknik Elektro di Universitas Indonesia.</p>
   </div>
   <a class="nav-link portfolio-link" href="karya.html">Lihat karya
-    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    <i class="mr-icon mr-arrow-right" aria-hidden="true"></i>
   </a>
   <div class="contact">
     <nav class="research" aria-label="Profil akademik">
@@ -112,7 +107,7 @@
       <a href="https://x.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="icons/x.svg" width="16" height="16" alt=""><span>X</span></a>
     </nav>
   </div>
-  <a class="nav-link" id="cta" href="#play">Kembali ke awal<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  <a class="nav-link" id="cta" href="#play">Kembali ke awal<i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
 </section>
 </body>
 </html>

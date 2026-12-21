@@ -4,22 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Analisis Spektrum Frekuensi dengan Fourier Transform — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=2">
-<link rel="stylesheet" href="../../css/controls.css?v=4">
-<link rel="stylesheet" href="../../css/site-header.css">
-<link rel="stylesheet" href="../../css/article.css?v=8">
-<script defer src="../../js/article.js?v=6"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../css/game.css?v=3">
+<link rel="stylesheet" href="../../css/controls.css?v=20261222">
+<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
+<link rel="stylesheet" href="../../css/article.css?v=fixed1">
+<script defer src="../../js/article.js?v=fixed1"></script>
 <link rel="stylesheet" href="../../css/navigation.css?v=1">
+<link rel="stylesheet" href="../../icons/ui/icons.css">
 </head>
 <body id="awal" class="fourier">
 <header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
 <div class="reading-title">
   <div aria-hidden="true">Analisis Spektrum Frekuensi dengan <span>Fourier Transform<b>.</b></span></div>
-  <a href="../../karya.html#artikel">← Artikel</a>
+  <a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Artikel</a>
 </div>
 <main>
 <div class="title">
@@ -271,7 +272,7 @@ b_n \sin \left(
 <div class="formula" data-caption="Dua suku kompleks terakhir"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>−</mo><mi>i</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5</mn><mo>−</mo><mi>i</mi><mn>0.5</mn><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\left. (0-i) + (-0.5-i0.5) \right]</annotation></semantics></math></span></div>
 <div class="formula" data-caption="Nilai koefisien frekuensi pertama"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo stretchy="false">[</mo><mn>1</mn><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn><mo>−</mo><mi>i</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">X[1]=0-i0.5</annotation></semantics></math></span></div>
 <p>Diperlukan bantuan Python agar lebih cepat melakukan perhitungan maka digunakan kode ini.</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
 
 x <span class="op">=</span> np.<span class="fn">array</span>([<span class="num">0</span>, <span class="num">0.71</span>, <span class="num">1</span>, <span class="num">0.71</span>, <span class="num">0</span>, <span class="op">-</span><span class="num">0.71</span>, <span class="op">-</span><span class="num">1</span>, <span class="op">-</span><span class="num">0.71</span>])
 N <span class="op">=</span> <span class="fn">len</span>(x)
@@ -338,7 +339,7 @@ W_4^0 &amp; W_4^2 &amp; W_4^4 &amp; W_4^6 \\
 W_4^0 &amp; W_4^3 &amp; W_4^6 &amp; W_4^9 \\
 \end{matrix} \right]</annotation></semantics></math></span></div>
 <p>Dengan bantuan kode Python berikut</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
 
 N <span class="op">=</span> <span class="num">4</span>
 max_index <span class="op">=</span> (N<span class="op">-</span><span class="num">1</span>)<span class="op">*</span><span class="op">*</span><span class="num">2</span>
@@ -403,5 +404,5 @@ X[3]
 <p class="note">Bacaan lanjutan · <a href="../algoritma-super-cepat-fourier-transform/">Algoritma Super Cepat Fourier Transform</a></p>
 </article>
 </main>
-<footer><a href="../../karya.html#artikel">← Semua artikel</a><a href="#awal">Kembali ke atas ↑</a></footer>
+<footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
 </body></html>

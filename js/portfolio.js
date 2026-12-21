@@ -18,8 +18,9 @@ for (const link of links) {
   categories.append(button);
 }
 function revealResults() {
-  if (toolbar.getBoundingClientRect().top <= 1) {
-    const start = document.querySelector('.summary').getBoundingClientRect().top - toolbar.offsetHeight;
+  const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+  if (toolbar.getBoundingClientRect().top <= headerBottom + 1) {
+    const start = document.querySelector('.summary').getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom;
     window.scrollBy({top: start, behavior: 'instant'});
   }
 }

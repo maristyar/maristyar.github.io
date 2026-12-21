@@ -53,7 +53,7 @@ const readingTitle = document.querySelector('.reading-title');
 let active;
 
 function syncContents() {
-  readingTitle.classList.toggle('visible', title.getBoundingClientRect().bottom <= 0);
+  readingTitle.classList.toggle('visible', title.getBoundingClientRect().bottom <= readingTitle.offsetHeight);
   const cutoff = readingTitle.offsetHeight + (compact.matches ? 72 : 30);
   const current = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= cutoff);
   const next = links[current];
@@ -132,8 +132,9 @@ for (const block of document.querySelectorAll('.python')) {
   button.hidden = false;
   button.addEventListener('click', async () => {
     const copied = await copyCode(code).catch(() => false);
+    button.classList.toggle('copied', copied);
     label.textContent = copied ? 'Tersalin' : 'Salin manual';
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = 'Salin'; }, 2200);
+    timer = setTimeout(() => { button.classList.remove('copied'); label.textContent = 'Salin'; }, 2200);
   });
 }

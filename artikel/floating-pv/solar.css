@@ -33,6 +33,5 @@
   .bars strong { grid-area:1/2 }
 }
 @media(max-width:540px) {
-  html:has(.solar) { --bar:60px }
   .solar .table-wrap :is(td,th) { padding:7px 4px }
 }

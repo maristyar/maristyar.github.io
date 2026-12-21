@@ -4,22 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Algoritma Super Cepat Fourier Transform — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=2">
-<link rel="stylesheet" href="../../css/controls.css?v=4">
-<link rel="stylesheet" href="../../css/site-header.css">
-<link rel="stylesheet" href="../../css/article.css?v=8">
-<script defer src="../../js/article.js?v=6"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../css/game.css?v=3">
+<link rel="stylesheet" href="../../css/controls.css?v=20261222">
+<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
+<link rel="stylesheet" href="../../css/article.css?v=fixed1">
+<script defer src="../../js/article.js?v=fixed1"></script>
 <link rel="stylesheet" href="../../css/navigation.css?v=1">
+<link rel="stylesheet" href="../../icons/ui/icons.css">
 </head>
 <body id="awal" class="fourier">
 <header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
 <div class="reading-title">
   <div aria-hidden="true">Algoritma Super Cepat <span>Fourier Transform<b>.</b></span></div>
-  <a href="../../karya.html#artikel">← Artikel</a>
+  <a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Artikel</a>
 </div>
 <main>
 <div class="title">
@@ -277,7 +278,7 @@ W_4^0 &amp; W_4^3 &amp; W_4^6 &amp; W_4^9 \end{matrix}
 <p>Kita akan melakukan analisis spektrum frekuensi menggunakan metode FFT terhadap sinyal campuran dari tiga gelombang sinusoidal dengan <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>200</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f_s=200\,Hz</annotation></semantics></math></span> dan <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>200</mn><mtext> </mtext><mi>s</mi></mrow><annotation encoding="application/x-tex">t=200\,s</annotation></semantics></math></span> dengan karakteristik masing-masing gelombang adalah sebagai berikut.</p>
 <div class="table-wrap" tabindex="0"><table><caption>Amplitudo dan frekuensi tiga gelombang sinus</caption><tr><th scope="col"></th><th scope="col">Gelombang 1</th><th scope="col">Gelombang 2</th><th scope="col">Gelombang 3</th></tr><tr><td><b>Amplitudo </b><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(A)</annotation></semantics></math></span></b></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.5</annotation></semantics></math></span></td></tr><tr><td><b>Frekuensi </b><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(f)</annotation></semantics></math></span></b></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">1\,Hz</annotation></semantics></math></span></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">20\,Hz</annotation></semantics></math></span></td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">10\,Hz</annotation></semantics></math></span></td></tr></table></div>
 <p>Untuk membuat gelombang, manfaatkan paket berikut.</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="comment"># Import the required package</span>
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="comment"># Import the required package</span>
 <span class="kw">import</span> numpy <span class="kw">as</span> np
 
 <span class="comment"># Building a class Signal for better use.</span>
@@ -336,7 +337,7 @@ W_4^0 &amp; W_4^3 &amp; W_4^6 &amp; W_4^9 \end{matrix}
     "</span><span class="str">""</span>
     <span class="kw">return</span> self.amplitude<span class="op">*</span>np.<span class="fn">cos</span>(<span class="num">2</span><span class="op">*</span>np.pi<span class="op">*</span>self.frequency<span class="op">*</span>self.time_axis<span class="op">+</span>self.phase)</code></pre></div>
 <p>Dengan kode berikut.</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="comment"># Menghasilkan tiga sinyal menggunakan kelas Signal dan metode sine()</span>
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="comment"># Menghasilkan tiga sinyal menggunakan kelas Signal dan metode sine()</span>
 signal_1hz <span class="op">=</span> <span class="fn">Signal</span>(amplitude<span class="op">=</span><span class="num">3</span>, frequency<span class="op">=</span><span class="num">1</span>, sampling_rate<span class="op">=</span><span class="num">200</span>, duration<span class="op">=</span><span class="num">2</span>)
 sine_1hz <span class="op">=</span> signal_1hz.<span class="fn">sine</span>()
 signal_20hz <span class="op">=</span> <span class="fn">Signal</span>(amplitude<span class="op">=</span><span class="num">1</span>, frequency<span class="op">=</span><span class="num">20</span>, sampling_rate<span class="op">=</span><span class="num">200</span>, duration<span class="op">=</span><span class="num">2</span>)
@@ -389,10 +390,10 @@ plt.<span class="fn">show</span>()</code></pre></div>
 <p>Jika digambarkan maka akan seperti berikut.</p>
 <figure><img src="gambar-4.png" alt="Tiga gelombang sinus beserta sinyal gabungannya" width="1189" height="1189" loading="lazy"></figure>
 <p>Library FFT yang akan kita gunakan adalah SciPy pada Python. Library ini bukan merupakan library dasar sehingga perlu dilakukan instalasi terlebih dahulu.</p>
-<div class="python"><div class="bar"><span>Terminal</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-bash"><span class="comment"># Install scipy</span>
+<div class="python"><div class="bar"><span>Terminal</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-bash"><span class="comment"># Install scipy</span>
 pip install scipy</code></pre></div>
 <p>Berikut adalah kode untuk implementasi FFT.</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
 <span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
 <span class="kw">from</span> scipy.fft <span class="kw">import</span> fft, fftfreq
 
@@ -432,7 +433,7 @@ plt.<span class="fn">show</span>()</code></pre></div>
 <p>Dari grafik berikut, terlihat hasil FFT menunjukkan hasil yang sama dengan tiga gelombang yang kita definisikan di awal.</p>
 <figure><img src="gambar-5.png" alt="Spektrum amplitudo hasil FFT" width="846" height="547" loading="lazy"></figure>
 <p>Misal kita ingin melakukan low-pass filter (LPF) di mana kita hanya ingin mengambil <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>&lt;</mo><mn>20</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f\lt20\,Hz</annotation></semantics></math></span>. Hasil akan kita kembalikan ke domain waktu menggunakan Inverse FFT (IFFT) kemudian kita bandingkan dengan hasil generasi gelombang 1 dan gelombang 2. Kode yang kita gunakan adalah sebagai berikut.</p>
-<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">from</span> scipy.fft <span class="kw">import</span> ifft
+<div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="kw">from</span> scipy.fft <span class="kw">import</span> ifft
 
 <span class="comment"># Parameter sinyal</span>
 sampling_rate <span class="op">=</span> <span class="num">200</span>  <span class="comment"># Frekuensi sampling (Hz)</span>
@@ -485,5 +486,5 @@ plt.<span class="fn">show</span>()</code></pre></div>
 <p>Hasil ini menunjukkan FFT dan IFFT menggunakan SciPy berjalan dengan baik.</p>
 </article>
 </main>
-<footer><a href="../../karya.html#artikel">← Semua artikel</a><a href="#awal">Kembali ke atas ↑</a></footer>
+<footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
 </body></html>

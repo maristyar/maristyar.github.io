@@ -1,11 +1,28 @@
+html { --header-height:76px; scroll-padding-top:calc(var(--header-height) + 12px) }
+@media(max-width:940px) { html { --header-height:64px } }
+body:has(> .site-header), #play { padding-top:var(--header-height) }
+.site-header, #play > header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:3;
+  height:var(--header-height);
+  padding-inline:max(5%, (100% - 1100px)/2);
+  background:color-mix(in srgb,var(--electric) 4%,white);
+}
+#play > header { padding:0 max(5%, (100% - 1450px)/2) }
+html:has(#play) { scroll-padding-top:var(--header-height) }
+body #about { min-height:calc(100svh - var(--header-height)) }
+@media(max-width:820px){
+  #play > header { padding-inline:clamp(18px,5vw,38px) }
+}
 .site-header .nav-link { min-height:44px; font-weight:700; line-height:1 }
-.site-header { padding:16px 0; gap:clamp(20px,3vw,42px) }
+.site-header { padding-block:16px; gap:clamp(20px,3vw,42px) }
 .site-header .brand { margin-right:auto; font-size:16px }
 .site-header .nav-link span { text-box:trim-both cap alphabetic }
 .site-header .nav-link .nav-icon { display:block; stroke-width:2 }
 .site-header .brand img { width:30px; height:30px }
 @media(max-width:940px) {
-  .site-header { gap:12px; padding:10px 0 }
+  .site-header { gap:12px; padding-block:10px }
 }
 @media(max-width:760px) {
   .site-header .brand { font-size:14px; gap:6px }

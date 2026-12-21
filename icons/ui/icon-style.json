@@ -1,0 +1,120 @@
+{
+  "name": "outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "minBar": 2,
+  "stroke": {
+    "width": 2,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2,
+    "inner": 1
+  },
+  "prefix": "mr",
+  "tones": {
+    "line": {
+      "fallbackOpacity": 1
+    }
+  },
+  "palette": {
+    "light": {
+      "default": {
+        "line": {
+          "hex": "#0b1738",
+          "token": "--ink"
+        }
+      },
+      "hover": {
+        "line": {
+          "hex": "#2455ff",
+          "token": "--electric"
+        }
+      },
+      "active": {
+        "line": {
+          "hex": "#2455ff",
+          "token": "--electric"
+        }
+      },
+      "disabled": {
+        "line": "#78829a"
+      }
+    },
+    "dark": {
+      "default": {
+        "line": "#ffffff"
+      },
+      "hover": {
+        "line": {
+          "hex": "#ff902e",
+          "token": "--accent"
+        }
+      },
+      "active": {
+        "line": {
+          "hex": "#ff902e",
+          "token": "--accent"
+        }
+      },
+      "disabled": {
+        "line": "#94a0bc"
+      }
+    }
+  },
+  "sizes": [
+    16,
+    18,
+    20,
+    24
+  ],
+  "darkMode": "class",
+  "darkSelector": [
+    "#about",
+    ".python"
+  ],
+  "rendering": "geometricPrecision",
+  "context": {
+    "font": "Nunito Sans, sans-serif",
+    "radius": 10,
+    "brand": "#2455ff",
+    "onBrand": "#ffffff",
+    "surface": "#f6f8ff",
+    "sidebar": "#ffffff",
+    "text": "#0b1738",
+    "border": "#d5dbe8",
+    "surfaceDark": "#0b1738",
+    "sidebarDark": "#0b1738",
+    "textDark": "#ffffff",
+    "borderDark": "#33405e"
+  },
+  "rationale": [
+    {
+      "decision": "24 grid, 20 live",
+      "because": "Match the existing arrow viewBox and margins",
+      "source": "index.html:29"
+    },
+    {
+      "decision": "2 stroke, round ends, radius 2",
+      "because": "Align search and rounded navigation controls",
+      "source": "css/controls.css:8"
+    },
+    {
+      "decision": "16 to 24 px",
+      "because": "Fit compact inline actions and audio controls",
+      "source": "css/controls.css:16"
+    },
+    {
+      "decision": "Ink, blue, orange",
+      "because": "Inherit the portfolio palette",
+      "source": "css/game.css:4"
+    },
+    {
+      "decision": "Dark background support",
+      "because": "Keep controls visible on profile and code panels",
+      "source": "css/profile.css:10"
+    }
+  ]
+}

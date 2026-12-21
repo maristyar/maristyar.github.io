@@ -1,0 +1,22 @@
+.mr-icon {
+ display:inline-block; flex:none; width:1em; height:1em; font-size:18px;
+ background-color:currentColor; vertical-align:middle;
+ -webkit-mask:var(--glyph) center/contain no-repeat;
+ mask:var(--glyph) center/contain no-repeat;
+}
+@media(forced-colors:active){.mr-icon{forced-color-adjust:none;background-color:ButtonText}}
+.mr-arrow-left { --glyph:url("svg/arrow-left.svg") }
+.mr-external { --glyph:url("svg/external.svg") }
+.mr-restart { --glyph:url("svg/restart.svg") }
+.mr-sound { --glyph:url("svg/sound.svg") }
+.mr-help { --glyph:url("svg/help.svg") }
+.mr-search { --glyph:url("svg/search.svg") }
+.mr-copy { --glyph:url("svg/copy.svg") }
+.mr-arrow-right { --glyph:url("svg/arrow-right.svg") }
+.mr-arrow-down { --glyph:url("svg/arrow-down.svg") }
+.mr-arrow-up { --glyph:url("svg/arrow-up.svg") }
+.mr-mute { --glyph:url("svg/mute.svg") }
+.mr-expand { --glyph:url("svg/expand.svg") }
+.mr-clear { --glyph:url("svg/clear.svg") }
+.mr-check { --glyph:url("svg/check.svg") }
+.mr-zoom { --glyph:url("svg/zoom.svg") }

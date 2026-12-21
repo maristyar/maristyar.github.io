@@ -7,10 +7,9 @@ const colors = ['--electric', '--ink', '--accent'].map(key => theme.getPropertyV
 const noiseColor = '#929292';
 const rotationSeconds = 288;
 const lightMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phases=['Filter','Cluster','Align','Discover'];
 const titles=['Sinyal dan noise','Medan magnet','Rekonstruksi pola','Identitas'];
 const instructions=[
- 'Sapu titik abu-abu di dalam pusaran hingga 90% noise hilang. Ikuti putarannya agar sapuan lebih hemat.',
+ 'Sapu 90% titik abu-abu mengikuti arah pusaran. Jaga sapuan tetap pendek agar skor tetap tinggi.',
  'Seret tiap magnet ke pusat kawanan yang sewarna. Saat cincin terisi, lepaskan untuk mengunci partikel.',
  'Setiap kelompok menyimpan satu bagian pola. Putar titik besar ke tanda di atas, lalu lepaskan untuk menyatukan bagiannya.',
  'Ribuan titik kini membentuk tanda tangan saya. Sapukan jari atau kursor untuk melihatnya terurai dan menyatu kembali.'
@@ -82,7 +81,7 @@ const score=()=>Math.max(100,1000-Math.round(distance*24)-misses*30);
 let transition=null,settle=0,buttonState='';
 const unit=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=unit(x);return x*x*x*(10+x*(-15+6*x))}
-const panel=['phase','instruction','figureLabel','label','value','feedback','action','counter','metric'];
+const panel=['phase','instruction','label','value','feedback','action','counter','metric'];
 function nextStage(){
  if(phase>=3||transition)return;
  if(lightMotion){stage(phase+1);return}
@@ -112,18 +111,18 @@ function advance(dt){
 function ui(){
  const n=locks.filter(Boolean).length,percent=Math.floor(100*removed/noiseCount);
  done=[removed>=requiredNoise,n===3,aligned===3,true][phase];
- $('label').textContent=['Noise dibersihkan','Magnet terkunci','Bagian selaras','Skor akhir'][phase];
- $('value').textContent=[percent+'%',n+' / 3',aligned+' / 3',score()+' / 1000'][phase];
- $('fill').style.width=[Math.min(removed/requiredNoise*100,100),n/3*100,aligned/3*100,100][phase]+'%';
- $('counter').textContent=(phase===0 ? sampleCount-removed : signalCount).toLocaleString('id-ID')+' TITIK';
- $('metric').textContent='SKOR '+score();
+ $('label').textContent=['Titik abu-abu tersapu','Magnet terkunci','Bagian selaras','Skor akhir'][phase];
+ $('value').textContent=[percent+'%',n+' / 3',aligned+' / 3',score().toLocaleString('id-ID')+' / 1.000'][phase];
+ $('fill').style.transform='scaleX('+[Math.min(removed/requiredNoise,1),n/3,aligned/3,1][phase]+')';
+ $('counter').textContent=(phase===0 ? sampleCount-removed : signalCount).toLocaleString('id-ID')+' titik';
+ $('metric').textContent='Skor '+score().toLocaleString('id-ID');
  $('feedback').textContent=done?['Sinyal terlihat. Siap mengelompokkannya?','Semua magnet terkunci.','Ketiga bagian menyatu.','Keempat tahap selesai.'][phase]:tip;
  const state=phase+'-'+done;
  if(state===buttonState)return;
  buttonState=state;
  $('action').classList.toggle('is-hint', !done);
  $('action').classList.toggle('ready',done&&phase<3&&!lightMotion);
- $('action').innerHTML=done?['Kelompokkan sinyal','Susun pola','Buka pola','Kenali saya'][phase]+' <span>→</span>':'Petunjuk <span>?</span>'
+ $('action').innerHTML=done?['Kelompokkan sinyal','Susun pola','Buka pola','Kenali saya'][phase]+' <i class="mr-icon mr-arrow-right" aria-hidden="true"></i>':'<i class="mr-icon mr-help" aria-hidden="true"></i> Petunjuk' 
 }
 function stage(n){
  settle=0;
@@ -135,8 +134,8 @@ function stage(n){
  points.forEach(p=>{p.gone=false;p.vx=p.vy=0});
  locks=[false,false,false];magnets=[[.27,.29],[-.27,.29],[0,.29]];
  }
- $('phase').textContent='0'+(n+1)+' / '+phases[n];
- $('instruction').textContent=instructions[n];$('figureLabel').textContent='Fig. 0'+(n+1)+' — '+titles[n];
+ $('phase').textContent=titles[n];
+ $('instruction').textContent=instructions[n];
  document.querySelectorAll('.steps span').forEach((el,i)=>el.classList.toggle('active',i===n));
  canvas.style.cursor=n===0||n===3?'crosshair':'grab';ui()
 }

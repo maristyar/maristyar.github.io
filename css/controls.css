@@ -5,25 +5,10 @@
   gap: 6px;
 }
 .tools { gap: 16px }
-#music svg, .nav-icon {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
-#music { width: 40px; height: 40px; border-radius: 50%; background: #2455ff0c }
-.nav-link .nav-icon {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-}
-.nav-icon path { vector-effect: non-scaling-stroke; stroke-width: 1.75px }
-#music svg { width: 20px; height: 20px }
-#music[aria-pressed=true] { background: var(--electric); color: white }
-#music[aria-pressed=false] .on, #music[aria-pressed=true] .off { display: none }
+#music { width:40px; height:40px; border-radius:50%; background:#2455ff0c }
+#music .mr-icon { font-size:20px }
+#music[aria-pressed=true] { background:var(--electric); color:white }
+#music[aria-pressed=false] .mr-sound, #music[aria-pressed=true] .mr-mute { display:none }
 
 @media (max-width: 820px) {
   #play { width: 100%; padding-inline: clamp(18px,5vw,38px) }
@@ -32,11 +17,11 @@
   .brand img { width: 31px; height: 31px }
   .tools { gap: 10px }
   .tools a { min-height: 40px }
-  #play main { padding: 20px 0 16px; gap: 14px; align-content: space-evenly }
+  #play main { padding: 20px 0 16px; gap: 16px; align-content: space-evenly }
   #play h1 { font-size: clamp(27px,8.15vw,60px); margin: 10px 0 12px }
   #copybox p { line-height: 1.5; text-wrap: pretty }
   #play figure { margin-inline: calc(-1 * clamp(18px,5vw,38px)); padding: 6px 0 }
-  #play .caption, #play .readout { left: clamp(18px,5vw,38px); right: clamp(18px,5vw,38px) }
+  #play .readout { left: clamp(18px,5vw,38px); right: clamp(18px,5vw,38px) }
   #play #plot { height: min(96vw, max(340px, 47svh), 550px) }
   #play .track { margin: 10px 0 }
   #play .panel { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center }
@@ -68,7 +53,7 @@
     grid-template-columns: minmax(0, 1fr);
     margin-top: 24px;
   }
-  .panel .track { margin: 10px 0 20px }
+  .panel .track { margin: 12px 0 8px }
   .panel #action {
     grid-row: 3;
     justify-self: start;
@@ -77,19 +62,22 @@
     min-width: 0;
     padding: 10px 20px;
   }
-  #action.is-hint span {
-    display: inline-grid;
-    place-items: center;
-    width: 17px;
-    height: 17px;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: 800;
-  }
+}
+#play #action.is-hint {
+  background: transparent;
+  color: var(--electric);
+  padding-inline: 0;
+  min-width: 0;
+  gap: 8px;
+  font-weight: 600;
+  transition: color .18s;
+}
+#play #action.is-hint:hover { color: var(--ink) }
+#action.is-hint .mr-icon { font-size:16px }
+@media (min-width: 821px) {
   .panel #feedback {
     grid-row: 4;
-    margin-top: 12px;
+    margin-top: 4px;
     min-height: 4.5em;
     font-size: 14px;
     line-height: 1.5;

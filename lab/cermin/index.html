@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arahkan Laser — Maristya Rahmadiansyah</title>
+<meta name="description" content="Putar cermin untuk mengantar sinar dari sumber biru ke detektor jingga. Berapa putaran yang Anda perlukan?">
+<link rel="icon" href="../../icons/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../css/game.css?v=3">
+<link rel="stylesheet" href="../../css/controls.css?v=20261222">
+<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
+<link rel="stylesheet" href="../../css/navigation.css">
+<link rel="stylesheet" href="../../icons/ui/icons.css">
+<link rel="stylesheet" href="../eksperimen.css?v=10">
+<script defer src="../levels.js?v=12"></script>
+<script defer src="../eksperimen.js?v=12"></script>
+<script defer src="lab.js?v=10"></script>
+<link rel="stylesheet" href="../levels.css?v=12">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main>
+<h1>Arahkan <em>laser</em><b>.</b></h1>
+<p>Putar cermin untuk mengantar sinar dari sumber biru ke detektor jingga. Berapa putaran yang Anda perlukan?</p>
+<section aria-label="Arahkan Laser">
+<figure>
+<figcaption>Lintasan sinar<span id="stage" tabindex="-1"></span></figcaption>
+<div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Lintasan sinar. Pilih cermin untuk memutarnya 90°"></svg></div>
+<div class="axis">Pilih cermin untuk memutarnya 90°</div>
+</figure>
+<div class="tuning">
+<div id="controls"></div>
+<div class="results"><div>Putaran<strong id="left"></strong></div><div>Pantulan<strong id="right"></strong></div></div>
+<p id="status" role="status"></p>
+<div class="pair">
+<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
+<button id="reset"><i class="mr-icon mr-restart" aria-hidden="true"></i>Ulangi</button>
+</div>
+<p hidden id="tip" aria-live="polite"></p>
+<button hidden id="next"></button>
+</div>
+</section>
+<details><summary>Bagaimana cermin membelokkan sinar?</summary><p>Sudut datang sama dengan sudut pantul jika keduanya diukur terhadap garis normal cermin. Dalam permainan ini, sinar selalu mengenai cermin pada sudut 45° sehingga lintasannya berbelok 90°.</p><p>Warna jingga pada cermin menandakan bahwa sinar mengenainya. Putaran menghitung tindakan Anda, sedangkan pantulan menghitung berapa kali sinar mengenai cermin pada lintasan saat ini.</p></details>
+<a class="read" href="../../karya.html#lab">Jelajahi Lab lainnya<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
+</main></body></html>
