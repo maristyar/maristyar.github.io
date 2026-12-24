@@ -3,21 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mengapa Diplexer Saya Gagal di 3D — Maristya Rahmadiansyah</title>
-<link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="../../css/game.css?v=layout9">
-<link rel="stylesheet" href="../../css/controls.css?v=serif2">
-<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
-<link rel="stylesheet" href="../../css/article.css?v=layout9">
-<script defer src="../../js/models.js"></script>
-<script defer src="../../js/article.js?v=layout9"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
+<link rel="icon" href="../../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/article.css?v=layout17">
+<script defer src="../../assets/js/models.js?v=work23"></script>
+<script defer src="../../assets/js/article.js?v=work16"></script>
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="kopling.css?v=serif2">
 <script defer src="kopling.js?v=serif2"></script>
-<link rel="stylesheet" href="../../icons/ui/icons.css">
-<script defer src="../../js/reading.js"></script>
-<link rel="stylesheet" href="../../css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css">
+<script defer src="../../assets/js/reading.js?v=work22"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=9">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/citations.js?v=work22"></script>
 <!-- metadata -->
 <meta name="description" content="Di simulasi 2D, lebih dari 99% daya cahaya 1310 dan 1550 nm sampai di jalur yang tepat. Saat pandu gelombangnya saya buat tiga dimensi, ke mana perginya sepertiga daya itu?">
 <link rel="canonical" href="https://maristyar.github.io/artikel/diplexer-directional-coupler/">
@@ -29,9 +30,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mengapa Diplexer Saya Gagal di 3D","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/diplexer-directional-coupler/","inLanguage":"id"}</script>
 <!-- end metadata -->
+<script defer src="../../assets/js/navigation.js?v=1"></script>
 </head>
 <body id="awal" class="diplexer">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -167,9 +169,10 @@
 <li>Optiwave Systems. <a href="https://optiwave.com/tutorial-series/bpm-technical-background/">BPM technical background</a>. OptiBPM Tutorials.</li>
 </ul>
 <h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Ketika model 2D terlalu meyakinkan</h3><p>Saya menaruh dua angka berdampingan, 99,67% dan 64,7%. Keduanya untuk 1310 nm pada jalur yang sama. Kalau hanya melihat keluaran itu, mudah sekali menyebut selisihnya sebagai rugi daya. Di model 3D, 34,6% justru muncul di jalur sebelah. Sekarang pertanyaan pertama saya saat membaca simulasi adalah ke mana daya berpindah.</p>
-<details class="repeat"><summary>Ulangi perhitungan</summary><p>Simulasi menggunakan OptiBPM 13. Semua nilai daya dinyatakan relatif terhadap daya masukan. CSV berisi ringkasan hasil yang ditampilkan, bukan medan mentah. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a><a download href="../../data/daya.csv">Daya keluaran (CSV)</a><a download href="../../data/kopling.csv">Sapuan celah (CSV)</a></nav></details>
+<details class="repeat"><summary>Data dan kode Python</summary><p>Simulasi menggunakan OptiBPM 13. Semua nilai daya dinyatakan relatif terhadap daya masukan. CSV berisi ringkasan hasil yang ditampilkan, bukan medan mentah. Simpan <code>daya.csv</code> dan <code>ulang.py</code> di folder yang sama untuk menghitung sisa daya. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a><a download href="../../data/daya.csv">Daya keluaran (CSV)</a><a download href="../../data/kopling.csv">Sapuan celah (CSV)</a></nav></details>
+<!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../karya.html?q=10.1145%2F3575882.3575892#publication"><span>Publikasi</span> The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication</a></nav><!-- end related -->
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
-<script defer src="../../js/offline.js"></script>
+<script defer src="../../assets/js/offline.js"></script>
 </body></html>

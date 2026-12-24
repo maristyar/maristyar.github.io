@@ -27,7 +27,9 @@ function draw(){
   const win=diff<=limit;
   const count=[3,3,3,2,2,1,1,0,0,0][level];
   const delay=level===9?12:0;
-  document.querySelector('main > p').textContent='Temukan sumber dengan toleransi '+limit+' m. '+(count===3?'Cari perpotongan tiga lingkaran.':'Cocokkan waktu tiba terukur dengan prediksi penanda.' )+(delay?' Kurangi 12 ms dari waktu terukur untuk mengoreksi jeda perekam.':'');
+  const intro=document.querySelector('main > p');
+  intro.textContent='Cari sumber suara dalam radius '+limit+' m.';
+  intro.dataset.task='Temukan sumber dengan toleransi '+limit+' m. '+(count===3?'Cari perpotongan tiga lingkaran.':'Cocokkan waktu tiba terukur dengan prediksi penanda.' )+(delay?' Kurangi 12 ms dari waktu terukur untuk mengoreksi jeda perekam.':'');
   const circle=(p,r,stroke,fill='none')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+stroke+'" stroke-width="3" fill="'+fill+'"/>';
   const rings=stations.slice(0,count).map(p=>circle(p,distance(aim,p),'var(--electric)')).join('');
   const dots=stations.map((p,i)=>circle(p,8,'white','var(--electric)')+

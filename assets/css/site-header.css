@@ -1,0 +1,51 @@
+html {
+  scrollbar-gutter:stable;
+  --page-limit:1120px;
+  --page-inset:max(5%, (100% - var(--page-limit)) / 2);
+  --page-width:calc(100% - 2 * var(--page-inset));
+}
+html:has(#play) { --page-limit:1450px }
+@supports not (scrollbar-gutter:stable) {
+  html { overflow-y:scroll }
+}
+@media (max-width:820px) {
+  html { --page-inset:clamp(18px,5vw,38px) }
+}
+@media (min-width:821px) and (max-height:700px), (orientation:landscape) and (max-height:540px) {
+  html { --page-inset:max(3%, (100% - var(--page-limit)) / 2) }
+}
+html { --header-height:76px; scroll-padding-top:calc(var(--header-height) + 12px) }
+@media(max-width:940px) { html { --header-height:64px } }
+body:has(> .site-header) { padding-top:var(--header-height) }
+.site-header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:3;
+  height:var(--header-height);
+  padding-inline:var(--page-inset);
+  background:color-mix(in srgb,var(--electric) 4%,white);
+}
+#play > header { height:var(--header-height); flex:none; padding-block:0 }
+html:has(#play) { scroll-padding-top:0 }
+.site-header .nav-link { min-height:44px; font-weight:600; line-height:1 }
+.site-header { padding-block:16px; gap:clamp(20px,3vw,42px) }
+.site-header .brand { margin-right:auto; font-size:16px }
+.site-header .nav-link span { text-box:trim-both cap alphabetic }
+.site-header .nav-link .nav-icon { display:block; stroke-width:2 }
+.site-header .brand img { width:30px; height:30px }
+@media(max-width:940px) {
+  .site-header { gap:12px; padding-block:10px }
+}
+@media(max-width:760px) {
+  .site-header .brand { font-size:14px; gap:8px }
+}
+@media(max-width:480px) {
+  .site-header .brand { font-size:0; gap:0 }
+  .site-header .brand::after { content:"Maristya R."; font-size:14px; margin-left:6px }
+  .site-header { gap:4px }
+  .site-header .nav-link { font-size:13px; gap:4px }
+  .site-header .brand img { width:26px; height:26px }
+}
+@media(max-width:370px) {
+  .site-header .brand::after { content:none }
+}

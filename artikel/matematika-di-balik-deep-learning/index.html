@@ -3,19 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matematika di Balik Deep Learning — Maristya Rahmadiansyah</title>
-<link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="../../css/game.css?v=layout9">
-<link rel="stylesheet" href="../../css/controls.css?v=serif2">
-<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
-<link rel="stylesheet" href="../../css/article.css?v=layout9">
-<script defer src="../../js/models.js"></script>
-<script defer src="../../js/article.js?v=layout9"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
-<link rel="stylesheet" href="../../icons/ui/icons.css">
-<script defer src="../../js/reading.js"></script>
-<link rel="stylesheet" href="../../css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<link rel="icon" href="../../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/article.css?v=layout17">
+<script defer src="../../assets/js/models.js?v=work23"></script>
+<script defer src="../../assets/js/article.js?v=work16"></script>
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css">
+<script defer src="../../assets/js/reading.js?v=work22"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=9">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/citations.js?v=work22"></script>
 <!-- metadata -->
 <meta name="description" content="Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.">
 <link rel="canonical" href="https://maristyar.github.io/artikel/matematika-di-balik-deep-learning/">
@@ -27,9 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matematika di Balik Deep Learning","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/matematika-di-balik-deep-learning/","inLanguage":"id"}</script>
 <!-- end metadata -->
+<script defer src="../../assets/js/navigation.js?v=1"></script>
 </head>
 <body id="awal">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -594,9 +596,10 @@ Akurasi pada validation set: 92.90%</code></pre></details></div>
 <p>Dalam percobaan awal ini, selisih akurasi validasi kedua model mencapai 7,4 poin persentase. Namun, pembagian data, nilai awal bobot, dan frekuensi pembaruan parameter berbeda. Untuk mengetahui pengaruh satu faktor, saya perlu menyamakan kondisi lainnya terlebih dahulu.</p>
 <p>Jika saya mengulang percobaan ini, saya akan mulai dari gambar angka 4 tadi. Saya ingin melihat bagaimana probabilitas untuk angka 4 dan 5 berubah setelah setiap pembaruan bobot. Dari sana, kita bisa melihat kapan model mulai mengenali perbedaan keduanya.</p>
 <h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Saat langkah belajar terlalu besar</h3><p>Di contoh satu bobot, saya bisa melihat apa yang terjadi setiap kali parameter diperbarui. Pada η = 2, bobot berganti antara 0 dan 6. Jaraknya dari target tetap 3. Dua langkah sudah cukup untuk mengenali masalah yang sulit terlihat dalam ribuan parameter.</p>
-<details class="repeat"><summary>Ulangi perhitungan</summary><p>Contoh kuadratik satu dimensi dengan target 3 dan bobot awal nol. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a></nav></details>
+<details class="repeat"><summary>Data dan kode Python</summary><p>Perubahan bobot dan galat selama 12 langkah untuk enam laju belajar pada fungsi kuadratik.</p><nav><a download href="../../data/optimasi.csv">Riwayat optimasi (CSV)</a><a download href="../../data/contoh.py">Unduh Python</a></nav><p>Jalankan <code>python contoh.py</code> dengan Python 3.9 atau lebih baru untuk membuat ulang empat tabel contoh, termasuk <code>optimasi.csv</code>.</p></details>
+<!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../karya.html?q=10.55981%2Fjet.596#publication"><span>Publikasi</span> PID, FOPID, dan NN-PID untuk kemudi AUV</a></nav><!-- end related -->
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
-<script defer src="../../js/offline.js"></script>
+<script defer src="../../assets/js/offline.js"></script>
 </body></html>

@@ -140,7 +140,7 @@ function render(){
     !ready?'Pilih celah untuk posisi '+(active+1)+'. Amati perubahan daya.':
     'Ganti segmen. Sinyal '+(values[0]<values[1]?'1310':'1550')+' nm paling banyak bocor ke jalur lain.';
   $('status').className=success?'success':'';
-  $('tip').textContent='Toska '+fmt(a)+'/2, merah bata '+fmt(b)+'/3. Perkecil celah untuk menambah perpindahan.';
+  $('tip').textContent='Toska '+fmt(a)+'/2, merah bata '+fmt(b)+'/3. Celah kecil memperkuat kopling.';
   $('next').hidden=!success;
   if(success){
     progress.pass(progress.current());

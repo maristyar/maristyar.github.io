@@ -3,9 +3,10 @@ const $ = id => document.getElementById(id);
 const svg = $('map');
 let level=0, moves=0, solved=false;
 function grid(step=60){
+  const width=svg.viewBox.baseVal.width;
   let s='';
-  for(let x=0;x<=600;x+=step)s+='<path d="M'+x+' 0v360"/>';
-  for(let y=0;y<=360;y+=step)s+='<path d="M0 '+y+'h600"/>';
+  for(let x=0;x<=width;x+=step)s+='<path d="M'+x+' 0v360"/>';
+  for(let y=0;y<=360;y+=step)s+='<path d="M0 '+y+'h'+width+'"/>';
   return '<g stroke="var(--line)" stroke-width="1">'+s+'</g>';
 }
 function line(points,color,width=3,dash=''){

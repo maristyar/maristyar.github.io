@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),fs=require('fs');
  await page.waitForTimeout(300);
  await page.evaluate(()=>{
    const particles=document.querySelector('#plot').toDataURL();
-   document.body.innerHTML='<main id="preview"><div><div class="brand"><img src="icons/scientist.svg" width="48" height="48" alt="">Maristya Rahmadiansyah</div><h1></h1><p></p></div><img id="field" alt=""></main>';
+   document.body.innerHTML='<main id="preview"><div><div class="brand"><img src="assets/icons/scientist.svg" width="48" height="48" alt="">Maristya Rahmadiansyah</div><h1></h1><p></p></div><img id="field" alt=""></main>';
    document.querySelector('#field').src=particles;
  });
  await page.addStyleTag({content:`

@@ -10,7 +10,7 @@ const errors=[],replayed=new Set();
  p.on('pageerror',err=>errors.push(err.message));
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  const go=async path=>{await p.goto(root+path);await p.evaluate(()=>document.fonts.ready)};
- for(const path of ['', 'karya.html','en/', ...works.slice(32,41).map(w=>w.url)]){
+ for(const path of ['', 'karya.html','en/', ...works.filter(w=>w.url.startsWith("artikel/")||w.url.startsWith("lab/")).map(w=>w.url)]){
  await go(path);
  if(path==='en/'&&await p.locator('#catalog article:visible').count()!==works.length)errors.push('English catalogue');
  const info=await p.evaluate(()=>{

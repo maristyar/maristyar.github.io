@@ -1,0 +1,208 @@
+{
+  "package": {
+    "name": "mr-icons",
+    "version": "1.0.0"
+  },
+  "framework": "svg",
+  "style": "./icon-style.json",
+  "icons": [
+    {
+      "name": "arrow-left",
+      "label": "Kembali",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M20 12H4M11 5l-7 7 7 7"
+        }
+      ]
+    },
+    {
+      "name": "external",
+      "label": "Tautan luar",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M5 19 19 5M8 5h11v11"
+        }
+      ]
+    },
+    {
+      "name": "restart",
+      "label": "Ulangi",
+      "group": "Pembuka",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M3 4v6h6M3.5 10C5 3 14 1 18.5 6.5S19 21 12 21c-3.5 0-6.5-2-8-5"
+        }
+      ]
+    },
+    {
+      "name": "sound",
+      "label": "Suara aktif",
+      "group": "Pembuka",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M3 9h4l5-5v16l-5-5H3zM16 9q2 3 0 6M19 6q4 6 0 12"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "label": "Petunjuk",
+      "group": "Pembuka",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 12,
+          "cy": 12,
+          "r": 9
+        },
+        {
+          "type": "path",
+          "d": "M9 9.5c0-3.7 6-3.7 6 0 0 2.4-3 2.3-3 4"
+        },
+        {
+          "type": "circle",
+          "cx": 12,
+          "cy": 17,
+          "r": 1,
+          "paint": "fill"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "label": "Cari karya",
+      "group": "Karya",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 10,
+          "r": 7
+        },
+        {
+          "type": "path",
+          "d": "M15 15l6 6"
+        }
+      ]
+    },
+    {
+      "name": "copy",
+      "label": "Salin kode",
+      "group": "Artikel",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 8,
+          "y": 8,
+          "width": 12,
+          "height": 13,
+          "rx": 2
+        },
+        {
+          "type": "path",
+          "d": "M4 15V5q0-2 2-2h9"
+        }
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "label": "Lanjut",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M4 12h16M13 5l7 7-7 7"
+        }
+      ]
+    },
+    {
+      "name": "arrow-down",
+      "label": "Ke bawah",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M12 4v16M5 13l7 7 7-7"
+        }
+      ]
+    },
+    {
+      "name": "arrow-up",
+      "label": "Ke atas",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M12 20V4M5 11l7-7 7 7"
+        }
+      ]
+    },
+    {
+      "name": "mute",
+      "label": "Suara mati",
+      "group": "Pembuka",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M3 9h4l5-5v16l-5-5H3zM16 9.5l5 5m0-5-5 5"
+        }
+      ]
+    },
+    {
+      "name": "expand",
+      "label": "Buka daftar",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M5 9l7 7 7-7"
+        }
+      ]
+    },
+    {
+      "name": "clear",
+      "label": "Hapus filter",
+      "group": "Karya",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M5 5l14 14M5 19 19 5"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "label": "Tersalin",
+      "group": "Artikel",
+      "shapes": [
+        {
+          "type": "path",
+          "d": "M3.5 12.5 9 18 20.5 6.5"
+        }
+      ]
+    },
+    {
+      "name": "zoom",
+      "label": "Perbesar",
+      "group": "Artikel",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 10,
+          "r": 7
+        },
+        {
+          "type": "path",
+          "d": "M15 15l6 6M7 10h6M10 7v6"
+        }
+      ]
+    }
+  ]
+}

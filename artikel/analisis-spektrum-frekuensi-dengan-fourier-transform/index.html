@@ -3,19 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Analisis Spektrum Frekuensi dengan Fourier Transform — Maristya Rahmadiansyah</title>
-<link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="../../css/game.css?v=layout9">
-<link rel="stylesheet" href="../../css/controls.css?v=serif2">
-<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
-<link rel="stylesheet" href="../../css/article.css?v=layout9">
-<script defer src="../../js/models.js"></script>
-<script defer src="../../js/article.js?v=layout9"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
-<link rel="stylesheet" href="../../icons/ui/icons.css">
-<script defer src="../../js/reading.js"></script>
-<link rel="stylesheet" href="../../css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<link rel="icon" href="../../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/article.css?v=layout17">
+<script defer src="../../assets/js/models.js?v=work23"></script>
+<script defer src="../../assets/js/article.js?v=work16"></script>
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css">
+<script defer src="../../assets/js/reading.js?v=work22"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=9">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/citations.js?v=work22"></script>
 <!-- metadata -->
 <meta name="description" content="Frekuensi apa saja yang menyusun sinyal yang dibaca sensor? Saya mulai dari gelombang kotak dan deret Fourier, lalu menghitung spektrum sinyal diskret dengan DFT.">
 <link rel="canonical" href="https://maristyar.github.io/artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">
@@ -27,9 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Analisis Spektrum Frekuensi dengan Fourier Transform","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/","inLanguage":"id"}</script>
 <!-- end metadata -->
+<script defer src="../../assets/js/navigation.js?v=1"></script>
 </head>
 <body id="awal" class="fourier">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -416,11 +418,11 @@ X[3]
 <p>Sama seperti sebelumnya. Kita perlu mempertimbangkan batasan Nyquist yakni nilai frekuensi maksimal yang diperoleh adalah <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f_{max}=2\,Hz</annotation></semantics></math></span>. Batasan ini digunakan untuk mengubah grafik Double-Sided menjadi Single-Sided seperti berikut.</p>
 <figure class="scientific"><a href="gambar-12.svg" aria-label="Perbesar gambar Spektrum satu sisi kosinus"><img src="gambar-12.svg" width="800" height="430" alt="Spektrum satu sisi kosinus" loading="lazy"></a><figcaption>Spektrum satu sisi kosinus</figcaption></figure>
 <p>Kesimpulan yang kita peroleh dari grafik ini adalah sinyal hanya tersusun oleh satu komponen frekuensi di <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mi>H</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">f=1\,Hz</annotation></semantics></math></span> dengan amplitudo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=1</annotation></semantics></math></span>. Hasil ini selaras dengan sinyal yang kita analisis dengan bentuk awal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><mn>1</mn><mo>⋅</mo><mi>cos</mi><mo>⁡</mo><mrow><mn>2</mn><mi>π</mi><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>n</mi></mrow></mrow><annotation encoding="application/x-tex">x[n]=1\cdot\cos{2\pi\frac{1}{4}n}</annotation></semantics></math></span>.</p>
-<p class="note">Baca juga <a href="../algoritma-super-cepat-fourier-transform/">Algoritma Super Cepat Fourier Transform</a></p>
 <h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Dua nada, satu puncak</h3><p>Coba geser nada kedua ke 2 Hz. Dua komponen sekarang muncul sebagai satu puncak. Saya sengaja memakai fase awal yang sama. Mengubah fase salah satunya juga bisa mengecilkan puncak itu.</p>
-<details class="repeat"><summary>Ulangi perhitungan</summary><p>Sinyal sintetis, 64 sampel, 64 Hz, tanpa jendela tambahan. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a></nav></details>
+<details class="repeat"><summary>Data dan kode Python</summary><p>Spektrum satu sisi dari sinyal sintetis 2 Hz dan 5 Hz dengan 64 sampel selama satu detik.</p><nav><a download href="../../data/spektrum.csv">Spektrum amplitudo (CSV)</a><a download href="../../data/contoh.py">Unduh Python</a></nav><p>Jalankan <code>python contoh.py</code> dengan Python 3.9 atau lebih baru untuk membuat ulang empat tabel contoh, termasuk <code>spektrum.csv</code>.</p></details>
+<!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../karya.html?q=10.62146%2Fijecbe.v4i1.226#publication"><span>Publikasi</span> Uji akselerometer FBG pada pendorong bawah air</a></nav><!-- end related -->
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
-<script defer src="../../js/offline.js"></script>
+<script defer src="../../assets/js/offline.js"></script>
 </body></html>

@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maristya Rahmadiansyah</title>
-  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-  <script defer src="js/music.js?v=research1"></script>
-  <link rel="stylesheet" href="css/game.css?v=layout9">
-  <link rel="stylesheet" href="css/profile.css?v=nav5">
-  <link rel="stylesheet" href="css/controls.css?v=serif2">
-  <link rel="stylesheet" href="css/site-header.css?v=serif2">
-  <script defer src="js/game.js?v=layout9"></script>
-  <link rel="stylesheet" href="css/navigation.css?v=nav4">
-<link rel="stylesheet" href="icons/ui/icons.css">
-<link rel="stylesheet" href="./css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/ibm-plex-serif-latin-400-normal.woff2">
+  <script>
+    if (location.hash === '#about') document.documentElement.classList.add('profile-entry');
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <script defer src="assets/js/music.js?v=research1"></script>
+  <link rel="stylesheet" href="assets/css/game.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/profile.css?v=nav6">
+  <link rel="stylesheet" href="assets/css/controls.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/site-header.css?v=layout15">
+  <script defer src="assets/js/game.js?v=layout11"></script>
+  <link rel="stylesheet" href="assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="assets/icons/ui/icons.css">
+<link rel="stylesheet" href="./assets/css/research.css?v=7">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <!-- metadata -->
 <meta name="description" content="Maristya Rahmadiansyah, ilmuwan BRIN di bidang fotonika dan analisis sinyal. Kenali riset sensor serat optik melalui eksperimen interaktif.">
 <link rel="canonical" href="https://maristyar.github.io/">
@@ -27,17 +30,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/","inLanguage":"id"}</script>
 <!-- end metadata -->
+<script defer src="./assets/js/navigation.js?v=1"></script>
 </head>
 <body>
 <section id="play">
 <header>
-  <a class="brand" href="#play"><img src="icons/scientist.svg?v=serif2" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
+  <a class="brand" href="#play"><img src="assets/icons/scientist.svg?v=serif2" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
   <div class="tools">
     <a class="lang" href="en/" lang="en" aria-label="English">EN</a>
     <button id="music" aria-label="Musik latar" aria-pressed="false" title="Putar musik Orbit"><i class="mr-icon mr-mute" aria-hidden="true"></i><i class="mr-icon mr-sound" aria-hidden="true"></i></button>
     <a class="nav-link" href="#about">Profil<i class="mr-icon mr-arrow-down" aria-hidden="true"></i></a>
   </div>
-  <audio id="orbit" src="audio/orbit-v2.mp3" loop preload="none"></audio>
+  <audio id="orbit" src="assets/audio/orbit-v2.mp3" loop preload="none"></audio>
 </header>
 <main>
 <div class="copy">
@@ -108,20 +112,33 @@
   <div class="contact">
     <nav class="research" aria-label="Profil akademik">
       <small>Publikasi &amp; riset</small>
-      <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="icons/google-scholar.svg" width="16" height="16" alt=""><span>Google Scholar</span></a>
-      <a href="https://www.scopus.com/authid/detail.uri?authorId=58127596600" target="_blank" rel="noopener noreferrer"><img src="icons/scopus.svg" width="16" height="16" alt=""><span>Scopus</span></a>
-      <a href="https://orcid.org/0000-0002-9278-9824" target="_blank" rel="noopener noreferrer"><img src="icons/orcid.svg" width="16" height="16" alt=""><span>ORCID</span></a>
+      <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/icons/google-scholar.svg" width="16" height="16" alt=""><span>Google Scholar</span></a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58127596600" target="_blank" rel="noopener noreferrer"><img src="assets/icons/scopus.svg" width="16" height="16" alt=""><span>Scopus</span></a>
+      <a href="https://orcid.org/0000-0002-9278-9824" target="_blank" rel="noopener noreferrer"><img src="assets/icons/orcid.svg" width="16" height="16" alt=""><span>ORCID</span></a>
     </nav>
     <nav class="social" aria-label="Jejaring sosial">
       <small>Terhubung dengan saya</small>
-      <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer"><img src="icons/linkedin.svg" width="16" height="16" alt=""><span>LinkedIn</span></a>
-      <a href="https://www.instagram.com/maristyar/" target="_blank" rel="noopener noreferrer"><img src="icons/instagram.svg" width="16" height="16" alt=""><span>Instagram</span></a>
-      <a href="https://web.facebook.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="icons/facebook.svg" width="16" height="16" alt=""><span>Facebook</span></a>
-      <a href="https://x.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="icons/x.svg" width="16" height="16" alt=""><span>X</span></a>
+      <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.svg" width="16" height="16" alt=""><span>LinkedIn</span></a>
+      <a href="https://www.instagram.com/maristyar/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/instagram.svg" width="16" height="16" alt=""><span>Instagram</span></a>
+      <a href="https://web.facebook.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="assets/icons/facebook.svg" width="16" height="16" alt=""><span>Facebook</span></a>
+      <a href="https://x.com/maristyar" target="_blank" rel="noopener noreferrer"><img src="assets/icons/x.svg" width="16" height="16" alt=""><span>X</span></a>
     </nav>
   </div>
   <a class="nav-link" id="cta" href="#play">Kembali ke awal<i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
 </section>
-<script defer src="./js/offline.js"></script>
+<script>
+  // Set the anchor before the first paint, without animating the scroll from #play.
+  if (document.documentElement.classList.contains('profile-entry')) {
+    const profile = document.getElementById('about');
+    profile.scrollIntoView({behavior:'instant'});
+    const ready = [document.fonts.ready, ...Array.from(profile.querySelectorAll('img'), img => img.decode())];
+    const deadline = new Promise(resolve => setTimeout(resolve, 500));
+    Promise.race([Promise.allSettled(ready), deadline]).then(() => {
+      document.documentElement.classList.remove('profile-entry');
+      if (location.hash === '#about') profile.classList.add('arriving');
+    });
+  }
+</script>
+<script defer src="./assets/js/offline.js"></script>
 </body>
 </html>

@@ -3,21 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mengapa PLTS Terapung Tak Selalu Lebih Dingin — Maristya Rahmadiansyah</title>
-<link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="../../css/game.css?v=layout9">
-<link rel="stylesheet" href="../../css/controls.css?v=serif2">
-<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
-<link rel="stylesheet" href="../../css/article.css?v=layout9">
-<script defer src="../../js/models.js"></script>
-<script defer src="../../js/article.js?v=layout9"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
+<link rel="icon" href="../../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/article.css?v=layout17">
+<script defer src="../../assets/js/models.js?v=work23"></script>
+<script defer src="../../assets/js/article.js?v=work16"></script>
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="solar.css?v=2">
 <script defer src="angin.js?v=2"></script>
-<link rel="stylesheet" href="../../icons/ui/icons.css">
-<script defer src="../../js/reading.js"></script>
-<link rel="stylesheet" href="../../css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css">
+<script defer src="../../assets/js/reading.js?v=work22"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=9">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/citations.js?v=work22"></script>
 <!-- metadata -->
 <meta name="description" content="Di satu lokasi, panel terapung lebih dingin. Di lokasi lain, justru lebih panas. Saya menelusuri data angin di Florida dan menguji apa artinya bagi Waduk Cirata dan Sutami.">
 <link rel="canonical" href="https://maristyar.github.io/artikel/floating-pv/">
@@ -29,9 +30,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mengapa PLTS Terapung Tak Selalu Lebih Dingin","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/floating-pv/","inLanguage":"id"}</script>
 <!-- end metadata -->
+<script defer src="../../assets/js/navigation.js?v=1"></script>
 </head>
 <body id="awal" class="solar">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -156,9 +158,9 @@
 <li>Green, M. A. (1982). <i>Solar Cells: Operating Principles, Technology, and System Applications</i>. Prentice-Hall.</li>
 </ul>
 <h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Angin yang sama untuk dua panel</h3><p>Jika panel terapung lebih sejuk pada hari yang lebih berangin, apa yang sebenarnya saya bandingkan? Saya memilih menyamakan kecepatan angin dahulu. Dengan cara itu, perbedaan cara pemasangan lebih mudah dibaca.</p>
-<details class="repeat"><summary>Ulangi perhitungan</summary><p>Koefisien Orlando dari tabel artikel. Perhitungan ini mengabaikan perubahan panas terhadap waktu. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a></nav></details>
+<details class="repeat"><summary>Data dan kode Python</summary><p>Estimasi kenaikan suhu sel di Orlando, Altamonte, dan Cocoa pada radiasi 800 W/m² dan kecepatan angin 0–3 m/s. Koefisien mengikuti tabel di atas.</p><nav><a download href="../../data/suhu-pv.csv">Suhu untuk 93 skenario (CSV)</a><a download href="../../data/contoh.py">Unduh Python</a></nav><p>Jalankan <code>python contoh.py</code> dengan Python 3.9 atau lebih baru untuk membuat ulang empat tabel contoh, termasuk <code>suhu-pv.csv</code>.</p></details>
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
-<script defer src="../../js/offline.js"></script>
+<script defer src="../../assets/js/offline.js"></script>
 </body></html>

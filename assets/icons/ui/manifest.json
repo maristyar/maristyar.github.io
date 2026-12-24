@@ -1,0 +1,92 @@
+[
+  {
+    "name": "arrow-left",
+    "group": "Navigasi",
+    "label": "Kembali",
+    "file": "svg/arrow-left.svg"
+  },
+  {
+    "name": "external",
+    "group": "Navigasi",
+    "label": "Tautan luar",
+    "file": "svg/external.svg"
+  },
+  {
+    "name": "restart",
+    "group": "Pembuka",
+    "label": "Ulangi",
+    "file": "svg/restart.svg"
+  },
+  {
+    "name": "sound",
+    "group": "Pembuka",
+    "label": "Suara aktif",
+    "file": "svg/sound.svg"
+  },
+  {
+    "name": "help",
+    "group": "Pembuka",
+    "label": "Petunjuk",
+    "file": "svg/help.svg"
+  },
+  {
+    "name": "search",
+    "group": "Karya",
+    "label": "Cari karya",
+    "file": "svg/search.svg"
+  },
+  {
+    "name": "copy",
+    "group": "Artikel",
+    "label": "Salin kode",
+    "file": "svg/copy.svg"
+  },
+  {
+    "name": "arrow-right",
+    "group": "Navigasi",
+    "label": "Lanjut",
+    "file": "svg/arrow-right.svg"
+  },
+  {
+    "name": "arrow-down",
+    "group": "Navigasi",
+    "label": "Ke bawah",
+    "file": "svg/arrow-down.svg"
+  },
+  {
+    "name": "arrow-up",
+    "group": "Navigasi",
+    "label": "Ke atas",
+    "file": "svg/arrow-up.svg"
+  },
+  {
+    "name": "mute",
+    "group": "Pembuka",
+    "label": "Suara mati",
+    "file": "svg/mute.svg"
+  },
+  {
+    "name": "expand",
+    "group": "Navigasi",
+    "label": "Buka daftar",
+    "file": "svg/expand.svg"
+  },
+  {
+    "name": "clear",
+    "group": "Karya",
+    "label": "Hapus filter",
+    "file": "svg/clear.svg"
+  },
+  {
+    "name": "check",
+    "group": "Artikel",
+    "label": "Tersalin",
+    "file": "svg/check.svg"
+  },
+  {
+    "name": "zoom",
+    "group": "Artikel",
+    "label": "Perbesar",
+    "file": "svg/zoom.svg"
+  }
+]

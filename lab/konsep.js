@@ -48,7 +48,8 @@ const ask=document.createElement('button');
 ask.className='predict';ask.textContent='Prediksi';ask.setAttribute('aria-haspopup','dialog');
 by('hint').after(ask);
 function open(prediction){
- by('task').textContent=document.querySelector('main > p').textContent;
+ const intro=document.querySelector('main > p');
+ by('task').textContent=intro.dataset.task || intro.textContent;
  notes.innerHTML='<summary>Riwayat di perangkat ini</summary><p><strong>'+content[0]+'</strong></p><p>Percobaan dimulai saat kontrol pertama kali diubah setelah memulai atau mengulang level.</p>';
  const list=document.createElement('ol');
  for(const [i,row] of Object.entries(log)){

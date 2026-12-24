@@ -12,14 +12,14 @@ const puzzles=[
   [2, 1, [[4, 2, 1], [4, 1, 0], [3, 2, 0], [2, 2, 1], [0, 0, 0], [1, 0, 0], [2, 0, 1], [3, 0, 0], [3, 1, 0], [5, 1, 1], [5, 3, 1], [3, 3, 0]]],
   [0, 1, [[0, 0, 0], [2, 0, 0], [0, 2, 0], [4, 3, 1], [2, 2, 1], [1, 0, 1], [5, 1, 0], [3, 0, 1], [3, 3, 1], [4, 0, 0], [1, 3, 0], [5, 3, 1]]]
 ];
-const X=x=>75+90*x,Y=y=>45+90*y;
+const X=x=>135+90*x,Y=y=>45+90*y;
 let mirrors,source,target;
 function begin(){
   [source,target]=puzzles[level];
   $('arena').querySelectorAll('button').forEach(b=>b.remove());
   mirrors=puzzles[level][2].map(([x,y,back],i)=>{
     const btn=document.createElement('button');
-    btn.style.left=X(x)/6+'%';btn.style.top=Y(y)/3.6+'%';
+    btn.style.left=100*X(x)/svg.viewBox.baseVal.width+'%';btn.style.top=Y(y)/3.6+'%';
     btn.innerHTML='<span>'+(i+1)+'</span>';
     $('arena').append(btn);
     const m={x,y,back,btn};
@@ -30,7 +30,7 @@ function begin(){
 }
 function draw(){
   let x=-1,y=source,dx=1,dy=0;
-  const route=[[12,Y(y)]],hits=[];
+  const route=[[X(-1),Y(y)]],hits=[];
   for(let n=0;n<110;n++){
     x+=dx;y+=dy;
     if(x<0||x>5||y<0||y>3)break;
@@ -40,7 +40,7 @@ function draw(){
       [dx,dy]=m.back?[dy,dx]:[-dy,-dx];
     }
   }
-  route.push([Math.max(0,Math.min(588,X(x))),Math.max(0,Math.min(360,Y(y)))]);
+  route.push([X(x),Math.max(0,Math.min(360,Y(y)))]);
   const win=x===6&&y===target;
   // Find the smallest set of flips reaching the detector.
   const hint=$('tip').hidden?-1:solution();
@@ -49,10 +49,10 @@ function draw(){
     m.btn.setAttribute('aria-label','Cermin '+(i+1)+', kolom '+(m.x+1)+', baris '+(m.y+1)+', miring ke '+(m.back?'kanan bawah':'kanan atas')+(hits.includes(m)?', terkena sinar':''));
   });
   svg.setAttribute('aria-label','Sinar dari kiri baris '+(source+1)+', detektor kanan baris '+(target+1)+'. Cermin yang dilalui: '+(hits.map(m=>mirrors.indexOf(m)+1).join(', ')||'tidak ada'));
-  svg.innerHTML='<g transform="translate(30 0)">'+grid(90)+'</g>'+
+  svg.innerHTML=grid(90)+
     line(route,'var(--electric)',13)+line(route,'white',4)+
-    '<rect x="3" y="'+(Y(source)-18)+'" width="19" height="36" rx="6" fill="var(--electric)"/>'+
-    '<circle cx="582" cy="'+Y(target)+'" r="15" fill="'+(win?'var(--accent)':'white')+'" stroke="var(--accent)" stroke-width="5"/><circle cx="582" cy="'+Y(target)+'" r="5" fill="var(--ink)"/>';
+    '<rect x="35.5" y="'+(Y(source)-18)+'" width="19" height="36" rx="6" fill="var(--electric)"/>'+
+    '<circle cx="675" cy="'+Y(target)+'" r="15" fill="'+(win?'var(--accent)':'white')+'" stroke="var(--accent)" stroke-width="5"/><circle cx="675" cy="'+Y(target)+'" r="5" fill="var(--ink)"/>';
   $('tip').textContent=win?'Coba ulangi dengan lebih sedikit putaran.':'Putar cermin '+(hint+1)+' yang ditandai garis putus-putus.';
   const limit=level+1;
   const efficient=level<5||moves<=limit;

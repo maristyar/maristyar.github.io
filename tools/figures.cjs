@@ -5,7 +5,7 @@ const source=JSON.parse(require('node:child_process').execFileSync('python',['to
 const folders=['algoritma-super-cepat-fourier-transform','analisis-spektrum-frekuensi-dengan-fourier-transform','diplexer-directional-coupler','floating-pv','matematika-di-balik-deep-learning'].map(d=>'artikel/'+d+'/');
 const T='#006b68',R='#ac432a',K='#102c39',M='#48616b',L='#d6e3e3',P='#e7f2f1',W='white';
 const {sin,cos,PI,abs,round,hypot}=Math,tau=2*PI,seq=(n,fn=i=>i)=>Array.from({length:n},(_,i)=>fn(i)),fmt=n=>String(+n.toFixed(3)).replace('.',','),u=n=>+n.toFixed(2);
-const font=fs.readFileSync('fonts/ibm-plex-sans-latin-wght-normal.woff2','base64');
+const font=fs.readFileSync('assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','base64');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
 let out='',figures=new Map();
 function txt(x,y,s,c=K,size=19,a='middle',b=450){out+='<text x="'+u(x)+'" y="'+u(y)+'" fill="'+c+'" font-size="'+size+'" font-weight="'+b+'" text-anchor="'+a+'">'+esc(s)+'</text>'}

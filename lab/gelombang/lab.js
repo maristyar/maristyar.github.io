@@ -4,7 +4,9 @@ const targets=[[7,4,0],[5,-4,3],[-3,6,-5],[4,3,-2,2],[-4,5,2,-3],[3,-4,5,-3,1],
 let sliders;
 function begin(){
   sliders=targets[level].map((_,i)=>range((i+1)+' Hz',-8,8,i===0?2:0,1,'',draw));
-  document.querySelector('main > p').textContent=level<7?'Gabungkan '+sliders.length+' gelombang sinus hingga kurva toska mengikuti target merah bata.':'Kontrol berpasangan. '+(level===9?'Setiap penggeser juga menambah amplitudo frekuensi berikutnya sebesar nilainya.':'Penggeser 1 Hz juga menambah amplitudo 2 Hz sebesar nilainya.')+' Cocokkan kedua kurva.';
+  const intro=document.querySelector('main > p');
+  intro.textContent=level<7?'Padukan '+sliders.length+' gelombang sesuai pola.':'Atur pasangan gelombang sesuai pola.';
+  intro.dataset.task=level<7?'Gabungkan '+sliders.length+' gelombang sinus hingga kurva toska mengikuti target merah bata.':'Kontrol berpasangan. '+(level===9?'Setiap penggeser juga menambah amplitudo frekuensi berikutnya sebesar nilainya.':'Penggeser 1 Hz juga menambah amplitudo 2 Hz sebesar nilainya.')+' Cocokkan kedua kurva.';
   draw();
 }
 function wave(weights){

@@ -1,0 +1,30 @@
+@keyframes masuk {
+  from { opacity:0; transform:translateY(16px) }
+  to { opacity:1; transform:none }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  :root { --masuk:masuk 320ms cubic-bezier(.2,.75,.25,1) both }
+
+  ::view-transition-old(root) { animation:none }
+  ::view-transition-new(root) {
+    animation:var(--masuk);
+    mix-blend-mode:normal;
+  }
+  #catalog.entering { animation:var(--masuk) }
+  :is(.reading-actions, .citation-dialog, .catalog-tools, .summary) button,
+  .nav-link, .reading-title a, .reading-actions a {
+    transition:color .15s, background-color .15s, opacity .12s;
+  }
+  :is(.reading-actions, .citation-dialog, .catalog-tools, .summary) button:enabled:active,
+  .nav-link:active, .reading-title a:active, .reading-actions a:active { opacity:.65 }
+  .citation-dialog[open] { animation:masuk 180ms ease-out }
+
+  /* Use the same entrance when the browser skips the page transition. */
+  main, #about.arriving > :not(.waves) { animation:var(--masuk); animation-fill-mode:backwards }
+  :root:active-view-transition :is(main, #about.arriving > :not(.waves)) {
+    opacity:1 !important;
+    transform:none !important;
+  }
+}

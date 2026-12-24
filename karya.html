@@ -4,17 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Riset dan Rekayasa | Maristya Rahmadiansyah</title>
-  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-  <link rel="stylesheet" href="css/game.css?v=layout9">
-  <link rel="stylesheet" href="css/portfolio.css?v=layout10">
-  <link rel="stylesheet" href="css/controls.css?v=serif2">
-  <link rel="stylesheet" href="css/site-header.css?v=serif2">
-  <script defer src="js/portfolio.js?v=layout10"></script>
-  <link rel="stylesheet" href="css/navigation.css?v=nav4">
-<link rel="stylesheet" href="icons/ui/icons.css">
-<link rel="stylesheet" href="./css/research.css?v=6">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/ibm-plex-sans-latin-wght-normal.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/ibm-plex-serif-latin-400-normal.woff2">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/game.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=layout18">
+  <link rel="stylesheet" href="assets/css/controls.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/site-header.css?v=layout15">
+  <script>
+    // Keep the static overview for the default route only.
+    if ((location.hash && location.hash !== '#semua') || location.search) {
+      document.documentElement.classList.add('filter-pending');
+    }
+  </script>
+  <style>.filter-pending main, .filter-pending .closing { visibility:hidden }</style>
+  <script defer blocking="render" src="assets/js/portfolio.js?v=work22"
+    onload="document.documentElement.classList.remove('filter-pending')"
+    onerror="document.documentElement.classList.remove('filter-pending')"></script>
+  <link rel="stylesheet" href="assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="assets/icons/ui/icons.css">
+<link rel="stylesheet" href="./assets/css/research.css?v=7">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="./assets/js/citations.js?v=work22"></script>
+<script id="references" type="application/json">{"https://doi.org/10.62146/ijecbe.v4i1.226":{"IEEE":"M. A. R. Sukapraja, R. W. Purnamaningsih, S. Rahardjo, M. Rahmadiansyah, and T. Pramudya, “Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection,” International Journal of Electrical, Computer, and Biomedical Engineering, vol. 4, no. 1, pp. 69–84, Mar. 2026, doi: 10.62146/ijecbe.v4i1.226.","APA":"Sukapraja, M. A. R., Purnamaningsih, R. W., Rahardjo, S., Rahmadiansyah, M., & Pramudya, T. (2026). Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection. International Journal of Electrical, Computer, and Biomedical Engineering, 4(1), 69–84. https://doi.org/10.62146/ijecbe.v4i1.226","BibTeX":"@article{Sukapraja_2026,\n  title={Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection},\n  volume={4},\n  ISSN={3026-5258},\n  url={http://dx.doi.org/10.62146/ijecbe.v4i1.226},\n  DOI={10.62146/ijecbe.v4i1.226},\n  number={1},\n  journal={International Journal of Electrical, Computer, and Biomedical Engineering},\n  publisher={Electrical Engineering Department, Faculty of Engineering, Universitas Indonesia},\n  author={Sukapraja, Muhammad Alif Rahman and Purnamaningsih, Retno Wigajatri and Rahardjo, Sasono and Rahmadiansyah, Maristya and Pramudya, Tinova},\n  year={2026},\n  month=Mar,\n  pages={69–84}\n}"},"https://doi.org/10.1007/978-3-032-25259-3_12":{"IEEE":"M. A. R. Sukapraja, S. Rahardjo, R. W. Purnamaningsih, M. Rahmadiansyah, M. F. Dewi, and T. Pramudya, “Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement,” Proceedings of the 6th International Conference on Nano Electronics Research and Education (ICNERE2025) Joint with the 27th Takayanagi Kenjiro Memorial Symposium, pp. 135–142, 2026, doi: 10.1007/978-3-032-25259-3_12.","APA":"Sukapraja, M. A. R., Rahardjo, S., Purnamaningsih, R. W., Rahmadiansyah, M., Dewi, M. F., & Pramudya, T. (2026). Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement. Proceedings of the 6th International Conference on Nano Electronics Research and Education (ICNERE2025) Joint with the 27th Takayanagi Kenjiro Memorial Symposium, 135–142. https://doi.org/10.1007/978-3-032-25259-3_12","BibTeX":"@inbook{Sukapraja_2026a,\n  title={Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement},\n  ISBN={9783032252593},\n  ISSN={1876-1119},\n  url={http://dx.doi.org/10.1007/978-3-032-25259-3_12},\n  DOI={10.1007/978-3-032-25259-3_12},\n  booktitle={Proceedings of the 6th International Conference on Nano Electronics Research and Education (ICNERE2025) Joint with the 27th Takayanagi Kenjiro Memorial Symposium},\n  publisher={Springer Nature Switzerland},\n  author={Sukapraja, Muhammad Alif Rahman and Rahardjo, Sasono and Purnamaningsih, Retno Wigajatri and Rahmadiansyah, Maristya and Dewi, Mustika Fitriana and Pramudya, Tinova},\n  year={2026},\n  pages={135–142}\n}"},"https://doi.org/10.55981/jet.596":{"IEEE":"O. F. Nami et al., “Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem,” Jurnal Elektronika dan Telekomunikasi, vol. 24, no. 1, pp. 72–79, Aug. 2024, doi: 10.55981/jet.596.","APA":"Nami, O. F., Widaryanto, A., Rasuanta, M. P., Pramudya, T., Firdaus, M. Y., Widati, P. L., Anggraeni, S. P., Dwiyanti, H., Rahmadiansyah, M., Purwoadi, M. A., Rahardjo, S., & Lubis, T. A. (2024). Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem. Jurnal Elektronika Dan Telekomunikasi, 24(1), 72–79. https://doi.org/10.55981/jet.596","BibTeX":"@article{Nami_2024,\n  title={Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem},\n  volume={24},\n  ISSN={1411-8289},\n  url={http://dx.doi.org/10.55981/jet.596},\n  DOI={10.55981/jet.596},\n  number={1},\n  journal={Jurnal Elektronika dan Telekomunikasi},\n  publisher={National Research and Innovation Agency},\n  author={Nami, Osen Fili and Widaryanto, Afif and Rasuanta, Muhammad Putra and Pramudya, Tinova and Firdaus, Muhammad Yusha and Widati, Peni Laksmita and Anggraeni, Sakinah Puspa and Dwiyanti, Hanifah and Rahmadiansyah, Maristya and Purwoadi, Michael Andreas and Rahardjo, Sasono and Lubis, Teddy Alhady},\n  year={2024},\n  month=Aug,\n  pages={72–79}\n}"},"https://doi.org/10.1109/ICRAMET62801.2024.10809250":{"IEEE":"M. P. Rasuanta et al., “The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission,” 2024 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), pp. 182–187, Nov. 2024, doi: 10.1109/icramet62801.2024.10809250.","APA":"Rasuanta, M. P., Rahmadiansyah, M., Pramudya, T., Hamidah, M., Dewi, M. F., Firdaus, M. Y., Mulya, M. A. J., Suwandi, E., Dwiyanti, H., Ivo, P., Alindra, R., & Rahardjo, S. (2024). The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission. 2024 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), 182–187. https://doi.org/10.1109/icramet62801.2024.10809250","BibTeX":"@inproceedings{Rasuanta_2024,\n  title={The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission},\n  url={http://dx.doi.org/10.1109/ICRAMET62801.2024.10809250},\n  DOI={10.1109/icramet62801.2024.10809250},\n  booktitle={2024 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET)},\n  publisher={IEEE},\n  author={Rasuanta, Muhammad Putra and Rahmadiansyah, Maristya and Pramudya, Tinova and Hamidah, Maratul and Dewi, Mustika Fitriana and Firdaus, Muhammad Yusha and Mulya, Marga Asta Jaya and Suwandi, Endang and Dwiyanti, Hanifah and Ivo, Ponky and Alindra, Rahmayati and Rahardjo, Sasono},\n  year={2024},\n  month=Nov,\n  pages={182–187}\n}"},"https://doi.org/10.1109/ICRAMET60171.2023.10366558":{"IEEE":"T. Pramudya et al., “Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication,” 2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), pp. 258–263, Nov. 2023, doi: 10.1109/icramet60171.2023.10366558.","APA":"Pramudya, T., Yudistira, R. P., Trisnawan, M. A., Setianingrum, L., Wijayanto, Y. N., Hamidah, M., Dewi, M. F., Firdaus, M. Y., Rasuanta, M. P., Rahmadiansyah, M., & Rahardjo, S. (2023). Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication. 2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), 258–263. https://doi.org/10.1109/icramet60171.2023.10366558","BibTeX":"@inproceedings{Pramudya_2023,\n  title={Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication},\n  url={http://dx.doi.org/10.1109/ICRAMET60171.2023.10366558},\n  DOI={10.1109/icramet60171.2023.10366558},\n  booktitle={2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET)},\n  publisher={IEEE},\n  author={Pramudya, Tinova and Yudistira, Rangga Pratama and Trisnawan, Moch Alif and Setianingrum, Lesti and Wijayanto, Yusuf Nur and Hamidah, Maratul and Dewi, Mustika Fitriana and Firdaus, Muhammad Yusha and Rasuanta, Muhammad Putra and Rahmadiansyah, Maristya and Rahardjo, Sasono},\n  year={2023},\n  month=Nov,\n  pages={258–263}\n}"},"https://doi.org/10.1109/ICRAMET60171.2023.10366642":{"IEEE":"M. Rahmadiansyah et al., “Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties,” 2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), pp. 325–330, Nov. 2023, doi: 10.1109/icramet60171.2023.10366642.","APA":"Rahmadiansyah, M., Purwoadi, M. A., Rasuanta, M. P., Widaryanto, A., Nami, O., Lubis, T. A., Pramudya, T., Firdaus, M. Y., Rahardjo, S., Widati, P. L., Anggraeni, S. P., & Dwiyanti, H. (2023). Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties. 2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), 325–330. https://doi.org/10.1109/icramet60171.2023.10366642","BibTeX":"@inproceedings{Rahmadiansyah_2023,\n  title={Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties},\n  url={http://dx.doi.org/10.1109/ICRAMET60171.2023.10366642},\n  DOI={10.1109/icramet60171.2023.10366642},\n  booktitle={2023 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET)},\n  publisher={IEEE},\n  author={Rahmadiansyah, Maristya and Purwoadi, Michael Andreas and Rasuanta, Muhammad Putra and Widaryanto, Afif and Nami, Osen and Lubis, Teddy Alhady and Pramudya, Tinova and Firdaus, Muhammad Yusha and Rahardjo, Sasono and Widati, Peni Laksmita and Anggraeni, Sakinah Puspa and Dwiyanti, Hanifah},\n  year={2023},\n  month=Nov,\n  pages={325–330}\n}"},"https://doi.org/10.1109/IC3INA60834.2023.10285745":{"IEEE":"M. Rahmadiansyah et al., “Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles,” 2023 International Conference on Computer, Control, Informatics and its Applications (IC3INA), pp. 13–18, Oct. 2023, doi: 10.1109/ic3ina60834.2023.10285745.","APA":"Rahmadiansyah, M., Rasuanta, M. P., Purwoadi, M. A., Nami, O., Widaryanto, A., Lubis, T. A., Pramudya, T., Firdaus, M. Y., Rahardjo, S., Widati, P. L., Anggraeni, S. P., & Dwiyanti, H. (2023). Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles. 2023 International Conference on Computer, Control, Informatics and Its Applications (IC3INA), 13–18. https://doi.org/10.1109/ic3ina60834.2023.10285745","BibTeX":"@inproceedings{Rahmadiansyah_2023a,\n  title={Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles},\n  url={http://dx.doi.org/10.1109/IC3INA60834.2023.10285745},\n  DOI={10.1109/ic3ina60834.2023.10285745},\n  booktitle={2023 International Conference on Computer, Control, Informatics and its Applications (IC3INA)},\n  publisher={IEEE},\n  author={Rahmadiansyah, Maristya and Rasuanta, Muhammad Putra and Purwoadi, Michael Andreas and Nami, Osen and Widaryanto, Afif and Lubis, Teddy Alhady and Pramudya, Tinova and Firdaus, Muhammad Yusha and Rahardjo, Sasono and Widati, Peni Laksmita and Anggraeni, Sakinah Puspa and Dwiyanti, Hanifah},\n  year={2023},\n  month=Oct,\n  pages={13–18}\n}"},"https://doi.org/10.1088/1742-6596/2498/1/012038":{"IEEE":"Y. Prihhapso et al., “Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia,” Journal of Physics: Conference Series, vol. 2498, no. 1, p. 012038, May 2023, doi: 10.1088/1742-6596/2498/1/012038.","APA":"Prihhapso, Y., Samodro, R. A., Pramudya, T., Firdaus, M. Y., Wibowo, D. K., Setianingrum, L., Hamidah, M., Rahardjo, S., Rasuanta, M. P., & Rahmadiansyah, M. (2023). Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia. Journal of Physics: Conference Series, 2498(1), 12038. https://doi.org/10.1088/1742-6596/2498/1/012038","BibTeX":"@article{Prihhapso_2023,\n  title={Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia},\n  volume={2498},\n  ISSN={1742-6596},\n  url={http://dx.doi.org/10.1088/1742-6596/2498/1/012038},\n  DOI={10.1088/1742-6596/2498/1/012038},\n  number={1},\n  journal={Journal of Physics: Conference Series},\n  publisher={IOP Publishing},\n  author={Prihhapso, Y and Samodro, R A and Pramudya, T and Firdaus, M Y and Wibowo, D K and Setianingrum, L and Hamidah, M and Rahardjo, S and Rasuanta, M P and Rahmadiansyah, M},\n  year={2023},\n  month=May,\n  pages={012038}\n}"},"https://doi.org/10.1109/ICITISEE57756.2022.10057689":{"IEEE":"F. R. Triputra et al., “Performance of Low-cost GPS-RTK for Navigating AGV Outdoors,” 2022 6th International Conference on Information Technology, Information Systems and Electrical Engineering (ICITISEE), pp. 740–745, Dec. 2022, doi: 10.1109/icitisee57756.2022.10057689.","APA":"Triputra, F. R., Irawan, B. B., Giyana, R. F., Gustian, W. D., Jannah, L. L., Akbar, A., Rahmadiansyah, M., & Rasuanta, M. P. (2022). Performance of Low-cost GPS-RTK for Navigating AGV Outdoors. 2022 6th International Conference on Information Technology, Information Systems and Electrical Engineering (ICITISEE), 740–745. https://doi.org/10.1109/icitisee57756.2022.10057689","BibTeX":"@inproceedings{Triputra_2022,\n  title={Performance of Low-cost GPS-RTK for Navigating AGV Outdoors},\n  url={http://dx.doi.org/10.1109/ICITISEE57756.2022.10057689},\n  DOI={10.1109/icitisee57756.2022.10057689},\n  booktitle={2022 6th International Conference on Information Technology, Information Systems and Electrical Engineering (ICITISEE)},\n  publisher={IEEE},\n  author={Triputra, Fadjar Rahino and Irawan, Bagus Bhakti and Giyana, Rifqi Fajar and Gustian, Widar Dwi and Jannah, Leli Lailatul and Akbar, Azrizal and Rahmadiansyah, Maristya and Rasuanta, Muhammad Putra},\n  year={2022},\n  month=Dec,\n  pages={740–745}\n}"},"https://doi.org/10.1145/3575882.3575892":{"IEEE":"M. Rahmadiansyah et al., “The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication,” Proceedings of the 2022 International Conference on Computer, Control, Informatics and Its Applications, pp. 50–54, Nov. 2022, doi: 10.1145/3575882.3575892.","APA":"Rahmadiansyah, M., Anggraeni, S. P., Firdaus, M. Y., Dewi, M. F., Rahardjo, S., Rasuanta, M. P., Hamidah, M., Setianingrum, L., & Hatta, A. (2022). The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication. Proceedings of the 2022 International Conference on Computer, Control, Informatics and Its Applications, 50–54. https://doi.org/10.1145/3575882.3575892","BibTeX":"@inproceedings{Rahmadiansyah_2022,\n  series={IC3INA 2022},\n  title={The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication},\n  url={http://dx.doi.org/10.1145/3575882.3575892},\n  DOI={10.1145/3575882.3575892},\n  booktitle={Proceedings of the 2022 International Conference on Computer, Control, Informatics and Its Applications},\n  publisher={ACM},\n  author={Rahmadiansyah, Maristya and Anggraeni, Sakinah Puspa and Firdaus, Muhammad Yusha and Dewi, Mustika Fitriana and Rahardjo, Sasono and Rasuanta, Muhammad Putra and Hamidah, Maratul and Setianingrum, Lesti and Hatta, Agus},\n  year={2022},\n  month=Nov,\n  pages={50–54},\n  collection={IC3INA 2022}\n}"}}</script>
 <!-- metadata -->
 <meta name="description" content="Publikasi, paten, hak cipta, proyek, artikel dan eksperimen Maristya Rahmadiansyah tentang fotonika, otomasi dan akustik bawah air.">
 <link rel="canonical" href="https://maristyar.github.io/karya.html">
@@ -26,10 +37,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"ScholarlyArticle","headline":"Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection","url":"https://doi.org/10.62146/ijecbe.v4i1.226","identifier":"10.62146/ijecbe.v4i1.226"}},{"@type":"ListItem","position":2,"item":{"@type":"ScholarlyArticle","headline":"Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement","url":"https://doi.org/10.1007/978-3-032-25259-3_12","identifier":"10.1007/978-3-032-25259-3_12"}},{"@type":"ListItem","position":3,"item":{"@type":"ScholarlyArticle","headline":"Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem","url":"https://doi.org/10.55981/jet.596","identifier":"10.55981/jet.596"}},{"@type":"ListItem","position":4,"item":{"@type":"ScholarlyArticle","headline":"The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission","url":"https://doi.org/10.1109/ICRAMET62801.2024.10809250","identifier":"10.1109/ICRAMET62801.2024.10809250"}},{"@type":"ListItem","position":5,"item":{"@type":"ScholarlyArticle","headline":"Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication","url":"https://doi.org/10.1109/ICRAMET60171.2023.10366558","identifier":"10.1109/ICRAMET60171.2023.10366558"}},{"@type":"ListItem","position":6,"item":{"@type":"ScholarlyArticle","headline":"Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties","url":"https://doi.org/10.1109/ICRAMET60171.2023.10366642","identifier":"10.1109/ICRAMET60171.2023.10366642"}},{"@type":"ListItem","position":7,"item":{"@type":"ScholarlyArticle","headline":"Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles","url":"https://doi.org/10.1109/IC3INA60834.2023.10285745","identifier":"10.1109/IC3INA60834.2023.10285745"}},{"@type":"ListItem","position":8,"item":{"@type":"ScholarlyArticle","headline":"Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia","url":"https://doi.org/10.1088/1742-6596/2498/1/012038","identifier":"10.1088/1742-6596/2498/1/012038"}},{"@type":"ListItem","position":9,"item":{"@type":"ScholarlyArticle","headline":"Performance of Low-cost GPS-RTK for Navigating AGV Outdoors","url":"https://doi.org/10.1109/ICITISEE57756.2022.10057689","identifier":"10.1109/ICITISEE57756.2022.10057689"}},{"@type":"ListItem","position":10,"item":{"@type":"ScholarlyArticle","headline":"The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication","url":"https://doi.org/10.1145/3575882.3575892","identifier":"10.1145/3575882.3575892"}}]},"url":"https://maristyar.github.io/karya.html","inLanguage":"id"}</script>
 <!-- end metadata -->
+<noscript><style>
+  .catalog-tools, .summary, #catalog .full-list { display:none }
+  #catalog article[hidden], #catalog .more[hidden] { display:block !important }
+  #catalog.overview h3 { display:block; overflow:visible }
+</style></noscript>
+<script defer src="./assets/js/navigation.js?v=1"></script>
 </head>
 <body class="archive">
   <header class="site-header">
-    <a class="brand" href="./#play"><img src="icons/scientist.svg?v=serif2" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
+    <a class="brand" href="./#play"><img src="assets/icons/scientist.svg?v=serif2" width="36" height="36" alt="">Maristya Rahmadiansyah</a>
     <nav class="academic" aria-label="Profil akademik dan profesional">
       <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 0l12 9-4.5 3.5a8.5 8.5 0 0 0-15 0Z"/><circle cx="12" cy="16.4" r="7"/></svg>
@@ -59,9 +76,9 @@
         <span><strong>0</strong> i10-index</span>
       </div>
     </div>
-    <div class="catalog-tools" hidden>
+    <div class="catalog-tools">
       <nav class="filters" aria-label="Kategori karya">
-        <a href="#semua">Semua</a>
+        <a href="#semua" aria-current="page">Semua</a>
         <a href="#publication">Publikasi</a>
         <a href="#copyright">Paten dan Hak Cipta</a>
         <a href="#projects">Proyek</a>
@@ -85,150 +102,153 @@
       </label>
       <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></button>
     </div>
-    <div class="summary" hidden>
-      <span role="status" id="count"></span>
+    <div class="summary">
+      <span role="status" id="count">12 dari 52 entri</span>
       <button id="clear" hidden>Hapus filter <i class="mr-icon mr-clear" aria-hidden="true"></i></button>
     </div>
     <div id="catalog" class="overview">
       <section data-category="publication">
         <h2>Publikasi</h2>
-        <article id="publication-1">
+        <article id="publication-1" data-short="Uji akselerometer FBG pada pendorong bawah air">
           <div class="meta"><time>2026</time> Jurnal</div>
-          <div><h3><a href="https://doi.org/10.62146/ijecbe.v4i1.226" target="_blank" rel="noopener noreferrer">Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection</a></h3><p>International Journal of Electrical, Computer, and Biomedical Engineering, 4(1)</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This paper presents an experimental engineering validation of a tri-axial Fiber Bragg Grating (FBG) accelerometer for detecting thruster-induced vibrations in submerged environments. The sensor integrates three orthogonally arranged FBG elements within a compact, waterproof housing, enabling vibration measurements along three spatial directions. Experiments were conducted using a DC thruster as a repeatable vibration source under both free-air and underwater conditions. Comparative results show a marked increase in Bragg wavelength shift (ΔλB) when submerged, with peak-to-peak variations reaching approximately 0.0267 nm on non-primary axes and up to 0.1005 nm on the axis aligned with the excitation, compared to approximately 0.0044 nm in free air. Sensor sensitivity, repeatability, and hysteresis were evaluated through cyclic loading-unloading tests. The maximum hysteresis observed was 0.0053 nm, corresponding to approximately 5% of the full-scale wavelength shift, indicating stable and predominantly elastic behavior.</p></details></div>
+          <div><h3><a href="https://doi.org/10.62146/ijecbe.v4i1.226" target="_blank" rel="noopener noreferrer">Experimental Characterization of a Tri-Axial FBG Accelerometer for Underwater Thruster-Induced Vibration Detection</a></h3><p>International Journal of Electrical, Computer, and Biomedical Engineering, 4(1)</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This paper presents an experimental engineering validation of a tri-axial Fiber Bragg Grating (FBG) accelerometer for detecting thruster-induced vibrations in submerged environments. The sensor integrates three orthogonally arranged FBG elements within a compact, waterproof housing, enabling vibration measurements along three spatial directions. Experiments were conducted using a DC thruster as a repeatable vibration source under both free-air and underwater conditions. Comparative results show a marked increase in Bragg wavelength shift (ΔλB) when submerged, with peak-to-peak variations reaching approximately 0.0267 nm on non-primary axes and up to 0.1005 nm on the axis aligned with the excitation, compared to approximately 0.0044 nm in free air. Sensor sensitivity, repeatability, and hysteresis were evaluated through cyclic loading-unloading tests. The maximum hysteresis observed was 0.0053 nm, corresponding to approximately 5% of the full-scale wavelength shift, indicating stable and predominantly elastic behavior.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-2">
+        <article id="publication-2" data-short="Konsistensi sensor FBG tiga sumbu pada pendorong AUV">
           <div class="meta"><time>2025</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1007/978-3-032-25259-3_12" target="_blank" rel="noopener noreferrer">Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement</a></h3><p>ICNERE 2025, Springer, 2026, hlm. 135–142</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This study evaluates the consistency of a three-axis Fiber Bragg Grating (FBG) accelerometer in detecting vibrations generated by an Autonomous Underwater Vehicle (AUV) thruster under static conditions. Experiments were performed in a freshwater pool, maintaining constant thruster power and sensor-thruster distance, with five repetitions for each configuration. The median Bragg wavelength from each trial was analyzed and compared with a static reference to determine wavelength shifts. Results show small wavelength variations with relatively high consistency when the vibration sources aligned with the Y-Axis (FBG Y) sensor, achieving a coefficient of variation below 1.3%. Although variability was observed attributed to reflected waves, turbulence, and the inherent sensitivity of the sensor, the overall response remained steady and repeatable.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1007/978-3-032-25259-3_12" target="_blank" rel="noopener noreferrer">Consistency Evaluation of a Three-Axis Fiber Bragg Grating Accelerometer Sensor for AUV Thruster Vibration Measurement</a></h3><p>ICNERE 2025, Springer, 2026, hlm. 135–142</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This study evaluates the consistency of a three-axis Fiber Bragg Grating (FBG) accelerometer in detecting vibrations generated by an Autonomous Underwater Vehicle (AUV) thruster under static conditions. Experiments were performed in a freshwater pool, maintaining constant thruster power and sensor-thruster distance, with five repetitions for each configuration. The median Bragg wavelength from each trial was analyzed and compared with a static reference to determine wavelength shifts. Results show small wavelength variations with relatively high consistency when the vibration sources aligned with the Y-Axis (FBG Y) sensor, achieving a coefficient of variation below 1.3%. Although variability was observed attributed to reflected waves, turbulence, and the inherent sensitivity of the sensor, the overall response remained steady and repeatable.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-3">
+        <article id="publication-3" data-short="PID, FOPID, dan NN-PID untuk kemudi AUV">
           <div class="meta"><time>2024</time> Jurnal</div>
-          <div><h3><a href="https://doi.org/10.55981/jet.596" target="_blank" rel="noopener noreferrer">Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem</a></h3><p>Jurnal Elektronika dan Telekomunikasi, 24(1), hlm. 72–79</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This study examines and compares three Autonomous Underwater Vehicles (AUV) steering control techniques utilizing the following three control algorithms: Proportional-Integral-Derivative (PID), Fractional Order PID (FOIPD), and Neural Network-PID (NN-PID). The objective of this investigation is to gain a comprehensive understanding of each controller's response in terms of step input scenarios, trajectory changes, and when encountering disturbances. The response analysis will evaluate the strengths and weaknesses of the controller by examining parameters such as Rise Time, Settling Time, Settling Min, Settling Max, Overshoot, Peak, and Peak Time for each controller response. To determine the accuracy performance of each controller strategy, the root mean square error (RMSE) technique will be applied, allowing users to confidently select the most suitable controller option. FOPID displays the best settling time of 3.2218 seconds, and PID stands out in rise time, achieving 0.4725 seconds. The results indicate that NN-PID is the top performer as it reduces overshoot to 0.3022%. Among the three controllers that were tested, FOPID had the smallest RMSE value, while the NN-PID control's slower response and larger error resulted in a smaller overshoot than PID and FOPID. This factor is due to the online learning process on NN-PID, which requires time. Based on the simulation results, FOPID outperforms PID in settling time and produces the smallest error due to the inclusion of parameters λ and μ, leading to improved control performance.</p></details></div>
+          <div><h3><a href="https://doi.org/10.55981/jet.596" target="_blank" rel="noopener noreferrer">Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem</a></h3><p>Jurnal Elektronika dan Telekomunikasi, 24(1), hlm. 72–79</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">This study examines and compares three Autonomous Underwater Vehicles (AUV) steering control techniques utilizing the following three control algorithms: Proportional-Integral-Derivative (PID), Fractional Order PID (FOIPD), and Neural Network-PID (NN-PID). The objective of this investigation is to gain a comprehensive understanding of each controller's response in terms of step input scenarios, trajectory changes, and when encountering disturbances. The response analysis will evaluate the strengths and weaknesses of the controller by examining parameters such as Rise Time, Settling Time, Settling Min, Settling Max, Overshoot, Peak, and Peak Time for each controller response. To determine the accuracy performance of each controller strategy, the root mean square error (RMSE) technique will be applied, allowing users to confidently select the most suitable controller option. FOPID displays the best settling time of 3.2218 seconds, and PID stands out in rise time, achieving 0.4725 seconds. The results indicate that NN-PID is the top performer as it reduces overshoot to 0.3022%. Among the three controllers that were tested, FOPID had the smallest RMSE value, while the NN-PID control's slower response and larger error resulted in a smaller overshoot than PID and FOPID. This factor is due to the online learning process on NN-PID, which requires time. Based on the simulation results, FOPID outperforms PID in settling time and produces the smallest error due to the inclusion of parameters λ and μ, leading to improved control performance.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-4">
+        <article id="publication-4" hidden>
           <div class="meta"><time>2024</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1109/ICRAMET62801.2024.10809250" target="_blank" rel="noopener noreferrer">The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission</a></h3><p>ICRAMET 2024, IEEE</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Linear Quadratic Regulator (LQR) algorithm with several patterns is commonly used in quadrotors to examine their capabilities in maintaining positions during search and rescue (SAR) missions. The robustness of conventional LQR and Linear Quadratic Regulator Tracker (LQRT) algorithms cascaded with line-of-sight (LOS) guidance law along a square pattern is compared with and without disturbance and presented in this paper. The systems were analyzed using the root-mean-square error (RMSE) value and time domain response. The results indicate that LQR control without disturbance exhibits a faster response time to reaching the set point, yet it produces a higher overshoot. However, LQRT exhibits a faster settling time and a slight overshoot, while slower in reaching the desired position. Conversely, during the disturbance, LQR control ends with marginally stable for the heave, and the RMSE value remains elevated. Additionally, both end with fluctuated pitch angle position, but LQRT outperforms due to a smaller peak-to-peak deviation. Furthermore, LQRT exhibits a more robust response and stability, with no significant RMSE value change. Therefore, LQRT is the optimal choice for quadrotor utilization in SAR missions and can potentially benefit practitioners, particularly when the mission is under uncertain environment.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1109/ICRAMET62801.2024.10809250" target="_blank" rel="noopener noreferrer">The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission</a></h3><p>ICRAMET 2024, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Linear Quadratic Regulator (LQR) algorithm with several patterns is commonly used in quadrotors to examine their capabilities in maintaining positions during search and rescue (SAR) missions. The robustness of conventional LQR and Linear Quadratic Regulator Tracker (LQRT) algorithms cascaded with line-of-sight (LOS) guidance law along a square pattern is compared with and without disturbance and presented in this paper. The systems were analyzed using the root-mean-square error (RMSE) value and time domain response. The results indicate that LQR control without disturbance exhibits a faster response time to reaching the set point, yet it produces a higher overshoot. However, LQRT exhibits a faster settling time and a slight overshoot, while slower in reaching the desired position. Conversely, during the disturbance, LQR control ends with marginally stable for the heave, and the RMSE value remains elevated. Additionally, both end with fluctuated pitch angle position, but LQRT outperforms due to a smaller peak-to-peak deviation. Furthermore, LQRT exhibits a more robust response and stability, with no significant RMSE value change. Therefore, LQRT is the optimal choice for quadrotor utilization in SAR missions and can potentially benefit practitioners, particularly when the mission is under uncertain environment.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-5">
+        <article id="publication-5" hidden>
           <div class="meta"><time>2023</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366558" target="_blank" rel="noopener noreferrer">Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication</a></h3><p>ICRAMET 2023, IEEE</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Spectrum crunch is one of the challenges that arises as a result of the growth of radio communication technology due to its limited spectrum availability. Visible light communication (VLC), utilizing a light-emitting diode (LED) to transmit data and a photodiode to receive it, emerges as one of the solution options for transmitting and receiving data wirelessly due to its speed and much broader spectrum. In this paper, we present a design of a metal-oxide-semiconductor field-effect transistor (MOSFET) as source follower and a non-inverting summing amplifier-based transmitter of a VLC system utilizing off-the-shelf available indoor LED, then experimentally demonstrate the system performance by applying Manchester code to improve DC balance so as the midpoint signal will always have a certain fixed value. Furthermore, the impact of the link distance between the transmitter and the receiver on the performance is investigated by sending 1 Mbps of signal data speed and varying the distance from 50cm to 200cm with an interval of 50cm. The results show that the received encoded signal achieves the DC-balanced data even in a dynamic position and is successfully transmitted at the furthest distance of 200cm. These preliminary results open up the possibility of its application in Vehicle to Vehicle or Vehicle to Infrastructure Communication (V2V and V2I).</p></details></div>
+          <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366558" target="_blank" rel="noopener noreferrer">Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication</a></h3><p>ICRAMET 2023, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Spectrum crunch is one of the challenges that arises as a result of the growth of radio communication technology due to its limited spectrum availability. Visible light communication (VLC), utilizing a light-emitting diode (LED) to transmit data and a photodiode to receive it, emerges as one of the solution options for transmitting and receiving data wirelessly due to its speed and much broader spectrum. In this paper, we present a design of a metal-oxide-semiconductor field-effect transistor (MOSFET) as source follower and a non-inverting summing amplifier-based transmitter of a VLC system utilizing off-the-shelf available indoor LED, then experimentally demonstrate the system performance by applying Manchester code to improve DC balance so as the midpoint signal will always have a certain fixed value. Furthermore, the impact of the link distance between the transmitter and the receiver on the performance is investigated by sending 1 Mbps of signal data speed and varying the distance from 50cm to 200cm with an interval of 50cm. The results show that the received encoded signal achieves the DC-balanced data even in a dynamic position and is successfully transmitted at the furthest distance of 200cm. These preliminary results open up the possibility of its application in Vehicle to Vehicle or Vehicle to Infrastructure Communication (V2V and V2I).</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-6">
+        <article id="publication-6" hidden>
           <div class="meta"><time>2023</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366642" target="_blank" rel="noopener noreferrer">Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties</a></h3><p>ICRAMET 2023, IEEE, hlm. 325–330</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Autonomous Underwater Vehicles (AUVs) have transformed marine operations, from deep-sea exploration to environmental monitoring. However, the unpredictable underwater currents and environmental uncertainties pose formidable challenges, especially for underactuated AUVs. This paper introduces a groundbreaking hybrid control strategy amalgamating Line-of-Sight (LOS), Linear Discrete Model Predictive Control (LDMPC), and the Pole-Placement Method. This triad approach is designed to leverage the unique strengths of each method, offering superior resilience against environmental vagaries. Through rigorous simulations, mainly mimicking ocean current disturbances, our results demonstrate the strategy’s exceptional robustness. The AUV’s trajectory mirrored the desired path in pristine conditions, emphasizing the control strategy’s effectiveness. Despite disturbances, the strategy proved adept at counteracting external disruptions, ensuring steadfast and secure navigation. This research marks a significant stride towards enhancing AUVs’ operational efficiency and safety in intricate marine settings.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366642" target="_blank" rel="noopener noreferrer">Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties</a></h3><p>ICRAMET 2023, IEEE, hlm. 325–330</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Autonomous Underwater Vehicles (AUVs) have transformed marine operations, from deep-sea exploration to environmental monitoring. However, the unpredictable underwater currents and environmental uncertainties pose formidable challenges, especially for underactuated AUVs. This paper introduces a groundbreaking hybrid control strategy amalgamating Line-of-Sight (LOS), Linear Discrete Model Predictive Control (LDMPC), and the Pole-Placement Method. This triad approach is designed to leverage the unique strengths of each method, offering superior resilience against environmental vagaries. Through rigorous simulations, mainly mimicking ocean current disturbances, our results demonstrate the strategy’s exceptional robustness. The AUV’s trajectory mirrored the desired path in pristine conditions, emphasizing the control strategy’s effectiveness. Despite disturbances, the strategy proved adept at counteracting external disruptions, ensuring steadfast and secure navigation. This research marks a significant stride towards enhancing AUVs’ operational efficiency and safety in intricate marine settings.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-7">
+        <article id="publication-7" hidden>
           <div class="meta"><time>2023</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1109/IC3INA60834.2023.10285745" target="_blank" rel="noopener noreferrer">Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles</a></h3><p>IC3INA 2023, IEEE</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Marine biodiversity mapping is crucial for conservation efforts. However, the dynamic underwater environment poses challenges in achieving accurate and stable mapping using remotely operated vehicles (ROVs). This research evaluates three control algorithms, proportional-integral-derivative (PID), model predictive (MPC), and linear quadratic regulator (LQR), for ROV dynamic positioning through simulations. Using a mathematical model of the ROV, the study tests position-hold capabilities and disturbance rejection. The LQR outperforms the other methods, demonstrating rapid response times and effective disturbance recovery. In contrast, MPC shows degraded tracking, and PID exhibits sluggish responses. Introducing a multi-stage control architecture with an inner LQR loop further enhances trajectory tracking. The findings suggest that the LQR, especially when optimized and adaptive, provides superior dynamic positioning for ROVs in maritime applications. Future work aims to implement this control approach in a real-world ROV system.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1109/IC3INA60834.2023.10285745" target="_blank" rel="noopener noreferrer">Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles</a></h3><p>IC3INA 2023, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Marine biodiversity mapping is crucial for conservation efforts. However, the dynamic underwater environment poses challenges in achieving accurate and stable mapping using remotely operated vehicles (ROVs). This research evaluates three control algorithms, proportional-integral-derivative (PID), model predictive (MPC), and linear quadratic regulator (LQR), for ROV dynamic positioning through simulations. Using a mathematical model of the ROV, the study tests position-hold capabilities and disturbance rejection. The LQR outperforms the other methods, demonstrating rapid response times and effective disturbance recovery. In contrast, MPC shows degraded tracking, and PID exhibits sluggish responses. Introducing a multi-stage control architecture with an inner LQR loop further enhances trajectory tracking. The findings suggest that the LQR, especially when optimized and adaptive, provides superior dynamic positioning for ROVs in maritime applications. Future work aims to implement this control approach in a real-world ROV system.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-8">
+        <article id="publication-8" hidden>
           <div class="meta"><time>2023</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1088/1742-6596/2498/1/012038" target="_blank" rel="noopener noreferrer">Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia</a></h3><p>Journal of Physics: Conference Series, 2498, 012038</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Light Emitting Diode (LED) luminaires are known to have higher efficacy compared to other types of light sources. Therefore, this type of luminaire has been deployed to replace existing conventional types of light sources as means of energy-saving around the world. LED efficacy is commonly measured using a photometer mounted in a goniophotometer or an integrating sphere system. However, due to the different spectral properties of the LEDs compared with the source used in the photometer calibration, mismatch correction needs to be applied in the measurement process. Due to the arduous process of obtaining the correction, the measurement of luminous flux using a spectroradiometer is proposed in this study. By utilizing this device, the mismatch correction does not need to be applied. The measurements of several commercially available LED and energy-saving compact fluorescent luminaires (CFL) show that current LED has twice the efficacy of the CFLs. The LED shows efficacy in the range of 114 lumen/watt. The measurement uncertainty associated with the efficacy of the LED is 4.2%. It is expected that the quality assurance and the accuracy of LEDs luminaires measurement and testing in Indonesia can be improved by using the integrating sphere with the spectroradiometer measurement method.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1088/1742-6596/2498/1/012038" target="_blank" rel="noopener noreferrer">Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia</a></h3><p>Journal of Physics: Conference Series, 2498, 012038</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Light Emitting Diode (LED) luminaires are known to have higher efficacy compared to other types of light sources. Therefore, this type of luminaire has been deployed to replace existing conventional types of light sources as means of energy-saving around the world. LED efficacy is commonly measured using a photometer mounted in a goniophotometer or an integrating sphere system. However, due to the different spectral properties of the LEDs compared with the source used in the photometer calibration, mismatch correction needs to be applied in the measurement process. Due to the arduous process of obtaining the correction, the measurement of luminous flux using a spectroradiometer is proposed in this study. By utilizing this device, the mismatch correction does not need to be applied. The measurements of several commercially available LED and energy-saving compact fluorescent luminaires (CFL) show that current LED has twice the efficacy of the CFLs. The LED shows efficacy in the range of 114 lumen/watt. The measurement uncertainty associated with the efficacy of the LED is 4.2%. It is expected that the quality assurance and the accuracy of LEDs luminaires measurement and testing in Indonesia can be improved by using the integrating sphere with the spectroradiometer measurement method.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-9">
+        <article id="publication-9" hidden>
           <div class="meta"><time>2022</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1109/ICITISEE57756.2022.10057689" target="_blank" rel="noopener noreferrer">Performance of Low-cost GPS-RTK for Navigating AGV Outdoors</a></h3><p>ICITISEE 2022, IEEE</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Nowadays, low-cost GPS-RTK device has an accuracy of 1 cm level. Therefore, the device can be used for navigating AGV outdoors autonomously, following the programmed track. Using two low-cost GPS-RTK receivers separated at a distance on the AGV, an absolute bearing value of AGV can be calculated and obtained to follow the path between two setup waypoints. This work evaluates the performance of the low-cost GPS-RTK devices, especially to know the devices' characteristic of updating data rate to track the route at various speeds while turning the curve, which is a critical point in controlling the AGV movements. Experiment results show that higher bearing error occurs as the AGV speed increases when making a turn.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1109/ICITISEE57756.2022.10057689" target="_blank" rel="noopener noreferrer">Performance of Low-cost GPS-RTK for Navigating AGV Outdoors</a></h3><p>ICITISEE 2022, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">Nowadays, low-cost GPS-RTK device has an accuracy of 1 cm level. Therefore, the device can be used for navigating AGV outdoors autonomously, following the programmed track. Using two low-cost GPS-RTK receivers separated at a distance on the AGV, an absolute bearing value of AGV can be calculated and obtained to follow the path between two setup waypoints. This work evaluates the performance of the low-cost GPS-RTK devices, especially to know the devices' characteristic of updating data rate to track the route at various speeds while turning the curve, which is a critical point in controlling the AGV movements. Experiment results show that higher bearing error occurs as the AGV speed increases when making a turn.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <article id="publication-10">
+        <article id="publication-10" hidden>
           <div class="meta"><time>2022</time> Konferensi</div>
-          <div><h3><a href="https://doi.org/10.1145/3575882.3575892" target="_blank" rel="noopener noreferrer">The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication</a></h3><p>IC3INA 2022, ACM, hlm. 50–54</p><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">In long-haul communication, fiber optic cable plays an important role as transmission medium. The C-Band is the typical spectrum used in common optical link implementation, especially for long-range. Generally, dense wavelength division multiplexing (DWDM) uses specific wavelength spectrum based on grid stated in ITU-T G.694.1 recommendation, in which it is proposed to acquire several wavelengths to be used as the channels in the system of DWDM communication-based sensor network. In this paper, C-band DWDM channel determination method is presented. The selected DWDM channels are determined by considering lower attenuation and chromatic dispersion in the G.652.D-based fiber optic from Corning SMF-28 fiber optic technical datasheet towards entire wavelength in C-Band area, thus the optimum channels could be discovered. As conclusion, our research found the attenuation parameter has much more significant effect to Q-factor and BER values compared to the chromatic dispersion effect and the top-five most optimized channels are listed.</p></details></div>
+          <div><h3><a href="https://doi.org/10.1145/3575882.3575892" target="_blank" rel="noopener noreferrer">The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication</a></h3><p>IC3INA 2022, ACM, hlm. 50–54</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstrak (EN)</summary><p lang="en">In long-haul communication, fiber optic cable plays an important role as transmission medium. The C-Band is the typical spectrum used in common optical link implementation, especially for long-range. Generally, dense wavelength division multiplexing (DWDM) uses specific wavelength spectrum based on grid stated in ITU-T G.694.1 recommendation, in which it is proposed to acquire several wavelengths to be used as the channels in the system of DWDM communication-based sensor network. In this paper, C-band DWDM channel determination method is presented. The selected DWDM channels are determined by considering lower attenuation and chromatic dispersion in the G.652.D-based fiber optic from Corning SMF-28 fiber optic technical datasheet towards entire wavelength in C-Band area, thus the optimum channels could be discovered. As conclusion, our research found the attenuation parameter has much more significant effect to Q-factor and BER values compared to the chromatic dispersion effect and the top-five most optimized channels are listed.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Sitasi</button></div></div>
         </article>
-        <a class="more" href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Lihat publikasi di Google Scholar</a>
+        <a class="more full-list" href="#publication" aria-label="Lihat semua publikasi (10)">Lihat semua (10)</a>
+        <a class="more" hidden href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Lihat publikasi di Google Scholar</a>
       </section>
       <section data-category="copyright">
         <h2>Paten dan Hak Cipta</h2>
-        <article id="copyright-1">
+        <article id="copyright-1" data-short="Data FBG untuk pelacakan suara bawah air">
           <div class="meta"><time>2026</time> Hak cipta</div>
           <div><h3>FBG Tri-Axial Accelerometer Time-Series Dataset for Two-Dimensional Underwater Acoustic Source Localization</h3><p>EC002026067905, 20 Mei 2026</p></div>
         </article>
-        <article id="copyright-2">
+        <article id="copyright-2" data-short="Lokalisasi suara dengan FBG dan jaringan graf">
           <div class="meta"><time>2026</time> Permohonan paten</div>
           <div><h3><a href="https://www.dgip.go.id/index.php/berita-resmi/2935/download#page=143" target="_blank" rel="noopener noreferrer">Sistem dan Metode Lokalisasi Sumber Akustik Bawah Air Berbasis Physics-Informed Graph Neural Network Menggunakan Array Sensor Fiber Bragg Grating pada Lingkungan Perairan Terbatas</a></h3><p>P00202604674 (BRIN), diumumkan 8 September 2026</p></div>
         </article>
-        <article id="copyright-3">
+        <article id="copyright-3" data-short="FertControlPro V02">
           <div class="meta"><time>2025</time> Hak cipta</div>
           <div><h3>FertControlPro V02</h3><p>EC002025132927, 16 September 2025</p></div>
         </article>
-        <article id="copyright-4">
+        <article id="copyright-4" hidden>
           <div class="meta"><time>2025</time> Permohonan paten</div>
           <div><h3><a href="https://dgip.go.id/berita-resmi/2440/download#page=97" target="_blank" rel="noopener noreferrer">Sistem Otomasi Berbasis Serat Optik untuk Pengisian Bahan Bakar di Pelabuhan</a></h3><p>P00202507136 (BRIN), diajukan 30 Juli 2025</p></div>
         </article>
-        <article id="copyright-5">
+        <article id="copyright-5" hidden>
           <div class="meta"><time>2024</time> Hak cipta</div>
           <div><h3>PortStationPro V01 berbasis PLC dan SCADA untuk pengawasan dan kendali stasiun pengisian bahan bakar di pelabuhan</h3><p>000665581, EC00202490262, 23 Agustus 2024</p></div>
         </article>
-        <article id="copyright-6">
+        <article id="copyright-6" hidden>
           <div class="meta"><time>2024</time> Hak cipta</div>
           <div><h3>FertControlPro V01 berbasis PLC dan SCADA untuk penanganan bahan dan produk curah kering</h3><p>000649827, 30 Juli 2024</p></div>
         </article>
-        <article id="copyright-7">
+        <article id="copyright-7" hidden>
           <div class="meta"><time>2024</time> Permohonan paten</div>
           <div><h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/da9760e8432ab3873eb4077be3244d08.pdf#page=77" target="_blank" rel="noopener noreferrer">Sistem dan Metode Komunikasi antara Pesawat Terbang Tanpa Awak dengan Stasiun Pengendali Darat Menggunakan Sarana Serat Optik Bawah Laut</a></h3><p>P00202406513 (BRIN), diajukan 15 Juli 2024</p></div>
         </article>
-        <article id="copyright-8">
+        <article id="copyright-8" hidden>
           <div class="meta"><time>2024</time> Permohonan paten</div>
           <div><h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/cda006aba062f78a03153c78a6b22690.pdf#page=48" target="_blank" rel="noopener noreferrer">Sistem Penginderaan Multi Sensor Bawah Air Berbasis Kabel Hibrida Terintegrasi dengan Sistem Komunikasi Dua Stasiun Darat</a></h3><p>P00202405985 (BRIN), diajukan 30 Juni 2024</p></div>
         </article>
-        <article id="copyright-9">
+        <article id="copyright-9" hidden>
           <div class="meta"><time>2023</time> Hak cipta</div>
           <div><h3>Perangkat lunak PLC &amp; SCADA untuk kendali dan pengawasan vacuum pan</h3><p>000556684, 4 Desember 2023</p></div>
         </article>
-        <article id="copyright-10">
+        <article id="copyright-10" hidden>
           <div class="meta"><time>2023</time> Hak cipta</div>
           <div><h3>Perangkat lunak PLC &amp; SCADA untuk kendali dan pengawasan boiler berbahan bakar ampas tebu</h3><p>000556677, 4 Desember 2023</p></div>
         </article>
-        <a class="more" href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
+        <a class="more full-list" href="#copyright" aria-label="Lihat semua paten dan hak cipta (10)">Lihat semua (10)</a>
+        <a class="more" hidden href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
       </section>
       <section data-category="projects">
         <h2>Proyek</h2>
-        <article id="projects-1">
+        <article id="projects-1" data-short="Pembangunan gudang urea ekspor">
           <div class="meta"><time>2024</time> Industri</div>
           <div><h3>Export Urea Warehouse Construction Project</h3></div>
         </article>
-        <article id="projects-2">
+        <article id="projects-2" data-short="Gudang penyangga Phonska V">
           <div class="meta"><time>2024</time> Industri</div>
           <div><h3>Phonska V Sub Warehouse Buffer Project</h3></div>
         </article>
-        <article id="projects-3">
+        <article id="projects-3" data-short="Pengembangan terminal AKPI di JIIPE">
           <div class="meta"><time>2023</time> Industri</div>
           <div><h3>AKPI Terminal Development at JIIPE</h3></div>
         </article>
-        <article id="projects-4">
+        <article id="projects-4" hidden>
           <div class="meta"><time>2021</time> Otomasi</div>
           <div><h3>Filling Station On Shore Phase II</h3></div>
         </article>
-        <article id="projects-5">
+        <article id="projects-5" hidden>
           <div class="meta"><time>2020</time> Otomasi</div>
           <div><h3>Filling Station On Shore Phase I</h3></div>
         </article>
-        <article id="projects-6">
+        <article id="projects-6" hidden>
           <div class="meta"><time>2020</time> Otomasi</div>
           <div><h3>Real Time &amp; Automated CIP</h3></div>
         </article>
-        <article id="projects-7">
+        <article id="projects-7" hidden>
           <div class="meta"><time>2019</time> Sistem kendali</div>
           <div><h3>Conveyor Control System</h3></div>
         </article>
-        <article id="projects-8">
+        <article id="projects-8" hidden>
           <div class="meta"><time>2019</time> Otomasi</div>
           <div><h3>Upgrading Operator Workstation for Frac 1 Plant</h3></div>
         </article>
-        <article id="projects-9">
+        <article id="projects-9" hidden>
           <div class="meta"><time>2019</time> Pelatihan</div>
           <div><h3>Wonderware System Platform Training</h3></div>
         </article>
-        <article id="projects-10">
+        <article id="projects-10" hidden>
           <div class="meta"><time>2019</time> Sistem kendali</div>
           <div><h3>Vacuum Pan Control System</h3></div>
         </article>
-        <article id="projects-11">
+        <article id="projects-11" hidden>
           <div class="meta"><time>2018</time> Otomasi</div>
           <div><h3>Terminal Automation System</h3></div>
         </article>
-        <article id="projects-12">
+        <article id="projects-12" hidden>
           <div class="meta"><time>2018</time> Sistem kendali</div>
           <div><h3>Boiler Control System</h3></div>
         </article>
-        <a class="more" href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
+        <a class="more full-list" href="#projects" aria-label="Lihat semua proyek (12)">Lihat semua (12)</a>
+        <a class="more" hidden href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
       </section>
       <section data-category="record" data-preview="1">
         <h2>Rekam Jejak</h2>
@@ -236,42 +256,43 @@
           <div class="meta"><time>2026</time> Beasiswa</div>
           <div><h3>Beasiswa Lembaga Pengelola Dana Pendidikan (LPDP)</h3><p>Magister Teknik Elektro, Universitas Indonesia (2026–2028)</p></div>
         </article>
-        <article id="record-fbg">
+        <article id="record-fbg" hidden>
           <div class="meta"><time>2026</time> Pendanaan riset</div>
           <div><h3>Augmentasi Data Generatif Berbasis Conditional VAE pada Lokalisasi Sumber Akustik Bawah Air Menggunakan Sensor FBG</h3><p>Ketua tim pelaksana dalam Rumah Program Kekayaan Intelektual Hasil Riset dan Inovasi Jaringan Detektor Bawah Air di BRIN</p></div>
         </article>
-        <article id="record-pks-dabn">
+        <article id="record-pks-dabn" hidden>
           <div class="meta"><time>2025</time> Kerja sama</div>
           <div><h3>Riset dan Pengembangan Sistem Instrumentasi Sensor, Telekomunikasi, dan Kendali Transmisi Listrik Tegangan Tinggi Bawah Laut</h3><p>Penanggung jawab kegiatan dalam perjanjian kerja sama antara BRIN dan PT Delta Anugerah Bahari Nusantara</p></div>
         </article>
-        <article id="record-ipm">
+        <article id="record-ipm" hidden>
           <div class="meta"><time>2024</time> Sertifikasi</div>
           <div><h3>Insinyur Profesional Madya (IPM)</h3><p>Persatuan Insinyur Indonesia (PII), berlaku 2024–2029</p></div>
         </article>
-        <article id="record-lift">
+        <article id="record-lift" hidden>
           <div class="meta"><time>2024</time> Sertifikasi</div>
           <div><h3>Ahli Madya Pesawat Lift dan Eskalator</h3><p>LSP Petakindo Konstruksi Mandiri atas nama BNSP, berlaku 2024–2029</p></div>
         </article>
-        <article id="record-auv">
+        <article id="record-auv" hidden>
           <div class="meta"><time>2024</time> Pendanaan riset</div>
           <div><h3>Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) untuk Pemetaan Keanekaragaman Hayati Bawah Air</h3><p>Koordinator riset dalam Rumah Program Purwarupa Sistem Otonom Kendaraan Listrik di BRIN</p></div>
         </article>
-        <article id="record-drone">
+        <article id="record-drone" hidden>
           <div class="meta"><time>2024</time> Riset</div>
           <div><h3>Drone Berbasis Simultaneous Localization and Mapping (SLAM) untuk Deteksi Manusia dalam Kebakaran</h3><p>Subkoordinator teknis bidang sistem kendali di Pusat Riset Elektronika, BRIN</p></div>
         </article>
-        <article id="record-multisensor">
+        <article id="record-multisensor" hidden>
           <div class="meta"><time>2024</time> Pendanaan riset</div>
           <div><h3>Karakterisasi Multi Sensor untuk Monitoring Cepat Perubahan Lingkungan Terintegrasi dengan Jaringan Telekomunikasi Optik Jarak Jauh (&gt;200 km)</h3><p>Penanggung jawab pengolahan dan kendali sinyal di BRIN. Riset ini didanai dari dana abadi yang dikelola LPDP.</p></div>
         </article>
-        <article id="record-auv-2023">
+        <article id="record-auv-2023" hidden>
           <div class="meta"><time>2023</time> Pendanaan riset</div>
           <div><h3>Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air</h3><p>Koordinator riset dalam Rumah Program Sistem Otonom Kendaraan Listrik di BRIN</p></div>
         </article>
-        <article id="record-pkl">
+        <article id="record-pkl" hidden>
           <div class="meta"><time>2023</time> Pembimbingan</div>
           <div><h3>Desain dan fabrikasi wahana bawah air otonom</h3><p>Pembimbing dua mahasiswa Politeknik Negeri Jakarta dalam praktik kerja lapangan di BRIN (2023–2024)</p></div>
         </article>
+        <a class="more full-list" href="#record" aria-label="Lihat semua rekam jejak (10)">Lihat semua (10)</a>
       </section>
       <section data-category="artikel" data-preview="1">
         <h2>Artikel</h2>
@@ -279,22 +300,23 @@
           <div class="meta"><time>2026</time> Fotonika</div>
           <div><h3><a href="artikel/diplexer-directional-coupler/">Mengapa Diplexer Saya Gagal di 3D</a></h3><p>Di simulasi 2D, lebih dari 99% daya cahaya 1310 dan 1550 nm sampai di jalur yang tepat. Saat pandu gelombangnya saya buat tiga dimensi, ke mana perginya sepertiga daya itu?</p><p class="preview-copy">Berapa daya yang sampai di jalur tujuan pada 1310 nm?</p><div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div></div>
         </article>
-        <article id="artikel-2">
+        <article id="artikel-2" hidden>
           <div class="meta"><time>2026</time> Energi surya</div>
           <div><h3><a href="artikel/floating-pv/">Mengapa PLTS Terapung Tak Selalu Lebih Dingin</a></h3><p>Di satu lokasi, panel terapung lebih dingin. Di lokasi lain, justru lebih panas. Saya menelusuri data angin di Florida dan menguji apa artinya bagi Waduk Cirata dan Sutami.</p></div>
         </article>
-        <article id="artikel-3">
+        <article id="artikel-3" hidden>
           <div class="meta"><time>2025</time> Pengolahan sinyal</div>
           <div><h3><a href="artikel/algoritma-super-cepat-fourier-transform/">Algoritma Super Cepat Fourier Transform</a></h3><p>Mengapa FFT lebih cepat daripada menghitung DFT secara langsung? Saya menelusuri delapan sampel lewat diagram kupu-kupu, lalu mencoba FFT dan IFFT dengan Python.</p></div>
         </article>
-        <article id="artikel-4">
+        <article id="artikel-4" hidden>
           <div class="meta"><time>2025</time> Pengolahan sinyal</div>
           <div><h3><a href="artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">Analisis Spektrum Frekuensi dengan Fourier Transform</a></h3><p>Frekuensi apa saja yang menyusun sinyal yang dibaca sensor? Saya mulai dari gelombang kotak dan deret Fourier, lalu menghitung spektrum sinyal diskret dengan DFT.</p></div>
         </article>
-        <article id="artikel-5">
+        <article id="artikel-5" hidden>
           <div class="meta"><time>2025</time> Deep learning</div>
           <div><h3><a href="artikel/matematika-di-balik-deep-learning/">Matematika di Balik Deep Learning</a></h3><p>Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.</p></div>
         </article>
+        <a class="more full-list" href="#artikel" aria-label="Lihat semua artikel (5)">Lihat semua (5)</a>
       </section>
       <section data-category="lab" data-preview="1">
         <h2>Lab</h2>
@@ -302,22 +324,23 @@
           <div class="meta"><time>2026</time> Optika</div>
           <div><h3><a href="lab/cermin/">Arahkan Laser</a></h3><p>Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.</p><p class="preview-copy">Putar cermin untuk mengarahkan sinar ke detektor.</p><svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg></div>
         </article>
-        <article id="lab-2">
+        <article id="lab-2" hidden>
           <div class="meta"><time>2026</time> Pengolahan sinyal</div>
           <div><h3><a href="lab/gelombang/">Susun Gelombang</a></h3><p>Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.</p></div>
         </article>
-        <article id="lab-3">
+        <article id="lab-3" hidden>
           <div class="meta"><time>2026</time> Akustik</div>
           <div><h3><a href="lab/hidrofon/">Lacak Suara Bawah Air</a></h3><p>Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.</p></div>
         </article>
-        <article id="lab-4">
+        <article id="lab-4" hidden>
           <div class="meta"><time>2026</time> Fotonika interaktif</div>
           <div><h3><a href="lab/pisahkan-cahaya/">Pisahkan Dua Sinyal Cahaya</a></h3><p>Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.</p></div>
         </article>
-        <article id="lab-5">
+        <article id="lab-5" hidden>
           <div class="meta"><time>2026</time> Satu level</div>
           <div><h3><a href="./#play">From Noise to Knowledge</a></h3><p>Sapu gangguan pada pusaran partikel dan temukan pola yang tersembunyi.</p></div>
         </article>
+        <a class="more full-list" href="#lab" aria-label="Lihat semua lab (5)">Lihat semua (5)</a>
       </section>
     </div>
   </main>
@@ -331,7 +354,7 @@
     </a>
     <small>© 2026 Maristya Rahmadiansyah. Hak cipta dilindungi.</small>
   </footer>
-<script defer src="./js/offline.js"></script>
+<script defer src="./assets/js/offline.js"></script>
 </body>
 </html>
 
