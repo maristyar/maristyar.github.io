@@ -88,5 +88,11 @@
     "group": "Artikel",
     "label": "Perbesar",
     "file": "svg/zoom.svg"
+  },
+  {
+    "name": "language",
+    "group": "Navigasi",
+    "label": "Bahasa",
+    "file": "svg/language.svg"
   }
 ]

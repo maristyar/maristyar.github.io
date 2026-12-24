@@ -14,10 +14,17 @@ const instructions=[
  'Putar titik besar ke tanda di atas. Lepaskan untuk menyatukan bagian pola.',
  'Inilah tanda tangan saya. Sapu hurufnya, lalu lihat titik-titiknya menyatu kembali.'
 ];
+const compactPlay=matchMedia('(max-width:820px)');
+const shortInstructions=[
+ 'Sapu 90% titik abu-abu mengikuti pusaran.',
+ 'Tarik magnet ke kelompok sewarna.',
+ 'Putar titik besar ke arah jam 12.',
+ 'Sapu inisial saya untuk mengurai polanya.'
+];
 const hints=[
- 'Mulai dari tengah, lalu sapu melingkar ke luar. Titik berwarna aman disentuh.',
- 'Mulai dari magnet bawah. Ikuti kelompoknya hingga muncul tanda ✓.',
- 'Seret titik besar ke arah jam 12 atau gunakan tombol panah.'
+ 'Sapu melingkar dari tengah ke luar. Sapuan pendek menjaga skor tetap tinggi.',
+ 'Ikuti kelompok sewarna. Lepaskan magnet saat cincin penuh.',
+ 'Ikuti lingkaran atau gunakan tombol panah. Lepaskan saat tanda sejajar.'
 ];
 for(const text of instructions){
  const el=document.createElement('p');el.textContent=text;el.className='reserve';
@@ -91,6 +98,19 @@ let transition=null,settle=0,buttonState='';
 const unit=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=unit(x);return x*x*x*(10+x*(-15+6*x))}
 const panel=['phase','instruction','label','value','feedback','action','counter','metric'];
+const progressRow=document.querySelector('#play .row');
+const readout=document.querySelector('#play .readout');
+function layoutPlay(){
+ (compactPlay.matches?progressRow:readout).append($('metric'));
+ updateInstructions();
+}
+function updateInstructions(){
+ $('instruction').textContent=(compactPlay.matches?shortInstructions:instructions)[phase];
+ $('label').textContent=(compactPlay.matches?
+   ['Tersapu','Terkunci','Selaras','Skor akhir']:
+   ['Titik abu-abu tersapu','Magnet terkunci','Bagian selaras','Skor akhir'])[phase];
+}
+compactPlay.addEventListener('change',layoutPlay);
 function nextStage(){
  if(phase>=3||transition)return;
  if(lightMotion){stage(phase+1);return}
@@ -120,7 +140,6 @@ function advance(dt){
 function ui(){
  const n=locks.filter(Boolean).length,percent=Math.floor(100*removed/noiseCount);
  done=[removed>=requiredNoise,n===3,aligned===3,true][phase];
- $('label').textContent=['Titik abu-abu tersapu','Magnet terkunci','Bagian selaras','Skor akhir'][phase];
  $('value').textContent=[percent+'%',n+' / 3',aligned+' / 3',score().toLocaleString('id-ID')+' / 1.000'][phase];
  $('fill').style.transform='scaleX('+[Math.min(removed/requiredNoise,1),n/3,aligned/3,1][phase]+')';
  $('counter').textContent=(phase===0 ? sampleCount-removed : signalCount).toLocaleString('id-ID')+' titik';
@@ -150,7 +169,8 @@ function stage(n){
  locks=[false,false,false];magnets=[[.27,.29],[-.27,.29],[0,.29]];
  }
  $('phase').textContent=titles[n];
- $('instruction').textContent=instructions[n];
+ updateInstructions();
+ progressRow.classList.toggle('final-score',n===3);
  document.querySelectorAll('.steps span').forEach((el,i)=>el.classList.toggle('active',i===n));
  canvas.style.cursor=n===0||n===3?'crosshair':'grab';ui()
 }
@@ -163,6 +183,7 @@ $('cta').onclick=()=>stage(0);
 $('restart').onclick=()=>stage(0);
 
 stage(0);
+layoutPlay();
 function nearest(arr,pos,r){
  let index=-1;
  arr.forEach((a,i)=>{let d=dist(a,pos);if(d<r){r=d;index=i}});

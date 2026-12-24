@@ -3,11 +3,12 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 .archive {
   width:var(--page-width);
   min-height:100vh;
+  min-height:100dvh;
   margin:auto;
   background:none;
   --paper:color-mix(in srgb,var(--electric) 4%,white);
 }
-.archive main { display:block; padding:0 0 24px; flex:1 }
+.archive main { display:block; padding:0 0 24px; flex:1 0 auto }
 .archive { display:flex; flex-direction:column }
 
 .archive .nav-link { padding-left:calc((var(--slot) - 18px) / 2) }
@@ -109,7 +110,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 }
 @media(max-width:480px) {
 
-  #category-label { max-width:clamp(68px,60vw - 124px,82px); white-space:normal; line-height:1.2; text-wrap:balance }
+  #category-label { max-width:82px; white-space:normal; line-height:1.2; text-wrap:balance }
   #top { width:28px }
   .search input:placeholder-shown::-webkit-search-cancel-button { display:none }
 }
@@ -249,6 +250,10 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 #catalog.overview .mini-chart { font-size:15px; gap:10px 14px; margin-top:20px }
 #catalog.overview .mini-chart meter { height:22px }
 #catalog.overview .mini-laser { max-height:92px; margin-top:20px }
+.mini-auv { display:none }
+#catalog.overview .mini-auv {
+  display:block; width:100%; height:auto; margin-top:16px; border-radius:8px;
+}
 @media(min-width:961px) {
   #catalog.overview section:not([data-preview]) article:has(~ article:not([hidden])) h3 {
     min-height:2lh;
@@ -271,7 +276,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
   #catalog.overview section { padding:16px 16px 6px }
   #catalog.overview article:not(:has(~ article:not([hidden]))) { margin-bottom:4px }
 }
-.archive .academic .language { margin-left:12px; color:var(--electric); font-weight:600 }
+.archive .academic .language { margin-left:12px; gap:5px; color:var(--electric); font-weight:600 }
 .archive .language abbr { display:none }
 .archive .language:hover { color:var(--accent) }
 .closing small { flex-basis:100%; font-size:13px; font-weight:400; color:#bdd2d3; line-height:1.6 }
@@ -279,14 +284,13 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
  .closing small { flex-basis:auto; margin-top:8px }
  .archive .language span { display:none }
  .archive .language abbr { display:block }
- .archive .academic .language { margin-left:0; width:36px }
+ .archive .academic .language { margin-left:4px; min-width:44px }
 }
 @media(max-width:565px){
  .archive .site-header .brand { font-size:0; gap:0 }
- .archive .site-header .brand::after { content:'Maristya R.'; font-size:14px; margin-left:6px }
+ .archive .site-header .brand::after { content:'Maristya'; font-size:14px; margin-left:6px }
 }
 @media(max-width:440px){
- .archive .site-header .brand::after { content:none }
  .archive .academic { --slot:35px }
 }
 #catalog [data-category="record"] .meta { flex-wrap:wrap; row-gap:2px; line-height:1.4 }
@@ -301,6 +305,41 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 }
 @media(max-width:520px){
  html:has(.continuous) { scroll-padding-top:calc(var(--header-height) + 128px) }
+}
+
+.catalog-tools :is(.filters a,summary,.search input), .summary { line-height:1.25 }
+.search input { appearance:none }
+.search input::placeholder { line-height:inherit }
+.summary { gap:14px }
+#clear { display:inline-flex; align-items:center; white-space:nowrap }
+#clear[hidden] { display:none }
+
+/* Keep the footer in flow, with only one gap after short result lists. */
+.archive:has(#catalog.short) main { padding-bottom:20px }
+#catalog.short section { margin-bottom:0 }
+#catalog.short section:not([hidden]) ~ section:not([hidden]) { margin-top:24px }
+.archive:has(#catalog.short) .closing { padding-block:24px; gap:12px }
+@media(max-width:700px) {
+ .archive:has(#catalog.short) .closing { padding-block:20px; gap:6px }
+ .archive:has(#catalog.short) .closing small { margin-top:0 }
+}
+@media(max-height:680px) and (max-width:700px) {
+ .archive:has(#catalog.short) .closing { padding-block:14px; gap:2px }
+ .archive:has(#catalog.short) .closing h2 { margin-bottom:6px; font-size:24px }
+ .archive:has(#catalog.short) .closing p { font-size:14px; line-height:1.4 }
+ .archive:has(#catalog.short) .closing small { font-size:12px }
+ .archive:has(#catalog.short) main { padding-bottom:12px }
+ #catalog.short article { margin-top:12px }
+}
+@media(max-height:620px) and (max-width:700px) {
+ html:has(#catalog.short) { --header-height:48px }
+ .archive:has(#catalog.short) .mast { margin:4px 0 6px }
+ .archive:has(#catalog.short) .mast h1 { margin-bottom:4px }
+ .archive:has(#catalog.short) .summary { min-height:42px }
+ #catalog.short h2 { font-size:21px }
+ #catalog.short .meta time { margin-bottom:0 }
+ #catalog.short article > div > p { line-height:1.4 }
+ .archive:has(#catalog.short) .closing small { line-height:1.35 }
 }
 
 /* The same filter buttons move into a modal sheet on small screens. */

@@ -60,7 +60,9 @@ Salin satu objek sejenis di `data/karya.json`. Ganti ID, isi, dan relasinya. Gun
 | Artikel | `artikel` | `artikel-1` | 1 |
 | Lab | `lab` | `lab-1` | 1 |
 
-Katalog Indonesia mengurutkan tahun terbaru lebih dahulu. Untuk tahun yang sama, urutan di JSON menentukan entri yang muncul lebih dulu. Tampilan Semua memuat maksimal 12 entri. Jumlah total dihitung dari data.
+Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya.
+
+Di Semua, urutan kartu tetap Publikasi, Paten dan Hak Cipta, Proyek, Rekam Jejak, Artikel, lalu Lab. Hanya isi setiap kartu yang mengikuti penambahan terbaru. Batas cuplikan tetap berlaku. Dalam tiap kategori, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
 
 | Kolom | Cara mengisi |
 | --- | --- |
@@ -91,8 +93,14 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 
 1. Buat `lab/<slug>/index.html` dan `lab.js`. Simpan CSS khusus di folder itu hanya jika diperlukan.
 2. Pertahankan deskripsi satu baris di bawah judul. Simpan instruksi lengkap di `data-task` pada paragraf pengantar. Jika instruksi berubah tiap level, perbarui juga `intro.dataset.task`.
-3. Daftarkan konsep dan prediksi di `lab/konsep.js`. Gunakan kunci progres unik. Lab saat ini memiliki 10 level dan membuka level berikutnya setelah berhasil.
+3. Untuk Lab bertingkat, daftarkan konsep dan prediksi di `lab/konsep.js`. Gunakan kunci progres unik. Setiap Lab bertingkat memiliki 10 level dan membuka level berikutnya setelah berhasil.
 4. Tambahkan aturan penyelesaian Lab baru di `tools/test.cjs`. Tes tampilan mengikuti katalog otomatis, sedangkan tes solusi memiliki daftar Lab tersendiri.
+
+Contoh Lab dengan data simulasi dan permainan tanpa akhir
+
+- `lab/sensor-fbg/` memisahkan suhu dan regangan. Koefisien latihan adalah 10 pm/°C dan 1,2 pm/µε. Pastikan setiap pasangan di `cases` terjangkau oleh penggeser.
+- `lab/navigasi-auv/` memakai lintasan tanpa akhir. Ketuk lintasan, tekan Spasi atau ↑ untuk naik melewati karang. Geser ke bawah, ketuk Selam atau tekan ↓ untuk lewat di bawah jaring. AUV kembali ke kedalaman jelajah secara otomatis. P menjeda atau melanjutkan. Rekor jarak disimpan dengan kunci `mr-auv-distance-v1`. Cuplikan di Semua memakai `preview.webp`, satu gambar statis dari permainan yang memperlihatkan AUV, karang, dan jaring.
+- `lab/aliasing/` membandingkan tiga kosinus yang menghasilkan sampel awal identik. Mulai level 6, pemain juga harus mencari laju terendah dalam rentang yang disediakan.
 
 ### 3. Bangun dan periksa
 
@@ -106,16 +114,16 @@ Ganti `lab-5` dengan ID halaman baru. Langkah pratinjau memerlukan server aktif 
 
 ## Perilaku antarmuka
 
-Di `#play` pada ponsel vertikal, tombol Petunjuk membuka dan menutup bantuan selebar panel. Sisakan dua baris untuk umpan balik saat menggeser magnet atau memutar pola agar papan tetap di tempatnya. Pada `#about`, tampilkan logo Google Scholar, Scopus, dan ORCID bersama nama masing-masing.
+Di `#play` pada ponsel vertikal, tombol Petunjuk menampilkan bantuan dan jumlah titik. Skor dan progres berbagi satu baris. Sisakan dua baris untuk umpan balik saat menggeser magnet atau memutar pola agar papan tetap di tempatnya. Pada `#about`, tampilkan logo Google Scholar, Scopus, dan ORCID bersama nama masing-masing.
 
-Pada layar hingga 640 px, pertahankan daftar Semua tanpa kartu dan letakkan tautan Lihat semua sejajar dengan nama kategori. Tautan akademik tersedia di Profil. Tombol Aa membuka pengaturan ukuran teks artikel. Lab menampilkan nomor level tanpa deretan indikator tambahan. Aturan ini berada di bagian akhir `assets/css/research.css`.
+Pada layar hingga 640 px, pertahankan daftar Semua tanpa kartu dan letakkan tautan Lihat semua sejajar dengan nama kategori. Tautan akademik tersedia di Profil. Pada lebar hingga 820 px, tombol Aa mengganti isi baris alat artikel dengan kontrol ukuran teks. Tombol Lanjutkan membaca memiliki baris sendiri saat posisi tersimpan. Lab menampilkan nomor level tanpa deretan indikator tambahan. Aturan ini berada di bagian akhir `assets/css/research.css`.
 
 | Area | Perilaku yang perlu dipertahankan |
 | --- | --- |
 | Profil | Dari Karya, `← Profil` membuka `#about` langsung. Font dan ikon diberi waktu maksimal 500 ms. Di beranda, perpindahan `#play` dan `#about` tetap bergulir halus |
 | Transisi | Konten naik 16 px sambil memudar masuk selama 320 ms. Hormati `prefers-reduced-motion` dan pertahankan efek cadangan saat browser melewati transisi halaman |
 | Katalog | HTML awal sudah ringkas. Tautan `#artikel` dan `#lab` langsung membuka kategori tujuan. Judul publikasi, paten, hak cipta, dan proyek di Semua maksimal dua baris dengan judul asli pada tooltip |
-| Filter seluler | Pada lebar hingga 760 px, Kategori dan Tahun memakai panel dari bawah. Kategori menampilkan jumlah hasil sesuai pencarian dan tahun. Daftar tahun bergulir dari 2104 hingga 1994, dimulai di tahun terpilih atau tahun berjalan. Batasnya diatur melalui `firstYear` dan `lastYear` dalam `assets/js/portfolio.js`. Kolom pencarian melebar saat aktif. Uji pilihan, tombol tutup, ketuk di luar panel, dan Escape. |
+| Filter seluler | Pada lebar hingga 760 px, Kategori dan Tahun memakai panel dari bawah. Kategori menampilkan jumlah hasil sesuai pencarian dan tahun. Daftar tahun bergulir dari 2094 hingga 1994, dimulai di tahun terpilih atau tahun berjalan. Batasnya diatur melalui `firstYear` dan `lastYear` dalam `assets/js/portfolio.js`. Kolom pencarian melebar saat aktif. Uji pilihan, tombol tutup, ketuk di luar panel, dan Escape. |
 | Posisi Karya | Saat masuk dari kategori Artikel atau Lab lalu kembali lewat tautan kategori di tab yang sama, pulihkan posisi gulir serta filter `q` dan `tahun`. Dari Semua, tautan kembali tetap menuju kategori terkait |
 | Artikel | Kelompokkan penulis, tanggal revisi, dan waktu baca. Jaga jarak visual sekitar 16 px di atas dan bawah metadata. Tempatkan kontrol baca di baris terpisah |
 | Lanjutkan membaca | Tawarkan tombol setelah pembaca menggulir cukup jauh dan kembali ke artikel tanpa fragmen. Tautan langsung ke bagian tetap diutamakan. Posisi lama diabaikan setelah revisi dan dihapus saat bacaan selesai |

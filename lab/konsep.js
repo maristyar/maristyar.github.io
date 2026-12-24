@@ -4,6 +4,8 @@ const by=id=>document.getElementById(id);
 const kind=location.pathname.split('/').filter(x=>x&&x!=='index.html').pop();
 const dialog=by('theory'),concept=by('concept');
 const content={
+ 'sensor-fbg':['Kompensasi suhu','Jika kedua puncak bergeser sama jauh dan searah, berapa regangannya?',['Nol','Selalu positif'],0,'Sumbangan suhu sama pada kedua kisi. Selisih pergeseran menunjukkan regangan.'],
+ aliasing:['Aliasing','Apakah galat nol selalu membuktikan bahwa frekuensi pilihan Anda benar?',['Ya','Tidak'],1,'Beberapa kosinus bisa melalui semua titik yang sama. Ubah laju pengukuran untuk membedakannya.'],
  cermin:['Pemantulan','Jika cermin diputar 90°, ke mana arah sinar pantul berikutnya?',['Berbalik 180°','Tetap sama'],0,'Pada sudut datang tetap terhadap papan, perubahan arah pantul dua kali sudut putar cermin.'],
  gelombang:['Superposisi','Bagaimana jika amplitudo suatu komponen dikalikan −1?',['Frekuensi berlipat','Puncak dan lembah bertukar'],1,'Tanda negatif membalik simpangan tanpa mengubah frekuensi.'],
  hidrofon:['Waktu tempuh','Jika jarak dipangkas separuh pada laju suara tetap, bagaimana waktu tempuhnya?',['Menjadi separuh','Menjadi dua kali lipat'],0,'Waktu tempuh sama dengan jarak dibagi laju suara. Jeda alat dihitung terpisah.'],
@@ -22,7 +24,7 @@ function record(){
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#next,#reset')){changes=0;won=false}
- if(e.target.closest('#arena button,#parts button'))record();
+ if(e.target.closest('#arena button,#parts button,#controls button'))record();
 },true);
 let dragging=false, counted=false;
 document.addEventListener('pointerdown',e=>{

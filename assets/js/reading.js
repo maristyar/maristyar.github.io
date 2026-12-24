@@ -51,7 +51,19 @@ typeToggle.setAttribute('aria-label','Ukuran teks');
 size.id='text-size';
 typeToggle.setAttribute('aria-controls',size.id);
 typeToggle.setAttribute('aria-expanded','false');
-typeToggle.onclick=()=>typeToggle.setAttribute('aria-expanded',typeToggle.getAttribute('aria-expanded')!=='true');
+function showSize(open){
+ typeToggle.setAttribute('aria-expanded',String(open));
+ typeToggle.setAttribute('aria-label',open?'Tutup pengaturan ukuran teks':'Ukuran teks');
+ typeToggle.textContent=open?'×':'Aa';
+}
+typeToggle.onclick=()=>showSize(typeToggle.getAttribute('aria-expanded')!=='true');
+actions.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&typeToggle.getAttribute('aria-expanded')==='true'){
+  e.stopPropagation();
+  showSize(false);
+  typeToggle.focus();
+ }
+});
 size.before(typeToggle);
 const focus=$('#focus-mode');
 function toggle(){
@@ -83,6 +95,7 @@ const revision=$('.byline time')?.dateTime;
 const blocks=[...article.children].filter(node=>!node.matches('script,style'));
 const readingLine=()=>$('.reading-title').offsetHeight+(innerWidth<=820 ? $('aside').offsetHeight : 0)+20;
 const resume=document.createElement('button');
+resume.className='resume-reading';
 resume.textContent='Lanjutkan membaca';
 let saved,saveTimer,hasScrolled=false;
 try { saved=JSON.parse(localStorage.getItem(bookmarkKey)) } catch {}

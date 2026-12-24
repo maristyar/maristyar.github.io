@@ -1,4 +1,18 @@
 @import url("lab.css?v=layout16");
+#controls .choices {
+  grid-column:1/-1; display:flex; gap:6px;
+}
+#controls .choices button {
+  flex:1; justify-content:center; border:1px solid var(--line);
+  color:var(--ink); border-radius:8px; font-size:14px;
+}
+#controls .choices button:disabled { opacity:.45; cursor:default }
+#controls .choices button:hover:enabled { border-color:var(--electric) }
+#controls .choices button[aria-pressed=true] { color:white; background:var(--electric) }
+body:has(.choices,.spectrum) #map { cursor:default }
+@media(max-height:600px){
+  #controls .choices button { min-height:36px; font-size:13px }
+}
 #arena.mirror-board { width:min(100%,200cqh); aspect-ratio:2/1 }
 #arena.mirror-board button { width:11.5% }
 #arena button{position:absolute;transform:translate(-50%,-50%);justify-content:center;width:14%;height:23%;min-height:0;color:var(--ink);border-radius:8px}

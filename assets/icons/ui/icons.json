@@ -203,6 +203,23 @@
           "d": "M15 15l6 6M7 10h6M10 7v6"
         }
       ]
+    },
+    {
+      "name": "language",
+      "label": "Bahasa",
+      "group": "Navigasi",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 12,
+          "cy": 12,
+          "r": 9
+        },
+        {
+          "type": "path",
+          "d": "M3 12H21M12 3C7 7 7 17 12 21C17 17 17 7 12 3Z"
+        }
+      ]
     }
   ]
 }

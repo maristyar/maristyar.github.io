@@ -1,0 +1,42 @@
+main { max-height:900px; margin:auto }
+.run {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:center;
+  flex:1; min-height:0; max-height:none; gap:12px; margin:12px 0 0;
+}
+.instruments,.helm,.instruments span { display:flex; align-items:center; gap:12px }
+.instruments { gap:clamp(20px,4vw,50px); font-size:14px; color:var(--muted) }
+.instruments span { gap:8px }
+.instruments strong { font-size:18px; color:var(--ink) }
+#pause { margin-left:auto; color:var(--electric); min-width:44px; justify-content:center }
+#pause:disabled { visibility:hidden }
+#ocean {
+  display:block; overflow:hidden; position:relative; flex:1;
+  max-height:min(55vw,510px); min-height:0; border-radius:14px;
+  background:#b4e4e4; touch-action:none; user-select:none;
+}
+#ocean canvas { display:block; width:100%; height:100%; position:absolute; inset:0 }
+.helm { justify-content:space-between; min-height:48px }
+.run #status { margin:0; min-height:0; color:var(--ink) }
+.steer { display:flex; gap:8px }
+.steer button { background:var(--electric); color:white; padding:0 20px; border-radius:9px; flex:none; justify-content:center; min-width:96px }
+#dive { background:var(--ink) }
+#dive:hover { background:#214859 }
+#go:hover { background:var(--ink) }
+@media(max-width:700px) and (orientation:portrait){
+  #ocean { max-height:78vw }
+  .run { gap:8px; margin-top:0; padding-bottom:5svh }
+  .instruments { font-size:13px; gap:16px }
+  .instruments strong { font-size:15px }
+  .instruments span { gap:5px }
+  .run #status { font-size:14px }
+  .steer button { font-size:14px; min-width:72px; padding-inline:12px }
+  .helm { gap:6px }
+}
+@media(orientation:landscape) and (max-height:540px){
+  main { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto minmax(0,1fr); align-items:center }
+  .run { grid-column:1/-1; height:100%; margin:0; gap:2px }
+  .helm,.instruments { min-height:32px }
+  .instruments,.run #status, #pause, #go { font-size:13px }
+  .steer button,#pause { min-height:32px; font-size:13px; min-width:68px; padding-inline:10px }
+  .instruments strong { font-size:14px }
+}

@@ -482,6 +482,55 @@
     ]
   },
   {
+    "id": "lab-6",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Fotonika",
+    "title": "Baca Sensor FBG",
+    "en": "Read a fibre Bragg grating",
+    "detail": "Dua puncak spektrum bergeser. Gunakan sensor acuan untuk memisahkan regangan serat dari perubahan suhu.",
+    "abstract": "Match two spectral shifts to separate fibre strain from temperature changes using a reference grating.",
+    "related": [
+      "publication-1",
+      "publication-2"
+    ],
+    "url": "lab/sensor-fbg/",
+    "added": 1
+  },
+  {
+    "id": "lab-7",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Robotika bawah air",
+    "typeEn": "Underwater robotics",
+    "title": "Kemudikan AUV",
+    "en": "Pilot an underwater vehicle",
+    "detail": "Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?",
+    "abstract": "Rise over coral and dive under hanging nets as the vehicle accelerates. See how far you can travel without a collision.",
+    "related": [
+      "publication-3",
+      "publication-6"
+    ],
+    "url": "lab/navigasi-auv/",
+    "added": 3,
+    "preview": "Lewati karang dan selami celah di bawah jaring."
+  },
+  {
+    "id": "lab-8",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Pengolahan sinyal",
+    "title": "Bongkar Aliasing",
+    "en": "Unmask a hidden frequency",
+    "detail": "Tiga frekuensi getaran menghasilkan sampel yang sama. Ubah laju pencuplikan untuk menemukan frekuensi aslinya.",
+    "abstract": "Three vibration frequencies produce identical samples. Change the sampling rate and test each candidate to identify the original signal.",
+    "related": [
+      "artikel-4"
+    ],
+    "url": "lab/aliasing/",
+    "added": 2
+  },
+  {
     "id": "lab-2",
     "kind": "lab",
     "year": "2026",
@@ -632,18 +681,6 @@
     "url": ""
   },
   {
-    "id": "record-auv-2023",
-    "kind": "record",
-    "url": "",
-    "year": "2023",
-    "type": "Pendanaan riset",
-    "typeEn": "Research funding",
-    "title": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
-    "en": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
-    "detail": "Koordinator riset dalam Rumah Program Sistem Otonom Kendaraan Listrik di BRIN",
-    "detailEn": "Principal investigator for BRIN’s Autonomous Electric Vehicle Systems Programme"
-  },
-  {
     "id": "record-pkl",
     "kind": "record",
     "year": "2023",
@@ -654,5 +691,17 @@
     "detail": "Pembimbing dua mahasiswa Politeknik Negeri Jakarta dalam praktik kerja lapangan di BRIN (2023–2024)",
     "detailEn": "Internship supervisor for two students from Politeknik Negeri Jakarta at BRIN (2023–2024)",
     "url": ""
+  },
+  {
+    "id": "record-auv-2023",
+    "kind": "record",
+    "url": "",
+    "year": "2023",
+    "type": "Pendanaan riset",
+    "typeEn": "Research funding",
+    "title": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
+    "en": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
+    "detail": "Koordinator riset dalam Rumah Program Sistem Otonom Kendaraan Listrik di BRIN",
+    "detailEn": "Principal investigator for BRIN’s Autonomous Electric Vehicle Systems Programme"
   }
 ]

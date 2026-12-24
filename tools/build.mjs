@@ -15,7 +15,14 @@ for(const {url} of localPages){
 }
 const base='https://maristyar.github.io/', author='Maristya Rahmadiansyah';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const group=k=>works.filter(w=>w.kind===k);
+// Stamp new IDs once. Editing existing entries preserves their position.
+const previous=read('karya.html');
+const known=new Set([...previous.matchAll(/<article id="([^"]+)"/g)].map(m=>m[1]));
+let serial=Math.max(0,...works.map(w=>w.added||0));
+const additions=works.filter(w=>!known.has(w.id));
+for(const w of additions)w.added=++serial;
+const recent=(a,b)=>(b.added||0)-(a.added||0);
+const group=k=>works.filter(w=>w.kind===k).sort((a,b)=>recent(a,b)||b.year-a.year);
 function connections(w){
  if(!w.related?.length)return '';
  const links=w.related.map(id=>{
@@ -33,7 +40,7 @@ function connections(w){
 function entry(w,en=false,hidden=false){
  const titleOnly=!en&&w.kind==='projects';
  const link=w.url?'<a href="'+esc(w.url)+'"'+(w.url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(w.title)+'</a>':esc(w.title);
- const visual=w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':w.id==='lab-1'?'<svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg>':'';
+ const visual=w.id==='lab-7'&&!en?'<img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':w.id==='lab-1'?'<svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg>':'';
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
  return `<article id="${w.id}"${hidden?" hidden":""}${w.short&&!en?' data-short="'+esc(w.short)+'"':''}>
@@ -42,10 +49,11 @@ function entry(w,en=false,hidden=false){
         </article>`;
 }
 let previewCount=0;
-let archive=read('karya.html').replace(/<section data-category="([^"]+)"[^>]*>[\s\S]*?<\/section>/g,(section,key)=>{
+const sectionPattern=/<section data-category="([^"]+)"[^>]*>[\s\S]*?<\/section>/g;
+let archive=previous.replace(sectionPattern,(section,key)=>{
  const first=section.indexOf('<article'),last=section.lastIndexOf('</article>');
  if(first<0||!group(key).length)throw Error(key);
- const items=group(key).sort((a,b)=>b.year-a.year);
+ const items=group(key);
  const limit=Number(section.match(/data-preview="(\d+)"/)?.[1] || 3);
  previewCount+=Math.min(limit,items.length);
  const label=section.match(/<h2>(.*?)<\/h2>/)[1].toLowerCase();
@@ -55,6 +63,7 @@ let archive=read('karya.html').replace(/<section data-category="([^"]+)"[^>]*>[\
  return section.slice(0,first)+rows+'\n        '+more+tail;
 });
 archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' entri</span>');
+if(additions.length)write('data/karya.json',JSON.stringify(works,null,2)+'\n');
 write('karya.html',archive);
 const types={
  'Jurnal':'Journal','Konferensi':'Conference','Hak cipta':'Copyright','Permohonan paten':'Patent application',
@@ -85,7 +94,7 @@ const sections=Object.entries(areas).map(([kind,label])=>{
 });
 const header=archive.slice(archive.indexOf('<header'),archive.indexOf('</header>')+9)
  .replace('href="./#play"','href="../#play"').replace('src="assets/icons/','src="../assets/icons/')
- .replace(/<a class="language"[\s\S]*?<\/nav>/,'<a class="language" href="../karya.html" lang="id" hreflang="id" aria-label="Bahasa Indonesia"><span>Bahasa Indonesia</span><abbr>ID</abbr></a>\n    </nav>')
+ .replace(/<a class="language"[\s\S]*?<\/nav>/,'<a class="language" href="../karya.html" lang="id" hreflang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia"><i class="mr-icon mr-language" aria-hidden="true"></i><span>Bahasa Indonesia</span><abbr>ID</abbr></a>\n    </nav>')
  .replace('Profil akademik dan profesional','Academic and professional profiles');
 const style=['game','portfolio','controls','site-header','navigation','research'].map(file=>'<link rel="stylesheet" href="../assets/css/'+file+'.css?v=6">').join('\n');
 write('en/index.html',`<!doctype html>
@@ -96,7 +105,7 @@ write('en/index.html',`<!doctype html>
 <title>Research and engineering | ${author}</title>
 <link rel="icon" href="../assets/icons/favicon.svg">
 ${style}
-<link rel="stylesheet" href="../assets/icons/ui/icons.css">
+<link rel="stylesheet" href="../assets/icons/ui/icons.css?v=2">
 </head>
 <body class="archive continuous" id="profile">
   ${header}
@@ -161,11 +170,11 @@ for(const [path,title,desc,w] of pages){
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...entity,url:loc,inLanguage:en?'en':'id'})}</script>
 <!-- end metadata -->`;
- if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=1">\n</head>');
+ if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=15">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout10').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout20').replace(/(game|controls|site-header)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(eksperimen|lab)\.css\?v=\w+/g,'$1.css?v=layout16').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work24').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=12').replace(/reading\.js\?v=\w+/g,'reading.js?v=work25');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout11').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout22').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(eksperimen|lab)\.css\?v=\w+/g,'$1.css?v=layout17').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work26').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=15').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout12');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout13');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  write(f,s);
 }

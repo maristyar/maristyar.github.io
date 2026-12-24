@@ -22,7 +22,9 @@ const errors=[],replayed=new Set();
  await p.locator('#test-value').press('End');
  if(!await p.locator('.measure').textContent())errors.push('model '+path)
  }
- if(path.startsWith('lab/')){
+ if(path==='lab/navigasi-auv/'){
+ await p.click('#concept');await p.keyboard.press('Escape');
+ }else if(path.startsWith('lab/')){
  await p.locator('.predict').click();await p.locator('.prediction button').first().click();await p.keyboard.press('Escape')
  }
  for(const [width,height] of [[1366,768],[1152,720],[1024,650],[820,900],[768,1024],[390,844],[375,667],[360,640],[320,568],[844,390],[667,375],[568,320]]){
@@ -39,6 +41,7 @@ const errors=[],replayed=new Set();
  }
  }
  }
+ if(document.querySelector('#ocean'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
  if(document.querySelector('#play'))overflow=Math.max(overflow,document.querySelector('#play footer').getBoundingClientRect().bottom+scrollY-innerHeight);
  return Math.max(overflow,html.scrollWidth-innerWidth)
  });
@@ -46,17 +49,22 @@ const errors=[],replayed=new Set();
  }
  }
  await p.setViewportSize({width:1280,height:800});await go('karya.html#semua');
+ const categories=await p.locator('#catalog section').evaluateAll(nodes=>nodes.map(n=>n.dataset.category));
+ if(categories.join()!=='publication,copyright,projects,record,artikel,lab')errors.push('overview order');
+ const years=await p.locator('.year-list button').evaluateAll(nodes=>nodes.map(n=>Number(n.value)));
+ if(years.length!==101||years[0]!==2094||years.at(-1)!==1994)errors.push('year range');
  await p.fill('#query','AUV');await p.locator('.filters a').nth(1).click();await p.reload();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('lab/gelombang/');await p.fill('#r0','7');await p.fill('#r2','4');await p.locator('#next').click();await p.reload();
  if(!/2 /.test(await p.innerText('#stage')))errors.push('progress');
-for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya']){
+for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg','aliasing']){
  await go('lab/'+dir+'/');
  await p.evaluate(()=>localStorage.clear());await p.reload();
  for(let i=0;i<10;i++){
  const solved=await p.evaluate(({i,dir})=>{
-  if(progress.current()!==i)return false;
+  if(progress.current()!==i||!document.querySelector('#next').hidden)return false;
+  const adjust=(input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))};
   if(dir==='cermin'){
    for(let k=0;k<12&&!solved;k++){const n=solution();if(n<0)break;mirrors[n].btn.click()}
   }else if(dir==='gelombang'){
@@ -65,6 +73,17 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya']){
       let v=targets[i][j];if(j>0&&(i===9||i>=7&&j===1))v-=prev;
       prev=v;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))
     })
+  }else if(dir==='sensor-fbg'){
+    const [a,b]=[...svg.querySelectorAll('text')].filter(n=>n.textContent.startsWith('Target')).map(n=>Number(n.textContent.split(' ')[1]));
+    adjust(temperature,a/10);
+    adjust(strain,Math.round((b-a)/1.2));
+  }else if(dir==='aliasing'){
+    const buttons=document.querySelectorAll('.choices button');
+    for(const b of buttons){b.click();if(solved||$('right').textContent!=='0,00')return false}
+    for(let n=Number(rate.min);n<=Number(rate.max)&&!solved;n++){
+      adjust(rate,n);
+      for(const b of buttons){if(solved)break;b.click()}
+    }
   }else if(dir==='hidrofon'){
     sliders.forEach((s,j)=>{s.value=points[i][j]/2;s.dispatchEvent(new Event('input',{bubbles:true}))})
   }else{
@@ -96,5 +115,29 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya']){
  }
  console.log(dir,'completed',await p.innerText('#stage'));
 }
+ // Control the clock so crossing the first reef is independent of machine speed.
+ await p.setViewportSize({width:390,height:844});
+ await p.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+ await p.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
+ await go('lab/navigasi-auv/');
+ const tap=selector=>p.locator(selector).evaluate(el=>el.click());
+ await tap('#go');await p.clock.runFor(650);await p.keyboard.press('Space');
+ await p.clock.runFor(1150);
+ if(await p.innerText('#go')!=='Naik')errors.push('AUV clearance');
+ await tap('#pause');
+ const paused=await p.innerText('#distance');
+ await p.clock.runFor(700);
+ if(await p.innerText('#distance')!==paused)errors.push('AUV pause');
+ await tap('#go');await p.clock.runFor(1350);await p.keyboard.press('ArrowDown');
+ await p.clock.runFor(1150);
+ if(await p.innerText('#go')!=='Naik')errors.push('AUV dive');
+ await p.clock.runFor(3500);
+ const best=await p.innerText('#best');
+ if(await p.innerText('#go')!=='Main lagi'||parseInt(best)<18)errors.push('AUV collision');
+ await tap('#ocean');
+ if(await p.innerText('#distance')!=='0 m')errors.push('AUV restart');
+ await p.reload();
+ if(await p.innerText('#best')!==best)errors.push('AUV record');
+ console.log('AUV best',best);
  }finally{await browser.close();console.log('issues',errors);if(errors.length)process.exitCode=1}
 })();

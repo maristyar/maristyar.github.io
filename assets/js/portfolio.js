@@ -146,7 +146,7 @@ function saveFilters(){
   }
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
-const firstYear = 1994, lastYear = 2104;
+const firstYear = 1994, lastYear = 2094;
 const yearList = document.createElement('div');
 yearList.className = 'year-list';
 choices.append(yearList);
@@ -252,6 +252,7 @@ function render() {
   }
   clear.hidden = !activeYear && !query.value && category === 'semua';
   const total = results.length;
+  catalog.classList.toggle('short', total <= 3);
   const unit = category === 'record' || category === 'semua' ? ' entri' : ' karya';
   document.querySelector('#count').textContent = total
     ? (shown < total ? shown+' dari ' : '') + total + unit + (activeYear ? ' pada '+activeYear : '')
@@ -291,7 +292,7 @@ catalog.addEventListener('animationend', event => {
 window.addEventListener('hashchange', switchCategory);
 window.addEventListener('popstate',()=>{
   const state=new URLSearchParams(location.search);
-  activeYear=state.get('tahun')||'';
+  activeYear=years.has(state.get('tahun'))?state.get('tahun'):'';
   query.value=state.get('q')||'';
 });
 render();
