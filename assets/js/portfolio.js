@@ -12,6 +12,25 @@ const categorySelect = document.querySelector('#category summary');
 const categoryLabel = document.querySelector('#category-label');
 const categories = document.querySelector('#categories');
 const toolbar = document.querySelector('.catalog-tools');
+const mobile = matchMedia('(max-width:760px)');
+const sheet = document.querySelector('.filter-sheet');
+const closeSheet = () => sheet.close();
+sheet.querySelector('button').onclick = closeSheet;
+sheet.addEventListener('click', event => {
+  if (event.target !== sheet) return;
+  const bounds = sheet.getBoundingClientRect();
+  if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) closeSheet();
+});
+mobile.addEventListener('change', () => {
+  if (sheet.open) closeSheet();
+  for (const picker of pickers) picker.open = false;
+});
+query.addEventListener('keydown', event => {
+  if (mobile.matches && event.key === 'Enter' && !event.isComposing) query.blur();
+});
+new ResizeObserver(([entry]) => {
+  query.placeholder = entry.contentRect.width < 68 ? 'Cari' : 'Cari karya';
+}).observe(query);
 for (const link of links) {
   const button = document.createElement('button');
   button.value = link.hash;
@@ -40,17 +59,40 @@ resize.observe(toolbar);
 for (const picker of pickers) {
   resize.observe(picker);
   const summary = picker.querySelector('summary');
+  const panel = picker.querySelector('.options');
+  summary.addEventListener('click', event => {
+    if (!mobile.matches) return;
+    event.preventDefault();
+    sheet.querySelector('h2').textContent = panel === categories ? 'Kategori' : 'Tahun';
+    sheet.append(panel);
+    sheet.addEventListener('close', () => {
+      picker.append(panel);
+      summary.focus({preventScroll:true});
+    }, {once:true});
+    sheet.showModal();
+    if (panel === choices) {
+      centerYear();
+      choices.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      return;
+    }
+    const selected = panel.querySelector('[aria-pressed="true"]');
+    selected?.focus({preventScroll:true});
+    if (selected) panel.scrollTop = selected.offsetTop - panel.offsetTop - (panel.clientHeight - selected.offsetHeight) / 2;
+  });
   function closePicker() {
     picker.open = false;
     summary.focus({preventScroll:true});
   }
   picker.addEventListener('toggle', () => {
-    if (picker.open) alignOptions(picker);
+    if (!picker.open) return;
+    alignOptions(picker);
+    if (panel === choices) centerYear();
   });
-  picker.addEventListener('click', event => {
+  panel.addEventListener('click', event => {
     const option = event.target.closest('button');
     if (!option) return;
-    closePicker();
+    if (sheet.open) closeSheet();
+    else closePicker();
     if (categories.contains(option)) {
       location.hash = option.value;
     } else {
@@ -104,13 +146,34 @@ function saveFilters(){
   }
   if(url.href!==location.href)history.replaceState(null,'',url);
 }
-const availableYears = [...new Set(works.map(w => w.year))].sort().reverse();
-if(!availableYears.includes(activeYear))activeYear='';
-for (const year of availableYears) {
+const firstYear = 1994, lastYear = 2104;
+const yearList = document.createElement('div');
+yearList.className = 'year-list';
+choices.append(yearList);
+const years = new Map();
+for (let year = lastYear; year >= firstYear; year--) {
   const option = document.createElement('button');
-  option.value = option.textContent = year;
-  choices.append(option);
+  option.value = option.textContent = String(year);
+  yearList.append(option);
+  years.set(option.value, option);
 }
+if (!years.has(activeYear)) activeYear = '';
+const currentYear = String(Math.min(lastYear, Math.max(firstYear, new Date().getFullYear())));
+function centerYear() {
+  const target = years.get(activeYear || currentYear);
+  yearList.scrollTop = target.offsetTop - (yearList.clientHeight - target.offsetHeight) / 2;
+}
+yearList.addEventListener('keydown', event => {
+  const n = Number(event.target.value);
+  const next = {ArrowUp:n+1, ArrowDown:n-1, Home:lastYear, End:firstYear, PageUp:n+5, PageDown:n-5}[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  const target = years.get(String(Math.min(lastYear, Math.max(firstYear, next))));
+  event.target.tabIndex = -1;
+  target.tabIndex = 0;
+  target.focus({preventScroll:true});
+  yearList.scrollTop = target.offsetTop - (yearList.clientHeight - target.offsetHeight) / 2;
+});
 
 const catalog = document.querySelector('#catalog');
 catalog.addEventListener('click', event => {
@@ -143,12 +206,22 @@ function render() {
     link.dataset.count = matches.filter(w => inYear(w) && (key === 'semua' || key === w.category)).length;
   }
   yearLabel.textContent = activeYear || (english?'Year':'Tahun');
-  for (const option of choices.children) {
-    option.setAttribute('aria-pressed', option.value === activeYear);
+  const counts = new Map();
+  for (const item of inCategory) counts.set(item.year, (counts.get(item.year) || 0) + 1);
+  choices.firstElementChild.setAttribute('aria-pressed', !activeYear);
+  for (const [year, option] of years) {
+    const count = counts.get(year) || 0;
+    const label = count ? count+' entri' : '';
+    if (option.dataset.count !== label) option.dataset.count = label;
+    const pressed = String(year === activeYear);
+    if (option.getAttribute('aria-pressed') !== pressed) option.setAttribute('aria-pressed', pressed);
+    const tab = year === (activeYear || currentYear) ? 0 : -1;
+    if (option.tabIndex !== tab) option.tabIndex = tab;
   }
   categoryLabel.textContent = current.textContent;
   categorySelect.setAttribute('aria-label', (english?'Category: ':'Kategori: ') + current.textContent);
-  for (const option of categories.children) {
+  for (const [index,option] of [...categories.children].entries()) {
+    option.dataset.count = links[index].dataset.count;
     option.setAttribute('aria-pressed', option.value === current.hash);
   }
   const overview = category === 'semua' && !query.value.trim() && !activeYear;

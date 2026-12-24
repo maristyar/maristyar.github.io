@@ -39,9 +39,14 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 .filters a[aria-current]::before { background:var(--electric) }
 #year { display:inline-block; width:3.1em; text-align:center; font-variant-numeric:tabular-nums }
 #category { display:none }
-.search { gap:7px; width:clamp(112px,13vw,175px); min-width:0 }
-.search .mr-icon { flex:none }
-.search input { margin:0; border:0; background:none; font:inherit; min-width:0; color:inherit; cursor:text; height:36px }
+.search {
+  gap:8px; width:clamp(128px,14vw,180px); min-width:0; padding:0 13px;
+  border:1px solid var(--line); border-radius:999px; background:white;
+}
+.search:focus-within { border-color:var(--electric); box-shadow:0 0 0 3px color-mix(in srgb,var(--electric) 12%,transparent) }
+.search input:focus-visible { outline:none }
+.search .mr-icon { flex:none; color:var(--electric); font-size:16px }
+.search input { width:100%; padding:0; margin:0; border:0; background:none; font:inherit; min-width:0; color:inherit; cursor:text; height:36px }
 .search input::placeholder { color:var(--muted) }
 #top { justify-content:center; width:34px; flex:none }
 .summary { justify-content:space-between; min-height:60px; font-size:13px; color:var(--muted) }
@@ -84,13 +89,17 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 
   .catalog-tools {
     display:grid; grid-template-columns:auto auto minmax(0,1fr) auto;
-    column-gap:clamp(12px,10vw - 19px,28px); font-size:13px;
+    column-gap:clamp(8px,3.3vw,20px); font-size:13px;
   }
   #category { margin-right:0 }
   #year { width:auto }
-  .search { width:100%; gap:5px }
-  .search input { width:100%; padding:0 }
-  .search .mr-icon { width:16px }
+  .search { width:100%; gap:6px; padding:0 10px }
+  .search input { font-size:16px; height:38px }
+  .search input::placeholder { font-size:13px }
+  .catalog-tools:has(#query:focus) { grid-template-columns:minmax(0,1fr) auto }
+  .catalog-tools:has(#query:focus) .picker { position:absolute; opacity:0; pointer-events:none }
+  .search input:not(:focus)::-webkit-search-cancel-button { display:none }
+  .search input:not(:focus) { text-overflow:ellipsis }
   #catalog article { display:block }
   .more { margin-left:0 }
   .meta { display:flex; gap:8px; align-items:baseline; margin-bottom:6px }
@@ -100,13 +109,9 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 }
 @media(max-width:480px) {
 
-  #category-label { max-width:clamp(68px,60vw - 124px,116px); white-space:normal; line-height:1.15; text-wrap:balance }
+  #category-label { max-width:clamp(68px,60vw - 124px,82px); white-space:normal; line-height:1.2; text-wrap:balance }
   #top { width:28px }
-  .search .mr-icon { display:none }
-  .search input { font-size:16px }
   .search input:placeholder-shown::-webkit-search-cancel-button { display:none }
-  .search input::placeholder { font-size:13px }
-
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
@@ -134,14 +139,31 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
   box-shadow:0 10px 28px #102c3919; max-height:50svh; overflow:auto;
 }
 .options button { justify-content:center; border-radius:8px; font-weight:600; font-variant-numeric:tabular-nums }
-#choices { width:min(240px, 20vw + 132px) }
-#choices button:first-child { grid-column:1/-1 }
+#choices {
+  width:220px; display:flex; flex-direction:column; overflow:hidden;
+  max-height:min(330px, 60dvh);
+}
+#choices > button { flex:none; color:var(--electric) }
+#choices > button[aria-pressed=true] { background:color-mix(in srgb,var(--electric) 9%,white) }
+.year-list {
+  position:relative; overflow-y:auto; overscroll-behavior:contain;
+  scroll-snap-type:y proximity; scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+}
+#choices .year-list button {
+  display:flex; width:100%; justify-content:space-between; padding-inline:18px;
+  scroll-snap-align:center; color:var(--ink); outline-offset:-3px;
+}
+#choices .year-list button::after { content:attr(data-count); font-size:13px; font-weight:400 }
+#choices .year-list button[data-count=""] { color:var(--muted); font-weight:400 }
+#choices .year-list button[aria-pressed=true] { background:var(--electric); color:white; font-weight:600 }
 .options button:hover { background:var(--paper); color:var(--electric) }
 .options button[aria-pressed=true] { color:white; background:var(--electric) }
 #catalog .full-list { color:var(--electric); margin-top:0 }
 #catalog .full-list::after { background-color:currentColor; -webkit-mask:url("../icons/ui/svg/arrow-right.svg") center/contain no-repeat; mask:url("../icons/ui/svg/arrow-right.svg") center/contain no-repeat; }
 #catalog .full-list:hover::after { transform:translateX(3px) }
-#categories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#categories { grid-template-columns:1fr; width:min(285px,88vw) }
+#categories button { justify-content:flex-start; padding-inline:12px; gap:10px }
+#categories button::after { content:attr(data-count); margin-left:auto; font-size:13px; font-weight:400; font-variant-numeric:tabular-nums }
 .options button { font-size:14px; line-height:1.2; padding:6px }
 .picker summary .mr-icon, #clear .mr-icon { font-size:16px }
 #clear { gap:4px }
@@ -279,4 +301,49 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 }
 @media(max-width:520px){
  html:has(.continuous) { scroll-padding-top:calc(var(--header-height) + 128px) }
+}
+
+/* The same filter buttons move into a modal sheet on small screens. */
+html:has(.filter-sheet[open]) { overflow:hidden }
+.filter-sheet {
+  position:fixed; inset:auto 0 0; margin:0 auto; padding:0 18px max(20px,env(safe-area-inset-bottom));
+  width:min(100%,500px); max-width:100%; max-height:90dvh; border:0; border-radius:22px 22px 0 0;
+  color:var(--ink); background:white; box-shadow:0 -8px 40px #102c391a;
+}
+.filter-sheet[open] { display:flex; flex-direction:column }
+.filter-sheet::backdrop { background:rgb(16 44 57 / .42) }
+.sheet-heading { display:flex; align-items:center; justify-content:space-between; padding:12px 0 10px 10px; border-bottom:1px solid var(--line) }
+.sheet-heading h2 { margin:0; font:400 25px/1.2 var(--display); letter-spacing:-.015em }
+.sheet-heading button { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--muted) }
+.sheet-heading .mr-icon { font-size:20px }
+.filter-sheet :is(#categories,#choices) {
+  position:static; width:100%; min-height:0; max-height:none; padding:10px 0 0; gap:4px;
+  border:0; border-radius:0; box-shadow:none; overscroll-behavior:contain;
+}
+.filter-sheet .options button {
+  min-height:48px; display:flex; align-items:center; border-radius:10px;
+  color:var(--ink); font-size:16px; font-weight:500; outline-offset:-3px;
+}
+.filter-sheet #categories button::after { color:var(--muted); font-size:14px }
+.filter-sheet #categories button::before {
+  content:""; width:18px; height:18px;
+  mask:url("../icons/ui/svg/check.svg") center/contain no-repeat;
+}
+.filter-sheet #categories button[aria-pressed=true]::before { background:currentColor }
+.filter-sheet #categories button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--electric) 9%,white); color:var(--electric); font-weight:600;
+}
+.filter-sheet #choices { height:min(304px, 90dvh - 94px); padding-top:8px; gap:8px }
+.filter-sheet #choices > button[aria-pressed=true]::before {
+  content:""; width:18px; height:18px; margin-right:8px; background:currentColor;
+  mask:url("../icons/ui/svg/check.svg") center/contain no-repeat;
+}
+.filter-sheet #choices .year-list button { padding-inline:20px; font-size:17px }
+@media (hover:hover) {
+  #choices .year-list button:hover:not([aria-pressed=true]) { background:var(--paper); color:var(--electric) }
+}
+.filter-sheet button:active { opacity:.65 }
+@media (prefers-reduced-motion:no-preference) {
+  .filter-sheet[open] { animation:masuk 220ms cubic-bezier(.2,.75,.25,1) }
+  .search { transition:border-color .16s,box-shadow .16s }
 }

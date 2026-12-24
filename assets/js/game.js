@@ -14,6 +14,11 @@ const instructions=[
  'Putar titik besar ke tanda di atas. Lepaskan untuk menyatukan bagian pola.',
  'Inilah tanda tangan saya. Sapu hurufnya, lalu lihat titik-titiknya menyatu kembali.'
 ];
+const hints=[
+ 'Mulai dari tengah, lalu sapu melingkar ke luar. Titik berwarna aman disentuh.',
+ 'Mulai dari magnet bawah. Ikuti kelompoknya hingga muncul tanda ✓.',
+ 'Seret titik besar ke arah jam 12 atau gunakan tombol panah.'
+];
 for(const text of instructions){
  const el=document.createElement('p');el.textContent=text;el.className='reserve';
  el.setAttribute('aria-hidden','true');$('copybox').append(el)
@@ -69,7 +74,7 @@ for (let i = 2; i < signalCount; i += 24) {
 }
 function resize(){
  w=canvas.clientWidth;h=canvas.clientHeight;scale=matchMedia('(max-width: 820px)').matches
-   ? Math.min(w*1.075,h*1.06)
+   ? Math.min(w*1.075,h*1.06,Math.max(1,(h/2-23)/ring))
    : Math.min(w,h*1.035);
  const d=Math.min(devicePixelRatio,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)
 }
@@ -122,6 +127,8 @@ function ui(){
  $('metric').textContent='Skor '+score().toLocaleString('id-ID');
  $('feedback').textContent=done?['Sinyal terlihat. Siap mengelompokkannya?','Semua magnet terkunci.','Ketiga bagian menyatu.',percent+'% tersaring dalam '+elapsed+' detik. '+(misses?'Meleset '+misses+' kali':'Semua magnet tepat')][phase]:tip;
  const state=phase+'-'+done;
+ if(done)$('action').removeAttribute('aria-expanded');
+ else $('action').setAttribute('aria-expanded',String(tip===hints[phase]));
  if(state===buttonState)return;
  buttonState=state;
  $('action').classList.toggle('is-hint', !done);
@@ -136,6 +143,7 @@ function stage(n){
  if(n===0){transition=null;$('action').disabled=false}
  
  phase=n;down=false;held=-1;focusPoint=null;tip=n===2?'Putar kelompok hijau laut terlebih dahulu.':'';
+ $('feedback').classList.toggle('live-result',n===1||n===2);
  if(!n){
  removed=distance=misses=aligned=0;angles=[-1.85,2.42,-1.25];clock=0;
  points.forEach(p=>{p.gone=false;p.vx=p.vy=0});
@@ -147,11 +155,7 @@ function stage(n){
  canvas.style.cursor=n===0||n===3?'crosshair':'grab';ui()
 }
 function hint(){
- if(phase===0)tip='Mulai dari tengah lalu sapu melingkar ke luar. Titik berwarna aman disentuh.';
- if(phase===1)tip='Mulai dari magnet di bawah. Ikuti kawanan hingga muncul tanda ✓.';
- if(phase===2){
- tip='Seret titik besar di tepi lingkaran menuju posisi jam 12. Gunakan tombol panah untuk memutar.'
- }
+ tip=tip===hints[phase]?'':hints[phase];
  ui()
 }
 $('action').onclick=()=>{if(transition)return;if(!done)hint();else if(phase<3)nextStage();else{location.hash='about';if(!lightMotion)$('name').animate([{opacity:.2,letterSpacing:'.02em'},{opacity:1,letterSpacing:'-.025em'}],{duration:480,delay:220,fill:'backwards'})}};

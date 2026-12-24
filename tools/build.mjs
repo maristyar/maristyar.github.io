@@ -115,8 +115,8 @@ ${style}
     <div id="catalog">${sections.join('\n      ')}</div>
   </main>
   <footer class="closing">
-    <div><h2>What are you researching<span>?</span></h2><p>I use optical fibres to detect underwater vibrations. If you also work with sensors or signals, I’d love to hear about the challenges you face.</p></div>
-    <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Contact me on LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a>
+    <div><h2>Let’s talk<span>.</span></h2><p>I welcome collaborations in photonics and signal processing.</p></div>
+    <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a>
     <small>© 2026 Maristya Rahmadiansyah. All rights reserved.</small>
   </footer>
   <script defer src="../assets/js/sections.js"></script>
@@ -163,9 +163,9 @@ for(const [path,title,desc,w] of pages){
 <!-- end metadata -->`;
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=1">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout10').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout18').replace(/(game|controls|site-header)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(eksperimen|lab)\.css\?v=\w+/g,'$1.css?v=layout16').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work22').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=9');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout10').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout20').replace(/(game|controls|site-header)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(eksperimen|lab)\.css\?v=\w+/g,'$1.css?v=layout16').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work24').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=12').replace(/reading\.js\?v=\w+/g,'reading.js?v=work25');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout11');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout12');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  write(f,s);
 }

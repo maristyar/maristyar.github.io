@@ -106,11 +106,16 @@ Ganti `lab-5` dengan ID halaman baru. Langkah pratinjau memerlukan server aktif 
 
 ## Perilaku antarmuka
 
+Di `#play` pada ponsel vertikal, tombol Petunjuk membuka dan menutup bantuan selebar panel. Sisakan dua baris untuk umpan balik saat menggeser magnet atau memutar pola agar papan tetap di tempatnya. Pada `#about`, tampilkan logo Google Scholar, Scopus, dan ORCID bersama nama masing-masing.
+
+Pada layar hingga 640 px, pertahankan daftar Semua tanpa kartu dan letakkan tautan Lihat semua sejajar dengan nama kategori. Tautan akademik tersedia di Profil. Tombol Aa membuka pengaturan ukuran teks artikel. Lab menampilkan nomor level tanpa deretan indikator tambahan. Aturan ini berada di bagian akhir `assets/css/research.css`.
+
 | Area | Perilaku yang perlu dipertahankan |
 | --- | --- |
 | Profil | Dari Karya, `← Profil` membuka `#about` langsung. Font dan ikon diberi waktu maksimal 500 ms. Di beranda, perpindahan `#play` dan `#about` tetap bergulir halus |
 | Transisi | Konten naik 16 px sambil memudar masuk selama 320 ms. Hormati `prefers-reduced-motion` dan pertahankan efek cadangan saat browser melewati transisi halaman |
 | Katalog | HTML awal sudah ringkas. Tautan `#artikel` dan `#lab` langsung membuka kategori tujuan. Judul publikasi, paten, hak cipta, dan proyek di Semua maksimal dua baris dengan judul asli pada tooltip |
+| Filter seluler | Pada lebar hingga 760 px, Kategori dan Tahun memakai panel dari bawah. Kategori menampilkan jumlah hasil sesuai pencarian dan tahun. Daftar tahun bergulir dari 2104 hingga 1994, dimulai di tahun terpilih atau tahun berjalan. Batasnya diatur melalui `firstYear` dan `lastYear` dalam `assets/js/portfolio.js`. Kolom pencarian melebar saat aktif. Uji pilihan, tombol tutup, ketuk di luar panel, dan Escape. |
 | Posisi Karya | Saat masuk dari kategori Artikel atau Lab lalu kembali lewat tautan kategori di tab yang sama, pulihkan posisi gulir serta filter `q` dan `tahun`. Dari Semua, tautan kembali tetap menuju kategori terkait |
 | Artikel | Kelompokkan penulis, tanggal revisi, dan waktu baca. Jaga jarak visual sekitar 16 px di atas dan bawah metadata. Tempatkan kontrol baca di baris terpisah |
 | Lanjutkan membaca | Tawarkan tombol setelah pembaca menggulir cukup jauh dan kembali ke artikel tanpa fragmen. Tautan langsung ke bagian tetap diutamakan. Posisi lama diabaikan setelah revisi dan dihapus saat bacaan selesai |

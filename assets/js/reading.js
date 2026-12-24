@@ -44,6 +44,15 @@ if(files){
  });
  actions.insertBefore(download,size);
 }
+const typeToggle=document.createElement('button');
+typeToggle.className='type-toggle';
+typeToggle.textContent='Aa';
+typeToggle.setAttribute('aria-label','Ukuran teks');
+size.id='text-size';
+typeToggle.setAttribute('aria-controls',size.id);
+typeToggle.setAttribute('aria-expanded','false');
+typeToggle.onclick=()=>typeToggle.setAttribute('aria-expanded',typeToggle.getAttribute('aria-expanded')!=='true');
+size.before(typeToggle);
 const focus=$('#focus-mode');
 function toggle(){
  const marker=document.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('article p,article h2,article h3,article figure,article .experiment');
@@ -86,7 +95,7 @@ if (!location.hash && saved?.revision===revision && blocks[saved?.index]) {
     if(!block.hasAttribute('tabindex'))block.setAttribute('tabindex','-1');
     block.focus({preventScroll:true});
   };
-  actions.insertBefore(resume,size);
+  actions.append(resume);
 }
 function savePosition(){
   clearTimeout(saveTimer);

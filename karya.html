@@ -6,7 +6,7 @@
   <title>Riset dan Rekayasa | Maristya Rahmadiansyah</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="assets/css/game.css?v=layout15">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=layout18">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=layout20">
   <link rel="stylesheet" href="assets/css/controls.css?v=layout15">
   <link rel="stylesheet" href="assets/css/site-header.css?v=layout15">
   <script>
@@ -16,12 +16,12 @@
     }
   </script>
   <style>.filter-pending main, .filter-pending .closing { visibility:hidden }</style>
-  <script defer blocking="render" src="assets/js/portfolio.js?v=work22"
+  <script defer blocking="render" src="assets/js/portfolio.js?v=work24"
     onload="document.documentElement.classList.remove('filter-pending')"
     onerror="document.documentElement.classList.remove('filter-pending')"></script>
   <link rel="stylesheet" href="assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="assets/icons/ui/icons.css">
-<link rel="stylesheet" href="./assets/css/research.css?v=7">
+<link rel="stylesheet" href="./assets/css/research.css?v=12">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="./assets/js/citations.js?v=work22"></script>
@@ -98,7 +98,7 @@
       </details>
       <label class="search">
         <i class="mr-icon mr-search" aria-hidden="true"></i>
-        <input type="search" id="query" aria-label="Cari karya" placeholder="Cari karya">
+        <input type="search" id="query" aria-label="Cari karya" placeholder="Cari karya" enterkeyhint="search">
       </label>
       <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></button>
     </div>
@@ -254,7 +254,7 @@
         <h2>Rekam Jejak</h2>
         <article id="record-lpdp">
           <div class="meta"><time>2026</time> Beasiswa</div>
-          <div><h3>Beasiswa Lembaga Pengelola Dana Pendidikan (LPDP)</h3><p>Magister Teknik Elektro, Universitas Indonesia (2026–2028)</p></div>
+          <div><h3>Beasiswa Lembaga Pengelola Dana Pendidikan (LPDP)</h3><p>PK-287, Magister Teknik Elektro, Universitas Indonesia (2026–2028)</p></div>
         </article>
         <article id="record-fbg" hidden>
           <div class="meta"><time>2026</time> Pendanaan riset</div>
@@ -344,13 +344,19 @@
       </section>
     </div>
   </main>
+  <dialog class="filter-sheet" aria-labelledby="filter-title">
+    <div class="sheet-heading">
+      <h2 id="filter-title"></h2>
+      <button type="button" aria-label="Tutup pilihan"><i class="mr-icon mr-clear" aria-hidden="true"></i></button>
+    </div>
+  </dialog>
   <footer class="closing">
     <div>
-      <h2>Apa yang sedang Anda teliti<span>?</span></h2>
-      <p>Saya menggunakan serat optik untuk mendeteksi getaran di bawah air. Kalau Anda juga bekerja dengan sensor atau sinyal, saya ingin mendengar tantangan yang Anda hadapi.</p>
+      <h2>Mari berdiskusi<span>.</span></h2>
+      <p>Saya terbuka untuk kolaborasi di bidang fotonika dan pengolahan sinyal.</p>
     </div>
     <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">
-      Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i>
+      Hubungi via LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i>
     </a>
     <small>© 2026 Maristya Rahmadiansyah. Hak cipta dilindungi.</small>
   </footer>
