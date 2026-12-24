@@ -11,6 +11,7 @@ function levelProgress(host,key){
     }else if(/^(10|[0-9])$/.test(saved))count=Number(saved);
   }catch{}
   let index=Math.min(9,count);
+  // Progress stays at the last unlocked level until a win.
   const meter=document.createElement('div');
   meter.className='levels';
   host.prepend(meter);
@@ -31,6 +32,11 @@ function levelProgress(host,key){
   paint();
   return {
     current:()=>index,
+    restart(first=false){
+      if(first)index=0;
+      count=index;
+      save();
+    },
     complete:()=>count===10,
     pass(i){
       if(i!==index||index!==count)return;

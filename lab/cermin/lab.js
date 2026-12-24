@@ -46,17 +46,18 @@ function draw(){
   const hint=$('tip').hidden?-1:solution();
   mirrors.forEach((m,i)=>{
     m.btn.className=[m.back?'back':'',hits.includes(m)?'lit':'',!$('tip').hidden&&i===hint?'advice':''].join(' ');
-    m.btn.setAttribute('aria-label','Cermin '+(i+1)+', miring ke '+(m.back?'kanan bawah':'kanan atas')+(hits.includes(m)?', terkena sinar':''));
+    m.btn.setAttribute('aria-label','Cermin '+(i+1)+', kolom '+(m.x+1)+', baris '+(m.y+1)+', miring ke '+(m.back?'kanan bawah':'kanan atas')+(hits.includes(m)?', terkena sinar':''));
   });
+  svg.setAttribute('aria-label','Sinar dari kiri baris '+(source+1)+', detektor kanan baris '+(target+1)+'. Cermin yang dilalui: '+(hits.map(m=>mirrors.indexOf(m)+1).join(', ')||'tidak ada'));
   svg.innerHTML='<g transform="translate(30 0)">'+grid(90)+'</g>'+
-    line(route,'#2455ff',13)+line(route,'#b6e6ff',4)+
-    '<rect x="3" y="'+(Y(source)-18)+'" width="19" height="36" rx="6" fill="#699aff"/>'+
-    '<circle cx="582" cy="'+Y(target)+'" r="15" fill="'+(win?'#ff902e':'#0b1738')+'" stroke="#ff902e" stroke-width="5"/><circle cx="582" cy="'+Y(target)+'" r="5" fill="white"/>';
+    line(route,'var(--electric)',13)+line(route,'white',4)+
+    '<rect x="3" y="'+(Y(source)-18)+'" width="19" height="36" rx="6" fill="var(--electric)"/>'+
+    '<circle cx="582" cy="'+Y(target)+'" r="15" fill="'+(win?'var(--accent)':'white')+'" stroke="var(--accent)" stroke-width="5"/><circle cx="582" cy="'+Y(target)+'" r="5" fill="var(--ink)"/>';
   $('tip').textContent=win?'Coba ulangi dengan lebih sedikit putaran.':'Putar cermin '+(hint+1)+' yang ditandai garis putus-putus.';
   const limit=level+1;
   const efficient=level<5||moves<=limit;
   if(!efficient)$('tip').textContent='Ulangi level. Susun jalur dari detektor ke sumber sebelum memutar cermin.';
-  result(level<5?moves:moves+' / '+limit,hits.length,!efficient?'Batas putaran terlewati. Tekan Ulangi.':win?'Sinar tepat mengenai detektor.':level<5?'Putar cermin agar sinar mencapai lingkaran jingga di kanan.':'Capai detektor dalam '+limit+' putaran. Rencanakan dari kedua ujung.',win&&efficient);
+  result(level<5?moves:moves+' / '+limit,hits.length,!efficient?'Batas putaran terlewati. Tekan Ulangi.':win?hits.length+' pantulan. Sudut datang sama dengan sudut pantul.':level<5?'Putar cermin agar sinar mencapai lingkaran merah bata di kanan.':'Capai detektor dalam '+limit+' putaran. Rencanakan dari kedua ujung.',win&&efficient);
 }
 function solution(){
   let best=Infinity,index=-1;

@@ -45,6 +45,10 @@ numberIllustrations(document.querySelector('article'));
 
 const contents = document.querySelector('.contents');
 const compact = matchMedia('(max-width: 820px)');
+const exp=contents.querySelector('a[href="#percobaan"]');
+const anchor=document.querySelector('#percobaan + h2');
+if(exp&&!anchor)exp.remove();
+if(exp && anchor)contents.querySelector('a[href="#'+anchor.id+'"]')?.before(exp);
 const links = [...contents.querySelectorAll('a')];
 const headings = links.map(link => document.getElementById(link.hash.slice(1)));
 const sidebar = contents.parentElement;

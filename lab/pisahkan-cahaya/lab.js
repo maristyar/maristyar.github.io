@@ -42,7 +42,7 @@ function start(){
   active=0;size=length;target=goal;options=ids;
   $('stage').textContent='Level '+(index+1)+' / 10';
   $('size').textContent=count+' × '+size.toLocaleString('id-ID')+' µm';
-  $('mission').textContent=index===0?'Kedua sinyal salah jalur. Ganti celah agar masing-masing penerima mendapat minimal 90% daya.':'Isi '+count+' posisi. Setiap penerima harus mendapat minimal '+String(goal).replace('.',',')+'% daya sinyalnya.';
+  $('mission').textContent='Target daya tiap penerima minimal '+String(goal).replace('.',',')+'%.';
   document.querySelector('.axis').textContent=count===1?'Pilih ukuran celah untuk mengubah jalur sinyal':'Ketuk segmen untuk menggantinya';
   $('slots').replaceChildren();
   $('parts').replaceChildren();
@@ -78,16 +78,16 @@ function place(id){
 }
 function plot(){
   const width=480/pieces.length;
-  const colors=['#659aff','#ff9b40'];
+  const colors=['var(--electric)','var(--accent)'];
   let drawing='',ribbons='';
   for(let i=0;i<pieces.length;i++){
     const x=32+i*width;
-    drawing+='<rect x="'+(x+2)+'" y="24" width="'+(width-4)+'" height="252" rx="9" fill="'+(i===active?'#1a315e':'#12244c')+'"/>';
-    if(pieces[i]===null)drawing+='<text x="'+(x+width/2)+'" y="157" text-anchor="middle" fill="#b7c7e4" font-size="24">'+(i+1)+'</text>';
+    drawing+='<rect x="'+(x+2)+'" y="24" width="'+(width-4)+'" height="252" rx="9" fill="'+(i===active?'color-mix(in srgb,var(--electric) 18%,white)':'var(--paper)')+'"/>';
+    if(pieces[i]===null)drawing+='<text x="'+(x+width/2)+'" y="157" text-anchor="middle" fill="var(--ink)" font-size="24">'+(i+1)+'</text>';
   }
   for(let lane=0;lane<2;lane++){
     const y=lane?220:80;
-    drawing+='<rect x="8" y="'+(y-38)+'" width="520" height="76" fill="#ffffff06" stroke="#425780" rx="8"/>';
+    drawing+='<rect x="8" y="'+(y-38)+'" width="520" height="76" fill="none" stroke="var(--muted)" rx="8"/>';
     for(let k=0;k<2;k++){
       const center=y+(k?17:-17);
       let n=0;
@@ -115,7 +115,7 @@ function plot(){
       }
     }
     drawing+='<circle cx="552" cy="'+(y+(lane?17:-17))+'" r="7" fill="'+colors[lane]+'"/>'+
-      '<text x="591" y="'+(y+(lane?24:-10))+'" text-anchor="middle" fill="white" font-size="21">'+(lane?'1550':'1310')+'</text>';
+      '<text x="591" y="'+(y+(lane?24:-10))+'" text-anchor="middle" fill="var(--ink)" font-size="21">'+(lane?'1550':'1310')+'</text>';
   }
   $('board').innerHTML=drawing+ribbons+'<clipPath id="pathways">'+ribbons+'</clipPath><g clip-path="url(#pathways)"><rect class="pulse" x="-19" width="18" height="300" fill="#fff" opacity=".85"/></g>';
 }
@@ -136,11 +136,11 @@ function render(){
     output.classList.toggle('good',v>=target);
   });
   const [a,b]=totals(pieces,size);
-  $('status').textContent=success?'Kedua sinyal sampai ke penerima yang tepat.':
-    !ready?'Pilih celah untuk posisi '+(active+1)+'. Angka daya mengikuti segmen yang sudah terpasang.':
+  $('status').textContent=success?window.recordSolution(progress.current(),'Celah mengatur jarak transfer setiap warna.'):
+    !ready?'Pilih celah untuk posisi '+(active+1)+'. Amati perubahan daya.':
     'Ganti segmen. Sinyal '+(values[0]<values[1]?'1310':'1550')+' nm paling banyak bocor ke jalur lain.';
   $('status').className=success?'success':'';
-  $('tip').textContent='Perpindahan sinyal biru '+fmt(a)+' dari 2 dan jingga '+fmt(b)+' dari 3. Celah lebih kecil menambah perpindahan, celah lebih besar menguranginya.';
+  $('tip').textContent='Toska '+fmt(a)+'/2, merah bata '+fmt(b)+'/3. Perkecil celah untuk menambah perpindahan.';
   $('next').hidden=!success;
   if(success){
     progress.pass(progress.current());
@@ -166,7 +166,7 @@ $('hint').onclick=()=>{
   $('tip').hidden=!$('tip').hidden;
   $('hint').setAttribute('aria-expanded',String(!$('tip').hidden));
 };
-$('reset').onclick=start;
+$('reset').onclick=()=>window.restartLab();
 $('next').onclick=()=>{
   if(success&&progress.advance()){
     start();

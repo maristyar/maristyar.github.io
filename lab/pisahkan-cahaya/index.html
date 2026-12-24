@@ -4,22 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pisahkan Dua Sinyal Cahaya — Maristya Rahmadiansyah</title>
-<meta name="description" content="Eksperimen diplexer interaktif. Atur celah dan panjang dua pandu gelombang agar cahaya 1310 dan 1550 nm keluar di jalur berbeda.">
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=3">
-<link rel="stylesheet" href="../../css/controls.css?v=20261222">
-<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
-<link rel="stylesheet" href="../../css/navigation.css">
+<link rel="stylesheet" href="../../css/game.css?v=layout9">
+<link rel="stylesheet" href="../../css/controls.css?v=serif2">
+<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
+<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
 <link rel="stylesheet" href="../../icons/ui/icons.css">
-<link rel="stylesheet" href="lab.css?v=11">
-<script defer src="../levels.js?v=13"></script>
-<script defer src="lab.js?v=13"></script>
-<link rel="stylesheet" href="../levels.css?v=13">
+<link rel="stylesheet" href="lab.css?v=layout9">
+<script defer src="../levels.js?v=layout9"></script>
+<script defer src="../konsep.js?v=layout9"></script>
+<script defer src="lab.js?v=layout9"></script>
+<link rel="stylesheet" href="../levels.css?v=layout9">
+<link rel="stylesheet" href="../../css/research.css?v=6">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<!-- metadata -->
+<meta name="description" content="Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.">
+<link rel="canonical" href="https://maristyar.github.io/lab/pisahkan-cahaya/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pisahkan Dua Sinyal Cahaya — Maristya Rahmadiansyah">
+<meta property="og:description" content="Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.">
+<meta property="og:url" content="https://maristyar.github.io/lab/pisahkan-cahaya/">
+<meta property="og:image" content="https://maristyar.github.io/images/lab-4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pisahkan Dua Sinyal Cahaya","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/pisahkan-cahaya/","inLanguage":"id"}</script>
+<!-- end metadata -->
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<button id="concept" aria-haspopup="dialog" aria-controls="theory">Konsep</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
 <main>
@@ -28,7 +42,7 @@
 <section aria-label="Rakit diplexer">
 <figure>
 <figcaption><span id="stage" tabindex="-1"></span><span id="size"></span></figcaption>
-<svg id="board" viewBox="0 0 640 300" role="img" aria-label="Daya cahaya dalam dua pandu. Biru mewakili 1310 nm, jingga mewakili 1550 nm."></svg>
+<div class="viewport"><svg id="board" viewBox="0 0 640 300" role="img" aria-label="Daya cahaya dalam dua pandu. Toska mewakili 1310 nm, merah bata mewakili 1550 nm."></svg></div>
 <div id="slots" role="group" aria-label="Posisi segmen"></div>
 <div class="axis">Pilih posisi untuk mengganti segmen</div>
 </figure>
@@ -37,22 +51,29 @@
 <h2>Celah antarinti (µm)</h2>
 <div id="parts" role="group" aria-label="Pilihan celah"></div>
 <div class="results">
-<div><span>1310 nm · Atas</span><strong id="blue"></strong></div>
-<div><span>1550 nm · Bawah</span><strong id="orange"></strong></div>
+<div><span>1310 nm (atas)</span><strong id="blue"></strong></div>
+<div><span>1550 nm (bawah)</span><strong id="orange"></strong></div>
 </div>
 <p id="status" role="status"></p>
-<button id="next" hidden>Level berikutnya</button>
-<div class="pair"><button id="hint" aria-expanded="false" aria-controls="tip"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
-<button id="reset"><i class="mr-icon mr-restart" aria-hidden="true"></i>Ulangi</button></div>
-<p id="tip" hidden></p>
+
+<p id="tip" aria-live="polite" hidden></p>
+<div class="actions"><button id="next" hidden>Level berikutnya</button><button id="hint" aria-expanded="false" aria-controls="tip"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
+<button type="button" id="reset" aria-label="Ulangi level ini" title="Ulangi level ini">Ulangi</button>
+<button type="button" id="reset-all" aria-label="Reset ke level 1" title="Reset ke level 1">Reset</button></div>
+
 </div>
 </section>
-<details><summary>Mengapa cahaya berpindah jalur?</summary>
-<p>Saat dua pandu berdekatan, sebagian medan cahaya dari satu pandu menjangkau pandu lainnya. Akibatnya, daya berpindah bolak-balik. Celah yang kecil mempercepat perpindahan. Pada celah yang sama, 1550 nm berpindah lebih cepat daripada 1310 nm.</p>
-<p>Lebar pita menunjukkan bagian daya di tiap pandu. Bagian kosong belum ikut dalam perhitungan. Setiap keping boleh digunakan berulang kali. Cobalah membuat sinyal biru berpindah dua kali dan sinyal jingga tiga kali.</p>
+
+</main>
+<dialog id="theory" aria-labelledby="theory-title">
+  <h2 id="theory-title">Mengapa cahaya berpindah jalur?</h2>
+  <p id="task"></p>
+  <p>Saat dua pandu berdekatan, sebagian medan cahaya dari satu pandu menjangkau pandu lainnya. Akibatnya, daya berpindah bolak-balik. Celah yang kecil mempercepat perpindahan. Pada celah yang sama, 1550 nm berpindah lebih cepat daripada 1310 nm.</p>
+<p>Lebar pita menunjukkan bagian daya di tiap pandu. Bagian kosong belum ikut dalam perhitungan. Setiap keping boleh digunakan berulang kali. Cobalah membuat sinyal toska berpindah dua kali dan sinyal merah bata tiga kali.</p>
 <p>Untuk setiap panjang gelombang, jumlahkan L/L₀ dari seluruh segmen. L adalah panjang segmen dan L₀ jarak untuk satu perpindahan penuh. Jika jumlahnya n, fraksi daya di atas adalah cos²(πn/2) dan di bawah sin²(πn/2).</p>
 <p>Nilai L₀ berasal dari simulasi OptiBPM 2D untuk pandu lurus. Permainan ini mengabaikan rugi sambungan, lekukan, dan perubahan mode saat celah berganti. Dalam model ideal ini, kombinasi segmen menentukan daya akhir. Urutannya menentukan pola di sepanjang lintasan.</p>
-</details>
-<a class="read" href="../../artikel/diplexer-directional-coupler/">Mengapa Diplexer Saya Gagal di 3D<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
-</main>
+  <a class="read" href="../../artikel/diplexer-directional-coupler/">Mengapa Diplexer Saya Gagal di 3D<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
+  <form method="dialog"><button autofocus>Tutup</button></form>
+</dialog>
+<script defer src="../../js/offline.js"></script>
 </body></html>

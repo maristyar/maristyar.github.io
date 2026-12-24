@@ -6,7 +6,7 @@ function grid(step=60){
   let s='';
   for(let x=0;x<=600;x+=step)s+='<path d="M'+x+' 0v360"/>';
   for(let y=0;y<=360;y+=step)s+='<path d="M0 '+y+'h600"/>';
-  return '<g stroke="#34466b" stroke-width="1">'+s+'</g>';
+  return '<g stroke="var(--line)" stroke-width="1">'+s+'</g>';
 }
 function line(points,color,width=3,dash=''){
   return '<polyline points="'+points.join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" fill="none" stroke-linejoin="round"/>';
@@ -27,7 +27,10 @@ function range(name,min,max,value,step,unit,callback){
 function result(left,right,message,win){
   $('left').textContent=left;
   $('right').textContent=right;
-  if(win)progress.pass(level);
+  if(win){
+    progress.pass(level);
+    message=window.recordSolution(level,message);
+  }
   $('status').textContent=win?(progress.complete()?'Semua level tuntas! '+message:'Berhasil! '+message):message;
   $('status').classList.toggle('success',win);
   $('next').hidden=!win;
@@ -48,11 +51,11 @@ $('hint').onclick=()=>{
   $('hint').setAttribute('aria-expanded',String(!$('tip').hidden));
   draw();
 };
-$('reset').onclick=start;
+$('reset').onclick=()=>window.restartLab();
 $('next').onclick=()=>{
   if(!solved||!progress.advance())return;
   start();
   $('stage').focus({preventScroll:true});
   $('arena').scrollIntoView({block:'nearest'});
 };
-const progress=levelProgress(document.querySelector('.tuning'),location.pathname);
+const progress=levelProgress(document.querySelector('.tuning'),location.pathname.replace(/index\.html$/,''));

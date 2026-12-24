@@ -1,0 +1,54 @@
+[
+  {
+    "id": "record-sample-1",
+    "kind": "record",
+    "sample": true,
+    "year": "2026",
+    "type": "Pendanaan",
+    "typeEn": "Research grant",
+    "title": "Sensor serat optik untuk pemantauan getaran bawah air",
+    "en": "Fibre-optic sensors for underwater vibration monitoring",
+    "detail": "Dana Riset Pesisir, Hibah eksplorasi, 12 bulan",
+    "detailEn": "Coastal Research Fund, 12-month exploratory grant",
+    "url": ""
+  },
+  {
+    "id": "record-sample-2",
+    "kind": "record",
+    "sample": true,
+    "year": "2025",
+    "type": "Beasiswa",
+    "typeEn": "Scholarship",
+    "title": "Studi magister di bidang fotonika",
+    "en": "Master’s studies in photonics",
+    "detail": "Yayasan Cakrawala Sains, Dukungan biaya studi selama empat semester",
+    "detailEn": "Science Horizons Foundation, Tuition support for four semesters",
+    "url": ""
+  },
+  {
+    "id": "record-sample-3",
+    "kind": "record",
+    "sample": true,
+    "year": "2024",
+    "type": "Sertifikasi",
+    "typeEn": "Certification",
+    "title": "Kalibrasi instrumen optik",
+    "en": "Optical instrument calibration",
+    "detail": "Akademi Metrologi Bahari, Pengukuran daya dan panjang gelombang",
+    "detailEn": "Marine Metrology Academy, Optical power and wavelength measurements",
+    "url": ""
+  },
+  {
+    "id": "record-sample-4",
+    "kind": "record",
+    "sample": true,
+    "year": "2023",
+    "type": "Penghargaan",
+    "typeEn": "Award",
+    "title": "Poster terbaik bidang instrumentasi",
+    "en": "Best instrumentation poster",
+    "detail": "Forum Sains Laut, Pemisahan sinyal akustik dari derau lingkungan",
+    "detailEn": "Marine Science Forum, Separating acoustic signals from ambient noise",
+    "url": ""
+  }
+]

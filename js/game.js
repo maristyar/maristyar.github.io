@@ -9,10 +9,10 @@ const rotationSeconds = 288;
 const lightMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const titles=['Sinyal dan noise','Medan magnet','Rekonstruksi pola','Identitas'];
 const instructions=[
- 'Sapu 90% titik abu-abu mengikuti arah pusaran. Jaga sapuan tetap pendek agar skor tetap tinggi.',
- 'Seret tiap magnet ke pusat kawanan yang sewarna. Saat cincin terisi, lepaskan untuk mengunci partikel.',
- 'Setiap kelompok menyimpan satu bagian pola. Putar titik besar ke tanda di atas, lalu lepaskan untuk menyatukan bagiannya.',
- 'Ribuan titik kini membentuk tanda tangan saya. Sapukan jari atau kursor untuk melihatnya terurai dan menyatu kembali.'
+ 'Sapu 90% titik abu-abu searah pusaran. Sapuan pendek menjaga skor tetap tinggi.',
+ 'Seret magnet ke tengah kelompok sewarna. Lepaskan saat cincin penuh.',
+ 'Putar titik besar ke tanda di atas. Lepaskan untuk menyatukan bagian pola.',
+ 'Inilah tanda tangan saya. Sapu hurufnya, lalu lihat titik-titiknya menyatu kembali.'
 ];
 for(const text of instructions){
  const el=document.createElement('p');el.textContent=text;el.className='reserve';
@@ -57,7 +57,7 @@ for(let i=0;i<sampleCount;i++){
  points.push({g,noise,x,y,u:x,v:y,dx:normal()*.05,dy:normal()*.05,size:.65+random()**3*1.85,
  a:1,target:monogram(g),vx:0,vy:0})
 }
-// Sebagian partikel jingga membentuk titik di garis dasar R.
+// Sebagian partikel merah bata membentuk titik di garis dasar R.
 // Koordinat disimpan agar setiap partikel kembali ke posisi semula setelah disapu.
 for (let i = 2; i < signalCount; i += 24) {
  const angle = random() * tau;
@@ -78,6 +78,7 @@ function center(i){
 }
 function charge(i){return Math.max(0,Math.min(1,(.22-dist(magnets[i],center(i)))/.145))}
 const score=()=>Math.max(100,1000-Math.round(distance*24)-misses*30);
+let startedAt=0,elapsed=0;
 let transition=null,settle=0,buttonState='';
 const unit=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=unit(x);return x*x*x*(10+x*(-15+6*x))}
@@ -116,7 +117,7 @@ function ui(){
  $('fill').style.transform='scaleX('+[Math.min(removed/requiredNoise,1),n/3,aligned/3,1][phase]+')';
  $('counter').textContent=(phase===0 ? sampleCount-removed : signalCount).toLocaleString('id-ID')+' titik';
  $('metric').textContent='Skor '+score().toLocaleString('id-ID');
- $('feedback').textContent=done?['Sinyal terlihat. Siap mengelompokkannya?','Semua magnet terkunci.','Ketiga bagian menyatu.','Keempat tahap selesai.'][phase]:tip;
+ $('feedback').textContent=done?['Sinyal terlihat. Siap mengelompokkannya?','Semua magnet terkunci.','Ketiga bagian menyatu.',percent+'% tersaring dalam '+elapsed+' detik. '+(misses?'Meleset '+misses+' kali':'Semua magnet tepat')][phase]:tip;
  const state=phase+'-'+done;
  if(state===buttonState)return;
  buttonState=state;
@@ -125,10 +126,13 @@ function ui(){
  $('action').innerHTML=done?['Kelompokkan sinyal','Susun pola','Buka pola','Kenali saya'][phase]+' <i class="mr-icon mr-arrow-right" aria-hidden="true"></i>':'<i class="mr-icon mr-help" aria-hidden="true"></i> Petunjuk' 
 }
 function stage(n){
+ if(!n)startedAt=elapsed=0;
+ if(n===3)elapsed=Math.round((performance.now()-startedAt)/1000);
+ if(n)document.dispatchEvent(new CustomEvent('milestone',{detail:n}));
  settle=0;
  if(n===0){transition=null;$('action').disabled=false}
  
- phase=n;down=false;held=-1;focusPoint=null;tip=n===2?'Putar kelompok biru terlebih dahulu.':'';
+ phase=n;down=false;held=-1;focusPoint=null;tip=n===2?'Putar kelompok hijau laut terlebih dahulu.':'';
  if(!n){
  removed=distance=misses=aligned=0;angles=[-1.85,2.42,-1.25];clock=0;
  points.forEach(p=>{p.gone=false;p.vx=p.vy=0});
@@ -147,9 +151,10 @@ function hint(){
  }
  ui()
 }
-$('action').onclick=()=>{if(transition)return;if(!done)hint();else if(phase<3)nextStage();else location.hash='about'};
-$('restart').onclick=()=>stage(0);
+$('action').onclick=()=>{if(transition)return;if(!done)hint();else if(phase<3)nextStage();else{location.hash='about';if(!lightMotion)$('name').animate([{opacity:.2,letterSpacing:'.02em'},{opacity:1,letterSpacing:'-.025em'}],{duration:480,delay:220,fill:'backwards'})}};
 $('cta').onclick=()=>stage(0);
+$('restart').onclick=()=>stage(0);
+
 stage(0);
 function nearest(arr,pos,r){
  let index=-1;
@@ -158,6 +163,7 @@ function nearest(arr,pos,r){
 }
 // Uji jarak ke seluruh segmen agar sapuan cepat tetap mengenai titik.
 function sweep(a,b){
+ if(!startedAt)startedAt=performance.now();
  const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
  const previous=removed;distance+=Math.sqrt(len);
  for(let i=signalCount;i<points.length;i++){
@@ -220,7 +226,7 @@ function rotationFeedback(){
 function lockPart(){
  if(Math.abs(angles[aligned])<=.18){
  angles[aligned++]=0;
- tip=aligned===1?'Bagian biru terkunci. Berikutnya, hitam.':'Bagian hitam terkunci. Sekarang putar bagian jingga.'
+ tip=aligned===1?'Bagian hijau laut terkunci. Berikutnya, biru tua.':'Bagian biru tua terkunci. Sekarang putar bagian merah bata.'
  }else tip='Belum sejajar. Lanjutkan dari posisi terakhir.'
 }
 const clamp=(x,m)=>Math.max(-m,Math.min(m,x));
@@ -263,7 +269,7 @@ function circle(x,y,r,color,fill=false,width=1){
  if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
 }
 function label(x,y,s,color){
- ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 15px "Nunito Sans", sans-serif';ctx.fillText(s,x*scale,y*scale)
+ ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 15px '+theme.getPropertyValue('--body').trim();ctx.fillText(s,x*scale,y*scale)
 }
 function drawDial(){
  const a=angles[aligned],color=colors[aligned],r=Math.max(14,scale*.032);
@@ -284,10 +290,9 @@ for(const color of [...colors,noiseColor]){
  const brush=image.getContext('2d');brush.fillStyle=color;brush.beginPath();
  brush.arc(12,12,11.5,0,tau);brush.fill();dots[color]=image
 }
-let last=0;
+let last=0, frameId;
 function frame(t){
- requestAnimationFrame(frame);
- if(canvas.getBoundingClientRect().bottom<0){last=t;return}
+ frameId=requestAnimationFrame(frame);
  const dt=Math.min(.04,(t-last)/1000);last=t;if(!lightMotion)clock+=dt;
  advance(dt);
  const tr=transition;
@@ -355,10 +360,16 @@ function frame(t){
  circle(x,y,r+5,'white',true);circle(x,y,r,colors[i],true);
  ctx.beginPath();ctx.arc(x*scale,y*scale,r+4,-Math.PI/2,tau*charges[i]-Math.PI/2);
  ctx.lineWidth=3;ctx.strokeStyle=colors[i];ctx.stroke();
- label(x,y,locks[i]||charges[i]===1?'✓':'⊕',i===2?colors[1]:'white')
+ label(x,y,locks[i]||charges[i]===1?'✓':'⊕','white')
  });
  if(phase===2&&!done)drawDial();
  if(focusPoint&&phase===1&&document.activeElement===canvas&&!down)circle(...focusPoint,10,colors[0]);
  ctx.restore()
 }
-requestAnimationFrame(frame)
+new IntersectionObserver(([entry])=>{
+ cancelAnimationFrame(frameId);
+ if(entry.isIntersecting){
+  last=performance.now();
+  frameId=requestAnimationFrame(frame);
+ }
+}).observe(canvas);

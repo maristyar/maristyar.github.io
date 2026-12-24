@@ -4,17 +4,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matematika di Balik Deep Learning — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=3">
-<link rel="stylesheet" href="../../css/controls.css?v=20261222">
-<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
-<link rel="stylesheet" href="../../css/article.css?v=fixed1">
-<script defer src="../../js/article.js?v=fixed1"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=1">
+<link rel="stylesheet" href="../../css/game.css?v=layout9">
+<link rel="stylesheet" href="../../css/controls.css?v=serif2">
+<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
+<link rel="stylesheet" href="../../css/article.css?v=layout9">
+<script defer src="../../js/models.js"></script>
+<script defer src="../../js/article.js?v=layout9"></script>
+<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
 <link rel="stylesheet" href="../../icons/ui/icons.css">
+<script defer src="../../js/reading.js"></script>
+<link rel="stylesheet" href="../../css/research.css?v=6">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<!-- metadata -->
+<meta name="description" content="Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.">
+<link rel="canonical" href="https://maristyar.github.io/artikel/matematika-di-balik-deep-learning/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Matematika di Balik Deep Learning — Maristya Rahmadiansyah">
+<meta property="og:description" content="Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.">
+<meta property="og:url" content="https://maristyar.github.io/artikel/matematika-di-balik-deep-learning/">
+<meta property="og:image" content="https://maristyar.github.io/images/artikel-5.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matematika di Balik Deep Learning","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/matematika-di-balik-deep-learning/","inLanguage":"id"}</script>
+<!-- end metadata -->
 </head>
 <body id="awal">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -25,7 +40,7 @@
 <main>
 <div class="title">
 <h1>Matematika di Balik <em>Deep Learning</em><b>.</b></h1>
-<div class="byline">Maristya Rahmadiansyah · 2025</div>
+<div class="byline"><span>Maristya Rahmadiansyah (2025)</span><span>Diperbarui <time datetime="2026-12-23">23 Desember 2026</time></span></div>
 </div>
 <aside><details class="contents" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><a class="level-2" href="#digit-recognizer">Mengenali Angka Tulisan Tangan</a>
 <a class="level-2" href="#dataset">Mengenal Data</a>
@@ -41,14 +56,14 @@
 <a class="level-3" href="#training-model">Melatih Model</a>
 <a class="level-3" href="#validasi-model">Menguji Prediksi</a>
 <a class="level-2" href="#membangun-model-dengan-library-deep-learning">Membangun Model dengan Keras</a>
-<a class="level-2" href="#hasil">Apa yang Saya Pelajari</a></nav></details></aside>
+<a class="level-2" href="#hasil">Apa yang Saya Pelajari</a><a class="level-2" href="#percobaan">Coba model</a><a class="level-2" href="#catatan-lapangan">Catatan lapangan</a></nav></details></aside>
 <article>
 <p>Ketika mulai belajar <em>deep learning</em>, saya bisa melatih model dengan beberapa baris kode. Namun, ada pertanyaan yang belum bisa saya jawab. Ketika model membaca angka 4 sebagai 5, bagaimana ia tahu bobot mana yang perlu diubah?</p><p>Untuk mencari jawabannya, saya membangun jaringan saraf sederhana dengan NumPy. Kita akan mengikuti perjalanan satu gambar, dari deretan angka yang mewakili piksel hingga perhitungan yang mengubah bobot model. Di bagian akhir, kita akan mengerjakan tugas yang sama dengan Keras.</p>
 <h2 id="digit-recognizer">Mengenali Angka Tulisan Tangan</h2>
 <p>Bayangkan selembar kertas bertuliskan angka 1. Kita langsung mengenalinya dari bentuk garisnya. Bagi komputer, gambar itu hanyalah 28 × 28 piksel, masing-masing dengan intensitas antara 0 dan 255.</p><p>Dalam berkas data, setiap gambar disimpan sebagai satu baris berisi 784 nilai piksel. Jika kita menyusunnya kembali menjadi 28 baris dan 28 kolom, letak setiap piksel akan mengikuti indeks berikut. Angka pada matriks ini menunjukkan posisi piksel, bukan intensitasnya.</p>
 <div class="formula" data-caption="Susunan indeks piksel pada citra digit"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">∣</mo><mtable rowspacing="0.16em" columnalign="center center center center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>000</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>001</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>002</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>003</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>027</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>028</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>029</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>030</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>031</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>055</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>056</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>057</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>058</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>059</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>083</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>728</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>729</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>730</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>731</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>755</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>756</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>757</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>758</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>759</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>783</mn></mstyle></mtd></mtr></mtable><mo fence="true">∣</mo></mrow><annotation encoding="application/x-tex">\begin{vmatrix} 000 &amp; 001 &amp; 002 &amp; 003 &amp; ... &amp; 027  \\ 028 &amp; 029 &amp; 030 &amp; 031 &amp; ... &amp; 055  \\ 056 &amp; 057 &amp; 058 &amp; 059 &amp; ... &amp; 083  \\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; ... &amp; \vdots  \\ 728 &amp; 729 &amp; 730 &amp; 731 &amp; ... &amp; 755  \\ 756 &amp; 757 &amp; 758 &amp; 759 &amp; ... &amp; 783\end{vmatrix}</annotation></semantics></math></span></div>
 <p>Sekarang kita isi setiap posisi dengan intensitas pikselnya. Pada tampilan skala abu-abu ini, nilai 0 tampak hitam dan 255 tampak putih. Garis yang membentuk angka 1 pun terlihat.</p>
-<figure><img src="gambar-1.png" width="416" height="413" alt="Contoh digit 1 pada kisi piksel" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-1.svg" aria-label="Perbesar gambar Contoh digit 1 pada kisi piksel"><img src="gambar-1.svg" width="404" height="403" alt="Contoh digit 1 pada kisi piksel" loading="lazy"></a><figcaption>Contoh digit 1 pada kisi piksel</figcaption><a class="source-plot" href="gambar-1.png">Lihat gambar asli</a></figure>
 <h2 id="dataset">Mengenal Data</h2>
 <p>Saya menggunakan data dari kompetisi <a href="https://www.kaggle.com/competitions/digit-recognizer/data">Digit Recognizer di Kaggle</a>. Setelah mengunduh dan mengekstrak arsip ZIP, buka <code>train.csv</code>. Kolom pertama berisi label digit yang benar, dari 0 hingga 9. Sebanyak 784 kolom berikutnya berisi intensitas piksel.</p>
 <h2 id="neural-network">Dari Piksel ke Prediksi</h2>
@@ -113,7 +128,7 @@ n_train, m_train <span class="op">=</span> X_train.shape</code></pre></div>
 <p>Melalui propagasi balik (<em>backpropagation</em>), kita menghitung seberapa peka nilai kerugian terhadap perubahan setiap bobot dan bias. Hasil perhitungan ini disebut gradien.</p>
 <p>Kita kemudian memperbarui bobot dan bias, lalu menghitung prediksi berikutnya. Satu putaran dari prediksi hingga pembaruan parameter disebut satu iterasi.</p>
 <p>Diagram berikut memperlihatkan jalur yang dilalui data dari 784 masukan menuju 10 keluaran.</p>
-<figure><img src="gambar-2.png" width="991" height="1194" alt="Arsitektur jaringan saraf untuk klasifikasi digit" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-2.svg" aria-label="Perbesar gambar Arsitektur jaringan saraf untuk klasifikasi digit"><img src="gambar-2.svg" width="800" height="561" alt="Arsitektur jaringan saraf untuk klasifikasi digit" loading="lazy"></a><figcaption>Arsitektur jaringan saraf untuk klasifikasi digit</figcaption></figure>
 <h3 id="forward-propagation">Propagasi Maju</h3>
 <p>Mari mulai dari satu neuron dengan <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> masukan. Neuron mengalikan setiap masukan dengan bobotnya, menjumlahkan hasilnya, lalu menambahkan bias. Fungsi aktivasi mengubah hasil tersebut menjadi keluaran neuron.</p>
 <div class="formula" data-caption="Jumlah berbobot masukan dan bias neuron"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Z</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>W</mi><mi>i</mi></msub><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Z=\sum_{i=1}^{n}W_i X_i+b</annotation></semantics></math></span></div>
@@ -406,19 +421,19 @@ Accuracy : 0.8509512195121951
 <p>Perhatikan gambar ketiga. Model membacanya sebagai angka 5, padahal labelnya 4. Inilah contoh kesalahan yang kita bahas di awal.</p>
 <div class="output"><pre tabindex="0"><code>Prediction 1
 Real Label 1</code></pre></div>
-<figure><img src="gambar-3.png" width="416" height="413" alt="Validasi digit 1" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-3.svg" aria-label="Perbesar gambar Validasi digit 1"><img src="gambar-3.svg" width="404" height="403" alt="Validasi digit 1" loading="lazy"></a><figcaption>Validasi digit 1</figcaption><a class="source-plot" href="gambar-3.png">Lihat gambar asli</a></figure>
 <div class="output"><pre tabindex="0"><code>Prediction 0
 Real Label 0</code></pre></div>
-<figure><img src="gambar-4.png" width="416" height="413" alt="Validasi digit 0" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-4.svg" aria-label="Perbesar gambar Validasi digit 0"><img src="gambar-4.svg" width="404" height="403" alt="Validasi digit 0" loading="lazy"></a><figcaption>Validasi digit 0</figcaption><a class="source-plot" href="gambar-4.png">Lihat gambar asli</a></figure>
 <div class="output"><pre tabindex="0"><code>Prediction 5
 Real Label 4</code></pre></div>
-<figure><img src="gambar-5.png" width="416" height="413" alt="Digit 4 diprediksi sebagai 5" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-5.svg" aria-label="Perbesar gambar Digit 4 diprediksi sebagai 5"><img src="gambar-5.svg" width="404" height="403" alt="Digit 4 diprediksi sebagai 5" loading="lazy"></a><figcaption>Digit 4 diprediksi sebagai 5</figcaption><a class="source-plot" href="gambar-5.png">Lihat gambar asli</a></figure>
 <div class="output"><pre tabindex="0"><code>Prediction 7
 Real Label 7</code></pre></div>
-<figure><img src="gambar-6.png" width="416" height="413" alt="Validasi digit 7" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-6.svg" aria-label="Perbesar gambar Validasi digit 7"><img src="gambar-6.svg" width="404" height="403" alt="Validasi digit 7" loading="lazy"></a><figcaption>Validasi digit 7</figcaption><a class="source-plot" href="gambar-6.png">Lihat gambar asli</a></figure>
 <div class="output"><pre tabindex="0"><code>Prediction 9
 Real Label 9</code></pre></div>
-<figure><img src="gambar-7.png" width="416" height="413" alt="Validasi digit 9" loading="lazy"></figure>
+<figure class="scientific"><a href="gambar-7.svg" aria-label="Perbesar gambar Validasi digit 9"><img src="gambar-7.svg" width="404" height="403" alt="Validasi digit 9" loading="lazy"></a><figcaption>Validasi digit 9</figcaption><a class="source-plot" href="gambar-7.png">Lihat gambar asli</a></figure>
 <p>Untuk mengukur kinerja pada data yang disisihkan, saya menjalankan fungsi <code>forward()</code> pada <code>X_val</code> dan membandingkan hasilnya dengan <code>Y_val</code>. Dalam percobaan awal, model mengenali 855 dari 1.000 gambar dengan benar. Akurasi validasinya 85,5%.</p>
 <div class="python"><div class="bar"><span>Python</span><button type="button" hidden><i class="mr-icon mr-copy" aria-hidden="true"></i><i class="mr-icon mr-check" aria-hidden="true"></i><span aria-live="polite">Salin</span></button></div><pre tabindex="0"><code class="language-python"><span class="comment"># Hitung akurasi pada seluruh data validasi</span>
 <span class="fn">accuracy</span>(<span class="module">np</span>.<span class="fn">argmax</span>(<span class="fn">forward</span>(W1, b1, W2, b2, X_val)[<span class="op">-</span><span class="num">1</span>], axis<span class="op">=</span><span class="num">0</span>), Y_val)</code></pre></div>
@@ -578,7 +593,10 @@ Akurasi pada validation set: 92.90%</code></pre></details></div>
 <p>Dengan NumPy, saya bisa mengikuti jejak kesalahan dari prediksi angka 5 sampai ke bobot yang terhubung dengan setiap piksel. Dengan Keras, saya bisa mencoba susunan lapisan yang berbeda tanpa menurunkan ulang semua persamaan.</p>
 <p>Dalam percobaan awal ini, selisih akurasi validasi kedua model mencapai 7,4 poin persentase. Namun, pembagian data, nilai awal bobot, dan frekuensi pembaruan parameter berbeda. Untuk mengetahui pengaruh satu faktor, saya perlu menyamakan kondisi lainnya terlebih dahulu.</p>
 <p>Jika saya mengulang percobaan ini, saya akan mulai dari gambar angka 4 tadi. Saya ingin melihat bagaimana probabilitas untuk angka 4 dan 5 berubah setelah setiap pembaruan bobot. Dari sana, kita bisa melihat kapan model mulai mengenali perbedaan keduanya.</p>
+<h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Saat langkah belajar terlalu besar</h3><p>Di contoh satu bobot, saya bisa melihat apa yang terjadi setiap kali parameter diperbarui. Pada η = 2, bobot berganti antara 0 dan 6. Jaraknya dari target tetap 3. Dua langkah sudah cukup untuk mengenali masalah yang sulit terlihat dalam ribuan parameter.</p>
+<details class="repeat"><summary>Ulangi perhitungan</summary><p>Contoh kuadratik satu dimensi dengan target 3 dan bobot awal nol. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a></nav></details>
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
+<script defer src="../../js/offline.js"></script>
 </body></html>

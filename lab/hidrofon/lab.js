@@ -29,19 +29,19 @@ function draw(){
   const delay=level===9?12:0;
   document.querySelector('main > p').textContent='Temukan sumber dengan toleransi '+limit+' m. '+(count===3?'Cari perpotongan tiga lingkaran.':'Cocokkan waktu tiba terukur dengan prediksi penanda.' )+(delay?' Kurangi 12 ms dari waktu terukur untuk mengoreksi jeda perekam.':'');
   const circle=(p,r,stroke,fill='none')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+stroke+'" stroke-width="3" fill="'+fill+'"/>';
-  const rings=stations.slice(0,count).map(p=>circle(p,distance(aim,p),'#729eff')).join('');
-  const dots=stations.map((p,i)=>circle(p,8,'white','#2455ff')+
-    '<text x="'+(p[0]+14)+'" y="'+(p[1]-10)+'" fill="white" font-size="24">'+ 'ABC'[i]+'</text>').join('');
+  const rings=stations.slice(0,count).map(p=>circle(p,distance(aim,p),'var(--electric)')).join('');
+  const dots=stations.map((p,i)=>circle(p,8,'white','var(--electric)')+
+    '<text x="'+(p[0]+14)+'" y="'+(p[1]-10)+'" fill="var(--ink)" font-size="24">'+ 'ABC'[i]+'</text>').join('');
   const [x,y]=cursor;
-  svg.innerHTML=grid()+rings+dots+line([[x,0],[x,360]],'#ffb265',2,'5 6')+
-    line([[0,y],[600,y]],'#ffb265',2,'5 6')+circle(cursor,10,'#ff902e')+circle(cursor,2,'#ff902e','#ff902e')+
-    (win?circle(aim,5,'white','white'):'');
+  svg.innerHTML=grid()+rings+dots+line([[x,0],[x,360]],'var(--accent)',2,'5 6')+
+    line([[0,y],[600,y]],'var(--accent)',2,'5 6')+circle(cursor,10,'var(--accent)')+circle(cursor,2,'var(--accent)','var(--accent)')+
+    (win?circle(aim,5,'var(--ink)','var(--ink)'):'');
   const fmt=n=>n.toFixed(1).replace('.',',');
   $('sensors').innerHTML=stations.map((p,i)=>'<span><strong>'+'ABC'[i]+'</strong> '+fmt(distance(aim,p)/3+delay)+' / '+fmt(distance(cursor,p)/3)+'</span>').join('');
-  document.querySelector('.axis').textContent='Terukur / prediksi (ms) · Satu kotak = 30 m';
-  $('tip').textContent=win?'Titik putih menandai sumber sebenarnya.':'Geser penanda ke '+(Math.abs(x-aim[0])>Math.abs(y-aim[1])?(x>aim[0]?'kiri':'kanan'):(y>aim[1]?'atas':'bawah'))+'. Waktu prediksi mengecil saat mendekati hidrofon.';
+  document.querySelector('.axis').textContent='Terukur dan prediksi (ms), 30 m per kotak';
+  $('tip').textContent=win?'Titik gelap menandai sumber sebenarnya.':'Geser penanda ke '+(Math.abs(x-aim[0])>Math.abs(y-aim[1])?(x>aim[0]?'kiri':'kanan'):(y>aim[1]?'atas':'bawah'))+'. Waktu prediksi mengecil saat mendekati hidrofon.';
   document.querySelector('.results div').firstChild.textContent=level>=5?'Galat waktu maks.':'Jarak ke sumber';
   const error=Math.max(...stations.map(p=>Math.abs(distance(aim,p)-distance(cursor,p))/3));
-  result(level>=5?fmt(error)+' ms':fmt(diff)+' m','≤ '+limit+' m',win?'Lokasi sumber ditemukan.':count===3?'Pilih perpotongan lingkaran.':'Jika waktu prediksi terlalu besar, mendekatlah ke hidrofon tersebut.',win);
+  result(level>=5?fmt(error)+' ms':fmt(diff)+' m','≤ '+limit+' m',win?(delay?'Jeda 12 ms terkoreksi.':'Waktu tiba membatasi jarak ke tiap sensor.'):count===3?'Pilih perpotongan lingkaran.':'Jika waktu prediksi terlalu besar, mendekatlah ke hidrofon tersebut.',win);
 }
 start();

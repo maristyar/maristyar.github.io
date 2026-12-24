@@ -4,46 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lacak Suara Bawah Air — Maristya Rahmadiansyah</title>
-<meta name="description" content="Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan meleset paling jauh 5 meter.">
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=3">
-<link rel="stylesheet" href="../../css/controls.css?v=20261222">
-<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
-<link rel="stylesheet" href="../../css/navigation.css">
+<link rel="stylesheet" href="../../css/game.css?v=layout9">
+<link rel="stylesheet" href="../../css/controls.css?v=serif2">
+<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
+<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
 <link rel="stylesheet" href="../../icons/ui/icons.css">
-<link rel="stylesheet" href="../eksperimen.css?v=10">
-<script defer src="../levels.js?v=12"></script>
-<script defer src="../eksperimen.js?v=12"></script>
-<script defer src="lab.js?v=10"></script>
-<link rel="stylesheet" href="../levels.css?v=12">
+<link rel="stylesheet" href="../eksperimen.css?v=layout9">
+<script defer src="../levels.js?v=layout9"></script>
+<script defer src="../eksperimen.js?v=layout9"></script>
+<script defer src="../konsep.js?v=layout9"></script>
+<script defer src="lab.js?v=layout9"></script>
+<link rel="stylesheet" href="../levels.css?v=layout9">
+<link rel="stylesheet" href="../../css/research.css?v=6">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<!-- metadata -->
+<meta name="description" content="Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.">
+<link rel="canonical" href="https://maristyar.github.io/lab/hidrofon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lacak Suara Bawah Air — Maristya Rahmadiansyah">
+<meta property="og:description" content="Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.">
+<meta property="og:url" content="https://maristyar.github.io/lab/hidrofon/">
+<meta property="og:image" content="https://maristyar.github.io/images/lab-3.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lacak Suara Bawah Air","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/hidrofon/","inLanguage":"id"}</script>
+<!-- end metadata -->
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<button id="concept" aria-haspopup="dialog" aria-controls="theory">Konsep</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
 <main>
 <h1>Lacak suara <em>bawah air</em><b>.</b></h1>
-<p>Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan meleset paling jauh 5 meter.</p>
+<p>Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.</p>
 <section aria-label="Lacak Suara Bawah Air">
 <figure>
 <figcaption>Peta hidrofon<span id="stage" tabindex="-1"></span></figcaption>
-<div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Peta hidrofon. 300 × 180 m · Satu kotak mewakili 30 m"></svg></div>
-<div id="sensors"></div><div class="axis">300 × 180 m · Satu kotak mewakili 30 m</div>
+<div class="viewport"><div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Peta hidrofon. 300 × 180 m (30 m per kotak)"></svg></div></div>
+<div id="sensors"></div><div class="axis">300 × 180 m (30 m per kotak)</div>
 </figure>
 <div class="tuning">
 <div id="controls"></div>
 <div class="results"><div>Jarak ke sumber<strong id="left"></strong></div><div>Target<strong id="right"></strong></div></div>
 <p id="status" role="status"></p>
-<div class="pair">
-<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
-<button id="reset"><i class="mr-icon mr-restart" aria-hidden="true"></i>Ulangi</button>
-</div>
 <p hidden id="tip" aria-live="polite"></p>
-<button hidden id="next"></button>
+<div class="actions"><button hidden id="next"></button>
+<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
+<button type="button" id="reset" aria-label="Ulangi level ini" title="Ulangi level ini">Ulangi</button>
+<button type="button" id="reset-all" aria-label="Reset ke level 1" title="Reset ke level 1">Reset</button>
+</div>
+
+
 </div>
 </section>
-<details><summary>Bagaimana waktu menjadi jarak?</summary><p>Dalam simulasi ini, waktu pemancaran diketahui. Kecepatan suara diasumsikan tetap 1.500 m/s. Pulsa yang tiba setelah 80 milidetik berarti telah menempuh 120 meter.</p><p>Setiap lingkaran menunjukkan semua kemungkinan posisi sumber berdasarkan satu waktu tempuh. Ketiganya berpotongan di lokasi sumber. Koordinat dimulai dari kiri atas, dengan X ke kanan dan Y ke bawah. Model dua dimensi ini mengabaikan pantulan dan perbedaan kedalaman.</p></details>
-<a class="read" href="../../karya.html#lab">Jelajahi Lab lainnya<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
-</main></body></html>
+
+</main>
+<dialog id="theory" aria-labelledby="theory-title">
+  <h2 id="theory-title">Bagaimana waktu menjadi jarak?</h2>
+  <p id="task"></p>
+  <p>Dalam simulasi ini, waktu pemancaran diketahui. Kecepatan suara diasumsikan tetap 1.500 m/s. Pulsa yang tiba setelah 80 milidetik berarti telah menempuh 120 meter.</p><p>Setiap lingkaran menunjukkan semua kemungkinan posisi sumber berdasarkan satu waktu tempuh. Ketiganya berpotongan di lokasi sumber. Koordinat dimulai dari kiri atas, dengan X ke kanan dan Y ke bawah. Model dua dimensi ini mengabaikan pantulan dan perbedaan kedalaman.</p>
+  <a class="read" href="../../karya.html#lab">Jelajahi Lab lainnya<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
+  <form method="dialog"><button autofocus>Tutup</button></form>
+</dialog><script defer src="../../js/offline.js"></script>
+</body></html>

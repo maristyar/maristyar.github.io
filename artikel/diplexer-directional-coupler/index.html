@@ -4,20 +4,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mengapa Diplexer Saya Gagal di 3D — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=3">
-<link rel="stylesheet" href="../../css/controls.css?v=20261222">
-<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
-<link rel="stylesheet" href="../../css/article.css?v=fixed1">
-<script defer src="../../js/article.js?v=fixed1"></script>
-<link rel="stylesheet" href="../../css/navigation.css?v=1">
-<link rel="stylesheet" href="kopling.css?v=fixed1">
-<script defer src="kopling.js"></script>
-<meta name="description" content="Menelusuri pemisahan cahaya 1310 dan 1550 nm dengan directional coupler silika, dari sapuan celah dan koreksi S-bend hingga perbedaan hasil BPM 2D dan 3D.">
+<link rel="stylesheet" href="../../css/game.css?v=layout9">
+<link rel="stylesheet" href="../../css/controls.css?v=serif2">
+<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
+<link rel="stylesheet" href="../../css/article.css?v=layout9">
+<script defer src="../../js/models.js"></script>
+<script defer src="../../js/article.js?v=layout9"></script>
+<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
+<link rel="stylesheet" href="kopling.css?v=serif2">
+<script defer src="kopling.js?v=serif2"></script>
 <link rel="stylesheet" href="../../icons/ui/icons.css">
+<script defer src="../../js/reading.js"></script>
+<link rel="stylesheet" href="../../css/research.css?v=6">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<!-- metadata -->
+<meta name="description" content="Di simulasi 2D, lebih dari 99% daya cahaya 1310 dan 1550 nm sampai di jalur yang tepat. Saat pandu gelombangnya saya buat tiga dimensi, ke mana perginya sepertiga daya itu?">
+<link rel="canonical" href="https://maristyar.github.io/artikel/diplexer-directional-coupler/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mengapa Diplexer Saya Gagal di 3D — Maristya Rahmadiansyah">
+<meta property="og:description" content="Di simulasi 2D, lebih dari 99% daya cahaya 1310 dan 1550 nm sampai di jalur yang tepat. Saat pandu gelombangnya saya buat tiga dimensi, ke mana perginya sepertiga daya itu?">
+<meta property="og:url" content="https://maristyar.github.io/artikel/diplexer-directional-coupler/">
+<meta property="og:image" content="https://maristyar.github.io/images/artikel-1.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mengapa Diplexer Saya Gagal di 3D","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"dateModified":"2026-12-23","url":"https://maristyar.github.io/artikel/diplexer-directional-coupler/","inLanguage":"id"}</script>
+<!-- end metadata -->
 </head>
 <body id="awal" class="diplexer">
-<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
+<header class="site-header"><a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" alt="" width="30" height="30">Maristya Rahmadiansyah</a><a class="nav-link" href="../../karya.html#artikel">
         <i class="mr-icon mr-arrow-left" aria-hidden="true"></i>
         <span>Artikel</span>
       </a></header>
@@ -28,7 +42,7 @@
 <main>
 <div class="title">
 <h1>Mengapa Diplexer Saya <em>Gagal di 3D</em><b>.</b></h1>
-<div class="byline">Maristya Rahmadiansyah · 2026</div>
+<div class="byline"><span>Maristya Rahmadiansyah (2026)</span><span>Diperbarui <time datetime="2026-12-23">23 Desember 2026</time></span></div>
 </div>
 <aside><details class="contents" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><a class="level-2" href="#dua-jalur">Satu masukan, dua tujuan</a>
 <a class="level-2" href="#panjang-kopling">Mengapa dua kali dan tiga kali?</a>
@@ -38,7 +52,7 @@
 <a class="level-2" href="#toleransi">Ketika ukuran meleset 0,2 µm</a>
 <a class="level-2" href="#tiga-dimensi">Apa yang berubah di 3D?</a>
 <a class="level-2" href="#langkah-berikutnya">Jika saya merancangnya lagi</a>
-<a class="level-2" href="#catatan">Catatan simulasi dan bacaan</a></nav></details></aside>
+<a class="level-2" href="#catatan">Catatan simulasi dan bacaan</a><a class="level-2" href="#percobaan">Coba model</a><a class="level-2" href="#catatan-lapangan">Catatan lapangan</a></nav></details></aside>
 <article>
 <p>Angka yang membuat saya berhenti sejenak di depan hasil simulasi OptiBPM adalah <strong>64,7%</strong>. Sebelumnya, 99,67% daya cahaya 1310 nm sampai di keluaran yang saya inginkan. Saya tidak mengubah panjang perangkat, jarak antarpandu, atau bahan yang dipakai. Saya hanya memberi pandu gelombang itu tinggi yang terbatas.</p>
 <p>Ke mana perginya kira-kira sepertiga daya tadi? Jawabannya ada di keluaran sebelah. Di sana, monitor merekam 34,6% daya masukan.</p>
@@ -47,7 +61,7 @@
 <h2 id="dua-jalur">Satu masukan, dua tujuan</h2>
 <p>Bayangkan dua sinyal cahaya merambat dalam serat optik yang sama. Panjang gelombang sinyal pertama 1310 nm dan yang kedua 1550 nm. Di ujung serat, saya ingin meneruskan masing-masing sinyal ke jalur yang berbeda. Komponen pasif yang melakukan pemisahan ini disebut <i>diplexer</i>.</p>
 <p>Untuk membuatnya, saya menggunakan <i>directional coupler</i>, sepasang pandu gelombang yang didekatkan agar daya optik dapat berpindah di antara keduanya. Diplexer menjelaskan fungsi yang saya inginkan. Directional coupler adalah struktur yang saya pilih untuk mewujudkannya.</p>
-<figure><a href="geometri.png" aria-label="Perbesar gambar geometri"><img src="geometri.png" loading="lazy" width="1524" height="668" alt="Tampak atas diplexer setelah koreksi. Skala melintang diperbesar agar celah dan kedua lekukan terlihat."></a><figcaption>Tampak atas diplexer setelah koreksi. Skala melintang diperbesar agar celah dan kedua lekukan terlihat.</figcaption></figure>
+<figure class="scientific"><a href="geometri.svg" aria-label="Perbesar gambar Tampak atas diplexer setelah koreksi. Skala melintang diperbesar agar celah dan kedua lekukan terlihat."><img src="geometri.svg" width="800" height="389" alt="Tampak atas diplexer setelah koreksi. Skala melintang diperbesar agar celah dan kedua lekukan terlihat." loading="lazy"></a><figcaption>Tampak atas diplexer setelah koreksi. Skala melintang diperbesar agar celah dan kedua lekukan terlihat.</figcaption></figure>
 <p>Pada gambar di atas, kedua sinyal masuk dari pandu bawah. Saya ingin cahaya <strong>1310 nm keluar di BAR</strong>, yaitu pandu yang sama dengan masukan. Cahaya <strong>1550 nm keluar di CROSS</strong>, yaitu pandu di seberangnya. Kalau masukannya dipindah ke pandu atas, posisi fisik BAR dan CROSS pun bertukar.</p>
 <p>Saya menetapkan dua ukuran keberhasilan. Pertama, daya di port tujuan harus sekurang-kurangnya 15 dB di atas daya di port lain, atau sekitar 32 kali lipat. Perbandingan ini disebut <i>extinction ratio</i> (ER). Kedua, rugi internal yang dihitung dari total daya kedua keluaran tidak boleh melebihi 1 dB. Saya menyebutnya <i>insertion loss</i> (IL) internal.</p>
 <div class="formula"><span class="katex"><math display="block"><mrow><mi mathvariant="normal">ER</mi><mo>=</mo><mn>10</mn><msub><mi>log</mi><mn>10</mn></msub><mo>(</mo><mfrac><msub><mi>P</mi><mtext>tujuan</mtext></msub><msub><mi>P</mi><mtext>lain</mtext></msub></mfrac><mo>)</mo></mrow></math></span></div>
@@ -78,8 +92,8 @@
 
 <h2 id="lekukan">Cahaya masih berpindah di tikungan</h2>
 <p>Saya kemudian menambahkan dua lekukan S sepanjang 1.500 µm di setiap jalur. Lekukan pertama mendekatkan pandu dari jarak antarport 30 µm. Lekukan kedua menjauhkannya kembali. Saya juga menambahkan ruas akses lurus 500 µm di tiap ujung.</p>
-<p>Hasil pertama cukup mengejutkan. Pada 1550 nm, sekitar 55,0% daya menuju CROSS dan 44,9% menuju BAR. Hampir seperti pembagi daya 50:50. ER-nya hanya 0,9 dB, padahal rugi internalnya cuma 0,01 dB.</p>
-<figure><a href="kopling.png" aria-label="Perbesar gambar kopling"><img src="kopling.png" loading="lazy" width="1884" height="1259" alt="Perpindahan daya sebelum koreksi (a, b) dan sesudah koreksi (c, d). Arsiran abu-abu menunjukkan bagian lurus tempat kedua pandu sejajar."></a><figcaption>Perpindahan daya sebelum koreksi (a, b) dan sesudah koreksi (c, d). Arsiran abu-abu menunjukkan bagian lurus tempat kedua pandu sejajar.</figcaption></figure>
+<p>Hasil pertama cukup mengejutkan. Pada 1550 nm, sekitar 55,0% daya menuju CROSS dan 44,9% menuju BAR. Hampir seperti pembagi daya 50:50. ER-nya hanya 0,9 dB, padahal rugi internalnya cuma 0,004 dB.</p>
+<figure class="scientific"><a href="kopling.svg" aria-label="Perbesar gambar Daya BAR (garis utuh) dan CROSS (garis putus-putus) pada desain awal dan final. Arsiran menandai bagian sejajar. Kurva mengikuti titik monitor S2 dan S3."><img src="kopling.svg" width="800" height="658" alt="Daya BAR (garis utuh) dan CROSS (garis putus-putus) pada desain awal dan final. Arsiran menandai bagian sejajar. Kurva mengikuti titik monitor S2 dan S3." loading="lazy"></a><figcaption>Daya BAR (garis utuh) dan CROSS (garis putus-putus) pada desain awal dan final. Arsiran menandai bagian sejajar. Kurva mengikuti titik monitor S2 dan S3.</figcaption></figure>
 <p>Petunjuknya terlihat pada kurva 1310 nm pada panel (a). Pada posisi <i>z</i> = 5.862 µm, tepat di ujung bagian sejajar, daya sudah kembali ke BAR. Kalau saya berhenti membaca grafik di situ, desainnya tampak berhasil. Namun di ujung perangkat, sekitar 20,7% daya sudah berpindah lagi ke CROSS.</p>
 <p>Garis batas yang saya gambar di OptiBPM ternyata tidak membatasi interaksi medan. Saat mulai berbelok menjauh, kedua inti masih cukup dekat untuk bertukar daya. Hal yang sama telah terjadi ketika kedua inti mulai mendekat di sisi masukan.</p>
 
@@ -91,41 +105,41 @@
 <div class="formula"><span class="katex"><math display="block"><mrow><mi>Δ</mi><mi>L</mi><mo>=</mo><mo>(</mo><mi>m</mi><mo>+</mo><mfrac><mrow><mn>2</mn><mi>δ</mi></mrow><mi>π</mi></mfrac><mo>)</mo><msub><mi>L</mi><mn>0</mn></msub><mo>−</mo><mi>L</mi></mrow></math></span></div>
 <p>Untuk 1310 nm, fraksi salah sekitar 0,208 menghasilkan δ ≈ 0,473 radian. Dengan <i>m</i> = 2, hasilnya sekitar 581 µm. Untuk 1550 nm, fraksi salah sekitar 0,450 menghasilkan δ ≈ 0,735 radian. Dengan <i>m</i> = 3, koreksinya sekitar 657 µm. Lekukannya sama, tetapi panjang ekuivalennya berbeda.</p>
 <p>Karena kedua sinyal melewati satu perangkat, panjang lurus yang tersisa setelah koreksi harus sama. Saya mencari celah yang membuat selisih kedua batang pada percobaan tadi mendekati −76 µm. Untuk perubahan celah yang kecil, saya menganggap kontribusi lekukan tetap.</p>
-<figure><a href="koreksi.png" aria-label="Perbesar gambar koreksi"><img src="koreksi.png" loading="lazy" width="1142" height="782" alt="Penentuan celah dengan interpolasi di antara dua titik sapuan. Garis acuan memperhitungkan tambahan kopling dari kedua lekukan."></a><figcaption>Penentuan celah dengan interpolasi di antara dua titik sapuan. Garis acuan memperhitungkan tambahan kopling dari kedua lekukan.</figcaption></figure>
+<figure class="scientific"><a href="koreksi.svg" aria-label="Perbesar gambar Penentuan celah dengan interpolasi di antara dua titik sapuan. Garis acuan memperhitungkan tambahan kopling dari kedua lekukan."><img src="koreksi.svg" width="800" height="445" alt="Penentuan celah dengan interpolasi di antara dua titik sapuan. Garis acuan memperhitungkan tambahan kopling dari kedua lekukan." loading="lazy"></a><figcaption>Penentuan celah dengan interpolasi di antara dua titik sapuan. Garis acuan memperhitungkan tambahan kopling dari kedua lekukan.</figcaption></figure>
 <p>Pada celah 4,00 µm selisihnya −102 µm, sedangkan pada 4,25 µm selisihnya −47 µm. Interpolasi linier di antara kedua titik itu memberi celah sekitar <strong>4,12 µm</strong>. Di sekitar titik ini, panjang kopling 1310 nm sekitar 1.845 µm. Maka panjang lurus yang saya pakai adalah 2 × 1.845 − 581 = <strong>3.109 µm</strong>.</p>
 <p>Jadi saya memangkas 753 µm, lebih besar daripada masing-masing koreksi lekukan. Sebagian pemangkasan itu berasal dari celah yang juga saya perkecil, sehingga daya berpindah lebih cepat. Panjang keseluruhan perangkat kini 7,109 mm.</p>
-<figure><a href="medan-2d.png" aria-label="Perbesar gambar medan-2d"><img src="medan-2d.png" loading="lazy" width="1787" height="1054" alt="Peta intensitas hasil simulasi 2D. Cahaya 1310 nm kembali ke pandu bawah, sedangkan 1550 nm keluar melalui pandu atas."></a><figcaption>Peta intensitas hasil simulasi 2D. Cahaya 1310 nm kembali ke pandu bawah, sedangkan 1550 nm keluar melalui pandu atas.</figcaption></figure>
+<figure class="scientific"><a href="medan-2d.svg" aria-label="Perbesar gambar Distribusi intensitas 2D yang direkonstruksi dari skala warna gambar simulasi asli. Jalur utama pada keluaran berada di bawah untuk 1310 nm dan di atas untuk 1550 nm."><img src="medan-2d.svg" width="800" height="655" alt="Distribusi intensitas 2D yang direkonstruksi dari skala warna gambar simulasi asli. Jalur utama pada keluaran berada di bawah untuk 1310 nm dan di atas untuk 1550 nm." loading="lazy"></a><figcaption>Distribusi intensitas 2D yang direkonstruksi dari skala warna gambar simulasi asli. Jalur utama pada keluaran berada di bawah untuk 1310 nm dan di atas untuk 1550 nm.</figcaption><a class="source-plot" href="medan-2d.png">Lihat gambar asli</a></figure>
 <p>Saat saya jalankan ulang simulasi lengkap, 99,67% daya 1310 nm mencapai BAR dan 99,84% daya 1550 nm mencapai CROSS. ER keduanya melampaui 32 dB. Di model 2D, koreksi sederhana itu berhasil.</p>
 
 <h2 id="toleransi">Ketika ukuran meleset 0,2 µm</h2>
 <p>Ada dua cara untuk menguji apakah hasil tadi bertahan. Pertama, saya mengubah panjang gelombang sambil mempertahankan geometri. Kedua, saya mempertahankan panjang gelombang sambil mengubah geometri.</p>
-<figure><a href="spektrum.png" aria-label="Perbesar gambar spektrum"><img src="spektrum.png" loading="lazy" width="1865" height="757" alt="ER pada dua rentang panjang gelombang di sekitar 1310 dan 1550 nm. Jarak antartitik simulasi adalah 10 nm."></a><figcaption>ER pada dua rentang panjang gelombang di sekitar 1310 dan 1550 nm. Jarak antartitik simulasi adalah 10 nm.</figcaption></figure>
+<figure class="scientific"><a href="spektrum.svg" aria-label="Perbesar gambar ER pada dua rentang panjang gelombang di sekitar 1310 dan 1550 nm. Jarak antartitik simulasi adalah 10 nm."><img src="spektrum.svg" width="800" height="438" alt="ER pada dua rentang panjang gelombang di sekitar 1310 dan 1550 nm. Jarak antartitik simulasi adalah 10 nm." loading="lazy"></a><figcaption>ER pada dua rentang panjang gelombang di sekitar 1310 dan 1550 nm. Jarak antartitik simulasi adalah 10 nm.</figcaption></figure>
 <p>Pada sapuan dengan langkah 10 nm, semua titik dari 1290 sampai 1340 nm dan dari 1530 sampai 1580 nm memenuhi batas 15 dB. Masing-masing kelompok titik mencakup 50 nm, melampaui sasaran awal 20 nm. Batas pita yang tepat masih perlu dicari dengan langkah lebih kecil.</p>
 <p>Hasilnya berbeda ketika saya menggeser celah atau lebar inti sebesar ±0,2 µm, satu per satu. ER turun menjadi 10,5–13,6 dB pada 1310 nm dan 8,8–11,4 dB pada 1550 nm. Semua variasi itu gagal mencapai 15 dB. Pelebaran celah menjadi 4,32 µm memberikan penurunan terbesar.</p>
-<figure><a href="toleransi.png" aria-label="Perbesar gambar toleransi"><img src="toleransi.png" loading="lazy" width="1061" height="824" alt="Pengaruh perubahan celah dan lebar inti terhadap ER ketika panjang bagian sejajar dipertahankan pada 3.109 µm."></a><figcaption>Pengaruh perubahan celah dan lebar inti terhadap ER ketika panjang bagian sejajar dipertahankan pada 3.109 µm.</figcaption></figure>
+<figure class="scientific"><a href="toleransi.svg" aria-label="Perbesar gambar Pengaruh perubahan celah dan lebar inti terhadap ER ketika panjang bagian sejajar dipertahankan pada 3.109 µm."><img src="toleransi.svg" width="800" height="503" alt="Pengaruh perubahan celah dan lebar inti terhadap ER ketika panjang bagian sejajar dipertahankan pada 3.109 µm." loading="lazy"></a><figcaption>Pengaruh perubahan celah dan lebar inti terhadap ER ketika panjang bagian sejajar dipertahankan pada 3.109 µm.</figcaption></figure>
 <p>Dengan kata lain, rancangan ini cukup leluasa menghadapi perubahan panjang gelombang pada titik yang diuji, tetapi saya belum bisa memberi kelonggaran yang sama kepada proses fabrikasi.</p>
 
 <h2 id="tiga-dimensi">Apa yang berubah di 3D?</h2>
 <p>Dalam model 2D, saya melihat struktur dari atas dan menganggap inti membentang tak terbatas ke arah vertikal. Di model 3D, setiap inti memiliki penampang persegi 5 × 5 µm. Medan kini terkurung dalam dua arah melintang. Tampak atasnya tetap sama, tetapi bentuk medan yang merambat di dalamnya berubah.</p>
 <p>Perbedaan itu sudah terlihat sebelum cahaya memasuki bagian lurus. Di titik awal ruas sejajar, 32% daya 1550 nm sudah berada di CROSS pada simulasi 3D. Di simulasi 2D angkanya hanya 16,8%. Untuk 1310 nm, angkanya naik dari 6,5% menjadi 14%.</p>
-<figure><a href="penampang.png" aria-label="Perbesar gambar penampang"><img src="penampang.png" loading="lazy" width="1569" height="2127" alt="Penampang medan di tujuh posisi sepanjang perangkat. Kotak putus-putus menunjukkan batas inti 5 × 5 µm. Angka pada penampang menunjukkan pembagian daya di antara dua jalur."></a><figcaption>Penampang medan di tujuh posisi sepanjang perangkat. Kotak putus-putus menunjukkan batas inti 5 × 5 µm. Angka pada penampang menunjukkan pembagian daya di antara dua jalur.</figcaption></figure>
-<p>Coba ikuti cahaya 1310 nm pada tiga posisi terakhir. Di ujung ruas sejajar, sekitar 91% daya pada penampang sudah kembali ke BAR. Ketika kedua pandu mulai menjauh, sebagian daya menyeberang lagi. Di keluaran, monitor BAR hanya mencatat 64,7% daya masukan. Itulah angka yang membuka tulisan ini.</p>
-<figure><a href="daya-3d.png" aria-label="Perbesar gambar daya-3d"><img src="daya-3d.png" loading="lazy" width="1875" height="806" alt="Perpindahan daya di 3D (garis tebal) dibandingkan dengan 2D (garis pudar). Garis utuh mewakili BAR dan garis putus-putus mewakili CROSS."></a><figcaption>Perpindahan daya di 3D (garis tebal) dibandingkan dengan 2D (garis pudar). Garis utuh mewakili BAR dan garis putus-putus mewakili CROSS.</figcaption></figure>
+<figure class="scientific"><a href="penampang.svg" aria-label="Perbesar gambar Sembilan penampang medan 3D. Kotak putus-putus menunjukkan inti 5 × 5 µm. Persentase menunjukkan bagian intensitas di masing-masing sisi penampang. Sampel tepat di garis tengah dibagi rata."><img src="penampang.svg" width="800" height="1256" alt="Sembilan penampang medan 3D. Kotak putus-putus menunjukkan inti 5 × 5 µm. Persentase menunjukkan bagian intensitas di masing-masing sisi penampang. Sampel tepat di garis tengah dibagi rata." loading="lazy"></a><figcaption>Sembilan penampang medan 3D. Kotak putus-putus menunjukkan inti 5 × 5 µm. Persentase menunjukkan bagian intensitas di masing-masing sisi penampang. Sampel tepat di garis tengah dibagi rata.</figcaption></figure>
+<p>Coba ikuti cahaya 1310 nm sejak akhir ruas sejajar. Di ujung ruas sejajar, sekitar 91% daya pada penampang sudah kembali ke BAR. Ketika kedua pandu mulai menjauh, sebagian daya menyeberang lagi. Di keluaran, monitor BAR hanya mencatat 64,7% daya masukan. Itulah angka yang membuka tulisan ini.</p>
+<figure class="scientific"><a href="daya-3d.svg" aria-label="Perbesar gambar Perpindahan daya di 3D (garis tebal) dibandingkan dengan 2D (garis pudar). Garis utuh mewakili BAR dan garis putus-putus mewakili CROSS."><img src="daya-3d.svg" width="800" height="386" alt="Perpindahan daya di 3D (garis tebal) dibandingkan dengan 2D (garis pudar). Garis utuh mewakili BAR dan garis putus-putus mewakili CROSS." loading="lazy"></a><figcaption>Perpindahan daya di 3D (garis tebal) dibandingkan dengan 2D (garis pudar). Garis utuh mewakili BAR dan garis putus-putus mewakili CROSS.</figcaption></figure>
 <p>Dari jarak antarperpindahan pada grafik, saya memperkirakan panjang kopling 1310 nm memendek dari sekitar 1.845 menjadi 1.600 µm. Pada 1550 nm, perubahannya lebih kecil, dari sekitar 1.255 menjadi 1.190 µm. Rasio keduanya ikut bergeser dari 1,47 ke sekitar 1,35. Memangkas panjang lurus dengan persentase yang sama untuk kedua sinyal tidak akan mengembalikan keselarasan semula.</p>
 <p>Di 1550 nm, indeks efektif moda dalam simulasi 3D hanya 1,4448, sangat dekat dengan indeks selubung 1,4440. Medan yang meluas ke selubung membuat kedua pandu bisa berinteraksi lebih kuat, termasuk di lekukan. Koreksi yang saya hitung dari simulasi 2D pun kehilangan ketepatannya.</p>
-<figure><a href="medan-3d.png" aria-label="Perbesar gambar medan-3d"><img src="medan-3d.png" loading="lazy" width="1787" height="1054" alt="Irisan mendatar medan 3D melalui tengah inti. Di sisi keluaran, cahaya masih terlihat di kedua pandu untuk masing-masing panjang gelombang."></a><figcaption>Irisan mendatar medan 3D melalui tengah inti. Di sisi keluaran, cahaya masih terlihat di kedua pandu untuk masing-masing panjang gelombang.</figcaption></figure>
+<figure class="scientific"><a href="medan-3d.svg" aria-label="Perbesar gambar Irisan medan 3D dari OptiBPM. Intensitas dihitung dari kuadrat amplitudo dan dinormalisasi terhadap puncak masukan tiap panjang gelombang. Warna paling pekat pada ujung merah skala mewakili nilai 1 atau lebih."><img src="medan-3d.svg" width="800" height="655" alt="Irisan medan 3D dari OptiBPM. Intensitas dihitung dari kuadrat amplitudo dan dinormalisasi terhadap puncak masukan tiap panjang gelombang. Warna paling pekat pada ujung merah skala mewakili nilai 1 atau lebih." loading="lazy"></a><figcaption>Irisan medan 3D dari OptiBPM. Intensitas dihitung dari kuadrat amplitudo dan dinormalisasi terhadap puncak masukan tiap panjang gelombang. Warna paling pekat pada ujung merah skala mewakili nilai 1 atau lebih.</figcaption></figure>
 <div class="table-wrap"><table>
 <caption>Hasil simulasi untuk geometri yang sama. Daya pada tiap port dinyatakan sebagai persentase daya masukan.</caption>
 <thead><tr><th>Besaran</th><th>2D</th><th>3D</th></tr></thead>
 <tbody>
-<tr><td>1310 nm · BAR</td><td>99,67%</td><td>64,7%</td></tr>
-<tr><td>1310 nm · CROSS</td><td>0,05%</td><td>34,6%</td></tr>
-<tr><td>1310 nm · ER</td><td>33,3 dB</td><td>2,7 dB</td></tr>
-<tr><td>1310 nm · IL</td><td>≤ 0,01 dB</td><td>0,03 dB</td></tr>
-<tr><td>1550 nm · BAR</td><td>0,06%</td><td>24,9%</td></tr>
-<tr><td>1550 nm · CROSS</td><td>99,84%</td><td>66,7%</td></tr>
-<tr><td>1550 nm · ER</td><td>32,1 dB</td><td>4,3 dB</td></tr>
-<tr><td>1550 nm · IL</td><td>≤ 0,01 dB</td><td>0,38 dB</td></tr>
+<tr><td>1310 nm, BAR</td><td>99,67%</td><td>64,7%</td></tr>
+<tr><td>1310 nm, CROSS</td><td>0,05%</td><td>34,6%</td></tr>
+<tr><td>1310 nm, ER</td><td>33,327 dB</td><td>2,721 dB</td></tr>
+<tr><td>1310 nm, IL</td><td>0,012 dB</td><td>0,032 dB</td></tr>
+<tr><td>1550 nm, BAR</td><td>0,06%</td><td>24,9%</td></tr>
+<tr><td>1550 nm, CROSS</td><td>99,84%</td><td>66,7%</td></tr>
+<tr><td>1550 nm, ER</td><td>32,060 dB</td><td>4,274 dB</td></tr>
+<tr><td>1550 nm, IL</td><td>0,004 dB</td><td>0,382 dB</td></tr>
 </tbody></table></div>
 <p>Pada 1310 nm, kedua port bersama-sama masih menerima 99,3% daya masukan. Pada 1550 nm, jumlahnya hanya 91,6%. Di sini ada dua persoalan sekaligus. Sebagian cahaya keluar di jalur yang salah, dan sebagian lagi tidak tertangkap kedua monitor. Radiasi di lekukan, kecocokan medan masukan dengan moda 3D, serta resolusi simulasi masih perlu diperiksa untuk memisahkan kontribusinya.</p>
 
@@ -152,7 +166,10 @@
 <li>M. N. Polyanskiy (2024). <a href="https://refractiveindex.info/?shelf=main&amp;book=SiO2&amp;page=Malitson">Data indeks bias silika lebur</a>. RefractiveIndex.INFO, berdasarkan pengukuran Malitson.</li>
 <li>Optiwave Systems. <a href="https://optiwave.com/tutorial-series/bpm-technical-background/">BPM technical background</a>. OptiBPM Tutorials.</li>
 </ul>
+<h2 id="catatan-lapangan">Catatan lapangan</h2><h3>Ketika model 2D terlalu meyakinkan</h3><p>Saya menaruh dua angka berdampingan, 99,67% dan 64,7%. Keduanya untuk 1310 nm pada jalur yang sama. Kalau hanya melihat keluaran itu, mudah sekali menyebut selisihnya sebagai rugi daya. Di model 3D, 34,6% justru muncul di jalur sebelah. Sekarang pertanyaan pertama saya saat membaca simulasi adalah ke mana daya berpindah.</p>
+<details class="repeat"><summary>Ulangi perhitungan</summary><p>Simulasi menggunakan OptiBPM 13. Semua nilai daya dinyatakan relatif terhadap daya masukan. CSV berisi ringkasan hasil yang ditampilkan, bukan medan mentah. Jalankan <code>python ulang.py</code> dengan Python 3.9 atau lebih baru tanpa pustaka tambahan.</p><nav><a download href="../../data/ulang.py">Unduh Python</a><a download href="../../data/daya.csv">Daya keluaran (CSV)</a><a download href="../../data/kopling.csv">Sapuan celah (CSV)</a></nav></details>
 </article>
 </main>
 <footer><a href="../../karya.html#artikel"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i> Semua artikel</a><a href="#awal">Kembali ke atas <i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a></footer>
+<script defer src="../../js/offline.js"></script>
 </body></html>

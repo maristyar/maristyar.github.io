@@ -4,46 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Susun Gelombang — Maristya Rahmadiansyah</title>
-<meta name="description" content="Gabungkan tiga gelombang sinus agar garis biru mengikuti pola jingga putus-putus.">
 <link rel="icon" href="../../icons/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../css/game.css?v=3">
-<link rel="stylesheet" href="../../css/controls.css?v=20261222">
-<link rel="stylesheet" href="../../css/site-header.css?v=fixed1">
-<link rel="stylesheet" href="../../css/navigation.css">
+<link rel="stylesheet" href="../../css/game.css?v=layout9">
+<link rel="stylesheet" href="../../css/controls.css?v=serif2">
+<link rel="stylesheet" href="../../css/site-header.css?v=serif2">
+<link rel="stylesheet" href="../../css/navigation.css?v=nav4">
 <link rel="stylesheet" href="../../icons/ui/icons.css">
-<link rel="stylesheet" href="../eksperimen.css?v=10">
-<script defer src="../levels.js?v=12"></script>
-<script defer src="../eksperimen.js?v=12"></script>
-<script defer src="lab.js?v=10"></script>
-<link rel="stylesheet" href="../levels.css?v=12">
+<link rel="stylesheet" href="../eksperimen.css?v=layout9">
+<script defer src="../levels.js?v=layout9"></script>
+<script defer src="../eksperimen.js?v=layout9"></script>
+<script defer src="../konsep.js?v=layout9"></script>
+<script defer src="lab.js?v=layout9"></script>
+<link rel="stylesheet" href="../levels.css?v=layout9">
+<link rel="stylesheet" href="../../css/research.css?v=6">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/ibm-plex-serif-latin-400-normal.woff2">
+<!-- metadata -->
+<meta name="description" content="Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.">
+<link rel="canonical" href="https://maristyar.github.io/lab/gelombang/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Susun Gelombang — Maristya Rahmadiansyah">
+<meta property="og:description" content="Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.">
+<meta property="og:url" content="https://maristyar.github.io/lab/gelombang/">
+<meta property="og:image" content="https://maristyar.github.io/images/lab-2.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Susun Gelombang","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/gelombang/","inLanguage":"id"}</script>
+<!-- end metadata -->
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=3" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="brand" href="../../index.html"><img src="../../icons/scientist.svg?v=serif2" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<button id="concept" aria-haspopup="dialog" aria-controls="theory">Konsep</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
 <main>
 <h1>Susun <em>gelombang</em><b>.</b></h1>
-<p>Gabungkan tiga gelombang sinus agar garis biru mengikuti pola jingga putus-putus.</p>
+<p>Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.</p>
 <section aria-label="Susun Gelombang">
 <figure>
 <figcaption>Sinyal selama satu detik<span id="stage" tabindex="-1"></span></figcaption>
-<div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Sinyal selama satu detik. Biru — hasil Anda　·　Jingga — target"></svg></div>
-<div class="axis">Biru — hasil Anda　·　Jingga — target</div>
+<div class="viewport"><div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Sinyal selama satu detik. Hasil Anda (toska) dan target (merah bata)"></svg></div></div>
+<div class="axis">Hasil Anda (toska) dan target (merah bata)</div>
 </figure>
 <div class="tuning">
 <div id="controls"></div>
 <div class="results"><div>Galat RMS<strong id="left"></strong></div><div>Komponen tepat<strong id="right"></strong></div></div>
 <p id="status" role="status"></p>
-<div class="pair">
-<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
-<button id="reset"><i class="mr-icon mr-restart" aria-hidden="true"></i>Ulangi</button>
-</div>
 <p hidden id="tip" aria-live="polite"></p>
-<button hidden id="next"></button>
+<div class="actions"><button hidden id="next"></button>
+<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
+<button type="button" id="reset" aria-label="Ulangi level ini" title="Ulangi level ini">Ulangi</button>
+<button type="button" id="reset-all" aria-label="Reset ke level 1" title="Reset ke level 1">Reset</button>
+</div>
+
+
 </div>
 </section>
-<details><summary>Apa hubungan permainan ini dengan Fourier?</summary><p>Gelombang 1 Hz berayun sekali dalam satu detik, 2 Hz dua kali, dan 3 Hz tiga kali. Setiap penggeser mengatur seberapa besar satu komponen menyumbang pada hasil penjumlahan.</p><p>Di sini semua komponen berupa sinus dengan frekuensi bulat. Selama satu detik penuh, galat RMS sama dengan akar dari setengah jumlah kuadrat selisih amplitudo. Saat galat nol, semua komponen tepat.</p></details>
-<a class="read" href="../../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">Baca artikel tentang Fourier<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
-</main></body></html>
+
+</main>
+<dialog id="theory" aria-labelledby="theory-title">
+  <h2 id="theory-title">Apa hubungan permainan ini dengan Fourier?</h2>
+  <p id="task"></p>
+  <p>Gelombang 1 Hz berayun sekali dalam satu detik, 2 Hz dua kali, dan 3 Hz tiga kali. Setiap penggeser mengatur seberapa besar satu komponen menyumbang pada hasil penjumlahan.</p><p>Di sini semua komponen berupa sinus dengan frekuensi bulat. Selama satu detik penuh, galat RMS sama dengan akar dari setengah jumlah kuadrat selisih amplitudo. Saat galat nol, semua komponen tepat.</p>
+  <a class="read" href="../../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">Baca artikel tentang Fourier<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
+  <form method="dialog"><button autofocus>Tutup</button></form>
+</dialog><script defer src="../../js/offline.js"></script>
+</body></html>

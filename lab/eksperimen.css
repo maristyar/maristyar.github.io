@@ -1,25 +1,13 @@
-@import url("pisahkan-cahaya/lab.css");
-#arena{position:relative;margin:16px 0 8px}
-#arena svg{display:block;width:100%;height:auto;overflow:hidden}
-#arena button{position:absolute;transform:translate(-50%,-50%);justify-content:center;width:14%;height:23%;min-height:0;color:white;border-radius:8px}
-#arena button:hover,#arena button:focus-visible{background:#ffffff19;outline:2px solid white;outline-offset:-3px}
+@import url("lab.css?v=layout4");
+#arena button{position:absolute;transform:translate(-50%,-50%);justify-content:center;width:14%;height:23%;min-height:0;color:var(--ink);border-radius:8px}
+#arena button:hover,#arena button:focus-visible{background:var(--paper);outline:2px solid var(--ink);outline-offset:-3px}
 #arena button:after{content:'';width:73%;height:5px;border-radius:4px;background:currentColor;transform:rotate(-45deg);transition:transform .16s}
 #arena .back:after{transform:rotate(45deg)}
-#arena .lit{color:#ffab55}
-#arena .advice{outline:2px dashed #ffab55}
-#arena button span{position:absolute;left:3%;top:0;color:#c5d6ff;font-size:clamp(10px,1.3vw,15px)}
-#stage{font-weight:500;font-size:14px;color:#c5d6ff}
-#next{background:var(--electric);color:white;border-radius:10px;padding:0 16px;margin-top:12px;justify-content:center;width:100%}
-#next:hover{background:var(--ink)}
-#tip{font-size:14px;margin:8px 0;padding-left:12px}
-#status{min-height:3.2em}
-.axis{color:#e0eaff}
-#map{cursor:crosshair;touch-action:manipulation}
-#map:focus-visible{outline:2px solid white}
-#sensors{display:flex;justify-content:space-between;color:#dbe5ff;font-size:13px}
-#sensors strong{color:white}
-details{border-top:1px solid var(--line);padding-top:8px}
-@media(max-width:820px){#stage,#sensors{font-size:12px}#arena{margin:10px 0}#arena button:after{height:3px}#status{min-height:0}.tuning input{height:32px}}
+#arena .lit{color:var(--accent)}
+#arena .advice{outline:2px dashed var(--accent)}
+#arena button span{position:absolute;left:3%;top:0;color:var(--muted);font-size:clamp(12px,1.3vw,16px)}
 @media(prefers-reduced-motion:reduce){#arena button:after{transition:none}}
-#sensors{flex-wrap:wrap;gap:6px;margin-bottom:8px}#sensors span{white-space:nowrap}
-@media(max-width:480px){#sensors{font-size:11px}.tuning input{height:26px}}
+@media(max-width:820px){#arena button:after{height:3px}}
+@media (max-width:480px) and (min-height:625px) {
+  main:has(#arena button)>p { display:block }
+}

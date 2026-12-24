@@ -1,0 +1,109 @@
+// Predictions are optional. A trial begins with the first change after a reset.
+(()=>{
+const by=id=>document.getElementById(id);
+const kind=location.pathname.split('/').filter(x=>x&&x!=='index.html').pop();
+const dialog=by('theory'),concept=by('concept');
+const content={
+ cermin:['Pemantulan','Jika cermin diputar 90°, ke mana arah sinar pantul berikutnya?',['Berbalik 180°','Tetap sama'],0,'Pada sudut datang tetap terhadap papan, perubahan arah pantul dua kali sudut putar cermin.'],
+ gelombang:['Superposisi','Bagaimana jika amplitudo suatu komponen dikalikan −1?',['Frekuensi berlipat','Puncak dan lembah bertukar'],1,'Tanda negatif membalik simpangan tanpa mengubah frekuensi.'],
+ hidrofon:['Waktu tempuh','Jika jarak dipangkas separuh pada laju suara tetap, bagaimana waktu tempuhnya?',['Menjadi separuh','Menjadi dua kali lipat'],0,'Waktu tempuh sama dengan jarak dibagi laju suara. Jeda alat dihitung terpisah.'],
+ 'pisahkan-cahaya':['Kopling optik','Dalam data simulasi ini, apa akibat memperkecil celah?',['Jarak kopling bertambah','Jarak kopling berkurang'],1,'Medan kedua pandu makin bertumpang tindih. Transfer penuh terjadi pada jarak lebih pendek.']
+}[kind];
+const key='mr-log-1-'+kind;
+let log={};
+try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let changes=0,won=false;
+function save(){try{localStorage.setItem(key,JSON.stringify(log))}catch{}}
+function record(){
+ if(won)return;
+ const i=progress.current();
+ const row=log[i]??={attempts:0};
+ if(++changes===1){row.attempts++;save()}
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#next,#reset')){changes=0;won=false}
+ if(e.target.closest('#arena button,#parts button'))record();
+},true);
+let dragging=false, counted=false;
+document.addEventListener('pointerdown',e=>{
+ dragging=e.target.matches('#controls input');counted=false;
+ if(kind==='hidrofon'&&e.target.closest('#map'))record();
+},true);
+for(const name of ['pointerup','pointercancel'])document.addEventListener(name,()=>dragging=false,true);
+document.addEventListener('input',e=>{if(e.target.matches('#controls input')&&(!dragging||!counted)){record();counted=true}},true);
+document.addEventListener('drop',e=>{if(e.target.closest('#slots,#board'))record()},true);
+const prompt=document.createElement('div');
+prompt.className='prediction';
+prompt.innerHTML='<h3>Prediksi Anda</h3><p>'+content[1]+'</p><div></div><p role="status"></p>';
+for(const [i,answer] of content[2].entries()){
+ const b=document.createElement('button');b.textContent=answer;
+ b.onclick=()=>{prompt.lastChild.textContent=(i===content[3]?'Tepat. ':'Coba pikirkan lagi. ')+content[4]};
+ prompt.querySelector('div').append(b);
+}
+const notes=document.createElement('details');
+notes.className='history';
+dialog.querySelector('form').before(notes);
+by('task').after(prompt);
+const ask=document.createElement('button');
+ask.className='predict';ask.textContent='Prediksi';ask.setAttribute('aria-haspopup','dialog');
+by('hint').after(ask);
+function open(prediction){
+ by('task').textContent=document.querySelector('main > p').textContent;
+ notes.innerHTML='<summary>Riwayat di perangkat ini</summary><p><strong>'+content[0]+'</strong></p><p>Percobaan dimulai saat kontrol pertama kali diubah setelah memulai atau mengulang level.</p>';
+ const list=document.createElement('ol');
+ for(const [i,row] of Object.entries(log)){
+  const li=document.createElement('li');li.value=Number(i)+1;
+  li.textContent=row.attempts+' percobaan'+(row.best?'. Hasil terbaik '+row.best+' langkah. '+row.concept:', belum selesai');list.append(li)
+ }
+ notes.append(list.childElementCount?list:'Belum ada percobaan.');
+ notes.open=false;
+ dialog.showModal();dialog.scrollTop=0;
+ if(prediction)prompt.querySelector('button').focus();
+}
+concept.onclick=()=>open(false);
+ask.onclick=()=>open(true);
+dialog.addEventListener('click',event=>{
+ if(event.target!==dialog)return;
+ const box=dialog.getBoundingClientRect();
+ if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+});
+// Restart the board and its saved cursor together. Keep personal records.
+window.restartLab=(first=false)=>{
+ changes=0;won=false;dragging=false;counted=false;
+ progress.restart(first);
+ start();
+ prompt.lastChild.textContent='';
+ const status=by('status'),level=progress.current()+1;
+ status.textContent='Level '+level+' dimulai ulang.';
+};
+const resetButton=by('reset-all');
+const resetDialog=document.createElement('dialog');
+resetDialog.className='reset-dialog';
+resetDialog.setAttribute('aria-labelledby','reset-title');
+resetDialog.setAttribute('aria-describedby','reset-description');
+resetDialog.innerHTML='<h2 id="reset-title">Kembali ke level 1?</h2>'+
+ '<p id="reset-description"></p><form method="dialog">'+
+ '<button value="cancel" autofocus>Batal</button>'+
+ '<button value="restart">Mulai dari level 1</button></form>';
+document.body.append(resetDialog);
+resetButton.setAttribute('aria-haspopup','dialog');
+resetButton.onclick=()=>{
+ const level=progress.current()+1;
+ by('reset-title').textContent=level===1?'Mulai ulang level 1?':'Kembali ke level 1?';
+ by('reset-description').textContent=(level===1?'Papan akan kembali ke kondisi awal.':'Anda berada di level '+level+'. Anda perlu menyelesaikan setiap level lagi.')+' Riwayat percobaan tetap tersimpan.';
+ resetDialog.returnValue='';
+ resetDialog.showModal();
+};
+resetDialog.addEventListener('close',()=>{
+ if(resetDialog.returnValue==='restart')window.restartLab(true);
+ resetButton.focus({preventScroll:true});
+});
+window.recordSolution=(i,text)=>{
+ if(!won){
+  if(!changes)record();
+  const row=log[i];row.best=Math.min(row.best||Infinity,changes);
+  row.concept=content[0];save();won=true;
+ }
+ return text;
+};
+})();

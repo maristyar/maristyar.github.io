@@ -1,4 +1,4 @@
-.levels{display:flex;align-items:center;gap:5px;margin:0 0 20px}
+.levels{display:flex;align-items:center;gap:4px;margin:0 0 20px}
 .levels i{flex:1;height:4px;background:var(--line);border-radius:4px}
 .levels .won{background:var(--electric)}
 .levels .now{background:var(--accent)}
