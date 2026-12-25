@@ -1,0 +1,68 @@
+main { max-height:940px; margin:auto }
+.flight { display:flex; flex-direction:column; flex:1; min-height:0; gap:12px; margin-top:12px;justify-content:center }
+.meters,.meters span,.steer { display:flex; align-items:center }
+.meters { gap:clamp(12px,4vw,46px); font-size:15px; color:var(--muted) }
+.meters span { gap:8px }
+.meters strong { color:var(--ink); font-size:18px; white-space:nowrap }
+.pulse-power { margin-left:auto }
+#energy { width:clamp(44px,11vw,135px); height:14px; appearance:none; border:none; background:transparent }
+#energy::-webkit-meter-bar { background:#dce7e6; border:none }
+#energy::-webkit-meter-optimum-value { background:var(--electric) }
+#percent { min-width:4.6ch; text-align:right }
+.scene { flex:1; position:relative; min-height:120px; max-height:560px; border-radius:14px; overflow:hidden; background:#b2e1de }
+#track { position:absolute; width:100%; height:100%; touch-action:none; cursor:pointer }
+#notice { position:absolute; left:50%; top:40%; transform:translateX(-50%); background:#082432ee; color:#fff; border-radius:12px; padding:12px 18px; font-weight:600; white-space:nowrap; pointer-events:none }
+#notice:empty { display:none }
+.steer { justify-content:center; gap:12px; margin-top:4px }
+.steer button { justify-content:center; height:48px; min-width:76px; font:500 28px var(--body); border-radius:10px; background:#e0eceb; color:#075659; touch-action:manipulation }
+.steer button:active { transform:translateY(1px) }
+#run { background:var(--electric); color:white; width:134px; font:600 16px var(--body) }
+
+@media(max-width:600px){
+ .flight { gap:10px; margin-top:14px }
+ .meters { font-size:12px; gap:8px; justify-content:space-between }
+ .meters span { gap:4px; flex-direction:column; align-items:flex-start }
+ .meters strong { font-size:15px }
+ .meters .pulse-power { display:grid; grid-template-columns:1fr auto; margin:0; gap:4px }
+ #energy { grid-row:2; width:54px }
+ #percent { grid-row:2 }
+ .steer { gap:8px }
+ .steer button { min-width:56px; flex:1 }
+ #run { flex:1.6 }
+
+}
+
+.helm,.progress { display:flex; align-items:center; gap:14px }
+.progress { flex:1; gap:5px; align-items:flex-start; flex-direction:column; font-size:14px; color:var(--muted) }
+.progress strong { color:var(--ink); font-size:16px }
+.steer { margin:0; gap:6px }
+.helm button { border-radius:9px; justify-content:center; height:46px; touch-action:manipulation }
+#run { width:120px }
+@media(max-width:720px){
+ .helm { gap:6px }
+
+ .steer button { min-width:clamp(42px,13vw,58px); flex:none; font-size:24px }
+ .progress { font-size:12px }
+ #run { flex:none; width:clamp(80px,24vw,96px); font-size:14px }
+ .flight { padding-bottom:4px }
+}
+@media(max-height:510px) and (orientation:landscape){
+ main { display:grid; grid-template-columns:1fr 142px; padding:4px 0 8px; gap:8px }
+ main h1,main>p { display:none }
+ .flight { display:contents }
+ .meters { flex-direction:column; align-items:stretch; gap:3px; grid-column:2; font-size:13px }
+ .meters span,.meters .pulse-power { display:flex; flex-direction:row; justify-content:space-between; margin:0; align-items:center }
+ #energy { display:none }
+ .scene { grid-column:1; grid-row:1/3 }
+ .helm { grid-column:2; flex-direction:column; gap:6px; align-self:end }
+ .steer { flex-direction:row }
+ .steer button { min-width:58px; height:44px }
+ .progress { flex-direction:row; align-items:center; font-size:11px }
+ .progress strong { font-size:12px }
+ #run { width:100% }
+}
+@media(min-width:821px) and (pointer:fine), (min-width:1025px){
+  .scene { max-height:min(48vw,500px) }
+  .steer { flex-direction:column }
+  .steer button { min-width:80px; height:44px }
+}

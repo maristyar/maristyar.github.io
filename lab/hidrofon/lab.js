@@ -21,6 +21,26 @@ function seek(e){
 svg.onpointerdown=e=>{if(e.isPrimary){svg.setPointerCapture(e.pointerId);seek(e)}};
 svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))seek(e)};
 svg.style.touchAction='none';
+// A top-down sea chart preserves equal distances on both axes.
+const seaChart=instrumentDefs+`<defs>
+  <linearGradient id="water" x2=".78" y2="1">
+    <stop stop-color="#e3f4ef"/><stop offset="1" stop-color="#9dd4d6"/>
+  </linearGradient>
+  <path id="shoal" d="M-30 -8H206Q182 62 120 72T43 160Q30 185 -30 184Z"/>
+  <g id="coast">
+    <use href="#shoal" transform="scale(.68)" fill="#f5edd6"/>
+    <use href="#shoal" transform="scale(.57)" fill="#83b69e"/>
+  </g>
+  <g id="buoy">
+    <ellipse cy="4" rx="17" ry="16" fill="#004756" opacity=".2"/>
+    <circle r="17" fill="url(#alloy)" stroke="#28505a" stroke-width="1.5"/>
+    <circle r="12" fill="#095862"/><circle r="5" fill="#c4fff5"/>
+  </g>
+</defs>
+<rect width="600" height="360" fill="url(#water)"/>
+<use href="#coast"/><use href="#coast" transform="translate(600 360) rotate(180) scale(1.25 .9)"/>
+<path d="M60 0V360M120 0V360M180 0V360M240 0V360M300 0V360M360 0V360M420 0V360M480 0V360M540 0V360
+  M0 60H600M0 120H600M0 180H600M0 240H600M0 300H600" stroke="#06485d" stroke-width="1.5" opacity=".21"/>`;
 function draw(){
   const aim=points[level],diff=distance(aim,cursor)/2;
   const limit=[12,8,5,5,4,4,3,3,2,1][level];
@@ -31,12 +51,12 @@ function draw(){
   intro.textContent='Cari sumber suara dalam radius '+limit+' m.';
   intro.dataset.task='Temukan sumber dengan toleransi '+limit+' m. '+(count===3?'Cari perpotongan tiga lingkaran.':'Cocokkan waktu tiba terukur dengan prediksi penanda.' )+(delay?' Kurangi 12 ms dari waktu terukur untuk mengoreksi jeda perekam.':'');
   const circle=(p,r,stroke,fill='none')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+stroke+'" stroke-width="3" fill="'+fill+'"/>';
-  const rings=stations.slice(0,count).map(p=>circle(p,distance(aim,p),'var(--electric)')).join('');
-  const dots=stations.map((p,i)=>circle(p,8,'white','var(--electric)')+
-    '<text x="'+(p[0]+14)+'" y="'+(p[1]-10)+'" fill="var(--ink)" font-size="24">'+ 'ABC'[i]+'</text>').join('');
+  const rings=stations.slice(0,count).map(p=>circle(p,distance(aim,p),'#084c59','none')).join('');
+  const dots=stations.map(([sx,sy],i)=>`<g transform="translate(${sx} ${sy})">
+    <use href="#buoy"/><text x="18" y="-16" fill="#092e40" stroke="#e6fffa" stroke-width="3" paint-order="stroke" font-size="26" font-weight="600">${'ABC'[i]}</text></g>`).join('');
   const [x,y]=cursor;
-  svg.innerHTML=grid()+rings+dots+line([[x,0],[x,360]],'var(--accent)',2,'5 6')+
-    line([[0,y],[600,y]],'var(--accent)',2,'5 6')+circle(cursor,10,'var(--accent)')+circle(cursor,2,'var(--accent)','var(--accent)')+
+  svg.innerHTML=seaChart+rings+dots+line([[x,0],[x,360]],'#903422',2,'7 7')+
+    line([[0,y],[600,y]],'#903422',2,'7 7')+circle(cursor,17,'white')+circle(cursor,12,'#9e351d','url(#bead)')+
     (win?circle(aim,5,'var(--ink)','var(--ink)'):'');
   const fmt=n=>n.toFixed(1).replace('.',',');
   $('sensors').innerHTML=stations.map((p,i)=>'<span><strong>'+'ABC'[i]+'</strong> '+fmt(distance(aim,p)/3+delay)+' / '+fmt(distance(cursor,p)/3)+'</span>').join('');

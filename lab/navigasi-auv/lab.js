@@ -23,10 +23,10 @@ function update(){
   by('distance').textContent=meters()+' m';
   by('best').textContent=best+' m';
   by('go').textContent={ready:'Mulai',running:'Naik',paused:'Lanjutkan',over:'Main lagi'}[state];
-  field.setAttribute('aria-label',by('go').textContent+' — Kemudikan AUV');
+  field.setAttribute('aria-label',by('go').textContent+' — Reef Run');
   by('status').textContent={
-    ready:'Ketuk untuk naik. Geser ke bawah untuk menyelam.',
-    running:'↑ Karang · ↓ Jaring',
+    ready:'Usap ke atas untuk naik, ke bawah untuk menyelam.',
+    running:'↑ Lewati karang, ↓ hindari jaring',
     paused:'Jeda. Lanjutkan saat siap.',
     over:hit+' tersentuh. '+(record?'Rekor baru! ':'')+meters()+' m.'
   }[state];
@@ -200,14 +200,12 @@ function resize(){
   paint();
 }
 new ResizeObserver(resize).observe(field);
-let startY=null,swiped=false;
-field.onpointerdown=e=>{startY=e.clientY;swiped=false};
-field.onpointermove=e=>{
-  if(startY===null||e.clientY-startY<20)return;
-  swiped=true;startY=null;action(true);
-};
-field.onpointerup=field.onpointercancel=()=>{startY=null};
-field.onclick=e=>{if(!swiped||!e.detail)action()};
+bindSwipe(field,()=>false,dir=>{
+  if(state!=='running')action();
+  action(dir>0);
+},()=>action());
+// Native button activation by keyboard or assistive technology.
+field.onclick=e=>{if(e.detail===0)action()};
 by('go').onclick=()=>action();
 by('dive').onclick=()=>action(true);
 by('pause').onclick=()=>{pause();by('go').focus({preventScroll:true})};

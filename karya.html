@@ -103,7 +103,7 @@
       <button id="top" aria-label="Kembali ke atas" title="Kembali ke atas"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></button>
     </div>
     <div class="summary">
-      <span role="status" id="count">12 dari 55 entri</span>
+      <span role="status" id="count">12 dari 59 entri</span>
       <button id="clear" hidden>Hapus filter <i class="mr-icon mr-clear" aria-hidden="true"></i></button>
     </div>
     <div id="catalog" class="overview">
@@ -320,39 +320,55 @@
       </section>
       <section data-category="lab" data-preview="1">
         <h2>Lab</h2>
-        <article id="lab-7">
+        <article id="lab-7" data-short="Kemudikan AUV / Celah Karang">
           <div class="meta"><time>2026</time> Robotika bawah air</div>
-          <div><h3><a href="lab/navigasi-auv/">Kemudikan AUV</a></h3><p>Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?</p><p class="preview-copy">Lewati karang dan selami celah di bawah jaring.</p><img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy"></div>
+          <div><h3><a href="lab/navigasi-auv/">Reef Run</a></h3><p>Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?</p><p class="preview-copy">Lewati karang dan selami celah di bawah jaring.</p><img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy"></div>
         </article>
-        <article id="lab-8" hidden>
-          <div class="meta"><time>2026</time> Pengolahan sinyal</div>
-          <div><h3><a href="lab/aliasing/">Bongkar Aliasing</a></h3><p>Tiga frekuensi getaran menghasilkan sampel yang sama. Ubah laju pencuplikan untuk menemukan frekuensi aslinya.</p></div>
-        </article>
-        <article id="lab-6" hidden>
+        <article id="lab-11" hidden data-short="Lintasan Foton / Arus Cahaya">
           <div class="meta"><time>2026</time> Fotonika</div>
-          <div><h3><a href="lab/sensor-fbg/">Baca Sensor FBG</a></h3><p>Dua puncak spektrum bergeser. Gunakan sensor acuan untuk memisahkan regangan serat dari perubahan suhu.</p></div>
+          <div><h3><a href="lab/lintasan-foton/">Photon Drift</a></h3><p>Pandu pulsa melalui tiga jalur optik. Kumpulkan energi dan hindari peredam saat lintasan makin cepat.</p><p class="preview-copy">Pindah jalur agar pulsa cahaya tetap melaju.</p><img class="mini-auv" src="lab/lintasan-foton/preview.webp" width="960" height="400" alt="Pulsa cahaya melintasi tiga jalur optik"></div>
         </article>
-        <article id="lab-1" hidden>
-          <div class="meta"><time>2026</time> Optika</div>
-          <div><h3><a href="lab/cermin/">Arahkan Laser</a></h3><p>Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.</p><p class="preview-copy">Putar cermin untuk mengarahkan sinar ke detektor.</p><svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg></div>
+        <article id="lab-12" hidden data-short="Tiga Bergilir">
+          <div class="meta"><time>2026</time> Strategi</div>
+          <div><h3><a href="lab/tiga-bergilir/">Shifting Three</a></h3><p>Setelah tiga bidak terpasang, pindahkan bidak tertua Anda ke petak kosong. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.</p><p class="preview-copy">Tiga bidak per pemain. Geser yang tertua untuk membuat garis.</p><img class="mini-auv" src="lab/tiga-bergilir/preview.svg" alt="" width="320" height="126"></div>
         </article>
-        <article id="lab-2" hidden>
+        <article id="lab-10" hidden data-short="Tiga Lapis / Adu Tumpuk">
+          <div class="meta"><time>2026</time> Strategi</div>
+          <div><h3><a href="lab/tiga-lapis/">Stack Duel</a></h3><p>Tutup bidak yang lebih kecil dan kuasai tiga petak segaris. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.</p><p class="preview-copy">Tutup bidak yang lebih kecil dan kuasai tiga petak segaris.</p><img class="mini-auv" src="lab/tiga-lapis/preview.svg" alt="" width="320" height="126"></div>
+        </article>
+        <article id="lab-9" hidden data-short="Tic Tac Toe / Tiga Segaris">
+          <div class="meta"><time>2026</time> Strategi</div>
+          <div><h3><a href="lab/tic-tac-toe/">Three in a Row</a></h3><p>Susun tiga X atau O segaris sebelum lawan mendahului Anda. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.</p><p class="preview-copy">Susun tiga X atau O segaris sebelum lawan mendahului Anda.</p><img class="mini-auv" src="lab/tic-tac-toe/preview.svg" alt="" width="320" height="126"></div>
+        </article>
+        <article id="lab-8" hidden data-short="Bongkar Aliasing / Frekuensi Semu">
           <div class="meta"><time>2026</time> Pengolahan sinyal</div>
-          <div><h3><a href="lab/gelombang/">Susun Gelombang</a></h3><p>Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.</p></div>
+          <div><h3><a href="lab/aliasing/">Phantom Frequency</a></h3><p>Tiga frekuensi getaran menghasilkan sampel yang sama. Ubah laju pencuplikan untuk menemukan frekuensi aslinya.</p></div>
         </article>
-        <article id="lab-3" hidden>
+        <article id="lab-6" hidden data-short="Baca Sensor FBG / Teka-teki Bragg">
+          <div class="meta"><time>2026</time> Fotonika</div>
+          <div><h3><a href="lab/sensor-fbg/">Bragg Shift</a></h3><p>Dua puncak spektrum bergeser. Gunakan sensor acuan untuk memisahkan regangan serat dari perubahan suhu.</p></div>
+        </article>
+        <article id="lab-1" hidden data-short="Arahkan Laser / Labirin Laser">
+          <div class="meta"><time>2026</time> Optika</div>
+          <div><h3><a href="lab/cermin/">Laser Maze</a></h3><p>Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.</p><p class="preview-copy">Putar cermin untuk mengarahkan sinar ke detektor.</p><svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg></div>
+        </article>
+        <article id="lab-2" hidden data-short="Susun Gelombang / Orkestra Sinus">
+          <div class="meta"><time>2026</time> Pengolahan sinyal</div>
+          <div><h3><a href="lab/gelombang/">Wave Mixer</a></h3><p>Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.</p></div>
+        </article>
+        <article id="lab-3" hidden data-short="Lacak Suara Bawah Air / Jejak Suara">
           <div class="meta"><time>2026</time> Akustik</div>
-          <div><h3><a href="lab/hidrofon/">Lacak Suara Bawah Air</a></h3><p>Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.</p></div>
+          <div><h3><a href="lab/hidrofon/">Echo Hunt</a></h3><p>Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.</p></div>
         </article>
-        <article id="lab-4" hidden>
+        <article id="lab-4" hidden data-short="Pisahkan Dua Sinyal Cahaya / Simpang Cahaya">
           <div class="meta"><time>2026</time> Fotonika interaktif</div>
-          <div><h3><a href="lab/pisahkan-cahaya/">Pisahkan Dua Sinyal Cahaya</a></h3><p>Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.</p></div>
+          <div><h3><a href="lab/pisahkan-cahaya/">Photon Split</a></h3><p>Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.</p></div>
         </article>
         <article id="lab-5" hidden>
           <div class="meta"><time>2026</time> Satu level</div>
           <div><h3><a href="./#play">From Noise to Knowledge</a></h3><p>Sapu gangguan pada pusaran partikel dan temukan pola yang tersembunyi.</p></div>
         </article>
-        <a class="more full-list" href="#lab" aria-label="Lihat semua lab (8)">Lihat semua (8)</a>
+        <a class="more full-list" href="#lab" aria-label="Lihat semua lab (12)">Lihat semua (12)</a>
       </section>
     </div>
   </main>

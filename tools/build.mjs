@@ -24,23 +24,19 @@ for(const w of additions)w.added=++serial;
 const recent=(a,b)=>(b.added||0)-(a.added||0);
 const group=k=>works.filter(w=>w.kind===k).sort((a,b)=>recent(a,b)||b.year-a.year);
 function connections(w){
- if(!w.related?.length)return '';
- const links=w.related.map(id=>{
+ if(w.kind!=='lab')return '';
+ const links=(w.related||[]).map(id=>{
    const target=works.find(v=>v.id===id);
    if(!target)throw Error('Unknown related work: '+id);
-   const paper=target.kind==='publication';
-   if(w.kind==='artikel'&&!paper)return '';
-   const href=paper?'../../karya.html?q='+encodeURIComponent(target.url.slice(16))+'#publication':'../../'+target.url;
-   const label=paper?'Publikasi':target.kind==='lab'?'Lab':'Artikel';
-   return '<a href="'+esc(href)+'"><span>'+label+'</span> '+esc(target.short||target.title)+'</a>';
- });
- if(!links.some(Boolean))return '';
- return '<nav class="connections" aria-label="Karya terkait">'+links.join('')+'</nav>';
+   if(!['artikel','lab'].includes(target.kind))return '';
+   return '<a href="../../'+esc(target.url)+'"><span>'+(target.kind==='lab'?'Lab':'Artikel')+'</span> '+esc(target.title)+'</a>';
+ }).join('');
+ return links?'<nav class="connections" aria-label="Karya terkait">'+links+'</nav>':'';
 }
 function entry(w,en=false,hidden=false){
  const titleOnly=!en&&w.kind==='projects';
  const link=w.url?'<a href="'+esc(w.url)+'"'+(w.url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(w.title)+'</a>':esc(w.title);
- const visual=w.id==='lab-7'&&!en?'<img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':w.id==='lab-1'?'<svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg>':'';
+ const visual=w.id==='lab-11'&&!en?'<img class="mini-auv" src="lab/lintasan-foton/preview.webp" width="960" height="400" alt="Pulsa cahaya melintasi tiga jalur optik">':!en&&['lab-9','lab-10','lab-12'].includes(w.id)?'<img class="mini-auv" src="'+w.url+'preview.svg" alt="" width="320" height="126">':w.id==='lab-7'&&!en?'<img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':w.id==='lab-1'?'<svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg>':'';
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
  return `<article id="${w.id}"${hidden?" hidden":""}${w.short&&!en?' data-short="'+esc(w.short)+'"':''}>
@@ -172,7 +168,7 @@ for(const [path,title,desc,w] of pages){
 <!-- end metadata -->`;
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=15">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout11').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout22').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(eksperimen|lab)\.css\?v=\w+/g,'$1.css?v=layout17').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work26').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=15').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout11').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout22').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout15').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/eksperimen\.css\?v=\w+/g,'eksperimen.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout17').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work26').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=15').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
  s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout13');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');

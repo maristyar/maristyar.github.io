@@ -22,7 +22,38 @@ const errors=[],replayed=new Set();
  await p.locator('#test-value').press('End');
  if(!await p.locator('.measure').textContent())errors.push('model '+path)
  }
- if(path==='lab/navigasi-auv/'){
+ if(await p.locator('.connections a').evaluateAll(links=>links.some(a=>!/(artikel|lab)\//.test(a.pathname))))errors.push('related '+path);
+ if(await p.locator('#tiles').count()){
+   await p.click('#concept');await p.keyboard.press('Escape');
+   const layered=path.includes('tiga-lapis');
+   const tap=async i=>p.locator('#tiles button').nth(i).click();
+   const pick=async i=>p.locator('#stock button').nth(i).click();
+   await p.click('[data-mode="local"]');
+   for(const i of [0,3,1,4,2]){if(layered)await pick(0);await tap(i)}
+   if(!/X menang/.test(await p.innerText('#message')))errors.push('row '+path);
+   if(!/X menang/.test(await p.innerText('#result[open] #verdict')))errors.push('popup '+path);
+   await p.click('#replay');
+   if(await p.locator('#tiles .piece').count())errors.push('replay '+path);
+   if(path.includes('tiga-bergilir')){
+     for(const i of [0,1,2,4,3,5])await tap(i);
+     for(const [from,to] of [[0,8],[1,6],[2,7]]){
+       if(!await p.locator('#tiles button').nth(from).evaluate(b=>b.classList.contains('chosen')))errors.push('oldest');
+       await tap(to);
+       if(await p.locator('#tiles .piece').count()!==6)errors.push('rotation');
+     }
+   }
+   if(layered){
+     await pick(0);await tap(0);await pick(1);await tap(0);await pick(0);await tap(2);
+     await tap(0);await tap(3);
+     if(await p.locator('#tiles button:first-child .X').count()!==1)errors.push('uncover');
+   }
+   await p.click('[data-mode="computer"]');
+   for(let i=0;i<3;i++){
+     await p.locator('#difficulty button').nth(i).click();
+     if(layered)await pick(0);
+     await tap(4);await p.waitForSelector('#tiles .O');
+   }
+ }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
  await p.locator('.predict').click();await p.locator('.prediction button').first().click();await p.keyboard.press('Escape')
@@ -139,5 +170,21 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  await p.reload();
  if(await p.innerText('#best')!==best)errors.push('AUV record');
  console.log('AUV best',best);
+ await go('lab/lintasan-foton/');
+ await tap('#run');await p.keyboard.press('ArrowRight');await p.clock.runFor(1350);
+ if(parseInt(await p.innerText('#percent'))>65)errors.push('photon gate');
+ await tap('#run');const d=await p.innerText('#distance');await p.clock.runFor(450);
+ if(await p.innerText('#distance')!==d)errors.push('photon pause');
+ await tap('#run');await tap('#left');await tap('#left');await p.clock.runFor(2100);
+ await tap('#right');await p.clock.runFor(2300);
+ // Three 35% losses deplete the pulse at the third gate.
+ if(await p.innerText('#run')!=='Main lagi'||parseInt(await p.innerText('#best'))!==56)errors.push('photon finish');
+ const record=await p.innerText('#best');
+ await tap('#run');
+ if(await p.innerText('#percent')!=='100%')errors.push('photon replay');
+ await p.reload();
+ if(await p.innerText('#best')!==record)errors.push('photon record');
+ await tap('#run');await p.clock.runFor(11500);
+ if(await p.innerText('#speed')!=='13 m/s')errors.push('photon checkpoint');
  }finally{await browser.close();console.log('issues',errors);if(errors.length)process.exitCode=1}
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kemudikan AUV — Maristya Rahmadiansyah</title>
+<title>Reef Run — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../assets/icons/favicon.svg">
 <link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
 <link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
 <link rel="stylesheet" href="../lab.css?v=layout17">
-<link rel="stylesheet" href="runner.css?v=2">
-<script defer src="lab.js?v=3"></script>
+<link rel="stylesheet" href="runner.css?v=3">
+<script defer src="../usap.js?v=1"></script>
+<script defer src="lab.js?v=6"></script>
 <link rel="stylesheet" href="../../assets/css/research.css?v=15">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
@@ -21,12 +22,12 @@
 <meta name="description" content="Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?">
 <link rel="canonical" href="https://maristyar.github.io/lab/navigasi-auv/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kemudikan AUV — Maristya Rahmadiansyah">
+<meta property="og:title" content="Reef Run — Maristya Rahmadiansyah">
 <meta property="og:description" content="Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?">
 <meta property="og:url" content="https://maristyar.github.io/lab/navigasi-auv/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-7.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Kemudikan AUV","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/navigasi-auv/","inLanguage":"id"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Reef Run","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/navigasi-auv/","inLanguage":"id"}</script>
 <!-- end metadata -->
 </head>
 <body>
@@ -36,21 +37,20 @@
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
 <main>
-<h1>Kemudikan <em>AUV</em><b>.</b></h1>
+<h1 lang="en">Reef <em>Run</em><b>.</b></h1>
 <p>Naik di atas karang, selam di bawah jaring.</p>
 <section class="run" aria-label="Lintasan bawah air">
   <div class="instruments"><span>Jarak <strong id="distance">0 m</strong></span><span>Rekor <strong id="best">0 m</strong></span><button id="pause" disabled>Jeda</button></div>
   <button id="ocean" aria-label="Mulai menyelam" aria-describedby="status"><canvas width="960" height="400"></canvas></button>
-  <div class="helm"><p id="status" role="status">Ketuk untuk naik. Geser ke bawah untuk menyelam.</p><div class="steer"><button id="dive" hidden>Selam</button><button id="go">Mulai</button></div></div>
+  <div class="helm"><p id="status" role="status">Usap ke atas untuk naik, ke bawah untuk menyelam.</p><div class="steer"><button id="dive" hidden>Selam</button><button id="go">Mulai</button></div></div>
 </section>
 </main>
 <dialog id="theory" aria-labelledby="theory-title">
   <h2 id="theory-title">Bagaimana AUV menghindari rintangan?</h2>
-  <p id="task">Ketuk lintasan atau tekan Spasi atau ↑ untuk melewati karang. Geser ke bawah, ketuk Selam, atau tekan ↓ untuk lewat di bawah jaring. Tunggu AUV kembali ke kedalaman jelajah sebelum bermanuver lagi. Tekan P untuk jeda.</p>
+  <p id="task">Usap ke atas, ketuk lintasan, atau tekan Spasi atau ↑ untuk melewati karang. Usap ke bawah, ketuk Selam, atau tekan ↓ untuk lewat di bawah jaring. Tunggu AUV kembali ke kedalaman jelajah sebelum bermanuver lagi. Tekan P untuk jeda.</p>
   <p>AUV adalah kendaraan bawah air otonom. Di sini Anda menentukan kapan kendaraan memulai manuver untuk menghindari rintangan. Makin cepat AUV melaju, makin jauh jarak yang ditempuh selama satu manuver.</p>
   <p>Model permainan ini menyederhanakan kendali kedalaman. Satu dorongan mengangkat atau menurunkan AUV, lalu kendaraan kembali ke lintasan awal. Jarak dan kecepatan adalah nilai simulasi.</p>
   <p>Rekor jarak tersimpan di peramban ini.</p>
-<!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../karya.html?q=10.55981%2Fjet.596#publication"><span>Publikasi</span> PID, FOPID, dan NN-PID untuk kemudi AUV</a><a href="../../karya.html?q=10.1109%2FICRAMET60171.2023.10366642#publication"><span>Publikasi</span> Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties</a></nav><!-- end related -->
 <form method="dialog"><button autofocus>Tutup</button></form>
 </dialog><script defer src="../../assets/js/offline.js"></script>
 </body></html>

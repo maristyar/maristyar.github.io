@@ -2,7 +2,11 @@
 
 Situs statis berbahasa Indonesia dengan katalog bahasa Inggris. Beranda memuat eksperimen partikel dan profil. Halaman Karya menghubungkan publikasi, paten, proyek, rekam jejak, artikel, dan Lab.
 
-**Rujukan cepat** · [Mulai lokal](#mulai-lokal) · [Peta file](#peta-file) · [Menambah konten](#menambah-konten) · [Perilaku antarmuka](#perilaku-antarmuka) · [Pengujian](#pengujian) · [Pemecahan masalah](#pemecahan-masalah)
+**Rujukan cepat** | [Mulai lokal](#mulai-lokal) | [Peta file](#peta-file) | [Menambah konten](#menambah-konten) | [Perilaku antarmuka](#perilaku-antarmuka) | [Pengujian](#pengujian) | [Pemecahan masalah](#pemecahan-masalah)
+
+**Aturan penulisan seluruh situs**
+
+Jangan gunakan titik tengah (U+00B7) sebagai pemisah atau ornamen di mana pun, termasuk pada halaman, kartu, tombol, status permainan, metadata, templat, dan dokumentasi. Gunakan kalimat singkat, tanda baca yang sesuai, atau jarak antarelemen. Pengecualian hanya untuk rumus dan notasi yang memang memerlukan simbol tersebut.
 
 ## Mulai lokal
 
@@ -33,6 +37,7 @@ Untuk melihat situs yang sudah ada, cukup jalankan server. Jika Apache tidak akt
 | Daftar isi, rumus, fitur baca, sitasi | [article.js](assets/js/article.js), [reading.js](assets/js/reading.js), [citations.js](assets/js/citations.js), [article.css](assets/css/article.css), [research.css](assets/css/research.css) |
 | Eksperimen di artikel | [models.js](assets/js/models.js) |
 | Lab | `lab/<slug>/index.html` dan `lab.js`. Komponen bersama ada di [lab.css](lab/lab.css), [eksperimen.js](lab/eksperimen.js), [levels.js](lab/levels.js), dan [konsep.js](lab/konsep.js) |
+| Visual Lab | Arahkan Laser dan Lacak Suara Bawah Air berbagi gradasi SVG di [instrumen.js](lab/instrumen.js) dan gaya di [instrumen.css](lab/instrumen.css). Keempat Lab grafik memakai tampilan terang bawaan. |
 | Akses luring | [offline.js](assets/js/offline.js) dan [sw.js](sw.js). Pertahankan `sw.js` di akar situs agar cakupannya benar |
 | Pratinjau tautan | `images/<id>.png` dibuat oleh [previews.cjs](tools/previews.cjs) |
 
@@ -60,7 +65,7 @@ Salin satu objek sejenis di `data/karya.json`. Ganti ID, isi, dan relasinya. Gun
 | Artikel | `artikel` | `artikel-1` | 1 |
 | Lab | `lab` | `lab-1` | 1 |
 
-Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya.
+Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Urutan terakhir menempatkan Reef Run di atas Photon Drift, lalu Shifting Three. Lab baru berikutnya tetap otomatis masuk ke Semua.
 
 Di Semua, urutan kartu tetap Publikasi, Paten dan Hak Cipta, Proyek, Rekam Jejak, Artikel, lalu Lab. Hanya isi setiap kartu yang mengikuti penambahan terbaru. Batas cuplikan tetap berlaku. Dalam tiap kategori, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
 
@@ -71,7 +76,7 @@ Di Semua, urutan kartu tetap Publikasi, Paten dan Hak Cipta, Proyek, Rekam Jejak
 | `en`, `typeEn`, `detailEn` | Judul, jenis, dan rincian Inggris. Publikasi dan proyek mempertahankan judul asli. Untuk publikasi, periksa juga `detail` karena dipakai di kedua bahasa |
 | `short`, `summary`, `preview` | Nama pendek untuk pencarian dan tautan terkait, ringkasan, serta pengantar kartu Artikel atau Lab |
 | `abstract`, `originalAbstract`, `abstractSource` | Ringkasan Inggris, abstrak asli yang boleh ditampilkan, dan sumbernya. Pastikan teks asli sesuai sumber |
-| `related` | Larik ID tujuan, misalnya `["publication-5"]`. Pada halaman artikel, hanya relasi ke publikasi yang ditampilkan. Lab dapat menautkan karya lain. Di katalog Indonesia dan Inggris, entri publikasi tidak menampilkan rekomendasi Artikel atau Lab |
+| `related` | Sejumlah ID terkait. Artikel tidak menyematkan rekomendasi. Lab hanya dapat menampilkan tautan ke Artikel atau Lab di dialog konsep. |
 
 Di bawah publikasi, pertahankan tombol sitasi dan abstrak jika tersedia. Jangan tambahkan blok rekomendasi melalui fungsi `entry()` di `tools/build.mjs`.
 
@@ -99,7 +104,9 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 Contoh Lab dengan data simulasi dan permainan tanpa akhir
 
 - `lab/sensor-fbg/` memisahkan suhu dan regangan. Koefisien latihan adalah 10 pm/°C dan 1,2 pm/µε. Pastikan setiap pasangan di `cases` terjangkau oleh penggeser.
-- `lab/navigasi-auv/` memakai lintasan tanpa akhir. Ketuk lintasan, tekan Spasi atau ↑ untuk naik melewati karang. Geser ke bawah, ketuk Selam atau tekan ↓ untuk lewat di bawah jaring. AUV kembali ke kedalaman jelajah secara otomatis. P menjeda atau melanjutkan. Rekor jarak disimpan dengan kunci `mr-auv-distance-v1`. Cuplikan di Semua memakai `preview.webp`, satu gambar statis dari permainan yang memperlihatkan AUV, karang, dan jaring.
+- `lab/lintasan-foton/` memakai Canvas 2D dengan tiga jalur horizontal di desktop dan vertikal di ponsel. Setiap 100 m hingga 500 m, laju bertambah 3 m/s dari 10 menjadi 25 m/s. Gunakan panah atau usapan atas dan bawah di desktop, kiri dan kanan di ponsel, Spasi mengatur jeda. Rekor disimpan lokal.
+- `lab/navigasi-auv/` memakai lintasan tanpa akhir. Usap ke atas, ketuk lintasan, tekan Spasi atau ↑ untuk naik melewati karang. Usap ke bawah, ketuk Selam atau tekan ↓ untuk lewat di bawah jaring. AUV kembali ke kedalaman jelajah secara otomatis. P menjeda atau melanjutkan. Rekor jarak disimpan dengan kunci `mr-auv-distance-v1`. Cuplikan di Semua memakai `preview.webp`, satu gambar statis dari permainan yang memperlihatkan AUV, karang, dan jaring.
+- `lab/tic-tac-toe/`, `lab/tiga-bergilir/`, dan `lab/tiga-lapis/` berbagi `lab/papan.js` serta `lab/papan.css`. Mode dua pemain berlangsung di satu perangkat. Tiga tingkat COM berlaku per pertandingan. Pada Tiga Bergilir, setelah enam langkah bidak tertua pemain aktif wajib dipindahkan. Urutan bidak ikut menentukan pengulangan posisi.
 - `lab/aliasing/` membandingkan tiga kosinus yang menghasilkan sampel awal identik. Mulai level 6, pemain juga harus mencari laju terendah dalam rentang yang disediakan.
 
 ### 3. Bangun dan periksa

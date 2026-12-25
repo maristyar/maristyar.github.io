@@ -1,0 +1,23 @@
+#map { border-radius:8px }
+#arena.mirror-board button {
+  position:absolute; transform:translate(-50%,-50%); width:11.5%; height:23%;
+  min-height:0; justify-content:center; border-radius:12%; color:#cfe6ed;
+}
+.mirror-board button::after {
+  content:""; position:absolute; width:74%; height:13%; border-radius:3px;
+  background:linear-gradient(#f1fbfd 30%,#91b3c0 35%,#577d8b);
+  box-shadow:0 2px 2px #00141f60;
+  transform:rotate(-45deg); transition:transform .18s ease;
+}
+.mirror-board button.back::after { transform:rotate(45deg) }
+.mirror-board button.lit::after {
+  background:linear-gradient(#ecfffb 30%,#6fe4d6 35%,#179e95);
+  box-shadow:0 2px 2px #041c24;
+}
+.mirror-board button span {
+  position:absolute; z-index:1; top:0; left:0; color:#dae9ee; background:#153645;
+  font-size:clamp(10px,1.25vw,15px); line-height:1.1; border-radius:4px; padding:1px 2px;
+}
+.mirror-board button:is(:hover,:focus-visible) { background:#a4f7ff18; outline:2px solid #cdfcff; outline-offset:-2px }
+.mirror-board button.advice { outline:2px dashed #ffb679; outline-offset:-1px }
+@media(prefers-reduced-motion:reduce){ .mirror-board button::after { transition:none } }
