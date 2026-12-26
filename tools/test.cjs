@@ -12,6 +12,7 @@ const errors=[],replayed=new Set();
  const go=async path=>{await p.goto(root+path);await p.evaluate(()=>document.fonts.ready)};
  for(const path of ['', 'karya.html','en/', ...works.filter(w=>w.url.startsWith("artikel/")||w.url.startsWith("lab/")).map(w=>w.url)]){
  await go(path);
+ if(!await p.locator('link[rel="icon"][href$="icons/orbit-foton.png?v=white1"]').count())errors.push('Orbit Foton '+path);
  if(path==='en/'&&await p.locator('#catalog article:visible').count()!==works.length)errors.push('English catalogue');
  const info=await p.evaluate(()=>{
  const perf=performance.getEntriesByType('navigation')[0];
@@ -30,6 +31,10 @@ const errors=[],replayed=new Set();
      await p.locator('.lab-settings button').nth(index).click();
      await p.locator('.lab-options div button').nth(choice).click();
      if(await p.evaluate(()=>document.documentElement.scrollHeight>innerHeight))errors.push('mobile settings');
+     if(index===1&&await p.evaluate(()=>{
+      const bar=document.querySelector('.lab-settings'),r=bar.getBoundingClientRect(),b=bar.children[1].getBoundingClientRect();
+      return Math.abs(b.x+b.width/2-r.x-r.width/2)>1;
+     }))errors.push('Three in a Row opponent alignment');
    }
    await p.setViewportSize({width:1280,height:800});
    for(const variant of ['classic','stack','shifting']){
@@ -63,6 +68,88 @@ const errors=[],replayed=new Set();
      await tap(4);await p.waitForSelector('#tiles .O');
    }
    }
+ }else if(path==='lab/rubik/'){
+  await p.setViewportSize({width:390,height:844});
+  const chooseCube=async size=>{
+   await p.click('.title .lab-picker');
+   await p.locator('.lab-options[open] div button').nth([1,4,2,5,3].indexOf(size)).click();
+   if(await p.getAttribute('[data-size="'+size+'"]','aria-pressed')!=='true')errors.push('Cube size '+size);
+  };
+  await p.waitForSelector('#learn[aria-pressed=true]');
+  await chooseCube(2);await p.click('#practice');await chooseCube(1);
+  await p.waitForSelector('#learn[aria-pressed=true]');await p.click('#practice');
+  await p.click('#letters');
+  const edge=await p.locator('[data-flip=L]').boundingBox();
+  const x=edge.x+edge.width/2,y=edge.y+edge.height/2;
+  await p.mouse.move(x,y);await p.mouse.down();
+  await p.mouse.move(x+170,y,{steps:10});await p.mouse.up();
+  await p.waitForSelector('#home.away');
+  await p.click('#home');
+  await p.waitForSelector('[data-flip=L]:visible');
+  if(!await p.isDisabled('#undo')||await p.getAttribute('#letters','aria-pressed')!=='true')errors.push('Floppy Cube view');
+  await p.click('#letters');
+  await p.click('#concept');await p.keyboard.press('Escape');
+  await p.keyboard.press('ArrowLeft');await p.waitForSelector('#undo:enabled');
+  await p.click('#undo');await p.waitForSelector('#undo:disabled');
+  for(let level=1;level<=10;level++){
+   for(let move=0;move<Math.ceil(level/3);move++){
+    await p.click('#hint');await p.click('#board .point');
+    await p.waitForFunction(()=>!document.querySelector('#board .point'));
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r(true))));
+   }
+   await p.waitForSelector('#board.won');await p.click('#solve');
+  }
+  await p.evaluate(()=>{
+   const ivy=ivyModel();
+   for(const face of 'ABCD'){
+     if(ivy.apply(ivy.home,[face,face,face]).some((v,i)=>v!==i))throw Error('Ivy turn');
+   }
+   const lesson=ivy.solve(ivy.apply(ivy.home,['A','B']));
+   if(lesson.chapters.length!==2||lesson.states.at(-1).some((v,i)=>v!==i))throw Error('Ivy lesson');
+   const pyramid=pyramidModel();
+   for(const seq of [["U","L","r","u"],["B","R'","L","b","U'","l'"]]){
+     const plan=pyramid.solve(pyramid.apply(pyramid.home,seq));
+     if(plan.states.at(-1).some((v,i)=>v!==i))throw Error('Pyraminx');
+   }
+   const c=cubeModel(3,true);
+   if(c.queue.length!==192||c.queue.some(state=>c.solve(state).states.at(-1).some((v,i)=>v!==i)))throw Error('Floppy Cube');
+  });
+  await p.click('#learn');
+  for(const size of [1,2,3,4,5]){
+   await chooseCube(size);
+   const bounds=()=>p.evaluate(()=>['#regular canvas:not([hidden])','#practice'].map(id=>{
+    const {x,y,width,height}=document.querySelector(id).getBoundingClientRect();
+    return [x,y,width,height];
+   }));
+   const tutorial=await bounds();
+   await p.click('#practice');
+   if(JSON.stringify(tutorial)!==JSON.stringify(await bounds()))errors.push('Cube layout shift '+size);
+   await p.click('#learn');
+   await p.click('#forward');await p.waitForFunction(()=>document.querySelector('#timeline').value==='1');
+   await p.click('#prev');await p.waitForFunction(()=>document.querySelector('#timeline').value==='0');
+   await p.click('#target');await p.waitForSelector('#example[open]');await p.keyboard.press('Escape');
+   await p.click('#stage');await p.click('#list button:nth-child(2)');
+   await p.click('#practice');const turn=size===1?'[data-flip=L]':'#turns button';await p.click(turn);await p.click('#undo');
+   await p.click(turn);await p.waitForSelector('#undo:enabled');await p.click(size===1?'#learn':'#solve');
+   await p.click('#formula');await p.click('#groups button');
+   for(let i=0;i<7;i++){
+    await p.locator('#timeline').press('End');
+    if(await p.getAttribute('#cube','data-solved')==='true')break;
+    await p.click('#auto');
+   }
+   await p.waitForSelector('#cube[data-solved=true]',{state:'attached'});
+   await p.click('#mix');await p.click('#auto');await p.waitForFunction(()=>+document.querySelector('#timeline').value>0);await p.click('#auto');
+  }
+  await p.evaluate(()=>{
+   for(const size of [2,3]){
+    const c=cubeModel(size);
+    for(let i=0;i<15;i++){
+     const start=c.apply(c.home,c.scramble()),moves=c.solve(start).steps.map(s=>s.m);
+     if(c.apply(start,moves).some((v,j)=>v!==j))throw Error('The Cube Academy '+size);
+    }
+   }
+  });
+  await p.setViewportSize({width:1280,height:800});
  }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
@@ -101,9 +188,9 @@ const errors=[],replayed=new Set();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#lab');
- if(await p.locator('[data-category="lab"] article:visible').last().getAttribute('id')!=='lab-5'||!await p.locator('.landing-lab').isVisible())errors.push('landing order');
+ if(await p.locator('[data-category="lab"] article:visible').last().getAttribute('id')!=='lab-5'||await p.locator('[data-category="lab"] h2').count()!==1)errors.push('landing order');
  const mainLabs=await p.locator('section[data-category="lab"] article:not([data-simulation]):visible h3').allTextContents();
- if(mainLabs.join('|')!=='Reef Run|Laser Maze|Photon Drift|Echo Hunt|Triple Play|Wave Mixer|Phantom Frequency|From Noise to Knowledge')errors.push(mainLabs);
+ if(mainLabs.join('|')!=='Beneath the Reef|The Laser Labyrinth|Chasing the Light|The Cube Academy|Echoes of the Deep|Three in a Row|Symphony of Waves|The Phantom Frequency|From Noise to Knowledge')errors.push(mainLabs);
  if(await p.locator('[data-simulation]:visible').count()!==2)errors.push('simulations');
  for(const dir of ['sensor-fbg','pisahkan-cahaya','gelombang']){
    await go('lab/'+dir+'/'+(dir==='gelombang'?'?mode=bebas':''));
@@ -223,14 +310,14 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  await p.clock.runFor(1550);await swipe(60);await p.clock.runFor(620);
  if(await p.getAttribute('#track','data-move')!=='duck'||parseInt(await p.innerText('#percent'))<99)errors.push('photon duck');
  await p.clock.runFor(2250);
- if(!/Perisai/.test(await p.innerText('#hint')))errors.push('photon shield');
+ if(!/Pelampung aktif/.test(await p.innerText('#hint')))errors.push('photon shield');
  await p.keyboard.press('ArrowRight');await p.clock.runFor(1350);
- if(/Perisai/.test(await p.innerText('#hint'))||parseInt(await p.innerText('#percent'))<50)errors.push('photon block');
+ if(/Pelampung aktif/.test(await p.innerText('#hint'))||parseInt(await p.innerText('#percent'))<50)errors.push('photon block');
  await p.clock.runFor(3300);
  if(await p.innerText('#speed')!=='13 m/s')errors.push('photon checkpoint');
  await p.reload();
  await p.keyboard.press('Space');await p.clock.runFor(1120);
- if(!/Lompat/.test(await p.innerText('#cue')))errors.push('jump cue');
+ if(!/Naik/.test(await p.innerText('#cue')))errors.push('jump cue');
  await p.keyboard.press('ArrowUp');await p.clock.runFor(1280);
  if(parseInt(await p.innerText('#percent'))<99)errors.push('jump at first cue');
  await p.clock.runFor(2140);await p.keyboard.press('ArrowDown');await p.clock.runFor(120);

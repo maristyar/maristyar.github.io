@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Mata Sensor">
+  <g fill="none" stroke="#102c39" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20Q20-3 37 20Q20 43 3 20Z"/>
+    <path stroke="#006b68" d="M10 21h5l4-9 4 15 3-6h4"/>
+  </g>
+</svg>

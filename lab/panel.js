@@ -46,8 +46,9 @@
     trigger.className='lab-picker';
     trigger.setAttribute('aria-haspopup','dialog');
     const sync=()=>{
-      const current=options().find(item=>item.active).label;
-      trigger.textContent=current;
+      const selected=options().find(item=>item.active);
+      const current=selected.label;
+      trigger.textContent=selected.short||current;
       trigger.setAttribute('aria-label',title+', '+current);
     };
     trigger.onclick=()=>{
@@ -73,7 +74,7 @@
     groups[0].before(bar);
     for(const group of groups){
       const {trigger,sync}=picker(group.getAttribute('aria-label'),()=>[...group.children].map(b=>({
-        label:b.textContent,active:b.getAttribute('aria-pressed')==='true',choose:()=>b.click()
+        label:b.textContent,short:b.dataset.short,active:b.getAttribute('aria-pressed')==='true',choose:()=>b.click()
       })));
       bar.append(trigger);
       const update=()=>{trigger.hidden=group.hidden;sync()};

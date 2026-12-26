@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Triple Play — Maristya Rahmadiansyah</title>
-<link rel="icon" href="../../assets/icons/favicon.svg">
+<title>Three in a Row — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/orbit-foton.png?v=white1">
 <link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
 <link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
 <link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
@@ -16,28 +16,28 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="../../assets/js/navigation.js?v=1"></script>
 
-<link rel="stylesheet" href="../papan.css?v=21">
+<link rel="stylesheet" href="../papan.css?v=22">
 <script defer src="../papan.js?v=6"></script>
 <!-- metadata -->
 <meta name="description" content="Pilih Classic, Stack Duel, atau Shifting Three. Main berdua atau hadapi komputer dalam tiga tingkat kesulitan.">
 <link rel="canonical" href="https://maristyar.github.io/lab/triple-play/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Triple Play — Maristya Rahmadiansyah">
+<meta property="og:title" content="Three in a Row — Maristya Rahmadiansyah">
 <meta property="og:description" content="Pilih Classic, Stack Duel, atau Shifting Three. Main berdua atau hadapi komputer dalam tiga tingkat kesulitan.">
 <meta property="og:url" content="https://maristyar.github.io/lab/triple-play/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-9.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Triple Play","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/triple-play/","inLanguage":"id"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Three in a Row","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/triple-play/","inLanguage":"id"}</script>
 <!-- end metadata -->
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=serif2" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=orbit4" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
 <button id="concept" aria-haspopup="dialog" aria-controls="theory">Aturan</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
 <main class="match" data-game="classic">
-<h1 lang="en">Triple <em>Play</em><b>.</b></h1>
+<h1 lang="en">Three in a <em>Row</em><b>.</b></h1>
 <div class="switch" id="variants" role="group" aria-label="Mode permainan">
 <button data-variant="classic" aria-pressed="true">Classic</button>
 <button data-variant="stack" aria-pressed="false">Stack Duel</button>
@@ -48,8 +48,8 @@
   <div id="tiles" role="group" aria-label="Papan tiga kali tiga"></div>
   <div class="side">
     <div class="switch" role="group" aria-label="Lawan">
-      <button aria-pressed="true" data-mode="computer">Lawan COM</button>
-      <button aria-pressed="false" data-mode="local">Dua pemain</button>
+      <button aria-pressed="true" data-mode="computer" data-short="vs COM">Lawan COM</button>
+      <button aria-pressed="false" data-mode="local" data-short="vs P2">Dua pemain</button>
     </div>
     <div class="switch" id="difficulty" role="group" aria-label="Kesulitan komputer">
       <button aria-pressed="false">Mudah</button><button aria-pressed="true">Sedang</button><button aria-pressed="false">Sulit</button>
@@ -77,5 +77,5 @@
 <form method="dialog"><button autofocus>Tutup</button></form>
 </dialog>
 <script defer src="../../assets/js/offline.js"></script>
-<script defer src="../panel.js?v=2"></script>
+<script defer src="../panel.js?v=3"></script>
 </body></html>

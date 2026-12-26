@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Labu Gelombang">
+  <g fill="none" stroke="#102c39" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 4h12m-9 0v9L4 25q-2 3 2 3h20q4 0 2-3l-9-12V4"/>
+    <path stroke="#006b68" d="M8 20c5-6 10 6 16 0"/>
+  </g>
+</svg>

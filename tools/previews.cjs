@@ -6,6 +6,21 @@ const {chromium}=require('playwright'),fs=require('fs');
  const page=await browser.newPage({viewport:{width:1200,height:630},serviceWorkers:'block',reducedMotion:'reduce'});
  await page.goto(process.env.SITE_URL||'http://localhost:8080/mr/');
  await page.evaluate(()=>document.fonts.ready);
+ // Use the header silhouette for the white tab icon.
+ const icon=await page.evaluate(async()=>{
+   const logo=document.querySelector('.brand img');
+   await logo.decode();
+   const canvas=document.createElement('canvas');
+   canvas.width=canvas.height=64;
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(logo,0,0,64,64);
+   ctx.globalCompositeOperation='source-in';
+   ctx.fillStyle='#fff';
+   ctx.fillRect(0,0,64,64);
+   return canvas.toDataURL().split(',')[1];
+ });
+ fs.writeFileSync('assets/icons/orbit-foton.png',Buffer.from(icon,'base64'));
+ if(process.argv[2]==='icon')return;
  await page.waitForTimeout(300);
  await page.evaluate(()=>{
    const particles=document.querySelector('#plot').toDataURL();
