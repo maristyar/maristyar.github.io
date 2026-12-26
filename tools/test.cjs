@@ -152,39 +152,41 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  await p.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
  await go('lab/navigasi-auv/');
  const tap=selector=>p.locator(selector).evaluate(el=>el.click());
- await tap('#go');await p.clock.runFor(650);await p.keyboard.press('Space');
+ await tap('#ocean');await p.clock.runFor(650);await p.keyboard.press('ArrowUp');
  await p.clock.runFor(1150);
- if(await p.innerText('#go')!=='Naik')errors.push('AUV clearance');
- await tap('#pause');
+ if(await p.getAttribute('#ocean','data-state')!=='running')errors.push('AUV clearance');
+ await p.keyboard.press('Space');
  const paused=await p.innerText('#distance');
  await p.clock.runFor(700);
  if(await p.innerText('#distance')!==paused)errors.push('AUV pause');
- await tap('#go');await p.clock.runFor(1350);await p.keyboard.press('ArrowDown');
+ await tap('#ocean');await p.clock.runFor(1350);await p.keyboard.press('ArrowDown');
  await p.clock.runFor(1150);
- if(await p.innerText('#go')!=='Naik')errors.push('AUV dive');
+ if(await p.getAttribute('#ocean','data-state')!=='running')errors.push('AUV dive');
  await p.clock.runFor(3500);
  const best=await p.innerText('#best');
- if(await p.innerText('#go')!=='Main lagi'||parseInt(best)<18)errors.push('AUV collision');
+ if(await p.getAttribute('#ocean','data-state')!=='over'||parseInt(best)<18)errors.push('AUV collision');
  await tap('#ocean');
  if(await p.innerText('#distance')!=='0 m')errors.push('AUV restart');
  await p.reload();
  if(await p.innerText('#best')!==best)errors.push('AUV record');
  console.log('AUV best',best);
  await go('lab/lintasan-foton/');
- await tap('#run');await p.keyboard.press('ArrowRight');await p.clock.runFor(1350);
+ // Cross into the gate just after its centre passes. The original single-frame test missed this.
+ await p.keyboard.press('Space');await p.clock.runFor(1220);await p.keyboard.press('ArrowRight');await p.clock.runFor(550);
  if(parseInt(await p.innerText('#percent'))>65)errors.push('photon gate');
- await tap('#run');const d=await p.innerText('#distance');await p.clock.runFor(450);
+ await p.keyboard.press('Space');const d=await p.innerText('#distance');await p.clock.runFor(450);
  if(await p.innerText('#distance')!==d)errors.push('photon pause');
- await tap('#run');await tap('#left');await tap('#left');await p.clock.runFor(2100);
- await tap('#right');await p.clock.runFor(2300);
- // Three 35% losses deplete the pulse at the third gate.
- if(await p.innerText('#run')!=='Main lagi'||parseInt(await p.innerText('#best'))!==56)errors.push('photon finish');
+ await p.keyboard.press('Space');await p.keyboard.press('ArrowLeft');await p.keyboard.press('ArrowLeft');await p.clock.runFor(2100);
+ await p.keyboard.press('ArrowRight');await p.clock.runFor(2000);
+ // The first three gates cost 40, 20 and 40. Contact occurs before centre alignment.
+ const finish=parseInt(await p.innerText('#best'));
+ if(await p.getAttribute('#track','data-state')!=='over'||!(finish>=50&&finish<56))errors.push('photon finish');
  const record=await p.innerText('#best');
- await tap('#run');
+ await p.keyboard.press('Space');
  if(await p.innerText('#percent')!=='100%')errors.push('photon replay');
  await p.reload();
  if(await p.innerText('#best')!==record)errors.push('photon record');
- await tap('#run');await p.clock.runFor(11500);
+ await p.keyboard.press('Space');await p.clock.runFor(11500);
  if(await p.innerText('#speed')!=='13 m/s')errors.push('photon checkpoint');
  }finally{await browser.close();console.log('issues',errors);if(errors.length)process.exitCode=1}
 })();

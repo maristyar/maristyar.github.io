@@ -26,3 +26,18 @@ function bindSwipe(surface, horizontal, swipe, tap){
   surface.addEventListener('pointercancel',cancel);
   surface.addEventListener('lostpointercapture',cancel);
 }
+
+function bindRunner(surface,sideways,move,toggle){
+  bindSwipe(surface,sideways,move,toggle);
+  surface.onclick=e=>{if(e.detail===0)toggle()};
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
+    if(e.target.closest('a,button,input,select,textarea')&&!e.code.startsWith('Arrow'))return;
+    const arrows=sideways()?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown'];
+    const index=arrows.indexOf(e.code);
+    if(index<0&&!['Space','KeyP'].includes(e.code)&&!(e.target===surface&&e.code==='Enter'))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    if(index<0)toggle();else move(index===0?-1:1);
+  });
+}

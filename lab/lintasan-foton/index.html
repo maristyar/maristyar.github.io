@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
 <link rel="stylesheet" href="../lab.css?v=layout17">
-<link rel="stylesheet" href="lintasan.css?v=4">
-<script defer src="../usap.js?v=1"></script>
-<script defer src="lab.js?v=6"></script>
+<link rel="stylesheet" href="lintasan.css?v=10">
+<script defer src="../usap.js?v=9"></script>
+<script defer src="lab.js?v=10"></script>
 <link rel="stylesheet" href="../../assets/css/research.css?v=15">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
@@ -39,29 +39,22 @@
 </header>
 <main>
 <h1 lang="en">Photon <em>Drift</em><b>.</b></h1>
-<p>Tangkap kristal toska, hindari peredam jingga.</p>
+<p class="key"><span class="gain">Kristal +10–30%</span><span class="loss">Peredam −20–40%</span></p>
 <div class="flight">
 <div class="meters"><span>Jarak <strong id="distance">0 m</strong></span><span>Rekor <strong id="best">0 m</strong></span><span class="pulse-power">Daya <meter min="0" max="100" value="100" id="energy"></meter><strong id="percent">100%</strong></span></div>
 <div class="scene">
-<canvas id="track" aria-label="Tiga jalur optik. Gunakan panah kiri dan kanan untuk berpindah."></canvas>
+<canvas id="track" tabindex="0" aria-describedby="hint" aria-label="Tiga jalur optik. Gunakan panah kiri dan kanan untuk berpindah."></canvas>
 <div role="status" id="notice"></div>
 </div>
-<div class="helm">
-<div class="progress"><strong id="speed">10 m/s</strong><span id="checkpoint">Pos 1 di 100 m</span></div>
-<div class="steer">
-<button id="left" aria-label="Geser ke kiri">←</button>
-<button id="right" aria-label="Geser ke kanan">→</button>
-</div>
-<button id="run">Mulai</button>
-</div>
+<div class="progress"><strong id="speed">10 m/s</strong><span id="hint">Ketuk lintasan atau tekan Spasi untuk mulai.</span><span id="checkpoint">Pos 1 di 100 m</span></div>
 </div>
 </main>
 <dialog id="theory" aria-labelledby="rules">
 <h2 id="rules">Cara bermain</h2>
-<p id="directions">Tekan Mulai atau Spasi. Usap ke kiri atau kanan untuk berpindah jalur.</p>
-<p>Daya menyusut selama perjalanan. Kristal toska mengisi 20% daya, sementara gerbang jingga menyerap 35%. Saat daya habis, perjalanan berakhir. Rekor jarak tersimpan di perangkat ini.</p>
+<p id="directions">Ketuk lintasan atau tekan Spasi untuk mulai. Usap ke kiri atau kanan untuk berpindah jalur.</p>
+<p>Daya menyusut selama perjalanan. Kristal toska menambah 10%, 20%, atau 30% daya. Peredam jingga mengurangi 20%, 30%, atau 40%. Angka di tiap objek menunjukkan perubahan daya. Kapasitas maksimum 100%. Saat daya habis, perjalanan berakhir. Rekor jarak tersimpan di perangkat ini.</p>
 <p>Setiap 100 meter, pulsa melewati satu pos. Lima pos pertama mempercepat pulsa secara bertahap dari 10 hingga 25 m/s. Setelah itu, pertahankan laju sejauh mungkin.</p>
-<p>Tekan Spasi untuk menjeda atau melanjutkan. Angka daya dan jarak merupakan aturan permainan untuk menggambarkan penguatan dan redaman optik.</p>
+<p>Ketuk lintasan atau tekan Spasi untuk menjeda, melanjutkan, atau main lagi. Angka daya dan jarak merupakan aturan permainan untuk menggambarkan penguatan dan redaman optik.</p>
 <form method="dialog"><button autofocus>Tutup</button></form>
 </dialog>
 <script defer src="../../assets/js/offline.js"></script>

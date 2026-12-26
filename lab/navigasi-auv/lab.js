@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const by=id=>document.getElementById(id);
-const field=by('ocean'), canvas=field.querySelector('canvas'), c=canvas.getContext('2d');
+const canvas=by('ocean'), c=canvas.getContext('2d');
 const key='mr-auv-distance-v1';
 const floor=311, cruise=216, duration=1.18;
 let W=800, state='ready', best=0, distance=0, time=0, phase=0, speed=215;
@@ -17,23 +17,19 @@ function reset(){
   record=false;
 }
 function update(){
-  const playing=state==='running';
-  by('pause').disabled=!playing;
-  by('dive').hidden=!playing;
+  canvas.dataset.state=state;
   by('distance').textContent=meters()+' m';
   by('best').textContent=best+' m';
-  by('go').textContent={ready:'Mulai',running:'Naik',paused:'Lanjutkan',over:'Main lagi'}[state];
-  field.setAttribute('aria-label',by('go').textContent+' — Reef Run');
   by('status').textContent={
-    ready:'Usap ke atas untuk naik, ke bawah untuk menyelam.',
-    running:'↑ Lewati karang, ↓ hindari jaring',
-    paused:'Jeda. Lanjutkan saat siap.',
-    over:hit+' tersentuh. '+(record?'Rekor baru! ':'')+meters()+' m.'
+    ready:'Ketuk lintasan atau tekan Spasi untuk mulai.',
+    running:'Panah atau usap atas dan bawah. Ketuk atau tekan Spasi untuk jeda.',
+    paused:'Ketuk lintasan atau tekan Spasi untuk lanjut.',
+    over:hit+' tersentuh. '+(record?'Rekor baru! ':'')+'Ketuk atau tekan Spasi untuk main lagi.'
   }[state];
 }
 function pause(){
   if(state!=='running')return;
-  state='paused';cancelAnimationFrame(frame);update();
+  state='paused';cancelAnimationFrame(frame);update();paint();
 }
 function action(dive=false){
   if(by('theory').open)return;
@@ -199,26 +195,12 @@ function resize(){
   if(state==='ready')reset();
   paint();
 }
-new ResizeObserver(resize).observe(field);
-bindSwipe(field,()=>false,dir=>{
+new ResizeObserver(resize).observe(canvas);
+bindRunner(canvas,()=>false,dir=>{
   if(state!=='running')action();
   action(dir>0);
-},()=>action());
-// Native button activation by keyboard or assistive technology.
-field.onclick=e=>{if(e.detail===0)action()};
-by('go').onclick=()=>action();
-by('dive').onclick=()=>action(true);
-by('pause').onclick=()=>{pause();by('go').focus({preventScroll:true})};
+},()=>state==='running'?pause():action());
 by('concept').onclick=()=>{pause();by('theory').showModal()};
-document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||by('theory').open)return;
-  if(e.code==='KeyP'&&!e.repeat){
-    if(state==='running')pause();else if(state==='paused')action();
-  }
-  if(!['Space','ArrowUp','ArrowDown'].includes(e.code))return;
-  if(e.code==='Space'&&e.target.closest('button:not(#go,#ocean,#dive),a'))return;
-  e.preventDefault();if(!e.repeat)action(e.code==='ArrowDown');
-});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
 reset();update();resize();
