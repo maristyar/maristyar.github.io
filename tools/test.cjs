@@ -211,7 +211,33 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  if(await p.innerText('#percent')!=='100%')errors.push('photon replay');
  await p.reload();
  if(await p.innerText('#best')!==record)errors.push('photon record');
- await p.keyboard.press('Space');await p.clock.runFor(11500);
+ // Cross both full-width barriers, then spend a shield on the solid block.
+ const swipe=async dy=>{
+   const rect=await p.locator('#track').boundingBox();
+   const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+dy);await p.mouse.up();
+ };
+ await p.keyboard.press('Space');await p.clock.runFor(1850);
+ await swipe(-60);await p.clock.runFor(600);
+ if(await p.getAttribute('#track','data-move')!=='jump'||parseInt(await p.innerText('#percent'))<99)errors.push('photon jump');
+ await p.clock.runFor(1550);await swipe(60);await p.clock.runFor(620);
+ if(await p.getAttribute('#track','data-move')!=='duck'||parseInt(await p.innerText('#percent'))<99)errors.push('photon duck');
+ await p.clock.runFor(2250);
+ if(!/Perisai/.test(await p.innerText('#hint')))errors.push('photon shield');
+ await p.keyboard.press('ArrowRight');await p.clock.runFor(1350);
+ if(/Perisai/.test(await p.innerText('#hint'))||parseInt(await p.innerText('#percent'))<50)errors.push('photon block');
+ await p.clock.runFor(3300);
  if(await p.innerText('#speed')!=='13 m/s')errors.push('photon checkpoint');
+ await p.reload();
+ await p.keyboard.press('Space');await p.clock.runFor(1120);
+ if(!/Lompat/.test(await p.innerText('#cue')))errors.push('jump cue');
+ await p.keyboard.press('ArrowUp');await p.clock.runFor(1280);
+ if(parseInt(await p.innerText('#percent'))<99)errors.push('jump at first cue');
+ await p.clock.runFor(2140);await p.keyboard.press('ArrowDown');await p.clock.runFor(120);
+ if(parseInt(await p.innerText('#percent'))<99)errors.push('late duck');
+ await p.clock.runFor(410);await swipe(-60);await p.clock.runFor(780);
+ if(parseInt(await p.innerText('#percent'))<95)errors.push('jump over mine');
+ await p.locator('#concept').evaluate(b=>b.click());await p.keyboard.press('Escape');await p.keyboard.press('Space');
+ if(await p.getAttribute('#track','data-state')!=='play')errors.push('resume after rules');
  }finally{await browser.close();console.log('issues',errors);if(errors.length)process.exitCode=1}
 })();

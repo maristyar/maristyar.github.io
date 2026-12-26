@@ -738,10 +738,10 @@
     "type": "Fotonika",
     "year": "2026",
     "en": "Photon Drift",
-    "preview": "Pindah jalur agar pulsa cahaya tetap melaju.",
-    "detail": "Pandu pulsa melalui tiga jalur optik. Kumpulkan energi dan hindari peredam saat lintasan makin cepat.",
+    "preview": "Lompat, tunduk, dan pindah jalur di lintasan cahaya.",
+    "detail": "Terbang di atas danau, lompati pembatas, dan tunduk di bawah gerbang untuk menjaga daya pesawat.",
     "url": "lab/lintasan-foton/",
-    "abstract": "Steer a light pulse along three optical paths. Collect energy and dodge attenuators as the pace increases.",
+    "abstract": "Glide over the lake, jump barriers and duck under gates to keep your craft powered.",
     "added": 6,
     "short": "Lintasan Foton / Arus Cahaya"
   }

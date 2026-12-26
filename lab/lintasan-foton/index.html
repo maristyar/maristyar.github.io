@@ -11,20 +11,20 @@
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
 <link rel="stylesheet" href="../lab.css?v=layout21">
-<link rel="stylesheet" href="lintasan.css?v=21">
-<script defer src="../usap.js?v=9"></script>
-<script defer src="lab.js?v=lab21"></script>
+<link rel="stylesheet" href="lintasan.css?v=24">
+<script defer src="../usap.js?v=10"></script>
+<script defer src="lab.js?v=drift24"></script>
 <link rel="stylesheet" href="../../assets/css/research.css?v=15">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="../../assets/js/navigation.js?v=1"></script>
 
 <!-- metadata -->
-<meta name="description" content="Pandu pulsa melalui tiga jalur optik. Kumpulkan energi dan hindari peredam saat lintasan makin cepat.">
+<meta name="description" content="Terbang di atas danau, lompati pembatas, dan tunduk di bawah gerbang untuk menjaga daya pesawat.">
 <link rel="canonical" href="https://maristyar.github.io/lab/lintasan-foton/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Photon Drift — Maristya Rahmadiansyah">
-<meta property="og:description" content="Pandu pulsa melalui tiga jalur optik. Kumpulkan energi dan hindari peredam saat lintasan makin cepat.">
+<meta property="og:description" content="Terbang di atas danau, lompati pembatas, dan tunduk di bawah gerbang untuk menjaga daya pesawat.">
 <meta property="og:url" content="https://maristyar.github.io/lab/lintasan-foton/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-11.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,11 +39,12 @@
 </header>
 <main>
 <h1 lang="en">Photon <em>Drift</em><b>.</b></h1>
-<p class="key"><span class="gain">Kristal +10–30%</span><span class="loss">Peredam −20–40%</span></p>
+<p class="key">Ambil kristal. Hindari ranjau.</p>
 <div class="flight">
 <div class="meters"><span>Jarak <strong id="distance">0 m</strong></span><span>Rekor <strong id="best">0 m</strong></span><span class="pulse-power">Daya <meter min="0" max="100" value="100" id="energy"></meter><strong id="percent">100%</strong></span></div>
 <div class="scene">
-<canvas id="track" tabindex="0" aria-describedby="hint" aria-label="Tiga jalur optik. Gunakan panah kiri dan kanan untuk berpindah."></canvas>
+<canvas id="track" tabindex="0" aria-describedby="hint" aria-label="Kiri dan kanan untuk pindah jalur, atas untuk melompat, bawah untuk menunduk."></canvas>
+<div id="cue" role="status" hidden></div>
 <div role="status" id="notice"></div>
 </div>
 <div class="progress"><strong id="speed">10 m/s</strong><span id="hint">Ketuk lintasan atau tekan Spasi untuk mulai.</span><span id="checkpoint">Pos 1 di 100 m</span></div>
@@ -51,8 +52,10 @@
 </main>
 <dialog id="theory" aria-labelledby="rules">
 <h2 id="rules">Cara bermain</h2>
-<p id="directions">Ketuk lintasan atau tekan Spasi untuk mulai. Usap ke kiri atau kanan untuk berpindah jalur.</p>
-<p>Daya menyusut selama perjalanan. Kristal toska menambah 10%, 20%, atau 30% daya. Peredam jingga mengurangi 20%, 30%, atau 40%. Angka di tiap objek menunjukkan perubahan daya. Kapasitas maksimum 100%. Saat daya habis, perjalanan berakhir. Rekor jarak tersimpan di perangkat ini.</p>
+<p id="directions">Usap atau gunakan panah. Kiri dan kanan untuk pindah jalur, atas untuk melompat, bawah untuk menunduk.</p>
+<p>Lompati pembatas jingga ↑. Tunduk di bawah gerbang ungu ↓. Lewati palang dengan benar untuk memulihkan 10% daya. Jika tertabrak, daya berkurang 15% di 100 meter pertama dan 25% setelahnya.</p>
+<p>Lompati ranjau merah atau pindah jalur. Blok silang hanya bisa dihindari dengan pindah jalur. Tabrakan mengurangi daya 40%. Perisai melindungi dari satu benturan, termasuk ranjau.</p>
+<p>Daya menyusut selama perjalanan. Kristal toska menambah 10%, 20%, atau 30% daya. Ranjau merah mengurangi 20%, 30%, atau 40%. Angka di tiap objek menunjukkan perubahan daya. Kapasitas maksimum 100%. Saat daya habis, perjalanan berakhir. Rekor jarak tersimpan di perangkat ini.</p>
 <p>Setiap 100 meter, pulsa melewati satu pos. Lima pos pertama mempercepat pulsa secara bertahap dari 10 hingga 25 m/s. Setelah itu, pertahankan laju sejauh mungkin.</p>
 <p>Ketuk lintasan atau tekan Spasi untuk menjeda, melanjutkan, atau main lagi. Angka daya dan jarak merupakan aturan permainan untuk menggambarkan penguatan dan redaman optik.</p>
 <form method="dialog"><button autofocus>Tutup</button></form>
