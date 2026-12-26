@@ -11,7 +11,10 @@ function controls(){
   const direction='kiri dan kanan';
   canvas.setAttribute('aria-label','Photon Drift. Gunakan panah atau usap ke '+direction+'.');
   text('directions','Ketuk lintasan atau tekan Spasi untuk mulai. Gunakan tombol panah atau usap ke '+direction+' untuk berpindah jalur.');
-  text('hint',{
+  text('hint',matchMedia('(pointer:coarse)').matches?{
+    ready:'Ketuk untuk mulai.',play:'Usap kiri atau kanan. Ketuk untuk jeda.',
+    pause:'Ketuk untuk lanjut.',over:'Ketuk untuk main lagi.'
+  }[mode]:{
     ready:'Ketuk lintasan atau tekan Spasi untuk mulai.',
     play:'Panah atau usap '+direction+'. Ketuk atau tekan Spasi untuk jeda.',
     pause:'Ketuk atau tekan Spasi untuk lanjut.',

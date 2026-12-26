@@ -20,7 +20,10 @@ function update(){
   canvas.dataset.state=state;
   by('distance').textContent=meters()+' m';
   by('best').textContent=best+' m';
-  by('status').textContent={
+  by('status').textContent=matchMedia('(pointer:coarse)').matches?{
+    ready:'Ketuk untuk mulai.',running:'Usap atas atau bawah. Ketuk untuk jeda.',
+    paused:'Ketuk untuk lanjut.',over:(record?'Rekor baru! ':hit+' tersentuh. ')+'Ketuk untuk main lagi.'
+  }[state]:{
     ready:'Ketuk lintasan atau tekan Spasi untuk mulai.',
     running:'Panah atau usap atas dan bawah. Ketuk atau tekan Spasi untuk jeda.',
     paused:'Ketuk lintasan atau tekan Spasi untuk lanjut.',

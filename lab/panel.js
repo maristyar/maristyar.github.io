@@ -6,7 +6,35 @@
   sheet.className='lab-options';
   sheet.setAttribute('aria-labelledby','panel-title');
   sheet.innerHTML='<header><h2 id="panel-title"></h2><button aria-label="Tutup"><i class="mr-icon mr-clear" aria-hidden="true"></i></button></header><div></div>';
-  if(groups.length||study)document.body.append(sheet);
+  const actions=document.querySelector('.tuning .actions');
+  if(groups.length||actions)document.body.append(sheet);
+  if(actions){
+    const concept=document.querySelector('#concept');
+    const menu=document.createElement('button');
+    menu.className='lab-picker lab-menu';
+    menu.setAttribute('aria-haspopup','dialog');
+    menu.textContent='Menu';
+    concept.before(menu);
+    menu.onclick=()=>{
+      const list=sheet.querySelector('div');
+      list.replaceChildren();
+      sheet.querySelector('h2').textContent=document.querySelector('main h1').textContent.replace(/\.$/,'');
+      const add=(label,control)=>{
+        const item=document.createElement('button');
+        item.textContent=label;
+        item.onclick=()=>{sheet.close();control.click()};
+        list.append(item);
+      };
+      if(actions.querySelector('#next').hidden){
+        add(document.querySelector('#tip').hidden?'Petunjuk':'Sembunyikan petunjuk',actions.querySelector('#hint'));
+      }
+      add('Konsep',concept);
+      add('Prediksi',actions.querySelector('.predict'));
+      add(study&&document.body.classList.contains('free-study')?'Ulangi eksplorasi':'Ulangi level ini',actions.querySelector('#reset'));
+      if(!document.body.classList.contains('free-study'))add('Kembali ke level 1',actions.querySelector('#reset-all'));
+      sheet.showModal();
+    };
+  }
   sheet.querySelector('button').onclick=()=>sheet.close();
   document.addEventListener('click',e=>{
     if(!(e.target instanceof HTMLDialogElement))return;

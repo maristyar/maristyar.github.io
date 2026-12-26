@@ -70,7 +70,7 @@ function draw(){
   const limit=level+1;
   const efficient=level<5||moves<=limit;
   if(!efficient)$('tip').textContent='Ulangi level. Susun jalur dari detektor ke sumber sebelum memutar cermin.';
-  result(level<5?moves:moves+' / '+limit,hits.length,!efficient?'Batas putaran terlewati. Tekan Ulangi.':win?hits.length+' pantulan. Sudut datang sama dengan sudut pantul.':level<5?'Putar cermin agar sinar mencapai lingkaran merah bata di kanan.':'Capai detektor dalam '+limit+' putaran. Rencanakan dari kedua ujung.',win&&efficient);
+  result(level<5?moves:moves+' / '+limit,hits.length,!efficient?'Batas putaran terlewati. Ulangi level ini.':win?hits.length+' pantulan. Sudut datang sama dengan sudut pantul.':level<5?'Arahkan sinar ke lingkaran merah di kanan.':'Capai detektor dalam '+limit+' putaran. Rencanakan dari kedua ujung.',win&&efficient);
 }
 function solution(){
   let best=Infinity,index=-1;

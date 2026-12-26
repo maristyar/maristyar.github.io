@@ -103,7 +103,7 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 
 Urutan katalog Lab dimulai dengan Reef Run, Laser Maze, Photon Drift, Echo Hunt, Triple Play, Wave Mixer, dan Phantom Frequency. Setelah dua simulasi, From Noise to Knowledge (lab-5) selalu berada paling bawah di bagian Beranda. Tautan `./?lab=1#play` membuka permainan satu layar di ponsel dan menyediakan tombol kembali ke Lab.
 
-Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir. Gunakan `lab/panel.js` dan `lab/lab.css` untuk dialog dan pemilih bergaya kategori. Kontrol permainan tetap tersedia langsung. Teks panjang hanya bergulir di dalam panel. Hindari alert, prompt, confirm, dan select bawaan peramban.
+Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir. Gunakan `lab/panel.js` dan `lab/lab.css` untuk dialog dan pemilih bergaya kategori. Di ponsel, kelompokkan Petunjuk, Konsep, Prediksi, Ulangi, dan Kembali ke level 1 dalam Menu. Tampilkan kontrol permainan dan tombol lanjut langsung. Gunakan label reguler dan ruang antarbagian 12–24 px sesuai tinggi layar. Teks panjang hanya bergulir di dalam panel. Hindari alert, prompt, confirm, dan select bawaan peramban.
 
 - Untuk simulasi akademik, gunakan `kind: "lab"` dan `simulation: true`. Build mengelompokkannya di bawah Lab utama. Bragg Shift dan Photon Split dibuka dalam mode eksplorasi. Wave Mixer dimulai dengan dua penggeser dalam mode tantangan.
 - Muat `lab/bebas.js` sebelum `lab/konsep.js` untuk halaman yang menyediakan kedua mode. Gunakan `?mode=bebas` atau `?mode=tantangan` untuk tautan langsung. Eksplorasi tidak mengubah progres sepuluh level.

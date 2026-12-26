@@ -1,4 +1,4 @@
-@import url("lab.css?v=layout19");
+@import url("lab.css?v=layout21");
 #controls .choices {
   grid-column:1/-1; display:flex; gap:6px;
 }

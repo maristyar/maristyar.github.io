@@ -66,7 +66,10 @@ const errors=[],replayed=new Set();
  }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
- await p.locator('.predict').click();await p.locator('.prediction button').first().click();await p.keyboard.press('Escape')
+ if(await p.locator('.lab-menu').isVisible()){
+   await p.click('.lab-menu');await p.locator('.lab-options div').getByText('Prediksi',{exact:true}).click();
+ }else await p.locator('.predict').click();
+ await p.locator('.prediction button').first().click();await p.keyboard.press('Escape')
  }
  for(const [width,height] of [[1366,768],[1152,720],[1024,650],[820,900],[768,1024],[390,844],[375,667],[360,640],[320,568],[844,390],[667,375],[568,320]]){
  await p.setViewportSize({width,height});
@@ -156,7 +159,8 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  if(over>0)errors.push([dir,'win',i,width,over])
  }
  if(i===0&&!replayed.has(dir)){
-  await p.click('#reset');
+  await p.click('.lab-menu');
+  await p.locator('.lab-options div').getByText('Ulangi level ini',{exact:true}).click();
   if(await p.locator('#next').isVisible())errors.push(dir+' reset');
   await p.reload();
   if(!/^Level 1 /.test(await p.innerText('#stage')))throw Error(dir+' reset persisted incorrectly');

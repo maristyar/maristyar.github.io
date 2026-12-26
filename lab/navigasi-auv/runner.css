@@ -22,3 +22,8 @@ main { max-height:900px; margin:auto }
   .run { margin:0; gap:5px }
   .run #status { font-size:13px; min-height:1.4em }
 }
+
+@media(max-width:700px) and (orientation:portrait){
+  .run { gap:clamp(14px,2.5dvh,22px) }
+  .instruments { justify-content:space-between }
+}
