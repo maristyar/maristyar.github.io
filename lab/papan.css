@@ -77,4 +77,57 @@ dialog#result { width:min(92%,376px); text-align:center }
 @keyframes arrive { from { opacity:0; transform:translateY(10px) } }
 @media(prefers-reduced-motion:reduce){dialog:is(#theory,#result)[open]{animation:none}}
 
-[data-game="tiga-bergilir"] #tiles .chosen { outline:2px dashed var(--electric); outline-offset:-5px; box-shadow:none }
+[data-game="shifting"] #tiles .chosen { outline:2px dashed var(--electric); outline-offset:-5px; box-shadow:none }
+
+#stock[hidden],#guide[hidden]{display:none}
+#variants{width:min(100%,440px);margin:4px 0 10px}
+#variants button{white-space:nowrap}
+#variants [aria-pressed=true]{background:var(--electric);color:white}
+@media(max-width:720px){
+  #variants{align-self:center;max-width:390px}
+  #variants button{font-size:clamp(12px,3.4vw,14px);min-height:36px}
+  #aim{font-size:14px;text-align:center;align-self:center}
+  .tabletop{gap:14px;padding:14px 0}
+  #tiles{width:min(100%,max(190px,36dvh),360px)}
+  .side{gap:6px}
+}
+@media(max-height:700px) and (max-width:560px){
+  .match h1{margin-bottom:5px}
+  #variants{margin:0 0 5px}
+  .tabletop{padding:9px 0;gap:10px}
+  .side{gap:4px}
+  .switch button,#stock button,.turn button{min-height:38px}
+  #guide{min-height:0}
+}
+
+@media(max-width:820px),(max-height:530px) and (orientation:landscape) {
+  .match:has(.lab-settings) .switch { display:none }
+  .match { height:calc(100dvh - var(--header-height)); min-height:0; padding-block:6px 10px }
+  .lab-settings { display:flex; align-items:center; justify-content:space-around; gap:4px; border-block:1px solid var(--line) }
+  .lab-settings button.lab-picker { font-size:clamp(12px,3.55vw,15px); min-height:42px; white-space:nowrap }
+  #aim { margin-top:8px; font-size:14px; line-height:1.35 }
+  .tabletop { min-height:0; padding:10px 0 0; gap:12px; flex-direction:column; display:flex; justify-content:center }
+  #tiles { width:min(100%,calc(100dvh - 345px),400px); flex:none }
+  .match:not([data-game=stack]) #tiles { width:min(100%,calc(100dvh - 284px),400px) }
+  .side { width:min(100%,400px); gap:6px }
+  .turn { padding:0; border:0 }
+  #guide { min-height:2.9em; font-size:13px }
+}
+@media(max-height:530px) and (orientation:landscape) {
+  .match { display:grid; grid-template-columns:1fr 1.3fr; grid-template-rows:auto 1fr; gap:4px 14px; padding:0 0 6px }
+  .match h1 { align-self:center; margin:0 }
+  .match .lab-settings button { min-height:36px; font-size:13px }
+  .match #aim { grid-column:2; grid-row:2; margin:0; align-self:start; font-size:13px; text-align:left }
+  .tabletop { display:grid; grid-column:1/-1; grid-row:2; grid-template-columns:1fr 1.3fr; padding:0; gap:14px }
+  .match .tabletop #tiles { width:min(100%,100dvh - 104px); max-width:340px }
+  .side { margin-top:40px; gap:4px }
+  .turn strong { font-size:16px }
+  .turn button { min-height:34px }
+}
+
+@media(min-width:821px) and (min-height:531px) and (max-height:820px){
+  .match { padding-block:6px }
+  .tabletop { padding:8px 0 }
+  #tiles { width:min(100%,58dvh,100dvh - 256px) }
+  .side { gap:8px }
+}

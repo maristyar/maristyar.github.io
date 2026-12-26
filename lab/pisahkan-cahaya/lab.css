@@ -1,4 +1,4 @@
-@import url("../lab.css?v=layout16");
+@import url("../lab.css?v=layout19");
 #slots,#parts { display:grid; gap:6px }
 #slots { grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin-inline:5% 20% }
 #slots:has(button:only-child) { display:none }

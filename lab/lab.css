@@ -150,3 +150,61 @@ dialog button { color:var(--electric) }
 .reset-dialog button { min-height:44px; border-radius:8px; padding:0 14px; font-size:15px; font-weight:600 }
 .reset-dialog button[value="restart"] { background:var(--accent); color:white }
 .reset-dialog button[value="restart"]:hover { background:var(--ink) }
+
+/* Mobile settings use the same checked rows as the catalogue. */
+.lab-picker,.lab-settings { display:none }
+html:has(dialog[open]) { overflow:hidden }
+dialog.lab-options { padding:0 18px 18px; width:min(100%,440px) }
+.lab-options header { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); margin-bottom:10px }
+.lab-options header button { width:44px; justify-content:center; color:var(--muted); font-size:20px }
+.lab-options h2 { margin:0; font:400 24px/1.2 var(--display) }
+:is(.lab-options,.prediction) div button {
+  display:flex; gap:10px; width:100%; padding:8px 10px; min-height:48px; margin:0;
+  color:var(--ink); font:500 16px/1.35 var(--body); border-radius:10px; text-align:left
+}
+:is(.lab-options,.prediction) div button::before {
+  content:""; flex:none; width:18px; height:18px; mask:url("../assets/icons/ui/svg/check.svg") center/contain no-repeat
+}
+:is(.lab-options,.prediction) div button[aria-pressed=true] {
+  background:color-mix(in srgb,var(--electric) 9%,white); color:var(--electric); font-weight:600
+}
+:is(.lab-options,.prediction) div button[aria-pressed=true]::before { background:currentColor }
+@media(max-width:820px),(max-height:530px) and (orientation:landscape) {
+  body dialog:is(#theory,#result,.reset-dialog,.lab-options) {
+    position:fixed; inset:auto 0 0; margin:0 auto; width:min(100%,500px); max-width:100%;
+    max-height:92dvh; padding:18px 18px max(18px,env(safe-area-inset-bottom));
+    border-radius:22px 22px 0 0; box-shadow:0 -8px 40px #102c391a; overflow:auto
+  }
+  body dialog.lab-options { padding-top:10px }
+  .lab-options header { padding:2px 0 10px 10px }
+  body dialog::backdrop { background:rgb(16 44 57 / .42) }
+  body #theory form button { width:100%; justify-content:center; background:var(--electric); color:white; border-radius:10px }
+  .lab-picker:not([hidden]) { display:inline-flex; justify-content:center; gap:6px; min-height:38px; font-size:14px; color:var(--electric) }
+  .lab-picker::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+  .study-toggle:has(+.lab-picker),.free-study figcaption:has(.lab-picker) #stage { display:none }
+  figcaption .lab-picker { min-height:32px; padding-inline:4px; white-space:nowrap }
+  figcaption:has(.lab-picker) { gap:4px; flex-wrap:wrap }
+  figcaption:has(.lab-picker) #size { margin-right:auto }
+  .free-study figcaption:has(.lab-picker) { justify-content:flex-end }
+  .tuning #status.success { color:var(--electric); padding-left:10px; border-left:3px solid currentColor }
+  @media(prefers-reduced-motion:no-preference) {
+    body dialog[open] { animation:lab-rise .2s ease-out }
+  }
+}
+@keyframes lab-rise { from { opacity:0; transform:translateY(18px) } }
+
+#theory.prediction-only > :not(.prediction,form) { display:none }
+#theory.prediction-only .prediction { margin:0 0 14px; padding:0; border:0 }
+#theory.prediction-only h3 { font:400 24px/1.2 var(--display); margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid var(--line) }
+#theory .prediction [role=status]:not(:empty) { margin:12px 0; color:var(--electric); font-size:15px }
+@media(max-width:380px){
+  figcaption:has(#size) :is(#size,#stage,.lab-picker) { font-size:12px }
+  figcaption:has(#size) #size { margin-inline:auto }
+}
+
+#theory .prediction div button[aria-pressed=false] { color:var(--ink) }
+#theory .prediction.retry div button[aria-pressed=true] {
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,white)
+}
+#theory .prediction.retry div button[aria-pressed=true]::before { mask-image:url("../assets/icons/ui/svg/clear.svg") }
+#theory .prediction.retry [role=status]:not(:empty) { color:var(--ink) }

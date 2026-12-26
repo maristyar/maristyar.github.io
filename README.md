@@ -37,7 +37,7 @@ Untuk melihat situs yang sudah ada, cukup jalankan server. Jika Apache tidak akt
 | Daftar isi, rumus, fitur baca, sitasi | [article.js](assets/js/article.js), [reading.js](assets/js/reading.js), [citations.js](assets/js/citations.js), [article.css](assets/css/article.css), [research.css](assets/css/research.css) |
 | Eksperimen di artikel | [models.js](assets/js/models.js) |
 | Lab | `lab/<slug>/index.html` dan `lab.js`. Komponen bersama ada di [lab.css](lab/lab.css), [eksperimen.js](lab/eksperimen.js), [levels.js](lab/levels.js), dan [konsep.js](lab/konsep.js) |
-| Visual Lab | Arahkan Laser dan Lacak Suara Bawah Air berbagi gradasi SVG di [instrumen.js](lab/instrumen.js) dan gaya di [instrumen.css](lab/instrumen.css). Keempat Lab grafik memakai tampilan terang bawaan. |
+| Visual Lab | Laser Maze dan Echo Hunt berbagi gradasi SVG di [instrumen.js](lab/instrumen.js) dan gaya di [instrumen.css](lab/instrumen.css). Keempat Lab grafik memakai tampilan terang bawaan. |
 | Akses luring | [offline.js](assets/js/offline.js) dan [sw.js](sw.js). Pertahankan `sw.js` di akar situs agar cakupannya benar |
 | Pratinjau tautan | `images/<id>.png` dibuat oleh [previews.cjs](tools/previews.cjs) |
 
@@ -65,7 +65,7 @@ Salin satu objek sejenis di `data/karya.json`. Ganti ID, isi, dan relasinya. Gun
 | Artikel | `artikel` | `artikel-1` | 1 |
 | Lab | `lab` | `lab-1` | 1 |
 
-Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Urutan terakhir menempatkan Reef Run di atas Photon Drift, lalu Shifting Three. Lab baru berikutnya tetap otomatis masuk ke Semua.
+Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Lab utama baru berikutnya otomatis masuk ke Semua.
 
 Di Semua, urutan kartu tetap Publikasi, Paten dan Hak Cipta, Proyek, Rekam Jejak, Artikel, lalu Lab. Hanya isi setiap kartu yang mengikuti penambahan terbaru. Batas cuplikan tetap berlaku. Dalam tiap kategori, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
 
@@ -101,12 +101,18 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 3. Untuk Lab bertingkat, daftarkan konsep dan prediksi di `lab/konsep.js`. Gunakan kunci progres unik. Setiap Lab bertingkat memiliki 10 level dan membuka level berikutnya setelah berhasil.
 4. Tambahkan aturan penyelesaian Lab baru di `tools/test.cjs`. Tes tampilan mengikuti katalog otomatis, sedangkan tes solusi memiliki daftar Lab tersendiri.
 
-Contoh Lab dengan data simulasi dan permainan tanpa akhir
+Urutan katalog Lab dimulai dengan Reef Run, Laser Maze, Photon Drift, Echo Hunt, Triple Play, Wave Mixer, dan Phantom Frequency. Setelah dua simulasi, From Noise to Knowledge (lab-5) selalu berada paling bawah di bagian Beranda. Tautan `./?lab=1#play` membuka permainan satu layar di ponsel dan menyediakan tombol kembali ke Lab.
+
+Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir. Gunakan `lab/panel.js` dan `lab/lab.css` untuk dialog dan pemilih bergaya kategori. Kontrol permainan tetap tersedia langsung. Teks panjang hanya bergulir di dalam panel. Hindari alert, prompt, confirm, dan select bawaan peramban.
+
+- Untuk simulasi akademik, gunakan `kind: "lab"` dan `simulation: true`. Build mengelompokkannya di bawah Lab utama. Bragg Shift dan Photon Split dibuka dalam mode eksplorasi. Wave Mixer dimulai dengan dua penggeser dalam mode tantangan.
+- Muat `lab/bebas.js` sebelum `lab/konsep.js` untuk halaman yang menyediakan kedua mode. Gunakan `?mode=bebas` atau `?mode=tantangan` untuk tautan langsung. Eksplorasi tidak mengubah progres sepuluh level.
+- Di Echo Hunt, petunjuk mulai level 4 menampilkan satu lingkaran bantu putus-putus. Level terakhir memakai jeda perekam 12 ms.
 
 - `lab/sensor-fbg/` memisahkan suhu dan regangan. Koefisien latihan adalah 10 pm/°C dan 1,2 pm/µε. Pastikan setiap pasangan di `cases` terjangkau oleh penggeser.
 - `lab/lintasan-foton/` memakai Canvas 2D dengan tiga jalur vertikal di desktop dan ponsel. Setiap 100 m hingga 500 m, laju bertambah 3 m/s dari 10 menjadi 25 m/s. Gunakan panah atau usapan kiri dan kanan untuk berpindah jalur. Ketuk lintasan atau tekan Spasi untuk mulai, jeda, lanjut, dan main ulang. Kristal menambah 10%, 20%, atau 30% daya dan peredam mengurangi 20%, 30%, atau 40%. Deteksi memeriksa lintasan foton di antara dua frame untuk setiap objek. Rekor disimpan lokal.
 - `lab/navigasi-auv/` memakai lintasan tanpa akhir. Ketuk lintasan atau tekan Spasi untuk mulai, jeda, lanjut, dan main ulang. Gunakan usapan atau panah atas untuk naik dan bawah untuk menyelam. AUV kembali ke kedalaman jelajah secara otomatis. P menjeda atau melanjutkan. Rekor jarak disimpan dengan kunci `mr-auv-distance-v1`. Cuplikan di Semua memakai `preview.webp`, satu gambar statis dari permainan yang memperlihatkan AUV, karang, dan jaring.
-- `lab/tic-tac-toe/`, `lab/tiga-bergilir/`, dan `lab/tiga-lapis/` berbagi `lab/papan.js` serta `lab/papan.css`. Mode dua pemain berlangsung di satu perangkat. Tiga tingkat COM berlaku per pertandingan. Pada Tiga Bergilir, setelah enam langkah bidak tertua pemain aktif wajib dipindahkan. Urutan bidak ikut menentukan pengulangan posisi.
+- Triple Play memakai `lab/triple-play/`, `lab/papan.js` dan `lab/papan.css`. Pertahankan pengalihan dari `tic-tac-toe`, `tiga-lapis` dan `tiga-bergilir` ke `#classic`, `#stack` dan `#shifting` secara berurutan. Semua mode mendukung dua pemain di satu perangkat atau tiga tingkat COM. Pada Shifting Three, setelah enam langkah pemain wajib memindahkan bidak tertuanya.
 - `lab/aliasing/` membandingkan tiga kosinus yang menghasilkan sampel awal identik. Mulai level 6, pemain juga harus mencari laju terendah dalam rentang yang disediakan.
 
 ### 3. Bangun dan periksa

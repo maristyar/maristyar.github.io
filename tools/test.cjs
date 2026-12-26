@@ -25,7 +25,16 @@ const errors=[],replayed=new Set();
  if(await p.locator('.connections a').evaluateAll(links=>links.some(a=>!/(artikel|lab)\//.test(a.pathname))))errors.push('related '+path);
  if(await p.locator('#tiles').count()){
    await p.click('#concept');await p.keyboard.press('Escape');
-   const layered=path.includes('tiga-lapis');
+   await p.setViewportSize({width:320,height:568});
+   for(const [index,choice] of [[0,1],[2,2],[1,1],[1,0]]){
+     await p.locator('.lab-settings button').nth(index).click();
+     await p.locator('.lab-options div button').nth(choice).click();
+     if(await p.evaluate(()=>document.documentElement.scrollHeight>innerHeight))errors.push('mobile settings');
+   }
+   await p.setViewportSize({width:1280,height:800});
+   for(const variant of ['classic','stack','shifting']){
+   await p.click('[data-variant="'+variant+'"]');
+   const layered=variant==='stack';
    const tap=async i=>p.locator('#tiles button').nth(i).click();
    const pick=async i=>p.locator('#stock button').nth(i).click();
    await p.click('[data-mode="local"]');
@@ -34,7 +43,7 @@ const errors=[],replayed=new Set();
    if(!/X menang/.test(await p.innerText('#result[open] #verdict')))errors.push('popup '+path);
    await p.click('#replay');
    if(await p.locator('#tiles .piece').count())errors.push('replay '+path);
-   if(path.includes('tiga-bergilir')){
+   if(variant==='shifting'){
      for(const i of [0,1,2,4,3,5])await tap(i);
      for(const [from,to] of [[0,8],[1,6],[2,7]]){
        if(!await p.locator('#tiles button').nth(from).evaluate(b=>b.classList.contains('chosen')))errors.push('oldest');
@@ -52,6 +61,7 @@ const errors=[],replayed=new Set();
      await p.locator('#difficulty button').nth(i).click();
      if(layered)await pick(0);
      await tap(4);await p.waitForSelector('#tiles .O');
+   }
    }
  }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
  await p.click('#concept');await p.keyboard.press('Escape');
@@ -72,7 +82,7 @@ const errors=[],replayed=new Set();
  }
  }
  }
- if(document.querySelector('#ocean'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
+ if(document.querySelector('#ocean,#tiles,.match,main canvas:not(#plot)'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
  if(document.querySelector('#play'))overflow=Math.max(overflow,document.querySelector('#play footer').getBoundingClientRect().bottom+scrollY-innerHeight);
  return Math.max(overflow,html.scrollWidth-innerWidth)
  });
@@ -87,10 +97,21 @@ const errors=[],replayed=new Set();
  await p.fill('#query','AUV');await p.locator('.filters a').nth(1).click();await p.reload();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
+ await go('karya.html#lab');
+ if(await p.locator('[data-category="lab"] article:visible').last().getAttribute('id')!=='lab-5'||!await p.locator('.landing-lab').isVisible())errors.push('landing order');
+ const mainLabs=await p.locator('section[data-category="lab"] article:not([data-simulation]):visible h3').allTextContents();
+ if(mainLabs.join('|')!=='Reef Run|Laser Maze|Photon Drift|Echo Hunt|Triple Play|Wave Mixer|Phantom Frequency|From Noise to Knowledge')errors.push(mainLabs);
+ if(await p.locator('[data-simulation]:visible').count()!==2)errors.push('simulations');
+ for(const dir of ['sensor-fbg','pisahkan-cahaya','gelombang']){
+   await go('lab/'+dir+'/'+(dir==='gelombang'?'?mode=bebas':''));
+   if(!await p.locator('.free-study').count()||await p.locator('#next').isVisible())errors.push('explore '+dir);
+   await p.click('.study-toggle');
+   if(await p.locator('.free-study').count())errors.push('challenge '+dir);
+ }
  await go('lab/gelombang/');await p.fill('#r0','7');await p.fill('#r2','4');await p.locator('#next').click();await p.reload();
  if(!/2 /.test(await p.innerText('#stage')))errors.push('progress');
 for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg','aliasing']){
- await go('lab/'+dir+'/');
+ await go('lab/'+dir+'/?mode=tantangan');
  await p.evaluate(()=>localStorage.clear());await p.reload();
  for(let i=0;i<10;i++){
  const solved=await p.evaluate(({i,dir})=>{

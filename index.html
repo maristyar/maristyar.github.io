@@ -9,9 +9,9 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <script defer src="assets/js/music.js?v=research1"></script>
-  <link rel="stylesheet" href="assets/css/game.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/game.css?v=layout20">
   <link rel="stylesheet" href="assets/css/profile.css?v=nav6">
-  <link rel="stylesheet" href="assets/css/controls.css?v=layout15">
+  <link rel="stylesheet" href="assets/css/controls.css?v=layout20">
   <link rel="stylesheet" href="assets/css/site-header.css?v=layout16">
   <script defer src="assets/js/game.js?v=layout13"></script>
   <link rel="stylesheet" href="assets/css/navigation.css?v=nav8">
@@ -127,6 +127,12 @@
   <a class="nav-link" id="cta" href="#play">Kembali ke awal<i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
 </section>
 <script>
+  if(new URLSearchParams(location.search).has('lab')){
+    document.documentElement.classList.add('lab-entry');
+    const back=document.querySelector('#play footer a');
+    back.href='karya.html#lab';
+    back.innerHTML='<i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab';
+  }
   // Set the anchor before the first paint, without animating the scroll from #play.
   if (document.documentElement.classList.contains('profile-entry')) {
     const profile = document.getElementById('about');

@@ -36,14 +36,19 @@ function button(parent,label,action){
 }
 function start(){
   const index=progress.current();
-  const [count,length,goal,ids]=challenges[index];
+  const [count,length,goal,ids]=freeStudy?[3,1130,0,[0,3,5,7,10,12]]:challenges[index];
   pieces=Array(count).fill(null);
-  if(index===0)pieces[0]=ids[0];
+  if(freeStudy)pieces.fill(7);else if(index===0)pieces[0]=ids[0];
   active=0;size=length;target=goal;options=ids;
   $('stage').textContent='Level '+(index+1)+' / 10';
   $('size').textContent=count+' × '+size.toLocaleString('id-ID')+' µm';
   $('mission').textContent='Target daya tiap penerima minimal '+String(goal).replace('.',',')+'%.';
   document.querySelector('.axis').textContent=count===1?'Pilih ukuran celah untuk mengubah jalur sinyal':'Ketuk segmen untuk menggantinya';
+  if(freeStudy){
+    $('stage').textContent='Eksplorasi';
+    $('mission').textContent='Amati daya di masing-masing penerima.';
+    document.querySelector('main > p').dataset.task='Pilih segmen, lalu ubah celah dan amati daya di kedua jalur.';
+  }
   $('slots').replaceChildren();
   $('parts').replaceChildren();
   $('tip').hidden=true;
@@ -122,7 +127,7 @@ function plot(){
 function render(){
   const ready=pieces.every(v=>v!==null);
   const values=power(pieces,size);
-  success=ready&&Math.min(...values)>=target;
+  success=!freeStudy&&ready&&Math.min(...values)>=target;
   [...$('slots').children].forEach((el,i)=>{
     const empty=pieces[i]===null;
     el.textContent=empty?'+':gap(pieces[i]);
@@ -139,8 +144,10 @@ function render(){
   $('status').textContent=success?window.recordSolution(progress.current(),'Celah mengatur jarak transfer setiap warna.'):
     !ready?'Pilih celah untuk posisi '+(active+1)+'. Amati perubahan daya.':
     'Ganti segmen. Sinyal '+(values[0]<values[1]?'1310':'1550')+' nm paling banyak bocor ke jalur lain.';
+  if(freeStudy)$('status').textContent='Ubah celah dan bandingkan kedua warna.';
   $('status').className=success?'success':'';
   $('tip').textContent='Toska '+fmt(a)+'/2, merah bata '+fmt(b)+'/3. Celah kecil memperkuat kopling.';
+  if(freeStudy)$('tip').textContent='Tukar urutan segmen. Pola di sepanjang jalur berubah, tetapi daya akhirnya sama.';
   $('next').hidden=!success;
   if(success){
     progress.pass(progress.current());

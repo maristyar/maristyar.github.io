@@ -1,8 +1,7 @@
 'use strict';
 (()=>{
 const el=id=>document.getElementById(id);
-const game=document.querySelector('.match').dataset.game;
-const layered=game==='tiga-lapis',rotating=game==='tiga-bergilir';
+let layered=false,rotating=false;
 const oldest=s=>rotating&&s.order.length===6?s.order[0]:-1;
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const codes=' SML';
@@ -17,12 +16,12 @@ const buttons=Array.from({length:9},(_,i)=>{
   el('tiles').append(button);
   return button;
 });
-const reserves=layered?sizes.slice(1).map((label,i)=>{
+const reserves=sizes.slice(1).map((label,i)=>{
   const button=document.createElement('button');
   button.onclick=()=>{if(!locked()&&stock(state)[i+1])choose(-i-1)};
   el('stock').append(button);
   return button;
-}):[];
+});
 
 // Signed sizes encode the side. Negative move origins denote the reserve.
 const stock=s=>s.bag[s.turn===1?0:1];
@@ -185,7 +184,7 @@ function reset(){
   outcome=null;
   render();
 }
-document.querySelectorAll('.switch').forEach(group=>{
+document.querySelectorAll('.side .switch').forEach(group=>{
   [...group.children].forEach((btn,i)=>btn.onclick=()=>{
     if(btn.getAttribute('aria-pressed')==='true')return;
     for(const b of group.children)b.setAttribute('aria-pressed',String(b===btn));
@@ -197,5 +196,24 @@ document.querySelectorAll('.switch').forEach(group=>{
 el('concept').onclick=()=>el('theory').showModal();
 el('replay').onclick=reset;
 el('again').onclick=reset;
-reset();
+const variants=[...el('variants').children];
+function selectVariant(){
+  const selected=variants.find(b=>b.dataset.variant===location.hash.slice(1))||variants[0];
+  const mode=selected.dataset.variant;
+  layered=mode==='stack';rotating=mode==='shifting';
+  document.querySelector('.match').dataset.game=mode;
+  for(const b of variants)b.setAttribute('aria-pressed',String(b===selected));
+  for(const panel of document.querySelectorAll('[data-rules]'))panel.hidden=panel.dataset.rules!==mode;
+  el('aim').textContent=layered?'Tutup bidak kecil dan susun tiga segaris.':rotating?'Setelah tiga bidak, pindahkan yang tertua.':'Susun tiga tanda segaris sebelum lawan.';
+  el('stock').hidden=!layered;el('guide').hidden=!layered&&!rotating;
+  if(el('result').open)el('result').close();
+  reset();
+}
+for(const b of variants)b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  history.replaceState(null,'','#'+b.dataset.variant);
+  selectVariant();
+};
+window.addEventListener('hashchange',selectVariant);
+selectVariant();
 })();

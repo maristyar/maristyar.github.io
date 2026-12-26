@@ -480,7 +480,8 @@
     "preview": "Putar cermin untuk mengarahkan sinar ke detektor.",
     "related": [
       "publication-5"
-    ]
+    ],
+    "added": 7
   },
   {
     "id": "lab-6",
@@ -488,16 +489,16 @@
     "year": "2026",
     "type": "Fotonika",
     "title": "Bragg Shift",
-    "short": "Baca Sensor FBG / Teka-teki Bragg",
+    "short": "Baca Sensor FBG / Teka-teki Bragg / Simulasi",
     "en": "Bragg Shift",
-    "detail": "Dua puncak spektrum bergeser. Gunakan sensor acuan untuk memisahkan regangan serat dari perubahan suhu.",
+    "detail": "Ubah suhu dan regangan untuk melihat pergeseran dua puncak spektrum sensor serat optik.",
     "abstract": "Match two spectral shifts to separate fibre strain from temperature changes using a reference grating.",
     "related": [
       "publication-1",
       "publication-2"
     ],
     "url": "lab/sensor-fbg/",
-    "added": 1
+    "simulation": true
   },
   {
     "id": "lab-7",
@@ -526,8 +527,8 @@
     "title": "Phantom Frequency",
     "short": "Bongkar Aliasing / Frekuensi Semu",
     "en": "Phantom Frequency",
-    "detail": "Tiga frekuensi getaran menghasilkan sampel yang sama. Ubah laju pencuplikan untuk menemukan frekuensi aslinya.",
-    "abstract": "Three vibration frequencies produce identical samples. Change the sampling rate and test each candidate to identify the original signal.",
+    "detail": "Tiga getaran berbeda meninggalkan jejak yang sama. Ubah cara mengukur untuk menemukan sumbernya.",
+    "abstract": "Three vibrations leave the same trace. Change the sampling rate to identify the source.",
     "related": [
       "artikel-4"
     ],
@@ -542,12 +543,13 @@
     "title": "Wave Mixer",
     "short": "Susun Gelombang / Orkestra Sinus",
     "url": "lab/gelombang/",
-    "detail": "Gabungkan tiga gelombang sinus agar garis toska mengikuti pola merah bata putus-putus.",
+    "detail": "Bentuk gelombang sendiri atau ikuti pola sasaran. Mulai dengan dua penggeser.",
     "en": "Wave Mixer",
-    "abstract": "Adjust the sinusoidal components until the solid curve matches the dashed target. Later controls alter more than one amplitude.",
+    "abstract": "Shape your own wave or follow a target, starting with two sliders.",
     "related": [
       "publication-2"
-    ]
+    ],
+    "added": 3
   },
   {
     "id": "lab-3",
@@ -557,13 +559,14 @@
     "title": "Echo Hunt",
     "short": "Lacak Suara Bawah Air / Jejak Suara",
     "url": "lab/hidrofon/",
-    "detail": "Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.",
+    "detail": "Lacak kotak hitam, pelampung, dan sinyal misterius dari waktu tiba bunyi di tiga hidrofon.",
     "en": "Echo Hunt",
-    "abstract": "Match arrival times at three hydrophones. Move the source with the two coordinate sliders and account for timing offsets.",
+    "abstract": "Locate a flight recorder, a buoy and mysterious sound sources using arrival times at three hydrophones.",
     "related": [
       "artikel-4",
       "publication-1"
-    ]
+    ],
+    "added": 5
   },
   {
     "id": "lab-4",
@@ -571,14 +574,15 @@
     "year": "2026",
     "type": "Fotonika interaktif",
     "title": "Photon Split",
-    "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya",
+    "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya / Simulasi",
     "url": "lab/pisahkan-cahaya/",
-    "detail": "Rakit pandu gelombang dari beberapa segmen agar dua sinyal tiba di penerima yang tepat.",
+    "detail": "Ubah celah pandu gelombang dan amati pembagian daya cahaya 1310 dan 1550 nm.",
     "en": "Photon Split",
     "abstract": "Choose waveguide gaps so that 1310 nm stays on the upper path while 1550 nm crosses to the lower one. The model uses simulated coupling lengths for straight guides.",
     "related": [
       "publication-10"
-    ]
+    ],
+    "simulation": true
   },
   {
     "id": "lab-5",
@@ -586,10 +590,11 @@
     "year": "2026",
     "type": "Satu level",
     "title": "From Noise to Knowledge",
-    "url": "./#play",
+    "url": "./?lab=1#play",
     "detail": "Sapu gangguan pada pusaran partikel dan temukan pola yang tersembunyi.",
     "en": "From Noise to Knowledge",
-    "abstract": "Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials."
+    "abstract": "Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials.",
+    "added": 1
   },
   {
     "id": "record-lpdp",
@@ -717,29 +722,14 @@
     "year": "2026",
     "type": "Strategi",
     "typeEn": "Strategy",
-    "title": "Three in a Row",
-    "en": "Three in a Row",
-    "url": "lab/tic-tac-toe/",
-    "detail": "Susun tiga X atau O segaris sebelum lawan mendahului Anda. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.",
-    "preview": "Susun tiga X atau O segaris sebelum lawan mendahului Anda.",
-    "abstract": "Line up three Xs or Os on a grid. Play locally with a friend or against the computer at three difficulty levels.",
+    "title": "Triple Play",
+    "en": "Triple Play",
+    "url": "lab/triple-play/",
+    "detail": "Pilih Classic, Stack Duel, atau Shifting Three. Main berdua atau hadapi komputer dalam tiga tingkat kesulitan.",
+    "preview": "Tiga cara menyusun tiga bidak segaris.",
+    "abstract": "Play Classic, Stack Duel or Shifting Three with a friend or challenge the computer at three difficulty levels.",
     "added": 4,
-    "short": "Tic Tac Toe / Tiga Segaris"
-  },
-  {
-    "id": "lab-10",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Strategi",
-    "typeEn": "Strategy",
-    "title": "Stack Duel",
-    "en": "Stack Duel",
-    "url": "lab/tiga-lapis/",
-    "detail": "Tutup bidak yang lebih kecil dan kuasai tiga petak segaris. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.",
-    "preview": "Tutup bidak yang lebih kecil dan kuasai tiga petak segaris.",
-    "abstract": "Cover smaller pieces and align three of your own. Play locally with a friend or against the computer at three difficulty levels.",
-    "added": 5,
-    "short": "Tiga Lapis / Adu Tumpuk"
+    "short": "Tic Tac Toe / Three in a Row / Tiga Segaris / Stack Duel / Tiga Lapis / Adu Tumpuk / Shifting Three / Tiga Bergilir"
   },
   {
     "id": "lab-11",
@@ -752,22 +742,7 @@
     "detail": "Pandu pulsa melalui tiga jalur optik. Kumpulkan energi dan hindari peredam saat lintasan makin cepat.",
     "url": "lab/lintasan-foton/",
     "abstract": "Steer a light pulse along three optical paths. Collect energy and dodge attenuators as the pace increases.",
-    "added": 7,
-    "short": "Lintasan Foton / Arus Cahaya"
-  },
-  {
-    "id": "lab-12",
-    "title": "Shifting Three",
-    "kind": "lab",
-    "type": "Strategi",
-    "typeEn": "Strategy",
-    "year": "2026",
-    "url": "lab/tiga-bergilir/",
-    "preview": "Tiga bidak per pemain. Geser yang tertua untuk membuat garis.",
-    "detail": "Setelah tiga bidak terpasang, pindahkan bidak tertua Anda ke petak kosong. Main berdua atau lawan komputer dengan tiga tingkat kesulitan.",
-    "abstract": "Each player has three pieces. Move your oldest piece to an empty square to make a line. Play locally or face three computer difficulty levels.",
-    "en": "Shifting Three",
     "added": 6,
-    "short": "Tiga Bergilir"
+    "short": "Lintasan Foton / Arus Cahaya"
   }
 ]

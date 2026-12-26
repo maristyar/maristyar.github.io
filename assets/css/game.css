@@ -151,3 +151,8 @@ to{transform:scaleX(1)}
 *{transition:none!important}
 }
 
+
+@media(max-width:820px),(max-height:530px) and (orientation:landscape){
+  .lab-entry #about:not(:target){display:none}
+  .lab-entry:has(#about:target) #play{display:none}
+}

@@ -386,3 +386,6 @@ html:has(.filter-sheet[open]) { overflow:hidden }
   .filter-sheet[open] { animation:masuk 220ms cubic-bezier(.2,.75,.25,1) }
   .search { transition:border-color .16s,box-shadow .16s }
 }
+
+#catalog section > :is(.simulations,.landing-lab) { grid-column:1; align-self:start; margin:0; position:static }
+@media(max-width:960px){ #catalog section > :is(.simulations,.landing-lab) { margin:32px 0 14px } }

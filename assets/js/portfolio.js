@@ -239,6 +239,10 @@ function render() {
         else title.removeAttribute('title');
       }
     }
+    const simulations=section.querySelector('.simulations');
+    if(simulations)simulations.hidden=!visible.some(w=>w.node.hasAttribute('data-simulation'));
+    const landing=section.querySelector('.landing-lab');
+    if(landing)landing.hidden=!visible.some(w=>w.node.id==='lab-5');
     shown += visible.length;
     for (const w of works) {
       if (w.category !== key) continue;

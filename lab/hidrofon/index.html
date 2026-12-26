@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Echo Hunt — Maristya Rahmadiansyah</title>
 <link rel="icon" href="../../assets/icons/favicon.svg">
-<link rel="stylesheet" href="../../assets/css/game.css?v=layout15">
-<link rel="stylesheet" href="../../assets/css/controls.css?v=layout15">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout20">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout20">
 <link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
-<link rel="stylesheet" href="../eksperimen.css?v=layout18">
-<script defer src="../levels.js?v=layout11"></script>
+<link rel="stylesheet" href="../eksperimen.css?v=layout19">
+<script defer src="../levels.js?v=layout13"></script>
 <script defer src="../eksperimen.js?v=layout9"></script>
-<script defer src="../konsep.js?v=layout11"></script>
+<script defer src="../konsep.js?v=layout13"></script>
 <script defer src="../instrumen.js?v=2"></script>
-<script defer src="lab.js?v=depth2"></script>
-<link rel="stylesheet" href="../levels.css?v=layout11">
+<script defer src="lab.js?v=lab14"></script>
+<link rel="stylesheet" href="../levels.css?v=layout13">
 <link rel="stylesheet" href="../../assets/css/research.css?v=15">
 <link rel="stylesheet" href="../instrumen.css?v=2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="../../assets/js/navigation.js?v=1"></script>
 <!-- metadata -->
-<meta name="description" content="Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.">
+<meta name="description" content="Lacak kotak hitam, pelampung, dan sinyal misterius dari waktu tiba bunyi di tiga hidrofon.">
 <link rel="canonical" href="https://maristyar.github.io/lab/hidrofon/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Echo Hunt — Maristya Rahmadiansyah">
-<meta property="og:description" content="Tiga hidrofon menangkap satu pulsa suara. Temukan sumbernya dengan toleransi 5 meter.">
+<meta property="og:description" content="Lacak kotak hitam, pelampung, dan sinyal misterius dari waktu tiba bunyi di tiga hidrofon.">
 <meta property="og:url" content="https://maristyar.github.io/lab/hidrofon/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-3.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
 <p>Cari sumber suara dengan tiga hidrofon.</p>
 <section aria-label="Echo Hunt">
 <figure>
-<figcaption>Peta hidrofon<span id="stage" tabindex="-1"></span></figcaption>
+<figcaption>Misi pencarian<span id="stage" tabindex="-1"></span></figcaption>
 <div class="viewport"><div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Peta hidrofon. 300 × 180 m (30 m per kotak)"></svg></div></div>
 <div id="sensors"></div><div class="axis">300 × 180 m (30 m per kotak)</div>
 </figure>
@@ -68,9 +68,10 @@
 <dialog id="theory" aria-labelledby="theory-title">
   <h2 id="theory-title">Bagaimana waktu menjadi jarak?</h2>
   <p id="task"></p>
-  <p>Dalam simulasi ini, waktu pemancaran diketahui. Kecepatan suara diasumsikan tetap 1.500 m/s. Pulsa yang tiba setelah 80 milidetik berarti telah menempuh 120 meter.</p><p>Setiap lingkaran menunjukkan semua kemungkinan posisi sumber berdasarkan satu waktu tempuh. Ketiganya berpotongan di lokasi sumber. Koordinat dimulai dari kiri atas, dengan X ke kanan dan Y ke bawah. Model dua dimensi ini mengabaikan pantulan dan perbedaan kedalaman.</p>
+  <p>Dalam simulasi ini, waktu pemancaran diketahui. Kecepatan suara diasumsikan tetap 1.500 m/s. Pulsa yang tiba setelah 80 milidetik berarti telah menempuh 120 meter.</p><p>Setiap lingkaran menunjukkan semua kemungkinan posisi sumber berdasarkan satu waktu tempuh. Ketiganya berpotongan di lokasi sumber. Koordinat dimulai dari kiri atas, dengan X ke kanan dan Y ke bawah. Satu kotak mewakili 30 meter. Tanda centang berarti selisih waktu pada satu hidrofon masih dalam toleransi. Ketiga tanda centang belum menjamin penanda berada dalam radius sasaran. Model dua dimensi ini mengabaikan pantulan dan perbedaan kedalaman.</p>
   <a class="read" href="../../karya.html#lab">Jelajahi Lab lainnya<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
   <!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/"><span>Artikel</span> Analisis Spektrum Frekuensi dengan Fourier Transform</a></nav><!-- end related -->
 <form method="dialog"><button autofocus>Tutup</button></form>
 </dialog><script defer src="../../assets/js/offline.js"></script>
+<script defer src="../panel.js?v=1"></script>
 </body></html>

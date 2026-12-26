@@ -11,13 +11,14 @@ const content={
  hidrofon:['Waktu tempuh','Jika jarak dipangkas separuh pada laju suara tetap, bagaimana waktu tempuhnya?',['Menjadi separuh','Menjadi dua kali lipat'],0,'Waktu tempuh sama dengan jarak dibagi laju suara. Jeda alat dihitung terpisah.'],
  'pisahkan-cahaya':['Kopling optik','Dalam data simulasi ini, apa akibat memperkecil celah?',['Jarak kopling bertambah','Jarak kopling berkurang'],1,'Medan kedua pandu makin bertumpang tindih. Transfer penuh terjadi pada jarak lebih pendek.']
 }[kind];
+const exploring=document.body.classList.contains('free-study');
 const key='mr-log-1-'+kind;
 let log={};
 try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
 let changes=0,won=false;
 function save(){try{localStorage.setItem(key,JSON.stringify(log))}catch{}}
 function record(){
- if(won)return;
+ if(won||exploring)return;
  const i=progress.current();
  const row=log[i]??={attempts:0};
  if(++changes===1){row.attempts++;save()}
@@ -36,10 +37,14 @@ document.addEventListener('input',e=>{if(e.target.matches('#controls input')&&(!
 document.addEventListener('drop',e=>{if(e.target.closest('#slots,#board'))record()},true);
 const prompt=document.createElement('div');
 prompt.className='prediction';
-prompt.innerHTML='<h3>Prediksi Anda</h3><p>'+content[1]+'</p><div></div><p role="status"></p>';
+prompt.innerHTML='<h3 id="prediction-title">Prediksi Anda</h3><p>'+content[1]+'</p><div></div><p role="status"></p>';
 for(const [i,answer] of content[2].entries()){
  const b=document.createElement('button');b.textContent=answer;
- b.onclick=()=>{prompt.lastChild.textContent=(i===content[3]?'Tepat. ':'Coba pikirkan lagi. ')+content[4]};
+ b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+   for(const option of prompt.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option===b));
+   prompt.classList.toggle('retry',i!==content[3]);
+   prompt.lastChild.textContent=(i===content[3]?'Tepat. ':'Coba pikirkan lagi. ')+content[4]};
  prompt.querySelector('div').append(b);
 }
 const notes=document.createElement('details');
@@ -49,7 +54,11 @@ by('task').after(prompt);
 const ask=document.createElement('button');
 ask.className='predict';ask.textContent='Prediksi';ask.setAttribute('aria-haspopup','dialog');
 by('hint').after(ask);
+const conceptTitle=dialog.getAttribute('aria-labelledby');
 function open(prediction){
+ dialog.classList.toggle('prediction-only',prediction);
+ dialog.setAttribute('aria-labelledby',prediction?'prediction-title':conceptTitle);
+ prompt.hidden=!prediction;
  const intro=document.querySelector('main > p');
  by('task').textContent=intro.dataset.task || intro.textContent;
  notes.innerHTML='<summary>Riwayat di perangkat ini</summary><p><strong>'+content[0]+'</strong></p><p>Percobaan dimulai saat kontrol pertama kali diubah setelah memulai atau mengulang level.</p>';
@@ -59,6 +68,7 @@ function open(prediction){
   li.textContent=row.attempts+' percobaan'+(row.best?'. Hasil terbaik '+row.best+' langkah. '+row.concept:', belum selesai');list.append(li)
  }
  notes.append(list.childElementCount?list:'Belum ada percobaan.');
+ notes.hidden=exploring;
  notes.open=false;
  dialog.showModal();dialog.scrollTop=0;
  if(prediction)prompt.querySelector('button').focus();
@@ -73,9 +83,11 @@ dialog.addEventListener('click',event=>{
 // Restart the board and its saved cursor together. Keep personal records.
 window.restartLab=(first=false)=>{
  changes=0;won=false;dragging=false;counted=false;
+ if(exploring){start();return}
  progress.restart(first);
  start();
  prompt.lastChild.textContent='';
+ for(const b of prompt.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
  const status=by('status'),level=progress.current()+1;
  status.textContent='Level '+level+' dimulai ulang.';
 };
