@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sang Ilmuwan">
-  <g fill="none" stroke="#102c39" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke="#006b68" d="M3 12 7 7l3 3 4-7 3 6 6-5-1 6 7-2-2 4"/>
-    <circle cx="8.5" cy="21" r="5.5"/>
-    <circle cx="23.5" cy="21" r="5.5"/>
-    <path d="M14 20q2-2 4 0"/>
-  </g>
-</svg>
