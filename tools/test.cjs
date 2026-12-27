@@ -10,9 +10,12 @@ const errors=[],replayed=new Set();
  p.on('pageerror',err=>errors.push(err.message));
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  const go=async path=>{await p.goto(root+path);await p.evaluate(()=>document.fonts.ready)};
+ await go('./?lab=1#play');
+ if(!await p.locator('#play').isVisible()||await p.locator('link[rel="stylesheet"][href*="lab/"]').count())errors.push('From Noise signature layout');
  for(const path of ['', 'karya.html','en/', ...works.filter(w=>w.url.startsWith("artikel/")||w.url.startsWith("lab/")).map(w=>w.url)]){
  await go(path);
- if(!await p.locator('link[rel="icon"][href$="icons/orbit-foton.png?v=white1"]').count())errors.push('Orbit Foton '+path);
+ if(path.startsWith('lab/')&&await p.locator('link[href^="../mobile.css"]').count()!==1)errors.push('Lab layout '+path);
+ if(!await p.locator('link[rel="icon"][href$="icons/paraf.png?v=white5"]').count())errors.push('Paraf '+path);
  if(path==='en/'&&await p.locator('#catalog article:visible').count()!==works.length)errors.push('English catalogue');
  const info=await p.evaluate(()=>{
  const perf=performance.getEntriesByType('navigation')[0];
@@ -145,11 +148,18 @@ const errors=[],replayed=new Set();
     const c=cubeModel(size);
     for(let i=0;i<15;i++){
      const start=c.apply(c.home,c.scramble()),moves=c.solve(start).steps.map(s=>s.m);
-     if(c.apply(start,moves).some((v,j)=>v!==j))throw Error('The Cube Academy '+size);
+     if(c.apply(start,moves).some((v,j)=>v!==j))throw Error('Twist by Twist '+size);
     }
    }
   });
   await p.setViewportSize({width:1280,height:800});
+ }else if(path==='lab/snake/'){
+  await p.keyboard.press('Space');
+  await p.waitForSelector('#garden[data-state=play]');
+  await p.waitForFunction(()=>document.querySelector('#score').textContent==='1');
+  await p.keyboard.press('ArrowUp');await p.keyboard.press('Space');
+  await p.waitForSelector('#garden[data-state=pause]');
+  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
@@ -187,11 +197,18 @@ const errors=[],replayed=new Set();
  await p.fill('#query','AUV');await p.locator('.filters a').nth(1).click();await p.reload();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
+ await go('karya.html#semua');
+ if(await p.locator('.lab-group article:visible').getAttribute('id')!=='lab-7')errors.push('Lab preview');
  await go('karya.html#lab');
- if(await p.locator('[data-category="lab"] article:visible').last().getAttribute('id')!=='lab-5'||await p.locator('[data-category="lab"] h2').count()!==1)errors.push('landing order');
- const mainLabs=await p.locator('section[data-category="lab"] article:not([data-simulation]):visible h3').allTextContents();
- if(mainLabs.join('|')!=='Beneath the Reef|The Laser Labyrinth|Chasing the Light|The Cube Academy|Echoes of the Deep|Three in a Row|Symphony of Waves|The Phantom Frequency|From Noise to Knowledge')errors.push(mainLabs);
- if(await p.locator('[data-simulation]:visible').count()!==2)errors.push('simulations');
+ const expectedLabs={games:[7,1,11,14,9,13],science:[4,6,8,2,3],signature:[5]};
+ if((await p.locator('.lab-label:visible').allTextContents()).join('|')!=='Games & Puzzles|Science Experiments|Signature')errors.push('Lab group order');
+ for(const [key,ids] of Object.entries(expectedLabs)){
+   const articles=p.locator('[data-group="'+key+'"] article:visible');
+   const order=await articles.evaluateAll(nodes=>nodes.map(n=>n.id));
+   if(order.join()!==ids.map(id=>'lab-'+id).join())errors.push([key,order]);
+ }
+ await p.fill('#query','penerbangan');
+ if(await p.locator('.lab-label:visible').count()!==1||!await p.locator('#lab-11').isVisible())errors.push('Lab topic filter');
  for(const dir of ['sensor-fbg','pisahkan-cahaya','gelombang']){
    await go('lab/'+dir+'/'+(dir==='gelombang'?'?mode=bebas':''));
    if(!await p.locator('.free-study').count()||await p.locator('#next').isVisible())errors.push('explore '+dir);
@@ -285,20 +302,22 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  await go('lab/lintasan-foton/');
  // Cross into the gate just after its centre passes. The original single-frame test missed this.
  await p.keyboard.press('Space');await p.clock.runFor(1220);await p.keyboard.press('ArrowRight');await p.clock.runFor(550);
- if(parseInt(await p.innerText('#percent'))>65)errors.push('photon gate');
+ if(parseInt(await p.innerText('#percent'))>50)errors.push('photon gate');
  await p.keyboard.press('Space');const d=await p.innerText('#distance');await p.clock.runFor(450);
  if(await p.innerText('#distance')!==d)errors.push('photon pause');
  await p.keyboard.press('Space');await p.keyboard.press('ArrowLeft');await p.keyboard.press('ArrowLeft');await p.clock.runFor(2100);
- await p.keyboard.press('ArrowRight');await p.clock.runFor(2000);
- // The first three gates cost 40, 20 and 40. Contact occurs before centre alignment.
+ // The first buoy, boom and second buoy exhaust the battery.
  const finish=parseInt(await p.innerText('#best'));
- if(await p.getAttribute('#track','data-state')!=='over'||!(finish>=50&&finish<56))errors.push('photon finish');
+ if(await p.getAttribute('#track','data-state')!=='over'||!(finish>=29&&finish<36))errors.push('photon finish');
  const record=await p.innerText('#best');
  await p.keyboard.press('Space');
  if(await p.innerText('#percent')!=='100%')errors.push('photon replay');
  await p.reload();
  if(await p.innerText('#best')!==record)errors.push('photon record');
  // Cross both full-width barriers, then spend a shield on the solid block.
+ // Keep the right lane safe at 100 m so a random buoy cannot end the speed test.
+ // The reload after this check restores the browser's random generator.
+ await p.evaluate(()=>{Math.random=()=>0.85});
  const swipe=async dy=>{
    const rect=await p.locator('#track').boundingBox();
    const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
@@ -311,8 +330,10 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
  if(await p.getAttribute('#track','data-move')!=='duck'||parseInt(await p.innerText('#percent'))<99)errors.push('photon duck');
  await p.clock.runFor(2250);
  if(!/Pelampung aktif/.test(await p.innerText('#hint')))errors.push('photon shield');
+ const protectedPower=parseInt(await p.innerText('#percent'));
+ if(protectedPower<35||protectedPower>40)errors.push('red buoy cost');
  await p.keyboard.press('ArrowRight');await p.clock.runFor(1350);
- if(/Pelampung aktif/.test(await p.innerText('#hint'))||parseInt(await p.innerText('#percent'))<50)errors.push('photon block');
+ if(/Pelampung aktif/.test(await p.innerText('#hint'))||Math.abs(parseInt(await p.innerText('#percent'))-protectedPower)>3)errors.push('photon block');
  await p.clock.runFor(3300);
  if(await p.innerText('#speed')!=='13 m/s')errors.push('photon checkpoint');
  await p.reload();

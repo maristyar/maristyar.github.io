@@ -119,7 +119,7 @@ const works = [...document.querySelectorAll('article')].map(node => ({
   node,
   category: node.closest('section').dataset.category,
   year: node.querySelector('time').textContent,
-  text: (node.textContent + ' ' + (node.dataset.short || '')).toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
+  text: [node.textContent,node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
 }));
 
 const params = new URLSearchParams(location.search);
@@ -232,7 +232,7 @@ function render() {
   for (const section of sections) {
     const key = section.dataset.category;
     const items = results.filter(w => w.category === key);
-    const visible = overview ? items.slice(0, Number(section.dataset.preview || 3)) : items;
+    const visible = !overview ? items : key==='lab' ? items.filter(w=>w.node.hasAttribute('data-featured')) : items.slice(0, Number(section.dataset.preview || 3));
     if (changedView && ['publication', 'copyright', 'projects'].includes(key)) {
       for (const title of section.querySelectorAll('h3')) {
         if (overview) title.title = title.textContent.trim();

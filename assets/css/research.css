@@ -91,6 +91,9 @@ html:has(.continuous) { scroll-padding-top:calc(var(--header-height) + 82px) }
 .continuous .mast p { font-size:clamp(15px,1.4vw,16px); max-width:100%; text-wrap:balance; margin:0 0 16px }
 .continuous .catalog-tools { display:flex; gap:12px }
 .continuous .filters { display:flex; flex-wrap:wrap }
+.continuous .catalog-tools [hidden] { display:none }
+.continuous .section-picker { gap:5px; margin-right:auto; font-weight:600; color:var(--electric) }
+html:has(.continuous .section-picker:not([hidden])) { scroll-padding-top:calc(var(--header-height) + 68px) }
 .continuous #catalog section { margin:36px 0 64px }
 .continuous #catalog .language-note { margin:8px 18px 0 0; color:var(--muted); line-height:1.45; text-wrap:pretty }
 .continuous #catalog .section-title { position:sticky; top:calc(var(--header-height) + 82px); align-self:start }
@@ -132,6 +135,10 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
 #data-kode p:last-child { margin-bottom:0 }
 #catalog.overview .paper-tools { display:none }
 .paper-tools { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:22px }
+.paper-tools .paper-abstract { display:contents }
+.paper-tools summary { margin-top:10px }
+.paper-tools .paper-abstract::details-content,
+.paper-tools .paper-abstract > p { order:1; flex-basis:100%; min-width:0 }
 .cite-paper { color:var(--electric); font:600 15px var(--body); min-height:38px }
 .cite-paper:hover { color:var(--accent) }
 .connections { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin:18px 0; font:15px/1.45 var(--body) }

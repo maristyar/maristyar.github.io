@@ -19,7 +19,7 @@ const {chromium}=require('playwright'),fs=require('fs');
    ctx.fillRect(0,0,64,64);
    return canvas.toDataURL().split(',')[1];
  });
- fs.writeFileSync('assets/icons/orbit-foton.png',Buffer.from(icon,'base64'));
+ fs.writeFileSync('assets/icons/paraf.png',Buffer.from(icon,'base64'));
  if(process.argv[2]==='icon')return;
  await page.waitForTimeout(300);
  await page.evaluate(()=>{

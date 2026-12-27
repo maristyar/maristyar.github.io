@@ -1,0 +1,48 @@
+/* Shared portrait layout for standalone Labs. */
+@media (max-width:820px) and (orientation:portrait) {
+  html {
+    --header-height:clamp(52px,7dvh,60px);
+    --intro-gap:clamp(6px,1dvh,8px);
+    --lab-gap:clamp(12px,2dvh,18px);
+  }
+  body > main, body > main.match {
+    width:100%;
+    max-height:none;
+    padding-top:clamp(8px,1.4dvh,12px);
+    justify-content:flex-start;
+  }
+  body > main h1[lang] {
+    /* Reserve space for the cube picker even on narrow phones. */
+    font-size:clamp(21px,min(7.4vw,10vw - 10px),36px);
+    line-height:1.1;
+    margin:0;
+    text-align:left;
+    align-self:flex-start;
+  }
+  body > main > :is(h1,.title) + p:not(#hint), main .freight-title p {
+    display:block;
+    margin:var(--intro-gap) 0 var(--lab-gap);
+    font-size:clamp(12px,3.75vw,14px);
+    line-height:1.4;
+    color:var(--muted);
+    text-align:left;
+    align-self:flex-start;
+  }
+  body > main > :is(section,.flight) {
+    margin-top:0;
+    justify-content:flex-start;
+    align-content:start;
+  }
+  main section:has(.tuning) figure { align-self:start }
+  main .tabletop { justify-content:flex-start; padding-top:var(--lab-gap) }
+  main .title { position:relative; flex:none }
+  main .title .lab-settings { position:absolute; right:0; top:50%; transform:translateY(-50%) }
+  main .title .lab-picker:not([hidden]) { font-size:clamp(12px,3.55vw,15px) }
+  main:has(.freight-title) { --freight-gap:clamp(7px,1.4dvh,13px); gap:var(--freight-gap) }
+  main .freight-title { align-self:stretch; text-align:left }
+  main .freight-title p { margin-bottom:calc(var(--lab-gap) - var(--freight-gap)) }
+  main .stats { width:100% }
+}
+@media (max-width:820px) and (orientation:portrait) and (max-height:740px) {
+  main:has(.freight-title) { --freight-gap:7px }
+}

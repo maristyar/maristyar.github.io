@@ -56,6 +56,18 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 #catalog h2 { grid-column:1; grid-row:1; font-size:clamp(26px,2.6vw,34px); margin:0; font-weight:600; line-height:1.2; letter-spacing:-.015em }
 #catalog article,#catalog section > p,.more { grid-column:2 }
 #catalog article { display:grid; grid-template-columns:var(--detail-offset) minmax(0,1fr) }
+.lab-group { grid-column:2 }
+.lab-label { display:flex; align-items:center; gap:16px; font-size:15px; font-weight:600; color:var(--electric) }
+.lab-label::after { content:""; height:1px; flex:1; background:var(--line) }
+#catalog.overview .lab-group { display:contents }
+#catalog.overview .lab-label,#catalog .lab-group:not(:has(article:not([hidden]))) { display:none }
+@media(min-width:1001px) {
+  #catalog:not(.overview) .lab-group article { margin-top:24px }
+}
+@media(max-width:1000px) {
+  #catalog:not(.overview) .lab-group { margin-top:28px }
+  #catalog:not(.overview) .lab-group article { margin-top:16px }
+}
 .meta { font-size:13px; color:var(--muted); padding-top:3px; font-variant-numeric:tabular-nums }
 .meta time { display:block; color:var(--electric); font-weight:600; font-size:15px }
 .archive h3 { font:400 clamp(19px,1.8vw,23px)/1.32 var(--display); margin:0 0 6px; letter-spacing:-.01em; text-wrap:pretty }
@@ -96,6 +108,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
   #year { width:auto }
   .search { width:100%; gap:6px; padding:0 10px }
   .search input { font-size:16px; height:38px }
+  .search input:placeholder-shown { padding-bottom:4px }
   .search input::placeholder { font-size:13px }
   .catalog-tools:has(#query:focus) { grid-template-columns:minmax(0,1fr) auto }
   .catalog-tools:has(#query:focus) .picker { position:absolute; opacity:0; pointer-events:none }
@@ -163,7 +176,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 #catalog .full-list::after { background-color:currentColor; -webkit-mask:url("../icons/ui/svg/arrow-right.svg") center/contain no-repeat; mask:url("../icons/ui/svg/arrow-right.svg") center/contain no-repeat; }
 #catalog .full-list:hover::after { transform:translateX(3px) }
 #categories { grid-template-columns:1fr; width:min(285px,88vw) }
-#categories button { justify-content:flex-start; padding-inline:12px; gap:10px }
+#categories :is(button,a) { justify-content:flex-start; padding-inline:12px; gap:10px }
 #categories button::after { content:attr(data-count); margin-left:auto; font-size:13px; font-weight:400; font-variant-numeric:tabular-nums }
 .options button { font-size:14px; line-height:1.2; padding:6px }
 .picker summary .mr-icon, #clear .mr-icon { font-size:16px }
@@ -359,17 +372,17 @@ html:has(.filter-sheet[open]) { overflow:hidden }
   position:static; width:100%; min-height:0; max-height:none; padding:10px 0 0; gap:4px;
   border:0; border-radius:0; box-shadow:none; overscroll-behavior:contain;
 }
-.filter-sheet .options button {
+.filter-sheet .options :is(button,a) {
   min-height:48px; display:flex; align-items:center; border-radius:10px;
   color:var(--ink); font-size:16px; font-weight:500; outline-offset:-3px;
 }
 .filter-sheet #categories button::after { color:var(--muted); font-size:14px }
-.filter-sheet #categories button::before {
+.filter-sheet #categories :is(button,a)::before {
   content:""; width:18px; height:18px;
   mask:url("../icons/ui/svg/check.svg") center/contain no-repeat;
 }
-.filter-sheet #categories button[aria-pressed=true]::before { background:currentColor }
-.filter-sheet #categories button[aria-pressed=true] {
+.filter-sheet #categories :is(button[aria-pressed=true],a[aria-current])::before { background:currentColor }
+.filter-sheet #categories :is(button[aria-pressed=true],a[aria-current]) {
   background:color-mix(in srgb,var(--electric) 9%,white); color:var(--electric); font-weight:600;
 }
 .filter-sheet #choices { height:min(304px, 90dvh - 94px); padding-top:8px; gap:8px }

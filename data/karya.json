@@ -470,9 +470,9 @@
     "id": "lab-1",
     "kind": "lab",
     "year": "2026",
-    "type": "Optika",
+    "type": "Logika",
     "title": "The Laser Labyrinth",
-    "short": "Arahkan Laser / Labirin Laser / Laser Maze",
+    "short": "Arahkan Laser / Labirin Laser / Laser Maze / Optika",
     "url": "lab/cermin/",
     "detail": "Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.",
     "en": "The Laser Labyrinth",
@@ -481,15 +481,17 @@
     "related": [
       "publication-5"
     ],
-    "added": 8
+    "added": 8,
+    "labGroup": "games",
+    "labOrder": 2
   },
   {
     "id": "lab-6",
     "kind": "lab",
     "year": "2026",
-    "type": "Fotonika",
+    "type": "Simulasi",
     "title": "Secrets of Bragg",
-    "short": "Baca Sensor FBG / Teka-teki Bragg / Simulasi / Bragg Shift",
+    "short": "Baca Sensor FBG / Teka-teki Bragg / Simulasi / Bragg Shift / Fotonika",
     "en": "Secrets of Bragg",
     "detail": "Ubah suhu dan regangan untuk melihat pergeseran dua puncak spektrum sensor serat optik.",
     "abstract": "Match two spectral shifts to separate fibre strain from temperature changes using a reference grating.",
@@ -498,16 +500,16 @@
       "publication-2"
     ],
     "url": "lab/sensor-fbg/",
-    "simulation": true
+    "labGroup": "science",
+    "labOrder": 2
   },
   {
     "id": "lab-7",
     "kind": "lab",
     "year": "2026",
-    "type": "Robotika bawah air",
-    "typeEn": "Underwater robotics",
+    "type": "Refleks",
     "title": "Beneath the Reef",
-    "short": "Kemudikan AUV / Celah Karang / Reef Run",
+    "short": "Kemudikan AUV / Celah Karang / Reef Run / Robotika bawah air / Underwater robotics",
     "en": "Beneath the Reef",
     "detail": "Naik untuk melewati karang, lalu selami celah di bawah jaring. Seberapa jauh AUV Anda bisa melaju?",
     "abstract": "Rise over coral and dive under hanging nets as the vehicle accelerates. See how far you can travel without a collision.",
@@ -517,15 +519,17 @@
     ],
     "url": "lab/navigasi-auv/",
     "added": 9,
-    "preview": "Lewati karang dan selami celah di bawah jaring."
+    "preview": "Lewati karang dan selami celah di bawah jaring.",
+    "labGroup": "games",
+    "labOrder": 1
   },
   {
     "id": "lab-8",
     "kind": "lab",
     "year": "2026",
-    "type": "Pengolahan sinyal",
+    "type": "Simulasi",
     "title": "The Phantom Frequency",
-    "short": "Bongkar Aliasing / Frekuensi Semu / Phantom Frequency",
+    "short": "Bongkar Aliasing / Frekuensi Semu / Phantom Frequency / Pengolahan sinyal",
     "en": "The Phantom Frequency",
     "detail": "Tiga getaran berbeda meninggalkan jejak yang sama. Ubah cara mengukur untuk menemukan sumbernya.",
     "abstract": "Three vibrations leave the same trace. Change the sampling rate to identify the source.",
@@ -533,15 +537,17 @@
       "artikel-4"
     ],
     "url": "lab/aliasing/",
-    "added": 2
+    "added": 2,
+    "labGroup": "science",
+    "labOrder": 3
   },
   {
     "id": "lab-2",
     "kind": "lab",
     "year": "2026",
-    "type": "Pengolahan sinyal",
+    "type": "Simulasi",
     "title": "Symphony of Waves",
-    "short": "Susun Gelombang / Orkestra Sinus / Wave Mixer",
+    "short": "Susun Gelombang / Orkestra Sinus / Wave Mixer / Pengolahan sinyal",
     "url": "lab/gelombang/",
     "detail": "Bentuk gelombang sendiri atau ikuti pola sasaran. Mulai dengan dua penggeser.",
     "en": "Symphony of Waves",
@@ -549,15 +555,17 @@
     "related": [
       "publication-2"
     ],
-    "added": 3
+    "added": 3,
+    "labGroup": "science",
+    "labOrder": 4
   },
   {
     "id": "lab-3",
     "kind": "lab",
     "year": "2026",
-    "type": "Akustik",
+    "type": "Simulasi",
     "title": "Echoes of the Deep",
-    "short": "Lacak Suara Bawah Air / Jejak Suara / Echo Hunt",
+    "short": "Lacak Suara Bawah Air / Jejak Suara / Echo Hunt / Akustik",
     "url": "lab/hidrofon/",
     "detail": "Lacak kotak hitam, pelampung, dan sinyal misterius dari waktu tiba bunyi di tiga hidrofon.",
     "en": "Echoes of the Deep",
@@ -566,15 +574,17 @@
       "artikel-4",
       "publication-1"
     ],
-    "added": 5
+    "added": 5,
+    "labGroup": "science",
+    "labOrder": 5
   },
   {
     "id": "lab-4",
     "kind": "lab",
     "year": "2026",
-    "type": "Fotonika interaktif",
+    "type": "Simulasi",
     "title": "A Tale of Photons",
-    "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya / Simulasi / Photon Split",
+    "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya / Simulasi / Photon Split / Fotonika interaktif",
     "url": "lab/pisahkan-cahaya/",
     "detail": "Ubah celah pandu gelombang dan amati pembagian daya cahaya 1310 dan 1550 nm.",
     "en": "A Tale of Photons",
@@ -582,19 +592,23 @@
     "related": [
       "publication-10"
     ],
-    "simulation": true
+    "labGroup": "science",
+    "labOrder": 1
   },
   {
     "id": "lab-5",
     "kind": "lab",
     "year": "2026",
-    "type": "Satu level",
+    "type": "Interaktif",
     "title": "From Noise to Knowledge",
     "url": "./?lab=1#play",
     "detail": "Sapu gangguan pada pusaran partikel dan temukan pola yang tersembunyi.",
     "en": "From Noise to Knowledge",
     "abstract": "Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials.",
-    "added": 1
+    "added": 1,
+    "short": "Satu level",
+    "labGroup": "signature",
+    "labOrder": 1
   },
   {
     "id": "record-lpdp",
@@ -721,7 +735,6 @@
     "kind": "lab",
     "year": "2026",
     "type": "Strategi",
-    "typeEn": "Strategy",
     "title": "Three in a Row",
     "en": "Three in a Row",
     "url": "lab/triple-play/",
@@ -729,13 +742,15 @@
     "preview": "Tiga cara menyusun tiga bidak segaris.",
     "abstract": "Play Classic, Stack Duel or Shifting Three with a friend or challenge the computer at three difficulty levels.",
     "added": 4,
-    "short": "Tic Tac Toe / Three in a Row / Tiga Segaris / Stack Duel / Tiga Lapis / Adu Tumpuk / Shifting Three / Tiga Bergilir / Triple Play"
+    "short": "Tic Tac Toe / Three in a Row / Tiga Segaris / Stack Duel / Tiga Lapis / Adu Tumpuk / Shifting Three / Tiga Bergilir / Triple Play / Strategy",
+    "labGroup": "games",
+    "labOrder": 5
   },
   {
     "id": "lab-11",
     "title": "Chasing the Light",
     "kind": "lab",
-    "type": "Penerbangan",
+    "type": "Refleks",
     "year": "2026",
     "en": "Chasing the Light",
     "preview": "Terbangkan pesawat amfibi menuju mercusuar.",
@@ -743,20 +758,40 @@
     "url": "lab/lintasan-foton/",
     "abstract": "Fly a seaplane toward a lighthouse at sunset. Collect batteries, clear floating booms and skim beneath bridges.",
     "added": 7,
-    "short": "Lintasan Foton / Arus Cahaya / Photon Drift"
+    "short": "Lintasan Foton / Arus Cahaya / Photon Drift / Penerbangan",
+    "labGroup": "games",
+    "labOrder": 3
   },
   {
     "id": "lab-13",
-    "title": "The Cube Academy",
+    "title": "Twist by Twist",
     "kind": "lab",
-    "type": "Tutorial 3D",
+    "type": "Logika",
     "year": "2026",
-    "en": "The Cube Academy",
+    "en": "Twist by Twist",
     "preview": "Dari Floppy Cube dan Ivy Cube hingga Rubik 3×3.",
     "detail": "Ikuti tutorial 3D dan latihan interaktif untuk 1×3×3, Ivy Cube, 2×2, Pyraminx, dan 3×3.",
     "url": "lab/rubik/",
     "abstract": "Explore five twisty puzzles with interactive 3D lessons and practice for 1×3×3, Ivy Cube, 2×2, Pyraminx and 3×3.",
-    "short": "Rubik 1x3x3 Floppy Cube Ivy Cube 2x2 Pyraminx 3x3 / Cube Atlas",
-    "added": 6
+    "short": "Rubik 1x3x3 Floppy Cube Ivy Cube 2x2 Pyraminx 3x3 / Cube Atlas / Tutorial 3D / The Cube Academy",
+    "added": 6,
+    "labGroup": "games",
+    "labOrder": 6
+  },
+  {
+    "id": "lab-14",
+    "title": "The Freight Line",
+    "kind": "lab",
+    "type": "Strategi",
+    "year": "2026",
+    "en": "The Freight Line",
+    "preview": "Angkut peti kemas di pelabuhan.",
+    "detail": "Angkut peti kemas di dermaga. Hindari gerbong sendiri saat kereta bertambah panjang dan cepat hingga level 11.",
+    "url": "lab/snake/",
+    "abstract": "Pick up containers at the port and avoid your own freight cars across eleven speed levels.",
+    "short": "kereta kargo gerbong peti kemas pelabuhan snake / Permainan",
+    "added": 5.5,
+    "labGroup": "games",
+    "labOrder": 4
   }
 ]

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Freight Line — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css">
+<link rel="stylesheet" href="../lab.css?v=layout21">
+<link rel="stylesheet" href="snake.css?v=desktop1">
+<script defer src="../usap.js?v=10"></script>
+<script defer src="lab.js?v=desktop1"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=17">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="description" content="Angkut peti kemas di dermaga. Hindari gerbong sendiri saat kereta bertambah panjang dan cepat hingga level 11.">
+<link rel="canonical" href="https://maristyar.github.io/lab/snake/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Freight Line — Maristya Rahmadiansyah">
+<meta property="og:description" content="Angkut peti kemas di dermaga. Hindari gerbong sendiri saat kereta bertambah panjang dan cepat hingga level 11.">
+<meta property="og:url" content="https://maristyar.github.io/lab/snake/">
+<meta property="og:image" content="https://maristyar.github.io/images/lab-14.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Freight Line","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/snake/","inLanguage":"id"}</script>
+<!-- end metadata -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<button id="pad-switch" type="button" aria-controls="directions" aria-expanded="false" aria-label="Tampilkan tombol arah">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M7 5h10c3 0 4 3 5 11 .4 4-3 5-5 2l-2-3H9l-2 3c-2 3-5.4 2-5-2C3 8 4 5 7 5Z"/>
+    <path d="M6 10h4m-2-2v4m7-1h.1m2-2h.1"/>
+  </svg>
+</button>
+<button id="concept" aria-haspopup="dialog" aria-controls="theory">Aturan</button>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main>
+<div class="freight-title"><h1 lang="en">The Freight <em>Line</em><b>.</b></h1>
+<p>Angkut peti kemas di pelabuhan.</p></div>
+<div class="stats"><span>Skor <strong id="score">0</strong></span><span>Level <strong id="level">1</strong></span><span>Rekor <strong id="best">0</strong></span></div>
+<div class="plot"><canvas id="garden" tabindex="0" aria-label="Kereta barang. Usap atau tekan panah untuk berbelok." aria-describedby="hint"></canvas><span id="notice" role="status"></span></div>
+<div class="freight-controls">
+<div class="advance"><span id="next-level"></span><progress id="progress" max="3" value="0" aria-label="Peti menuju level berikutnya"></progress></div>
+<p id="hint">Ketuk untuk mulai.</p>
+<div id="directions" class="pad" role="group" aria-label="Kontrol kereta" hidden>
+<button data-dir="-1,0" aria-label="Kiri"></button>
+<button data-dir="0,-1" aria-label="Atas"></button>
+<button id="toggle" aria-label="Mulai"></button>
+<button data-dir="0,1" aria-label="Bawah"></button>
+<button data-dir="1,0" aria-label="Kanan"></button>
+</div>
+<button id="restart">Mulai ulang</button>
+</div>
+</main>
+<dialog id="theory" aria-labelledby="rules"><h2 id="rules">Cara bermain</h2>
+<p>Arahkan kereta ke peti kemas kuning bertanda putih. Setiap peti menambah satu poin dan satu gerbong. Kereta bertambah cepat setiap tiga peti hingga level 11 (30 peti).</p>
+<p>Di level 11, laju kereta tetap. Untuk menang, kumpulkan 279 peti agar kereta yang awalnya sepanjang 10 petak memenuhi papan 17 × 17.</p>
+<p>Usap papan atau tekan panah pada papan ketik untuk berbelok. Di ponsel, ketuk ikon pengendali di sebelah Aturan untuk menampilkan atau menyembunyikan tombol arah.</p>
+<p>Kereta tidak bisa langsung berbalik arah. Hindari gerbong sendiri dan tepi dermaga.</p>
+<p>Ketuk papan atau tekan Spasi untuk mulai, jeda, lanjut, atau main lagi. Rekor tersimpan di perangkat ini.</p>
+<form method="dialog"><button autofocus>Tutup</button></form></dialog>
+<script defer src="../../assets/js/offline.js"></script>
+</body></html>

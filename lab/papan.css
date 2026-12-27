@@ -121,8 +121,8 @@ dialog#result { width:min(92%,376px); text-align:center }
   .match .lab-settings button { min-height:36px; font-size:13px }
   .match #aim { grid-column:2; grid-row:2; margin:0; align-self:start; font-size:13px; text-align:left }
   .tabletop { display:grid; grid-column:1/-1; grid-row:2; grid-template-columns:1fr 1.3fr; padding:0; gap:14px }
-  .match .tabletop #tiles { width:min(100%,100dvh - 104px); max-width:340px }
-  .side { margin-top:40px; gap:4px }
+  .match .tabletop #tiles { width:min(100%,100dvh - 130px); max-width:340px }
+  .side { margin-top:0; gap:4px }
   .turn strong { font-size:16px }
   .turn button { min-height:34px }
 }
@@ -144,3 +144,7 @@ dialog#result { width:min(92%,376px); text-align:center }
   #stock button { min-height:46px; font-weight:400 }
   #guide { text-align:center; font-size:14px }
 }
+
+.match #aim{margin:0 0 12px;color:var(--muted)}
+@media(max-width:820px) and (orientation:portrait){.match h1{margin-bottom:6px}.match #aim{margin:0 0 8px;align-self:flex-start;text-align:left}}
+@media(max-height:530px) and (orientation:landscape){.match #aim{grid-column:1;grid-row:2;margin:0}.match .tabletop{grid-row:3}.match{grid-template-rows:auto auto 1fr}.match .lab-settings{grid-column:2;grid-row:1/3}}

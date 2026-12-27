@@ -204,7 +204,7 @@ function selectVariant(){
   document.querySelector('.match').dataset.game=mode;
   for(const b of variants)b.setAttribute('aria-pressed',String(b===selected));
   for(const panel of document.querySelectorAll('[data-rules]'))panel.hidden=panel.dataset.rules!==mode;
-  el('aim').textContent=layered?'Tutup bidak kecil dan susun tiga segaris.':rotating?'Setelah tiga bidak, pindahkan yang tertua.':'Susun tiga tanda segaris sebelum lawan.';
+  el('aim').textContent=layered?'Tumpuk dan susun tiga segaris.':rotating?'Pindahkan bidak tertua.':'Susun tiga tanda segaris.';
   el('stock').hidden=!layered;el('guide').hidden=!layered&&!rotating;
   if(el('result').open)el('result').close();
   reset();

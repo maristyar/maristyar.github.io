@@ -69,11 +69,11 @@ function reset(){
   seed();distance=0;power=100;lane=x=0;effect=null;
   // Each row has a clear route, including when two gates appear.
   rows=[];
-  spawn(12,-1,[1],10,40);
+  spawn(12,-1,[1],10,50);
   barrier(23,-1);
-  spawn(34,0,[-1],20,20);
+  spawn(34,0,[-1],15,40);
   barrier(45,1);
-  spawn(56,1,[0],30,40);
+  spawn(56,1,[0],20,60);
   rows.push({z:67,items:[{l:0,kind:'shield'}]});
   rows.push({z:78,items:[{l:1,kind:'block'},{l:-1,value:20}]});
   next=100;
@@ -108,7 +108,7 @@ function steer(dir){
   if(mode!=='play')toggle();
   if(mode==='play')lane=Math.max(-1,Math.min(1,lane+dir));
 }
-const gains=[10,20,30],losses=[20,30,40];
+const gains=[10,15,20],losses=[40,50,60];
 const pick=values=>values[Math.floor(Math.random()*values.length)];
 function spawn(z,boost,danger,gain=pick(gains),cost=pick(losses)){
   rows.push({z,items:[{l:boost,value:gain},...danger.map((l,i)=>({l,value:-(i?pick(losses):cost)}))]});
@@ -140,7 +140,7 @@ function generate(){
   const turn=(pattern++ + 2)%10;
   const lanes=[-1,0,1];
   const previous=rows.at(-1);
-  const slalom=tier>=2&&(turn===7||turn===8||(tier>=4&&turn===9));
+  const slalom=tier>=1&&(turn===7||turn===8||(tier>=3&&turn===9));
   if(slalom){
     const choices=lanes.filter(l=>previous.open==null||Math.abs(l-previous.open)===1);
     const open=pick(choices);
@@ -148,18 +148,21 @@ function generate(){
   }else if(turn===6||turn===1||(tier>=3&&turn===2)){
     barrier(next,turn===2?-previous.action:pick([-1,1]));
   }else{
-    const safe=lanes.splice(Math.floor(Math.random()*3),1)[0];
-    if(turn===3){
+    const lastSafe=previous.items.find(i=>i.value>0)?.l;
+    const safe=pick(lanes.filter(l=>tier<2||l!==lastSafe));
+    lanes.splice(lanes.indexOf(safe),1);
+    if(turn===3&&tier<4){
       rows.push({z:next,items:[{l:safe,kind:'shield'},{l:pick(lanes),kind:'block'}]});
     }else{
       const crowded=tier>=2||turn===5;
       spawn(next,safe,crowded?lanes:[pick(lanes)]);
-      if(tier>=3&&turn===4)rows.at(-1).items[1]={l:lanes[0],kind:'block'};
+      if(tier>=3&&(turn===4||turn===0))rows.at(-1).items[1]={l:lanes[0],kind:'block'};
+      if(turn===3&&pattern%20===12)rows.at(-1).items[0]={l:safe,kind:'shield'};
     }
   }
   // Keep time for two swipes after a gate. Slalom openings only move one lane.
-  const gap=slalom&&turn!==7?18:turn===1&&tier>=3?23:21;
-  next+=Math.max(gap,(10+3*tier)*(slalom ? .76 : .88));
+  const gap=slalom&&turn!==7?16:turn===1&&tier>=3?23:21;
+  next+=Math.max(gap,(10+3*tier)*(slalom ? .70 : .82));
 }
 // Test the entire segment travelled relative to each object's centre, including
 // lane changes starting after the row passed the centre of the plane.
@@ -170,10 +173,10 @@ function contacts(previous,previousLane){
       // Allow for a late gesture while the gate still overlaps the craft.
       if(maneuver===row.action){
         row.hit=true;
-        recharge(10,true);
+        recharge(5,true);
       }else if(distance-row.z>=Math.min(speed*grace,2.3)){
         row.hit=true;
-        damage(row.z<100?15:25,row.action<0?'Pembatas':'Jembatan');
+        damage(row.z<100?35:50,row.action<0?'Pembatas':'Jembatan');
       }
       if(!power)return;
       continue;
@@ -198,7 +201,7 @@ function contacts(previous,previousLane){
       }
       if(item.kind==='block'||item.value<0){
         if(!item.kind&&lift()<-.5)feedback('Lolos',true);
-        else damage(item.kind==='block'?40:-item.value,item.kind?'Kapal':'Suar');
+        else damage(item.kind==='block'?65:-item.value,item.kind?'Kapal':'Suar');
         if(!power)return;
         continue;
       }
@@ -215,7 +218,7 @@ function advance(dt){
   }
   const passed=Math.min(5,Math.floor(distance/100));
   if(passed>stage)stage=passed;
-  power=Math.max(0,power-dt*1.6);
+  power=Math.max(0,power-dt*(1.6+.4*stage));
   x+=(lane-x)*(1-Math.exp(-dt*15));
 
   if(effect&&(effect.age+=dt)>.52)effect=null;
