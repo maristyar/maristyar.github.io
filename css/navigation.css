@@ -1,8 +1,0 @@
-/* Keep headers and controls steady while the new content appears. */
-@keyframes masuk {
-  from { opacity:.82 }
-  to { opacity:1 }
-}
-@media (prefers-reduced-motion:no-preference) {
-  main, #catalog.entering { animation:masuk 120ms ease-out }
-}
