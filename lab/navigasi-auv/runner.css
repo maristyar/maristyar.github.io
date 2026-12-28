@@ -12,18 +12,15 @@ main { max-height:900px; margin:auto }
 }
 .run #status { margin:0 auto; min-height:2.8em; line-height:1.4; font-size:15px; color:var(--muted); text-align:center }
 @media(max-width:700px) and (orientation:portrait){
-  #ocean { max-height:85vw }
-  .instruments { font-size:13px; gap:16px }
+  #ocean { max-height:none }
+  body > main { height:calc(100dvh - var(--header-height) - 1px); padding-bottom:max(14px,env(safe-area-inset-bottom)) }
+  .instruments { font-size:13px; gap:16px; justify-content:space-between }
   .instruments strong { font-size:15px }
-  .run #status { font-size:14px }
+  .run #status { font-size:14px; min-height:1.4em }
+  .run { gap:clamp(14px,2.5dvh,22px) }
 }
 @media(max-height:540px) and (orientation:landscape){
   main h1,main>p { display:none }
   .run { margin:0; gap:5px }
   .run #status { font-size:13px; min-height:1.4em }
-}
-
-@media(max-width:700px) and (orientation:portrait){
-  .run { gap:clamp(14px,2.5dvh,22px) }
-  .instruments { justify-content:space-between }
 }
