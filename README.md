@@ -67,9 +67,9 @@ Salin satu objek sejenis di `data/karya.json`. Ganti ID, isi, dan relasinya. Gun
 | Artikel | `artikel` | `artikel-1` | 1 |
 | Lab | `lab` | `lab-1` | 1 |
 
-Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Untuk menyisipkan kartu di antara dua entri, tetapkan nilai di antaranya, seperti 5.5 untuk The Freight Line. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Gim baru otomatis masuk ke Semua.
+Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Untuk menyisipkan kartu di antara dua entri, tetapkan nilai di antaranya, khusus untuk kategori selain Lab. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Di Semua, hanya Lab dengan `labGroup: "games"` yang tampil, termasuk saat mencari atau memilih tahun. Tanpa filter, kartu Lab menampilkan gim pertama di Games & Puzzles. Saran Cari karya mencakup semua kategori, termasuk Science Experiments dan Signature. Gunakan panah dan Enter untuk membuka pilihan, atau Escape untuk menutup saran.
 
-Di Semua, urutan kartu tetap Publikasi, Paten dan Hak Cipta, Proyek, Rekam Jejak, Artikel, lalu Lab. Hanya isi setiap kartu yang mengikuti penambahan terbaru. Batas cuplikan tetap berlaku. Dalam tiap kategori, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
+Di Semua, urutan visual kartu adalah Publikasi, Lab, Artikel, Paten dan Hak Cipta, Proyek, lalu Rekam Jejak. Untuk kategori selain Lab, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
 
 | Kolom | Cara mengisi |
 | --- | --- |
@@ -96,19 +96,19 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 
 **Tautan dalam artikel.** Pertahankan rujukan yang diperlukan untuk memahami isi dan tautan kembali ke daftar Artikel. Hindari blok “Baca juga” serta rekomendasi Artikel atau Lab di bawah eksperimen dan di akhir artikel. Skrip `models.js` hanya menampilkan eksperimen. Build menyaring `related` pada halaman artikel agar hanya publikasi ilmiah yang muncul.
 
-**Lab** — Gunakan [Lab Cermin](lab/cermin/index.html) untuk contoh papan atau [Lab Gelombang](lab/gelombang/index.html) untuk penggeser.
+**Lab** — Gunakan [Lab Cermin](lab/cermin/index.html) untuk contoh papan atau [The Bending Beam](lab/kantilever/index.html) untuk penggeser.
 
 1. Buat `lab/<slug>/index.html` dan `lab.js`. Simpan CSS khusus di folder itu hanya jika diperlukan.
 2. Pertahankan deskripsi satu baris di bawah judul. Simpan instruksi lengkap di `data-task` pada paragraf pengantar. Jika instruksi berubah tiap level, perbarui juga `intro.dataset.task`.
-3. Untuk Lab bertingkat, daftarkan konsep dan prediksi di `lab/konsep.js`. Gunakan kunci progres unik. Jumlah level bawaan adalah 10. The Laser Labyrinth memakai 42 level melalui atribut `data-levels` pada `.tuning`. Level berikutnya terbuka setelah berhasil. Mulai level 11, lintasan harus melewati semua kristal. Setiap delapan level ditambahkan satu kristal hingga empat pada level 35. Jalankan `node tools/test-laser.cjs` setelah mengubah papan untuk memeriksa semua orientasi cermin, batas putaran, dialog, dan petunjuk.
+3. Untuk Lab bertingkat, daftarkan konsep dan prediksi di `lab/konsep.js`. Gunakan kunci progres unik. Jumlah level bawaan adalah 10. The Laser Labyrinth memakai 42 level melalui atribut `data-levels` pada `.tuning`. Level berikutnya terbuka setelah berhasil. [Mesin optik](lab/cermin/optics.js) membangun jalur valid sebelum mengacak rakit. Tujuh bab mengenalkan pantulan, kaca transparan, diagonal dan cermin tetap, pembagi sinar, prisma, filter, lalu gabungan komponen. Target putaran tidak membatasi permainan. Petunjuk mencari solusi terpendek dari posisi terkini. Ketuk nomor level untuk bermain Endless. Papan dan kesulitan Endless berlaku selama sesi halaman. Jalankan `node tools/test-laser.cjs` untuk menguji 42 level, 500 seed Endless, petunjuk, Urungkan, dan perpindahan mode.
 4. Tambahkan aturan penyelesaian Lab baru di `tools/test.cjs`. Tes tampilan mengikuti katalog otomatis, sedangkan tes solusi memiliki daftar Lab tersendiri.
 
-Gunakan `labGroup` untuk kategori dan `labOrder` untuk urutan di dalamnya. Build memakai susunan yang sama pada halaman Indonesia dan Inggris. Di Semua, tampilkan satu entri `games` dengan nilai `added` tertinggi.
+Gunakan `labGroup` untuk kategori dan `labOrder` untuk urutan di dalamnya. Build memakai susunan yang sama pada halaman Indonesia dan Inggris. Semua otomatis menampilkan gim pertama sesuai `labOrder` terkecil. Entri tanpa nomor berada di akhir kelompok. Ukuran judul dalam satu daftar tetap seragam.
 
 | Kategori | labGroup | Urutan |
 |---|---|---|
-| Games & Puzzles | `games` | Beneath the Reef, The Laser Labyrinth, Chasing the Light, The Freight Line, Three in a Row, Twist by Twist |
-| Science Experiments | `science` | A Tale of Photons, Secrets of Bragg, The Phantom Frequency, Symphony of Waves, Echoes of the Deep |
+| Games & Puzzles | `games` | Beneath the Reef, The Laser Labyrinth, Chasing the Light, The Freight Line, The Logic Factory, Three in a Row, The Power of Two, The Sixty-Four Squares, Twist by Twist |
+| Science Experiments | `science` | The Bending Beam, A Tale of Photons, The Phantom Frequency, The Decision Boundary, Chasing the Sun |
 | Signature | `signature` | From Noise to Knowledge |
 
 Pilih label `type` dari Interaktif, Simulasi, Refleks, Logika, atau Strategi sesuai aktivitas utama. Simpan topik dan judul lama dalam `short` agar tetap bisa dicari.
@@ -123,19 +123,29 @@ Pada tahap penyaringan, sapuan cepat dapat menghilangkan sinyal. Target minimum 
 
 Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir. Gunakan `lab/panel.js` dan `lab/lab.css` untuk dialog dan pemilih bergaya kategori. Di ponsel, kelompokkan Petunjuk, Konsep, Prediksi, Ulangi, dan Kembali ke level 1 dalam Menu. Tampilkan kontrol permainan dan tombol lanjut langsung. Gunakan label reguler dan ruang antarbagian 12–24 px sesuai tinggi layar. Teks panjang hanya bergulir di dalam panel. Hindari alert, prompt, confirm, dan select bawaan peramban.
 
-- Kelima Science Experiments dibuka dalam mode tantangan. Setiap eksperimen memiliki 10 level. Bandingkan dua tampilan data, capai target, lalu jawab satu pertanyaan tentang hasil pengukuran. Jawaban keliru memberi petunjuk. Jawaban benar menyimpan progres di perangkat dan menampilkan penjelasan.
-- Secrets of Bragg, A Tale of Photons, dan Symphony of Waves juga menyediakan eksplorasi bebas melalui pilihan mode atau `?mode=bebas`. Eksplorasi tidak mengubah progres.
-- Gunakan `lab/science.js` dan `lab/science.css` untuk tampilan data dan pertanyaan. Tiap eksperimen memasok fungsi `interpret()`. Jalankan `node tools/test.cjs` untuk memeriksa solusi, jawaban dan tata letak.
-- Muat `lab/bebas.js` sebelum `lab/konsep.js` untuk halaman yang menyediakan kedua mode. Gunakan `?mode=bebas` atau `?mode=tantangan` untuk tautan langsung. Eksplorasi tidak mengubah progres sepuluh level.
-- Twist by Twist di [lab/rubik](lab/rubik/) dibuka dengan Floppy Cube 1×3×3, diikuti Ivy Cube, 2×2, Pyraminx dan 3×3. Floppy Cube memiliki 10 level di `floppy.js` dengan solusi terpendek dari 192 susunan. Ivy Cube memakai empat sudut A sampai D dan dua tahap di `ivy.js` untuk mencocokkan sudut dan daun. Model 3D dan solusi Pyraminx di `pyramid.js` dibagi menjadi ujung kecil, pusat warna, dan rusuk. Ketuk panah atau gunakan tombol arah untuk membalik baris atau kolom. Seret untuk memeriksa sisi lain. ↺ mengembalikan pandangan tanpa mengulang level dan Aa menampilkan kode warna. Petunjuk mengikuti gerakan terakhir. Model dan solusi per lapisan ada di `cube.js`, proyeksi 3D di `view.js`, dan kontrol di `lab.js`. Semua ukuran membuka Tutorial saat halaman dimuat atau ukuran diganti. Pilih Tutorial untuk melihat solusi dari posisi terakhir. Semua ukuran berbagi Tutorial, Latihan, Acak, Target dan Rumus. Tombol Lihat solusi menghitung langkah dari posisi terakhir. Pilih level pada 1×3×3 untuk berlatih dengan putaran 180°. Tutorial 2×2 memiliki tiga tahap dan 3×3 memiliki tujuh tahap. Penggeser dan putar otomatis hanya berlaku pada tahap aktif. Di ponsel, ketuk ukuran di samping judul untuk memilih jenis kubus. Tutorial dan Latihan berbagi satu area agar posisi kubus tetap. Ketuk nama tahap untuk berpindah dan Target untuk melihat petunjuk beserta contoh 3D. Ketuk Rumus untuk membaca penjelasan dan memilih rangkaian. Mulai dengan kuning di atas dan hijau di depan. Seret untuk melihat sisi lain. Di Latihan, putar sisi lalu pilih Lihat solusi untuk menghitung ulang dari posisi saat ini.
-- Di Echoes of the Deep, petunjuk mulai level 4 menampilkan satu lingkaran bantu putus-putus. Level terakhir memakai jeda perekam 12 ms.
+**Science Experiments**
 
-- `lab/sensor-fbg/` memisahkan suhu dan regangan. Koefisien latihan adalah 10 pm/°C dan 1,2 pm/µε. Pastikan setiap pasangan di `cases` terjangkau oleh penggeser.
+Gunakan [science.js](lab/science.js) dan [science.css](lab/science.css). Mulai dengan satu prediksi yang bisa dilewati, lanjutkan dengan manipulasi grafik atau penggeser, lalu berikan satu temuan dan persamaan yang menjelaskannya. Tombol Model menjelaskan asumsi. Gunakan data simulasi berlabel dan pertahankan tautan lama melalui pengalihan.
+
+| Eksperimen | Hal yang bisa diuji |
+|---|---|
+| [The Bending Beam](lab/kantilever/) | Lendutan kantilever dan kompensasi suhu dua FBG |
+| [A Tale of Photons](lab/pisahkan-cahaya/) | Pembagian daya 1310 dan 1550 nm pada dua pandu |
+| [The Phantom Frequency](lab/aliasing/) | Puncak spektrum sampel ketika laju pencuplikan berubah |
+| [The Decision Boundary](lab/batas-keputusan/) | Perubahan kelas getaran saat jumlah tetangga KNN berubah |
+| [Chasing the Sun](lab/sel-surya/) | Titik daya maksimum sel surya |
+
+**Games & Puzzles**
+
+- The Logic Factory memakai [circuit.js](lab/pabrik-logika/circuit.js). Pilih gerbang melalui dialog, lihat keluaran lokal, lalu tekan Uji untuk menilai seluruh tabel kebenaran. Setiap penggantian dihitung satu langkah. Progres terbuka lama dipertahankan. Rekor baru memakai `mr-logic-2`. Jalankan `node tools/test-puzzles.cjs` untuk memeriksa solusi 42 level dan permainan angka.
+- The Power of Two memakai [engine.js](lab/pangkat-dua/engine.js). Setiap empat langkah sah, keping baru terkunci dua giliran. Buka otomatis bila semua gerakan terhalang. Papan, satu langkah sebelumnya dan rekor disimpan di `mr-power-1`.
+- Twist by Twist di [lab/rubik](lab/rubik/) dibuka dengan Floppy Cube 1×3×3, diikuti Ivy Cube, 2×2, Pyraminx dan 3×3. Floppy Cube memiliki 10 level di `floppy.js` dengan solusi terpendek dari 192 susunan. Ivy Cube memakai empat sudut A sampai D dan dua tahap di `ivy.js` untuk mencocokkan sudut dan daun. Model 3D dan solusi Pyraminx di `pyramid.js` dibagi menjadi ujung kecil, pusat warna, dan rusuk. Ketuk panah atau gunakan tombol arah untuk membalik baris atau kolom. Seret untuk memeriksa sisi lain. ↺ mengembalikan pandangan tanpa mengulang level dan Aa menampilkan kode warna. Petunjuk mengikuti gerakan terakhir. Model dan solusi per lapisan ada di `cube.js`, proyeksi 3D di `view.js`, dan kontrol di `lab.js`. Semua ukuran membuka Tutorial saat halaman dimuat atau ukuran diganti. Pilih Tutorial untuk melihat solusi dari posisi terakhir. Semua ukuran berbagi Tutorial, Latihan, Acak, Target dan Rumus. Tombol Lihat solusi menghitung langkah dari posisi terakhir. Pilih level pada 1×3×3 untuk berlatih dengan putaran 180°. Tutorial 2×2 memiliki tiga tahap dan 3×3 memiliki tujuh tahap. Penggeser dan putar otomatis hanya berlaku pada tahap aktif. Di ponsel, ketuk ukuran di samping judul untuk memilih jenis kubus. Tutorial dan Latihan berbagi satu area agar posisi kubus tetap. Ketuk nama tahap untuk berpindah dan Target untuk melihat petunjuk beserta contoh 3D. Ketuk Rumus untuk membaca penjelasan dan memilih rangkaian. Mulai dengan kuning di atas dan hijau di depan. Seret untuk melihat sisi lain. Di Latihan, putar sisi lalu pilih Lihat solusi untuk menghitung ulang dari posisi saat ini.
 - The Freight Line mempertahankan alamat `lab/snake/` dan rekor lama. Area bermain 17 × 17 berada di bawah panorama pelabuhan. Usap papan atau tekan panah di papan ketik untuk berbelok. Ikon pengendali di samping Aturan menampilkan tombol arah opsional di ponsel. Pilihan disimpan di perangkat dan perubahan saat bermain menjeda kereta. Tombol tengah memulai, menjeda, atau melanjutkan permainan. Desktop juga menampilkan progres level dan tombol mulai ulang. Setiap peti menambah satu poin dan satu gerbong. Kecepatan naik setiap tiga peti hingga level 11 (30 peti). Kereta mulai dengan satu lokomotif tanpa gerbong dan memenuhi papan setelah 288 peti. Rekor tersimpan di perangkat.
 - `lab/lintasan-foton/` memakai Canvas 2D dengan tiga jalur di selat saat senja. Terbangkan pesawat amfibi ke arah mercusuar. Panah atau usapan kiri dan kanan memindahkan jalur. Naik untuk melewati pembatas apung, turun untuk melintas di bawah jembatan. Petunjuk muncul 1,3 detik sebelum rintangan. Baterai hijau menambah 10%, 15%, atau 20% daya. Suar merah mengurangi 40%, 50%, atau 60% dan dapat dilewati dengan naik atau pindah jalur. Kapal nelayan mengurangi 65% dan hanya bisa dihindari dengan pindah jalur. Pelampung penyelamat menahan satu benturan. Manuver tepat memberi 5% daya. Tabrakan dengan pembatas atau jembatan mengurangi 35% sebelum 100 m dan 50% setelahnya. Slalom dimulai setelah 100 m dan pelampung makin jarang setelah 400 m. Laju bertambah 3 m/s tiap 100 m hingga 25 m/s. Ketuk lintasan atau tekan Spasi untuk mulai, jeda, lanjut, dan main ulang. Rekor disimpan lokal.
 - `lab/navigasi-auv/` memakai lintasan tanpa akhir. Ketuk lintasan atau tekan Spasi untuk mulai, jeda, lanjut, dan main ulang. Gunakan usapan atau panah atas untuk naik dan bawah untuk menyelam. AUV kembali ke kedalaman jelajah secara otomatis. P menjeda atau melanjutkan. Rekor jarak disimpan dengan kunci `mr-auv-distance-v1`. Cuplikan di Semua memakai `preview.webp`, satu gambar statis dari permainan yang memperlihatkan AUV, karang, dan jaring.
+- [The Sixty-Four Squares](lab/catur/index.html) memakai chess.js 1.4.0 untuk aturan dan Stockfish.js 18 Lite Single dalam Web Worker untuk lima tingkat komputer serta tinjauan langkah. Mesin diunduh saat pertama diperlukan. Pertahankan lisensi dan tautan sumber di [vendor](lab/catur/vendor/README.md). Dua pemain berbagi perangkat. PGN memuat jalur utama. Partai, progres belajar, dan rekor Puzzle Rush disimpan lokal dengan kunci `mr-chess-1`.
+- [Materi catur](lab/catur/lessons.js) berisi 56 latihan dalam tujuh modul. [Puzzle](lab/catur/puzzles.js) berisi 100 posisi sintetis beserta satu variasi Stockfish kedalaman 7. Urutan langkah dimulai dan berakhir pada giliran pemain. Latihan notasi dan teknik menilai target khusus. [Tutor](lab/catur/coach.js) mempertimbangkan alternatif pada puzzle biasa dan pelajaran posisi terbuka, dengan toleransi 30 centipawn terhadap pilihan terbaik atau contoh. Mat harus tetap sesuai batas langkah. Analisis Stockfish dibatasi kedalaman 12 atau 390 ms per posisi. Kategori kurang tepat, kesalahan, dan blunder memakai perkiraan penurunan 45, 100, dan 250 centipawn. [Jalur belajar](lab/catur/training.js) mencakup 12 latihan gerak buah dan pohon pembukaan. Data lokal mr-chess-1 menyimpan penyelesaian, latihan mandiri dan antrean pengulangan. Pertahankan indeks pelajaran lama saat menambah konten. Jalankan `node tools/test-chess.cjs` dengan Node 24 dan Playwright setelah perubahan.
 - Three in a Row memakai `lab/triple-play/`, `lab/papan.js` dan `lab/papan.css`. Pertahankan pengalihan dari `tic-tac-toe`, `tiga-lapis` dan `tiga-bergilir` ke `#classic`, `#stack` dan `#shifting` secara berurutan. Semua mode mendukung dua pemain di satu perangkat atau tiga tingkat COM. Pada Shifting Three, setelah enam langkah pemain wajib memindahkan bidak tertuanya.
-- `lab/aliasing/` membandingkan tiga kosinus yang menghasilkan sampel awal identik. Mulai level 6, pemain juga harus mencari laju terendah dalam rentang yang disediakan.
 
 ### 3. Bangun dan periksa
 
@@ -148,6 +158,8 @@ node tools/links.mjs
 Ganti `lab-5` dengan ID halaman baru. Langkah pratinjau memerlukan server aktif dan Playwright. Tanpa ID, skrip membuat ulang semua gambar sosial. Untuk mengubah entri tanpa halaman baru, lewati langkah pratinjau jika gambarnya tidak berubah.
 
 ## Perilaku antarmuka
+
+Tampilan bento asimetris hanya aktif di Semua tanpa filter. Gunakan kartu putih bersudut membulat tanpa garis pemisah. Ilustrasi FBG di `assets/icons/fbg.svg` menunjukkan serat, kisi periodik, arah cahaya dan pergeseran panjang gelombang Bragg dengan dua puncak dan penanda Δλ. Kartu Proyek menampilkan periode, judul dan ikon tiap proyek. Rekam Jejak menampilkan satu entri. Ilustrasi kampus hanya menyertai beasiswa LPDP di Semua. Grafik artikel mengikuti pertanyaan dengan jarak tetap. Untuk mengembalikan susunan kartu lama tanpa mengubah katalog, lepas tautan `assets/css/journal.css` di `karya.html`. Cadangan lokal sebelum perubahan ada di `.backup/sebelum-jurnal/`.
 
 Pada `karya.html` dan `en/index.html`, kelas `#catalog.focused` mengatur tampilan per kategori. Publikasi dan Paten dan Hak Cipta dikelompokkan menurut tahun, Rekam Jejak memakai linimasa, Proyek memakai dua kolom, Artikel memakai ilustrasi di kiri, dan Lab memakai galeri tiga kolom. Penanda tahun mengikuti entri pertama yang lolos filter. Pada ponsel, kartu dan galeri menjadi satu kolom. Halaman Inggris tetap menggunakan navigasi antarseksi. Pertahankan tata letak Semua dan pencarian lintas kategori secara terpisah.
 
@@ -187,6 +199,7 @@ $env:SITE_URL = "http://localhost:8080/mr/"
 $env:BROWSER = "chrome"
 node tools/links.mjs
 node tools/test.cjs
+node tools/test-puzzles.cjs
 node tools/offline.cjs
 ```
 

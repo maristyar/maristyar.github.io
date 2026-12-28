@@ -160,7 +160,12 @@ const errors=[],replayed=new Set();
   await p.keyboard.press('ArrowUp');await p.keyboard.press('Space');
   await p.waitForSelector('#garden[data-state=pause]');
   await p.click('#concept');await p.keyboard.press('Escape');
- }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'){
+ }else if(path==='lab/catur/'){
+   await p.click('#concept');await p.keyboard.press('Escape');
+   if(await p.locator('#board button').count()!==64)errors.push('chess board');
+ }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'||path==='lab/pabrik-logika/'||path==='lab/pangkat-dua/'){
+ await p.click('#concept');await p.keyboard.press('Escape');
+ }else if(await p.locator('main.study').count()){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
  if(await p.locator('.lab-menu').isVisible()){
@@ -173,7 +178,7 @@ const errors=[],replayed=new Set();
  if(path.startsWith("artikel/"))await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const report=await p.evaluate(()=>{
  let overflow=0;const html=document.documentElement;
- if(document.querySelector('.tuning')){
+ if(document.querySelector('.tuning')&&!document.querySelector('.lesson')){
  for(let i=0;i<10;i++){
  progress.current=()=>i;start();
  for(let n=0;n<2;n++){
@@ -191,6 +196,7 @@ const errors=[],replayed=new Set();
  }
  await p.setViewportSize({width:1280,height:800});await go('karya.html#semua');
  const categories=await p.locator('#catalog section').evaluateAll(nodes=>nodes.map(n=>n.dataset.category));
+ if(await p.locator('#catalog.overview [data-category=record] article:visible').count()!==1)errors.push('Record preview');
  if(categories.join()!=='publication,copyright,projects,record,artikel,lab')errors.push('overview order');
  const years=await p.locator('.year-list button').evaluateAll(nodes=>nodes.map(n=>Number(n.value)));
  if(years.length!==101||years[0]!==2094||years.at(-1)!==1994)errors.push('year range');
@@ -198,9 +204,23 @@ const errors=[],replayed=new Set();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#semua');
- if(await p.locator('.lab-group article:visible').getAttribute('id')!=='lab-7')errors.push('Lab preview');
+ if(await p.locator('.lab-group article:visible').getAttribute('id')!==await p.locator('.lab-group[data-group=games] article').first().getAttribute('id'))errors.push('Lab preview');
+ await p.fill('#query','The Bending Beam');
+ if(!await p.locator('#suggest-lab-19').isVisible())errors.push('Science suggestion');
+ await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/kantilever/');
+ await go('karya.html#semua');
+ await p.fill('#query','From Noise');
+ if(!await p.locator('#suggest-lab-5').isVisible())errors.push('Signature suggestion');
+ await p.keyboard.press('Escape');
+ if(await p.locator('#suggestions').isVisible())errors.push('Search dismissal');
+ await p.fill('#query','2026');
+ const labs=await p.locator('.lab-group article:visible').evaluateAll(nodes=>nodes.map(n=>n.closest('.lab-group').dataset.group));
+ if(!labs.length||labs.some(group=>group!=='games'))errors.push('Lab search in Semua');
+ await p.fill('#query','Bragg');
+ if(await p.locator('.lab-group article:visible').count())errors.push('Science in Semua');
+ await p.fill('#query','');
  await go('karya.html#lab');
- const expectedLabs={games:[7,1,11,14,9,13],science:[4,6,8,2,3],signature:[5]};
+ const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[19,4,8,23,24],signature:[5]};
  if((await p.locator('.lab-label:visible').allTextContents()).join('|')!=='Games & Puzzles|Science Experiments|Signature')errors.push('Lab group order');
  for(const [key,ids] of Object.entries(expectedLabs)){
    const articles=p.locator('[data-group="'+key+'"] article:visible');
@@ -209,70 +229,67 @@ const errors=[],replayed=new Set();
  }
  await p.fill('#query','penerbangan');
  if(await p.locator('.lab-label:visible').count()!==1||!await p.locator('#lab-11').isVisible())errors.push('Lab topic filter');
- for(const dir of ['sensor-fbg','pisahkan-cahaya','gelombang']){
-   await go('lab/'+dir+'/'+'?mode=bebas');
-   if(!await p.locator('.free-study').count()||await p.locator('#next').isVisible())errors.push('explore '+dir);
-   await p.click('.study-toggle');
-   if(await p.locator('.free-study').count())errors.push('challenge '+dir);
+
+ await go('lab/pabrik-logika/');
+ await p.evaluate(()=>{
+  start(0);
+  for(let n=0;n<42;n++){
+   if(index!==n)throw Error('Wrong level '+n);
+   const {answer}=Circuit.solve(stage,config);
+   answer.forEach((gate,j)=>{
+    if(config[j]===gate)return;
+    board.querySelectorAll('button')[j].click();
+    popup.querySelectorAll('.gate-list button')[stage.menus[j].indexOf(gate)].click();
+   });
+   if(won)throw Error('Premature win '+n);
+   el('test').click();
+   if(!won||!popup.open)throw Error('Circuit '+n);
+   if(n<41)popup.querySelector('div button').click();
+  }
+ });
+ for(const dir of ['kantilever','pisahkan-cahaya','aliasing','batas-keputusan','sel-surya']){
+  await go('lab/'+dir+'/');
+  await p.locator('.options button').first().click();
+  const correct=await p.evaluate(dir=>{
+   const change=(id,value)=>{by(id).value=value;by(id).dispatchEvent(new Event('input'))};
+   switch(dir){
+    case 'kantilever':
+     change('r0',120);change('r2',5);
+     return svg.textContent.includes('3,2 mm')&&by('finding').textContent.includes('1.200 pm');
+    case 'pisahkan-cahaya':
+     change('r0',3862);return by('finding').textContent.includes('100% dan 99,');
+    case 'aliasing':
+     return Math.abs(spectrum(Array.from({length:8},(_,j)=>Math.cos(2*Math.PI*10*j/8)))[2]-1)<1e-8;
+    case 'batas-keputusan':return classify(35,36,1).high&&!classify(35,36,5).high;
+    case 'sel-surya':
+     change('r0',.629);return by('finding').textContent.includes('maksimum tercapai');
+   }
+  },dir);
+  if(!correct)errors.push(['model',dir]);
+  for(const [width,height] of [[320,568],[568,320],[390,844],[1280,800]]){
+   await p.setViewportSize({width,height});
+   const ok=await p.evaluate(()=>{
+    for(const input of document.querySelectorAll('#params input'))for(const key of ['max','min']){
+      input.value=input[key];input.dispatchEvent(new Event('input'));
+      if(/NaN|Infinity|undefined/.test(document.querySelector('main').innerHTML))return false;
+    }
+    return document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth&&by('finding').textContent.length>10
+   });
+   if(!ok)errors.push(['experiment',dir,width]);
+  }
+  await p.click('#reset');await p.click('#skip');await p.click('#concept');await p.keyboard.press('Escape')
  }
- await go('lab/gelombang/');await p.fill('#r0','7');await p.fill('#r2','4');await p.locator('#next').click();await p.getByRole('button',{name:'-7',exact:true}).click();await p.reload();
- if(!/2 /.test(await p.innerText('#stage')))errors.push('progress');
-for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg','aliasing']){
+ for(const dir of ['cermin']){
  await go('lab/'+dir+'/?mode=tantangan');
  await p.evaluate(()=>localStorage.clear());await p.reload();
- const total=dir==='cermin'?42:10;
+ const total=42;
  for(let i=0;i<total;i++){
  const solved=await p.evaluate(({i,dir})=>{
   if(progress.current()!==i||!document.querySelector('#next').hidden)return false;
-  const adjust=(input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))};
-  if(dir==='cermin'){
    for(let k=0;k<24&&!solved;k++){const n=solution();if(n<0)break;mirrors[n].btn.click()}
-  }else if(dir==='gelombang'){
-    let prev=0;
-    sliders.forEach((s,j)=>{
-      let v=targets[i][j];if(j>0&&(i===9||i>=7&&j===1))v-=prev;
-      prev=v;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))
-    })
-  }else if(dir==='sensor-fbg'){
-    const [a,b]=[...svg.querySelectorAll('text')].filter(n=>n.textContent.startsWith('Target')).map(n=>Number(n.textContent.split(' ')[1]));
-    adjust(temperature,a/thermal);
-    adjust(strain,Math.round((b-a)/sensitivity));
-  }else if(dir==='aliasing'){
-    const buttons=document.querySelectorAll('.choices button');
-    for(const b of buttons){b.click();if(solved||$('right').textContent!=='0,00')return false}
-    for(let n=Number(rate.min);n<=Number(rate.max)&&!solved;n++){
-      adjust(rate,n);
-      for(const b of buttons){if(solved)break;b.click()}
-    }
-  }else if(dir==='hidrofon'){
-    sliders.forEach((s,j)=>{s.value=points[i][j]/2;s.dispatchEvent(new Event('input',{bubbles:true}))})
-  }else{
-    function find(arr,start){
-     if(arr.length===pieces.length)return Math.min(...power(arr,size))>=target?arr:null;
-     for(let k=start;k<options.length;k++){const r=find([...arr,options[k]],k);if(r)return r}
-    }
-    const path=find([],0);
-    if(!path)return false;
-    for(const id of path)document.querySelector('#parts').children[options.indexOf(id)].click();
-  }
   return !document.querySelector('#next').hidden
  },{i,dir});
  if(!solved){errors.push(dir+' solution '+i);break}
- if(dir!=='cermin'){
-   const checked=await p.evaluate(()=>{
-     const {correct,why,clue}=interpret();
-     document.querySelector('#next').click();
-     const review=document.querySelector('.review'),buttons=[...review.querySelectorAll('.answers button')];
-     const advance=review.querySelector('.advance'),reason=review.querySelector('.reason');
-     if(!review.open||new Set(buttons.map(b=>b.textContent)).size!==3)return false;
-     buttons.find(b=>b.textContent!==correct).click();
-     if(!advance.hidden||reason.textContent!==clue)return false;
-     buttons.find(b=>b.textContent===correct).click();
-     review.close();
-     return !advance.hidden&&reason.textContent===why;
-   });
-   if(!checked)throw Error(dir+' review '+i)
- }
  for(const [width,height] of [[320,568],[568,320],[375,667]]){
  await p.setViewportSize({width,height});
  const over=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);

@@ -4,11 +4,16 @@ const by=id=>document.getElementById(id);
 const kind=location.pathname.split('/').filter(x=>x&&x!=='index.html').pop();
 const dialog=by('theory'),concept=by('concept');
 const content={
+ 'sudut-kritis':['Sudut kritis','Jika indeks luar naik mendekati indeks kaca, bagaimana sudut kritis berubah?',['Naik','Turun'],0,'Rasio indeks naik sehingga sudut kritis juga naik.'],
+ 'mode-pandu':['Frekuensi ternormalisasi','Pada geometri tetap, apa akibat memperbesar panjang gelombang?',['V naik','V turun'],1,'V berbanding terbalik dengan panjang gelombang.'],
+ interferometer:['Interferensi','Cermin bergeser λ/4 dari posisi terang. Apa hasilnya?',['Gelap','Terang'],0,'Lintasan berubah λ/2 sehingga beda fase berubah π.'],
+ kantilever:['Lendutan','Panjang balok menjadi dua kali. Berapa kali lendutan ujungnya pada beban tetap?',['2 kali','8 kali'],1,'Lendutan sebanding dengan pangkat tiga panjang balok.'],
+ 'redaman-serat':['Redaman','Dua segmen serat identik masing-masing menyisakan separuh daya. Berapa daya yang tersisa?',['Seperempat','Nol'],0,'Setiap segmen mengurangi separuh daya yang masuk ke segmen itu.'],
  'sensor-fbg':['Kompensasi suhu','Jika kedua puncak bergeser sama jauh dan searah, berapa regangannya?',['Nol','Selalu positif'],0,'Sumbangan suhu sama pada kedua kisi. Selisih pergeseran menunjukkan regangan.'],
  aliasing:['Aliasing','Apakah galat nol selalu membuktikan bahwa frekuensi pilihan Anda benar?',['Ya','Tidak'],1,'Beberapa kosinus bisa melalui semua titik yang sama. Ubah laju pengukuran untuk membedakannya.'],
  cermin:['Pemantulan','Jika cermin diputar 90°, ke mana arah sinar pantul berikutnya?',['Berbalik 180°','Tetap sama'],0,'Pada sudut datang tetap terhadap papan, perubahan arah pantul dua kali sudut putar cermin.'],
  gelombang:['Superposisi','Bagaimana jika amplitudo suatu komponen dikalikan −1?',['Frekuensi berlipat','Puncak dan lembah bertukar'],1,'Tanda negatif membalik simpangan tanpa mengubah frekuensi.'],
- hidrofon:['Waktu tempuh','Jika jarak dipangkas separuh pada laju suara tetap, bagaimana waktu tempuhnya?',['Menjadi separuh','Menjadi dua kali lipat'],0,'Waktu tempuh sama dengan jarak dibagi laju suara. Jeda alat dihitung terpisah.'],
+ 'kalibrasi-fbg':['Regresi linear','Jika b naik 5 pm dan m tetap, bagaimana prediksi pada setiap gaya berubah?',['Naik 5 pm','Naik 5 pm/N'],0,'Titik potong bergeser 5 pm tanpa mengubah kemiringan.'],
  'pisahkan-cahaya':['Kopling optik','Dalam data simulasi ini, apa akibat memperkecil celah?',['Jarak kopling bertambah','Jarak kopling berkurang'],1,'Medan kedua pandu makin bertumpang tindih. Transfer penuh terjadi pada jarak lebih pendek.']
 }[kind];
 const exploring=document.body.classList.contains('free-study');
@@ -18,7 +23,7 @@ try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
 let changes=0,won=false;
 function save(){try{localStorage.setItem(key,JSON.stringify(log))}catch{}}
 function record(){
- if(won||exploring)return;
+ if(won||exploring||document.body.classList.contains('free-study'))return;
  const i=progress.current();
  const row=log[i]??={attempts:0};
  if(++changes===1){row.attempts++;save()}
@@ -30,7 +35,6 @@ document.addEventListener('click',e=>{
 let dragging=false, counted=false;
 document.addEventListener('pointerdown',e=>{
  dragging=e.target.matches('#controls input');counted=false;
- if(kind==='hidrofon'&&e.target.closest('#map'))record();
 },true);
 for(const name of ['pointerup','pointercancel'])document.addEventListener(name,()=>dragging=false,true);
 document.addEventListener('input',e=>{if(e.target.matches('#controls input')&&(!dragging||!counted)){record();counted=true}},true);
@@ -116,7 +120,7 @@ resetDialog.addEventListener('close',()=>{
 window.recordSolution=(i,text)=>{
  if(!won){
   if(!changes)record();
-  const row=log[i];row.best=Math.min(row.best||Infinity,changes);
+  const row=log[i];row.best=Math.min(row.best||Infinity,kind==='cermin'?moves:changes);
   row.concept=content[0];save();won=true;
  }
  return text;

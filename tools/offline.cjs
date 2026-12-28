@@ -5,7 +5,7 @@ const root=process.env.SITE_URL||'http://localhost:8080/mr/';
 try{
 const p=await b.newPage();
 p.on('pageerror',e=>{console.error(e);process.exitCode=1});
-for(const path of ['artikel/diplexer-directional-coupler/','lab/gelombang/','lab/navigasi-auv/','karya.html#semua','en/']){
+for(const path of ['artikel/diplexer-directional-coupler/','lab/kantilever/','lab/navigasi-auv/','karya.html#semua','en/']){
  await p.goto(root+path);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await p.waitForFunction(async()=>!!await caches.match(location.pathname),null,{timeout:9000});

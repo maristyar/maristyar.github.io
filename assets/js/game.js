@@ -34,6 +34,7 @@ let seed=126;
 function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
 const tau=Math.PI*2,normal=()=>Math.sqrt(-2*Math.log(random()))*Math.cos(tau*random());
 let w,h,scale,phase,clock=0,held=-1,down=false,focusPoint=null;
+let clarity=0;
 let removed,lost,locks,magnets,goals,angles,aligned,done,tip;
 const points=[],brushRadius=.102,ring=.392;
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -67,9 +68,9 @@ const signalCount = sampleCount - noiseCount;
 const requiredNoise = Math.ceil(noiseCount * 0.9);
 for(let i=0;i<sampleCount;i++){
  const g=i%3,noise=i>=signalCount,r=Math.sqrt(random());
- const a=r*5.7+g*tau/3+normal()*(noise?.64:.29);
- const x=.416*r*Math.cos(a),y=.323*r*Math.sin(a)-x*.19;
- points.push({g,noise,x,y,u:x,v:y,dx:normal()*.05,dy:normal()*.05,size:.65+random()**3*1.85,
+ const arm=r*5.7+g*tau/3,a=arm+normal()*(noise?.64:.29);
+ const u=r*Math.cos(a),v=r*Math.sin(a),x=.416*u,y=.314*v;
+ points.push({g,noise,x,y,u,v,cleanU:r*Math.cos(arm),cleanV:r*Math.sin(arm),dx:normal()*.05,dy:normal()*.05,size:.65+random()**3*1.85,
  a:1,target:monogram(g),vx:0,vy:0})
 }
 // Sebagian partikel merah bata membentuk titik di garis dasar R.
@@ -121,10 +122,10 @@ compactPlay.addEventListener('change',layoutPlay);
 function nextStage(){
  if(phase>=3||transition)return;
  if(lightMotion){stage(phase+1);return}
- transition={elapsed:0,from:phase,duration:phase===2?1.48:1.12,switched:false};
+ transition={elapsed:0,from:phase,duration:phase===2?1.85:1.12,switched:false};
  for(const p of points){
  p.sx=p.x;p.sy=p.y;p.vx=p.vy=0;p.before=p.color;
- p.delay=phase===2?(p.target[0]+.5)*.24:Math.abs(p.x)*.38;
+ p.delay=phase===2?(p.period?.52:(p.target[0]+.45)*.4+.055*(p.target[1]+.3)):Math.abs(p.x)*.38;
  }
  for(const id of panel)$(id).animate([{opacity:1},{opacity:0}],{duration:155});
  $('action').disabled=true
@@ -156,7 +157,7 @@ function ui(){
  $('metric').textContent=phase===3?'':'Sinyal '+kept;
  $('details').hidden=phase!==3;
  const detail=$('details').getAttribute('aria-expanded')==='true';
- $('details').textContent=detail?'Tutup':'Rincian';
+
  const summary=detail?'Noise tersaring '+filtered+'. Sinyal terjaga '+kept+'. Kualitas adalah rata-rata keduanya.':lightMotion?'Titik-titik ini membentuk inisial saya.':'Sapu inisial saya dan lihat titiknya kembali.';
  $('feedback').textContent=done?['Sinyal terlihat.','Semua magnet terkunci.','Ketiga bagian menyatu.',summary][phase]:phase===0&&down&&removed>=requiredNoise?'Lepaskan untuk melanjutkan.':tip;
  const state=phase+'-'+done;
@@ -177,10 +178,10 @@ function stage(n){
  phase=n;down=false;held=-1;focusPoint=null;tip=n===2?'Putar kelompok hijau laut terlebih dahulu.':'';
  $('feedback').classList.toggle('live-result',n===1||n===2);
  if(!n){
- removed=lost=aligned=fastUntil=0;clock=0;
+ clarity=removed=lost=aligned=fastUntil=0;clock=0;
  goals=centers.map(()=>Math.random()*tau-Math.PI);
  angles=goals.map(a=>wrap(a+(Math.random()<.5?-1:1)*(1.1+Math.random()*1.8)));
- points.forEach(p=>{p.gone=false;p.vx=p.vy=0;p.x=p.u;p.y=p.v;p.a=1});
+ points.forEach(p=>{p.gone=false;p.vx=p.vy=0;p.x=.416*p.u;p.y=.314*p.v;p.a=1});
  locks=[false,false,false];magnets=[[.27,.29],[-.27,.29],[0,.29]];
  }
  $('phase').textContent=titles[n];
@@ -398,10 +399,15 @@ function frame(t){
  for(const r of [.18,.32,.404])circle(0,0,scale*(r+flick*.022),colors[0]+'33');
  ctx.setLineDash([]);
  const fields=centers.map((_,i)=>center(i)),charges=fields.map((_,i)=>charge(i));
+ // Rotate in the unit disk before projection so the major axis stays horizontal.
  const spin=clock*tau/rotationSeconds,cos=Math.cos(spin),sin=Math.sin(spin);
+ const tilt=Math.PI/30*Math.sin(clock*.14),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const purity=unit(removed/requiredNoise)*(1-lost/signalCount);
+ clarity+=(purity-clarity)*(lightMotion?1:1-Math.exp(-dt*3));
  if(phase===0&&down&&focusPoint&&!done&&!tr)sweep(focusPoint,focusPoint);
  const rot=angles.map((_,i)=>[Math.cos(rotationError(i)),Math.sin(rotationError(i))]);
  if(phase===2&&!done){ctx.globalAlpha=controls;reference()}
+ const drift=phase===0?.003*(1-.85*clarity):phase===3?.0006:.002;
  const k=lightMotion?1:1-Math.exp(-dt*12);
  if(phase===1&&held>=0){
  $('feedback').textContent=charges[held]===1?'✓ Lepaskan sekarang!':'Daya tarik '+Math.round(charges[held]*100)+'%'
@@ -412,7 +418,10 @@ function frame(t){
  if(p.a<.01)continue;
  let x=p.u,y=p.v,color=p.noise?noiseColor:colors[g];
  if(phase===0||p.noise){
- x=p.u*cos-p.v*sin;y=p.u*sin+p.v*cos
+ const order=p.noise?0:clarity*.66;
+ const u=p.u+order*(p.cleanU-p.u),v=p.v+order*(p.cleanV-p.v);
+ const major=.416*(u*cos-v*sin),minor=.314*(u*sin+v*cos);
+ x=major*ct-minor*st;y=major*st+minor*ct;
  }else if(phase===1){
  const f=fields[g],m=magnets[g],a=charges[g]*(.67+.17*Math.sin(i));
  x=f[0]+(m[0]-f[0])*a+p.dx*(1.25-a);y=f[1]+(m[1]-f[1])*a+p.dy*(1.25-a);
@@ -435,7 +444,7 @@ function frame(t){
  }
  if(tr){
  const a=smooth((blend-p.delay)/(1-p.delay));
- const bend=a*(1-a)*(phase===3?.62:.94)*(g===1?-1:1);
+ const bend=a*(1-a)*(phase===3?.72*Math.sin(i*2.4):g===1?-.94:.94);
  p.x=p.sx+(x-p.sx)*a-(y-p.sy)*bend;
  p.y=p.sy+(y-p.sy)*a+(x-p.sx)*bend;
  if(a<.34+.31*(i%13)/13&&p.before)color=p.before
@@ -453,7 +462,7 @@ function frame(t){
  ctx.globalAlpha/=.24;
  }
  }
- ctx.drawImage(dots[color],p.x*scale-radius,(p.y+.002*Math.sin(clock*1.8+i))*scale-radius,radius*2,radius*2)
+ ctx.drawImage(dots[color],p.x*scale-radius,(p.y+drift*Math.sin(clock*1.8+i))*scale-radius,radius*2,radius*2)
  }
  ctx.globalAlpha=controls;
  if((phase===0&&!done||phase===3)&&focusPoint)circle(...focusPoint,brushRadius*scale,phase===0&&t<fastUntil?colors[2]:colors[1],false,1.4);

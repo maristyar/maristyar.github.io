@@ -1,79 +1,93 @@
-const fs=require('node:fs'),assert=require('node:assert/strict');
-const raw=fs.readFileSync('lab/cermin/lab.js','utf8');
-const puzzles=JSON.parse(raw.split('const puzzles=')[1].split(';')[0]);
-// Independently simulate each configuration in screen coordinates, starting upward.
-function solve([source,target,mirrors,crystals=[],budget],level){
- const board=new Int8Array(24).fill(-1);
- mirrors.forEach(([y,x],i)=>{assert.equal(board[(5-y)*4+x],-1);board[(5-y)*4+x]=i});
- const required=crystals.reduce((v,c)=>v|1<<(20-(c&~3)+(c%4)),0);
- let best=Infinity,winner,valid=0;
- for(let mask=0;mask<2**mirrors.length;mask++){
-  let r=5,c=source,d=0,lit=0;
-  while(r>=0&&r<6&&c>=0&&c<4){
-   const pos=4*r+c,i=board[pos];
-   lit|=1<<pos;
-   if(i>=0)d^=(mirrors[i][2]^((mask>>i)&1))?1:3;
-   if(d===0)r--;else if(d===1)c++;else if(d===2)r++;else c--;
-  }
-  if(r!==-1||c!==target||(lit&required)!==required)continue;
-  let count=0;
-  for(let bits=mask;bits;bits&=bits-1)count++;
-  if(count>(budget??(level<=5?Infinity:level)))continue;
-  valid++;
-  if(count<best){best=count;winner=mask}
- }
- assert(valid&&best>0,'Invalid level '+level);
- const flips=mirrors.flatMap((m,i)=>winner&(1<<i)?[i]:[]);
- if(level===4)console.log('Level 4',valid,'solutions, shortest [row,column]',flips.map(i=>[6-mirrors[i][0],1+mirrors[i][1]]));
- return flips;
-}
-assert.equal(puzzles.length,42);
-const plans=puzzles.map((p,i)=>solve(p,i+1));
-console.log('Minimum turns:',plans.map(p=>p.length).join(' '));
-
+const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const optics=require('../lab/cermin/optics.js');
+// Independent screen-coordinate walk. Do not reuse the game's trace or direction tables.
+function valid(b){
+ const beams=[[b.source,5,0,-1,0]],seen=new Set(),goals=new Set();
+ let tower=false;
+ while(beams.length){
+  const [x,y,u,v,c]=beams.pop(),key=[x,y,u,v,c].join();
+  if(seen.has(key))continue;
+  seen.add(key);
+  if(x===b.target&&y===-1&&u===0&&(!b.color||c===b.color))tower=true;
+  if(x<0||x>3||y<0||y>5)continue;
+  const p=(5-y)*4+x,t=b.tiles.get(p),g=b.goals.get(p);
+  if(g&&(!g.color||g.color===c))goals.add(p);
+  if(g?.stop)continue;
+  const straight=col=>beams.push([x+u,y+v,u,v,col]);
+  const a=t?.states[t.index];
+  if(a==null){straight(c);continue}
+  if(t.kind==='filter'){if(a===c)straight(c);continue}
+  if(t.kind==='split')straight(c);
+  if(t.kind==='prism'){if(c!==2)straight(1);if(c===1)continue}
+  const angle=a*Math.PI/4-Math.PI-Math.atan2(v,u);
+  const dx=Math.round(Math.cos(angle)),dy=Math.round(Math.sin(angle));
+  beams.push([x+dx,y+dy,dx,dy,t.kind==='prism'?2:c])
+ }
+ return tower&&goals.size===b.goals.size
+}
+function verify(b){
+ assert(b&&!valid(b));
+ const {cost,plan}=optics.solve(b);
+ assert.equal(cost,b.par);assert.equal(cost,plan.length);
+ for(const p of plan){
+  const t=b.tiles.get(p);
+  assert(t.states.length>1);
+  t.index=(t.index+1)%t.states.length
+ }
+ assert(valid(b));return plan
+}
+const plans=Array.from({length:42},(_,i)=>verify(optics.create(i)));
+for(let i=0;i<500;i++)verify(optics.create(6+i%36,i*149));
+console.log('42 levels and 500 Endless boards verified independently.');
 (async()=>{
- const browser=await chromium.launch({channel:process.env.BROWSER||'msedge',headless:true});
+ const browser=await chromium.launch({channel:process.env.BROWSER||'msedge'});
  try{
- const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
- const errors=[];
- p.on('pageerror',e=>errors.push(e.message));
- p.setDefaultTimeout(3500);
- await p.goto((process.env.SITE_URL||'http://localhost:8080/mr/')+'lab/cermin/');
- const go='#outcome [value="continue"]';
- for(const [i,plan] of plans.entries()){
-  assert.equal(await p.innerText('#stage'),'Level '+(i+1)+' / 42');
-  if(i===10)await p.reload();
-  if(i===5){
-   await p.evaluate(()=>{for(let n=0;n<6;n++)mirrors[0].btn.click()});
-   assert.equal(await p.innerText('#outcome-title'),'Putaran habis');
-   await p.click(go);
-   assert.equal(await p.evaluate(()=>moves),0);
+  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(4500);
+  await p.goto((process.env.SITE_URL||'http://localhost:8080/mr/')+'lab/cermin/');
+  const go='#outcome [value=continue]';
+  for(const [i,plan] of plans.entries()){
+   assert.equal(await p.innerText('#stage'),'Level '+(i+1)+' / 42');
+   if(i===6){
+    await p.reload();
+    await p.click('#arena .glass');await p.click('#undo');
+    assert.equal(await p.evaluate(()=>moves),0);
+    await p.evaluate(()=>{for(let i=0;i<6;i++)$('arena').querySelector('.glass').click()});
+    assert(await p.evaluate(()=>moves>board.par&&!solved));
+    await p.click('#stage');await p.click('[data-mode=endless]');
+    for(let n=0;n<4;n++){
+     assert.equal(await p.innerText('#stage'),'Endless '+(n+1));
+     assert(await p.evaluate(()=>{
+      $('hint').click();
+      for(let k=0;k<30&&!solved;k++)document.querySelector('.advice').click();
+      return solved&&progress.current()===6
+     }));
+     await p.click(go)
+    }
+    await p.click('#stage');await p.click('[data-mode=campaign]');
+    assert.equal(await p.evaluate(()=>moves),6)
+   }
+   for(const pos of plan){
+    const xy=await p.evaluate(p=>{
+     const r=board.tiles.get(p).btn.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]
+    },pos);
+    await p.mouse.click(...xy)
+   }
+   assert(await p.evaluate(()=>solved&&$('outcome').open),'Not solved '+(i+1));
+   await p.click(go)
   }
-  for(const j of plan){
-   const point=await p.locator('#arena button').nth(j).boundingBox();
-   await p.mouse.click(point.x+point.width/2,point.y+point.height/2);
-  }
-  assert(await p.evaluate(()=>solved&&$('outcome').open),'Not solved '+(i+1));
-  await p.click(go);
- }
- assert.equal(await p.evaluate(()=>level),0);
- for(let i=0;i<42;i++){
+  for(let i=0;i<42;i++){
    const count=await p.evaluate(()=>{
-     $('hint').click();
-     while(!solved&&moves<20){
-       const btn=document.querySelector('#arena .advice');
-       if(!btn||btn.getAttribute('aria-disabled')==='true')break;
-       btn.click();
-     }
-     if(!solved)return -1;
-     const n=moves;
-     $('outcome').querySelector('[value="continue"]').click();
-     return n;
+    $('hint').click();
+    while(!solved&&moves<25){
+     const b=document.querySelector('#arena .advice');if(!b)return -1;b.click()
+    }
+    const n=moves;$('outcome').querySelector('[value=continue]').click();return n
    });
-   assert.equal(count,plans[i].length,'Hints level '+(i+1));
- }
- assert.deepEqual(errors,[]);
- console.log('42 levels solved by coordinate clicks and again by hints.');
+   assert.equal(count,plans[i].length,'Hints level '+(i+1))
+  }
+  assert.deepEqual(errors,[]);
+  console.log('All levels passed by coordinate clicks and hints. Undo, over-target, reload and mode switching OK.')
  }finally{await browser.close()}
 })();

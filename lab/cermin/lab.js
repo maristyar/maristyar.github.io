@@ -1,67 +1,81 @@
 'use strict';
-// Source, receiver, mirrors [row from bottom, column, tilt], optional crystal cells and turn limit.
-const puzzles=[
-  [2,0,[[1,2,1],[1,0,0],[4,2,0]]],
-  [1,0,[[1,1,0],[1,3,1],[4,3,1],[4,0,0],[3,2,0],[5,2,1]]],
-  [3,2,[[2,3,1],[2,1,1],[0,1,1],[0,0,0],[4,0,0],[4,2,0],[5,3,1],[3,1,0]]],
-  [0,1,[[1,0,0],[1,3,0],[4,3,1],[4,1,1],[0,2,0],[2,2,1],[3,1,0],[5,3,1],[3,0,1]]],
-  [2, 3, [[5, 1, 0], [1, 1, 1], [0, 0, 0], [1, 0, 0], [5, 2, 0], [3, 1, 1], [2, 1, 1], [3, 3, 1], [5, 0, 1], [2, 0, 1], [1, 2, 1], [0, 1, 0]]],
-  [3, 0, [[2, 1, 1], [1, 0, 1], [0, 1, 1], [0, 0, 0], [2, 0, 0], [3, 0, 0], [4, 2, 1], [4, 3, 0], [5, 2, 0], [1, 2, 1], [0, 3, 1], [4, 0, 0]]],
-  [2, 3, [[5, 3, 0], [2, 2, 1], [4, 0, 0], [0, 1, 1], [5, 1, 0], [5, 0, 0], [2, 3, 1], [1, 0, 1], [1, 1, 0], [1, 2, 1], [5, 2, 1], [0, 3, 0]]],
-  [2, 2, [[0, 1, 1], [3, 1, 1], [5, 1, 0], [3, 2, 1], [1, 1, 1], [3, 3, 0], [4, 0, 0], [5, 2, 0], [5, 3, 1], [1, 0, 0], [4, 2, 1], [0, 2, 1]]],
-  [2, 1, [[4, 2, 1], [4, 1, 0], [3, 2, 0], [2, 2, 1], [0, 0, 0], [1, 0, 0], [2, 0, 1], [3, 0, 0], [3, 1, 0], [5, 1, 1], [5, 3, 1], [3, 3, 0]]],
-  [0, 1, [[0, 0, 0], [2, 0, 0], [0, 2, 0], [4, 3, 1], [2, 2, 1], [1, 0, 1], [5, 1, 0], [3, 0, 1], [3, 3, 1], [4, 0, 0], [1, 3, 0], [5, 3, 1]]],
-  [2,0,[[0,0,1],[0,3,0],[1,1,1],[2,1,1],[2,2,1],[3,0,0],[3,1,1],[4,1,1],[4,2,1],[4,3,1],[5,0,1],[5,2,1]],[7],10],
-  [1,0,[[0,0,1],[0,1,1],[0,2,0],[0,3,1],[1,1,1],[1,3,1],[2,2,0],[2,3,0],[4,0,0],[4,3,1],[5,0,1],[5,1,1]],[4],10],
-  [3,0,[[0,0,0],[0,1,1],[0,2,0],[1,2,0],[1,3,1],[2,0,1],[2,1,1],[3,3,1],[4,0,0],[4,1,0],[5,0,1],[5,1,1],[5,3,0]],[12],10],
-  [1,1,[[0,0,1],[0,1,0],[0,2,1],[0,3,0],[1,0,0],[1,2,1],[2,0,1],[2,3,1],[3,0,1],[3,2,0],[4,3,1],[5,1,1],[5,2,1]],[5],10],
-  [3,3,[[0,1,1],[0,3,1],[1,0,1],[1,1,1],[1,2,0],[3,2,0],[3,3,0],[4,2,0],[4,3,1],[5,0,0],[5,1,1],[5,2,0],[5,3,1]],[16],11],
-  [0,2,[[0,1,0],[0,2,0],[0,3,0],[1,1,0],[1,3,0],[2,1,1],[2,3,1],[3,2,0],[3,3,0],[4,1,0],[4,2,0],[5,0,0],[5,3,1]],[13],11],
-  [0,0,[[0,2,0],[1,0,0],[1,3,0],[2,0,1],[2,1,1],[2,2,1],[2,3,1],[3,0,0],[3,3,0],[4,0,0],[4,2,0],[4,3,1],[5,0,1],[5,1,1]],[14],11],
-  [3,1,[[0,0,0],[1,0,1],[1,1,0],[1,2,1],[1,3,1],[2,1,0],[2,2,1],[2,3,0],[3,0,0],[3,1,0],[4,0,1],[4,1,0],[5,0,0],[5,1,0]],[3],11],
-  [1,3,[[0,1,0],[0,3,0],[1,0,1],[1,1,1],[1,3,1],[2,0,0],[2,2,1],[2,3,0],[3,0,1],[3,3,1],[4,1,0],[4,2,1],[5,0,0],[5,3,0]],[16,22],12],
-  [0,1,[[0,0,0],[0,1,0],[0,3,0],[1,0,1],[1,1,1],[1,3,0],[2,1,0],[2,2,0],[3,0,0],[3,2,0],[4,1,1],[4,2,0],[5,2,0],[5,3,1]],[6,8],12],
-  [0,2,[[0,1,1],[0,2,0],[1,0,0],[1,1,1],[1,2,0],[1,3,0],[2,0,1],[2,3,1],[3,1,1],[3,3,1],[4,0,0],[4,1,1],[4,2,0],[4,3,1],[5,3,0]],[12,22],12],
-  [3,0,[[0,0,1],[0,1,1],[0,2,1],[0,3,1],[1,0,0],[1,2,1],[2,0,1],[2,1,0],[2,3,0],[3,1,0],[3,2,0],[4,1,0],[5,1,0],[5,2,0],[5,3,1]],[15,19],12],
-  [3,3,[[0,0,1],[0,2,1],[0,3,1],[1,1,1],[1,2,1],[1,3,0],[2,0,1],[2,2,1],[3,0,0],[3,1,1],[3,2,1],[3,3,1],[4,0,0],[4,2,0],[4,3,0]],[9,11],13],
-  [0,1,[[0,1,1],[0,3,0],[1,0,0],[1,1,1],[1,2,0],[2,1,1],[2,2,0],[3,0,1],[3,1,1],[3,2,0],[3,3,0],[4,0,0],[4,2,0],[5,1,1],[5,2,1]],[17,11],13],
-  [3,2,[[0,0,0],[0,1,1],[0,2,0],[1,0,1],[1,1,1],[1,2,0],[1,3,1],[2,0,0],[2,1,0],[2,3,0],[3,0,1],[4,0,1],[4,3,1],[5,0,0],[5,1,1],[5,3,1]],[22,17],13],
-  [1,0,[[0,0,1],[0,1,1],[0,2,0],[0,3,0],[1,0,0],[1,2,1],[2,2,1],[2,3,1],[3,1,1],[3,2,1],[3,3,0],[4,1,0],[4,2,0],[5,0,1],[5,2,1],[5,3,1]],[5,21],13],
-  [1,1,[[0,1,0],[0,2,0],[0,3,1],[1,1,1],[1,3,0],[2,0,1],[2,1,1],[2,2,0],[2,3,1],[3,1,1],[3,2,0],[3,3,0],[4,2,0],[4,3,0],[5,0,0],[5,3,1]],[21,6,22],14],
-  [3,2,[[0,2,1],[0,3,1],[1,2,0],[1,3,0],[2,0,1],[2,1,1],[2,2,1],[2,3,1],[3,2,0],[3,3,0],[4,0,0],[4,1,0],[4,2,0],[5,1,1],[5,2,0],[5,3,1]],[13,12,19],14],
-  [2,2,[[0,0,1],[0,1,1],[0,2,1],[1,2,1],[1,3,0],[2,0,1],[2,1,0],[2,3,1],[3,0,1],[3,1,0],[3,2,0],[3,3,0],[4,0,0],[4,2,0],[5,0,0],[5,1,0],[5,3,1]],[19,17,10],14],
-  [0,1,[[0,0,0],[0,1,0],[0,2,1],[0,3,0],[1,1,0],[1,3,0],[2,0,0],[2,1,1],[2,2,1],[3,0,1],[3,2,0],[4,0,0],[4,1,0],[4,2,0],[4,3,0],[5,1,1],[5,3,1]],[13,6,22],14],
-  [3,2,[[0,0,1],[0,1,0],[0,2,1],[0,3,1],[1,0,0],[1,2,1],[2,1,0],[2,2,0],[3,0,0],[3,1,0],[3,2,0],[3,3,0],[4,0,0],[4,2,0],[5,0,1],[5,1,0],[5,3,1]],[5,19,17],15],
-  [1,1,[[0,1,0],[0,2,0],[1,0,1],[1,2,1],[2,0,0],[2,1,0],[2,2,1],[2,3,1],[3,0,1],[3,2,1],[4,0,0],[4,1,1],[4,2,1],[4,3,1],[5,1,1],[5,2,1],[5,3,0]],[5,15,13],15],
-  [2,0,[[0,0,1],[0,1,0],[0,2,0],[0,3,0],[1,1,0],[1,2,0],[2,0,0],[2,1,0],[3,0,1],[3,1,0],[3,3,1],[4,0,0],[4,2,1],[4,3,0],[5,0,1],[5,1,1],[5,2,1],[5,3,1]],[11,10,17],15],
-  [2,1,[[0,1,0],[0,2,0],[0,3,0],[1,1,1],[1,2,1],[2,0,0],[2,1,0],[2,3,1],[3,0,1],[3,1,0],[3,2,0],[3,3,0],[4,1,0],[4,2,0],[5,0,0],[5,1,0],[5,2,0],[5,3,1]],[19,10,7],15],
-  [2,1,[[0,1,0],[0,2,0],[0,3,0],[1,0,1],[1,2,0],[2,0,0],[2,2,0],[2,3,1],[3,0,1],[3,1,0],[3,2,0],[3,3,0],[4,2,1],[4,3,1],[5,0,0],[5,1,0],[5,2,1],[5,3,1]],[17,7,5,9],16],
-  [3,3,[[0,0,1],[0,1,0],[0,2,1],[0,3,1],[1,1,0],[1,2,1],[1,3,0],[2,0,0],[2,2,1],[3,0,1],[3,3,1],[4,1,1],[4,2,0],[4,3,1],[5,0,0],[5,1,1],[5,2,1],[5,3,0]],[16,9,4,11],16],
-  [2,2,[[0,0,1],[0,3,0],[1,0,0],[1,1,0],[1,2,0],[1,3,1],[2,0,1],[2,1,1],[2,2,0],[2,3,0],[3,1,1],[3,2,0],[3,3,1],[4,2,0],[4,3,0],[5,0,0],[5,1,1],[5,2,1],[5,3,1]],[1,17,16,2],16],
-  [1,0,[[0,0,1],[0,1,0],[0,2,0],[1,0,1],[1,1,0],[1,2,0],[1,3,0],[2,1,0],[2,2,0],[3,1,1],[3,2,0],[3,3,0],[4,0,0],[4,1,0],[4,3,0],[5,0,1],[5,1,1],[5,2,0],[5,3,1]],[11,12,8,18],16],
-  [0,3,[[0,0,0],[0,1,0],[0,3,1],[1,0,1],[1,1,1],[1,2,1],[1,3,0],[2,1,1],[2,2,1],[3,0,0],[3,1,0],[3,2,0],[4,0,1],[4,2,0],[4,3,1],[5,0,0],[5,1,1],[5,2,0],[5,3,0]],[15,17,11,8],17],
-  [3,0,[[0,0,1],[0,1,0],[0,2,1],[0,3,1],[1,0,1],[1,1,0],[1,2,0],[1,3,0],[2,1,0],[2,2,0],[3,0,0],[3,2,0],[3,3,1],[4,0,1],[4,1,0],[4,2,0],[4,3,0],[5,1,0],[5,3,1]],[11,20,13,8],17],
-  [2,1,[[0,0,1],[0,1,0],[0,2,0],[0,3,0],[1,2,1],[1,3,1],[2,0,0],[2,1,0],[2,2,1],[2,3,0],[3,0,1],[3,1,0],[3,2,1],[4,0,1],[4,1,0],[4,2,1],[4,3,0],[5,0,0],[5,2,1],[5,3,1]],[21,15,5,4],17],
-  [0,0,[[0,0,0],[0,2,0],[0,3,1],[1,0,0],[1,1,1],[1,2,1],[1,3,1],[2,0,1],[2,1,1],[2,2,1],[2,3,0],[3,1,1],[3,2,1],[4,0,0],[4,1,1],[4,2,0],[5,0,1],[5,1,1],[5,2,0],[5,3,1]],[12,1,19,15],17]
-];
-// Rotate the original six-by-four puzzles a quarter turn counterclockwise.
 const X=y=>64+104*y, Y=x=>612-86*x;
-let mirrors,source,target,crystals,limit;
-const outcome=$('outcome');
-outcome.querySelector('[value="continue"]').onclick=e=>{
-  e.preventDefault();
-  outcome.close();
-  $(solved?'next':'reset').click();
+const point=p=>[X(p%4),Y(p>>2)];
+const outcome=$('outcome'),selector=$('mode-picker');
+const chapters=['Ketuk cermin untuk memantulkan sinar ke mercusuar.','Ketuk cincin toska sampai kosong agar sinar lewat.','Cermin emas membelokkan sinar secara diagonal. Gembok menandai cermin tetap.','Panah bercabang membagi sinar. Nyalakan pelampung juga.','Prisma meneruskan merah ke menara dan membelokkan biru ke pelampung.','Samakan warna filter bundar dengan sinar yang melaluinya.','Nyalakan semua pelampung dan kirim merah ke mercusuar.'];
+const names={mirror:'Cermin',angle:'Cermin diagonal',lock:'Cermin tetap',glass:'Kaca tiga posisi',split:'Pembagi',prism:'Prisma',filter:'Filter'};
+// The board and the concept sheet share the same silhouettes.
+const mounts={
+ mirror:'<rect x="16" y="17" width="48" height="49" rx="6" fill="#794524"/><rect x="16" y="14" width="48" height="48" rx="6" fill="#bc7943"/><path d="M17 25H63M17 38H63M17 51H63" stroke="#66361f"/><path d="M20 17H60M18 28H62M18 41H62M18 54H62" stroke="#eeb476" stroke-width="2"/>',
+ glass:'<circle cx="40" cy="40" r="30" fill="#174958" fill-opacity=".25" stroke="#102d3c" stroke-width="9"/><circle cx="40" cy="40" r="30" fill="none" stroke="#8dfff1" stroke-width="5"/><path d="M22 34Q24 25 34 22" fill="none" stroke="white"/>',
+ angle:'<path d="M40 4 76 40 40 76 4 40Z" fill="#7e471a"/><path d="M40 9 71 40 40 71 9 40Z" fill="#493729" stroke="#ffce58" stroke-width="4"/>',
+ lock:'<rect x="12" y="12" width="56" height="56" rx="5" fill="#485e6d" stroke="#112f3e" stroke-width="5"/><path d="M15 65V15H65" fill="none" stroke="#a9bdc4"/><path d="M20 20h1M60 60h1M20 60h1M60 20h1" stroke="#182d35" stroke-width="6"/>',
+ split:'<path d="M25 9H55L72 40 55 71H25L8 40Z" fill="#103e51" stroke="#b9f4f5" stroke-width="4"/><g class="port" fill="white" stroke="none"><path d="M35 64V31H25L40 15 55 31H45V36H57V28L72 41 57 54V46H45V64Z"/></g>',
+ prism:'<g class="port"><path d="M39 6 74 67H5Z" fill="#e4fdff" stroke="#113847" stroke-width="6"/><path d="M39 6 74 67H5Z" fill="#c0f5ff" stroke="white"/><path d="M39 11 38 46 10 64Z" fill="#faffff" stroke="none"/><path d="M38 46 39 11 69 64Z" fill="#41aaff" stroke="none"/><path d="M10 64 38 46 69 64Z" fill="#ff7150" stroke="none"/><path d="M20 47 56 47" stroke="#ffc359" stroke-width="5"/></g>',
+ filter:'<rect x="16" y="7" width="48" height="66" rx="11" fill="#132f42" stroke="#b6ccd1"/><circle cx="40" cy="40" r="20" fill="var(--color,#46aaff)" stroke="white"/><path d="M30 35Q33 29 39 29" fill="none" stroke="white" stroke-width="4"/><path d="M34 14H46M34 66H46" stroke="#9abcc4"/>'
 };
-function notifyResult(win,hits){
-  $('outcome-title').textContent=win?(progress.complete()?'Semua level tuntas!':'Level '+(level+1)+' selesai'):'Putaran habis';
-  $('outcome-info').textContent=win?moves+' putaran dan '+hits+' pantulan.': 'Coba susun jalur dari sensor merah menuju laser.';
-  outcome.querySelector('[value="continue"]').textContent=win?$('next').textContent:'Coba lagi';
-  outcome.showModal();
+function artwork(kind){
+ const blade=['mirror','angle','glass','lock'].includes(kind)?`<g class="blade">
+ <rect x="5" y="33" width="70" height="15" rx="3" fill="${kind==='angle'?'#ffb127':'#a9c9da'}"/>
+ <path d="M9 37H71" stroke="#fff" stroke-width="4"/><path d="M10 45H70" stroke="#172f40" stroke-width="2"/>
+ </g>`:'';
+ const padlock=kind==='lock'?'<path d="M53 21V14a8 8 0 0 1 16 0V21" stroke="#132c3b" stroke-width="10" fill="none"/><path d="M53 21V14a8 8 0 0 1 16 0V21" stroke="#ffe4a1" stroke-width="5" fill="none"/><rect x="47" y="18" width="28" height="22" rx="4" fill="#ffcf6b"/><path d="M61 26V32" stroke-width="5"/>':'';
+ return '<svg class="optic" viewBox="0 0 80 80" aria-hidden="true" stroke="#132e3c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">'+mounts[kind]+blade+padlock+'</svg>'
 }
+const labels={mirror:'Rakit kayu, pantulan siku-siku.',glass:'Cincin toska, sinar lewat saat kosong.',angle:'Belah ketupat emas, jalur diagonal.',lock:'Pelat bergembok, posisi tetap.',split:'Panah bercabang, dua jalur sinar.',prism:'Segitiga, pemisah merah dan biru.',filter:'Lensa bundar, hanya warna senada.'};
+$('legend').innerHTML=Object.keys(mounts).map(k=>'<div>'+artwork(k)+'<span><strong>'+names[k]+'</strong>'+labels[k]+'</span></div>').join('');
+const colors=['#39fce2','#ff6041','#46aaff'];
+let board,mirrors,undoStack,assisted,round=1,difficulty=6,seed,classic,randomBoard;
+const endless=()=>document.body.classList.contains('free-study');
+const nextLevel=$('next').onclick,resetLevel=window.restartLab;
+const saveBoard=()=>({board,undoStack,assisted,moves,solved});
+function restore(saved){
+ if(!saved){start();return}
+ ({board,undoStack,assisted,moves,solved}=saved);
+ $('tip').hidden=true;$('hint').setAttribute('aria-expanded','false');
+ mount()
+}
+$('stage').onclick=()=>{
+ for(const b of selector.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(endless()===(b.dataset.mode==='endless')));
+ selector.showModal()
+};
+selector.querySelector('header button').onclick=()=>selector.close();
+for(const b of selector.querySelectorAll('[data-mode]'))b.onclick=()=>{
+ selector.close();
+ if(endless()===(b.dataset.mode==='endless'))return;
+ if(endless())randomBoard=saveBoard();else classic=saveBoard();
+ document.body.classList.toggle('free-study');
+ restore(endless()?randomBoard:classic)
+};
+window.restartLab=first=>{
+ if(!endless()){resetLevel(first);draw();return}
+ start()
+};
+$('next').onclick=()=>{
+ if(!endless()){nextLevel();return}
+ if(!solved)return;
+ difficulty=Math.max(6,Math.min(41,difficulty+(assisted||moves>board.par+3?-2:moves<=board.par+1?3:1)));
+ round++;seed=undefined;start()
+};
+outcome.querySelector('[value="continue"]').onclick=e=>{
+ e.preventDefault();outcome.close();$('next').click()
+};
+$('undo').onclick=()=>{
+ if(solved||!undoStack.length)return;
+ const t=board.tiles.get(undoStack.pop());
+ t.index=(t.index+t.states.length-1)%t.states.length;
+ moves--;draw()
+};
 function begin(){
-  [source,target, ,crystals=[],limit=level+1]=puzzles[level];
-  $('arena').querySelectorAll('button').forEach(b=>b.remove());
+ if(endless()&&seed===undefined)seed=Math.floor(Math.random()*4294967296);
+ board=endless()?Optics.create(difficulty,seed):Optics.create(level);
+ undoStack=[];assisted=false;
+ mount()
+}
+function mount(){
+ const {source,target}=board;
+ $('stage').textContent=endless()?'Endless '+round:'Level '+(level+1)+' / 42';
+ $('arena').querySelectorAll('button').forEach(b=>b.remove());
   svg.innerHTML=`
     <defs>
       <linearGradient id="alloy" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#bcd8df"/><stop offset=".6" stop-color="#71949f"/><stop offset="1" stop-color="#244856"/></linearGradient>
@@ -109,76 +123,77 @@ function begin(){
       <path d="M-11-31h22" stroke="#a5fff0" stroke-width="7" stroke-linecap="round"/>
       <path d="M-6-7H6M-6-1H6" stroke="#24414e" stroke-width="3"/>
     </g>`;
-  mirrors=puzzles[level][2].map(([x,y,back],i)=>{
-    const btn=document.createElement('button');
-    btn.style.left=100*X(y)/440+'%';
-    btn.style.top=100*Y(x)/756+'%';
-    btn.innerHTML='<span></span>';
-    $('arena').append(btn);
-    const m={x,y,back,btn};
-    btn.onclick=()=>{if(solved||level>=5&&moves>=limit)return;m.back^=1;moves++;draw()};
-    return m;
-  });
-  draw();
-}
-function trace(mask=0,decided=-1){
-  let litCells=0;
-  let x=-1,y=source,dx=1,dy=0;
-  const route=[[X(y),672]],hits=[];
-  for(;;){
-    x+=dx;y+=dy;
-    if(x<0||x>5||y<0||y>3)break;
-    litCells|=1<<(x*4+y);
-    const i=mirrors.findIndex(v=>v.x===x&&v.y===y);
-    if(i<0)continue;
-    if(!(decided&(1<<i)))return {branch:i};
-    hits.push(i);route.push([X(y),Y(x)]);
-    [dx,dy]=(mirrors[i].back^((mask>>i)&1))?[dy,dx]:[-dy,-dx];
+  mirrors=[...board.tiles.values()];
+  for(const t of mirrors){
+    const btn=t.btn=document.createElement('button');
+    const [x,y]=point(t.p);
+    btn.style.left=100*x/440+'%';btn.style.top=100*y/756+'%';
+    btn.innerHTML=artwork(t.kind);
+    btn.disabled=t.kind==='lock';
+    btn.onclick=()=>{
+      if(solved||btn.disabled)return;
+      t.index=(t.index+1)%t.states.length;undoStack.push(t.p);moves++;draw()
+    };
+    $('arena').append(btn)
   }
-  const reached=x===6&&y===target;
-  const lit=crystals.filter(c=>litCells&(1<<c));
-  const win=reached&&lit.length===crystals.length;
-  route.push([Math.max(0,Math.min(440,X(y))),reached?96:x===6?0:x<0?756:Y(x)]);
-  return {route,hits,win,lit};
+  draw()
+}
+function solution(){
+ const p=Optics.solve(board).plan[0];
+ return mirrors.findIndex(t=>t.p===p)
 }
 function draw(){
-  const {route,hits,win,lit}=trace();
-  const wasDone=solved||$('arena').classList.contains('stuck');
-  const stuck=level>=5&&moves>=limit&&!win;
-  const hint=$('tip').hidden||win||stuck?-1:solution(level<5?Infinity:limit-moves);
-  mirrors.forEach((m,i)=>{
-    const lit=hits.includes(i);
-    m.btn.className=[m.back?'back':'',lit?'lit':'',i===hint?'advice':''].join(' ');
-    m.btn.setAttribute('aria-disabled',String(win||stuck));
-    m.btn.setAttribute('aria-label','Cermin '+(i+1)+', kolom '+(m.y+1)+', baris '+(6-m.x)+', miring ke '+(m.back?'kanan atas':'kanan bawah')+(lit?', terkena sinar':'')+(i===hint?', putar berikutnya':''));
-  });
-  svg.setAttribute('aria-label','Laser bawah kolom '+(source+1)+', penerima atas kolom '+(target+1)+'. Cermin yang dilalui: '+hits.map(i=>i+1).join(', '));
-  $('beam').innerHTML=line(route,'#00263755',13)+line(route,'#07bdb8',8)+line(route,'#90fff1',5)+line(route,'white',2)+line(route,'white',4,'12 130');
-  $('crystals').innerHTML=crystals.map(c=>`<g transform="translate(${X(c%4)} ${Y(c>>2)})">
-    <path d="M0-21 16 0 0 21-16 0Z" fill="${lit.includes(c)?'#30e0ca':'#ffc04a'}" stroke="#193044" stroke-width="3"/>
-    <path d="M0-18 0 6-13 0Z" fill="#fff9"/><path d="M0 6 13 0 0 18Z" fill="#08243255"/>
-  </g>`).join('');
-  if(crystals.length)svg.setAttribute('aria-label',svg.getAttribute('aria-label')+'. Kristal menyala '+lit.length+' dari '+crystals.length);
-  $('receiver').setAttribute('fill',win?'#4affc2':'#fc5533');
-  $('tip').textContent=hint<0?'Sisa putaran tidak cukup. Ulangi level ini.':'Putar cermin bertanda di baris '+(6-mirrors[hint].x)+', kolom '+(mirrors[hint].y+1)+'.';
-  $('arena').classList.toggle('won',win);
-  $('arena').classList.toggle('stuck',stuck);
-  result(level<5?moves:moves+' / '+limit,hits.length,stuck?'Putaran habis. Ulangi level ini.':win?'Mercusuar menerima sinyal.':level<5?'Ketuk cermin untuk memutarnya 90°.':crystals.length?'Nyalakan kristal ('+lit.length+'/'+crystals.length+'), lalu capai mercusuar.':'Capai sensor merah dalam '+limit+' putaran.',win);
-  if(!wasDone&&(win||stuck))notifyResult(win,hits.length);
-}
-// Only branch on mirrors that the ray actually reaches.
-function solution(budget=Infinity){
-  let best=budget+1,index=-1;
-  function visit(mask,decided,cost,first){
-    if(cost>=best)return;
-    const {win,branch}=trace(mask,decided);
-    if(win){best=cost;index=first;return}
-    if(branch===undefined)return;
-    const bit=1<<branch;
-    visit(mask,decided|bit,cost,first);
-    visit(mask|bit,decided|bit,cost+1,first<0?branch:first);
-  }
-  visit(0,0,0,-1);
-  return index;
+ const {segments,lit,hits,win,reached}=Optics.trace(board);
+ const showHint=!$('tip').hidden&&!win;
+ const hint=showHint?solution():-1;
+ if(showHint)assisted=true;
+ mirrors.forEach((t,i)=>{
+  const a=t.states[t.index],filter=t.kind==='filter';
+  t.btn.className=[t.kind,a===null?'clear':'',hits.has(t.p)?'lit':'',i===hint?'advice':''].join(' ');
+  t.btn.style.setProperty('--tilt',(a*22.5-90)+'deg');
+  t.btn.style.setProperty('--side',a===6?-1:1);
+  t.btn.style.setProperty('--color',filter?colors[a]:'');
+  const where='baris '+(6-(t.p>>2))+', kolom '+(t.p%4+1);
+  const state=filter?(a===1?'merah':'biru'):a===null?'transparan':'sudut '+(a*22.5-90)+' derajat';
+  t.btn.setAttribute('aria-disabled',String(win||t.btn.disabled));
+  t.btn.setAttribute('aria-label',names[t.kind]+', '+where+', '+state+(hits.has(t.p)?', terkena sinar':'')+(i===hint?', putar berikutnya':''));
+  t.btn.title=names[t.kind]+' / '+state;
+  if(i===hint)$('tip').textContent='Ketuk '+names[t.kind].toLowerCase()+' di '+where+'.'
+ });
+ const paths=[[[X(board.source),672],point(board.source),0]];
+ for(const [p,d,next,color] of segments){
+  const [x,y]=point(p);
+  const end=next>=0?point(next):d===0&&p===20+board.target?[x,96]:[x+Optics.dx[d]*58,y-Optics.dy[d]*48];
+  paths.push([[x,y],end,color])
+ }
+ $('beam').innerHTML=paths.map(([a,b,c])=>line([a,b],'#03233488',12)+line([a,b],colors[c],8)+line([a,b],'#ffffffdd',2)).join('');
+ $('crystals').innerHTML=[...board.goals].map(([p,g])=>{
+  const on=lit.has(p),color=g.color?colors[g.color]:on?'#39fce2':'#ffbf52';
+  return '<g transform="translate('+point(p)+')">'+(g.stop?
+   '<circle r="27" fill="#113040" stroke="#f5e1bd" stroke-width="5"/><circle r="19" fill="'+color+'" stroke="#163544" stroke-width="4"/><circle r="9" fill="'+(on?'white':'#122838')+'"/>':
+   '<path d="M0-21 16 0 0 21-16 0Z" fill="'+color+'" stroke="#193044" stroke-width="3"/><path d="M0-18 0 6-13 0Z" fill="#fff9"/>')+
+   (on?'<circle r="32" fill="none" stroke="#79ffda" stroke-width="4"/>':'')+'</g>'
+ }).join('');
+ $('receiver').setAttribute('fill',reached?'#4affc2':'#fc5533');
+ svg.setAttribute('aria-label','Laser kolom '+(board.source+1)+', mercusuar kolom '+(board.target+1)+'. Sasaran aktif '+lit.size+' dari '+board.goals.size);
+ $('undo').disabled=!moves||win;
+ $('hint').textContent=showHint?'Tutup petunjuk':'Petunjuk';
+ $('arena').classList.toggle('won',win);
+ const extra=[...board.goals.values()].some(g=>!g.stop)?' Nyalakan juga kristal emas.':'';
+ const message=chapters[board.chapter]+extra;
+ $('left').textContent=moves+' / '+board.par;
+ $('right').textContent=(lit.size+Number(reached))+' / '+(board.goals.size+1);
+ $('status').textContent=win?'Semua sasaran menyala.':message;
+ $('status').classList.toggle('success',win);
+ $('next').hidden=!win;
+ $('next').textContent=endless()?'Papan berikutnya':level===41?'Kembali ke level 1':'Level berikutnya';
+ if(win&&!solved){
+  if(!endless()){progress.pass(level);window.recordSolution(level,message)}
+  $('outcome-title').textContent=endless()?'Papan '+round+' selesai':progress.complete()?'Semua level tuntas!':'Level '+(level+1)+' selesai';
+  $('outcome-info').textContent=moves+' putaran. '+(moves===board.par?'Target terbaik tercapai!':'Target efisiensi '+board.par+' putaran.');
+  outcome.querySelector('[value="continue"]').textContent=$('next').textContent;
+  outcome.showModal()
+ }
+ solved=win
 }
 start();

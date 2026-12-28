@@ -46,6 +46,17 @@ function peaks(t,e){return [thermal*t,thermal*t+Math.round(sensitivity*e)]}
 function draw(){
   const target=peaks(...cases[level]);
   const actual=peaks(temperature.valueAsNumber,strain.valueAsNumber);
+  const f=science.format,shift=actual[1]-actual[0];
+  science.formula({
+    title:'Bagaimana menghilangkan pengaruh suhu?',
+    expression:'Δλ<sub>sensor</sub> − Δλ<sub>acuan</sub> = K<sub>ε</sub> ε',
+    value:shift+' pm',
+    definition:'Kedua puncak bergeser '+thermal+' pm per °C. Selisihnya hanya bergantung pada regangan ε. Kepekaan Kε saat ini '+f(sensitivity)+' pm/με. Grafik menunjukkan selisih dalam pm.',
+    variable:'Regangan ε',unit:'με',min:-125,max:125,step:5,start:strain.valueAsNumber,
+    fn:e=>peaks(temperature.valueAsNumber,e)[1]-actual[0],
+    example:(e,v)=>f(actual[0]+v)+' pm − ('+f(actual[0])+' pm) = '+f(v)+' pm',
+    insight:(e,v)=>'Selisih '+f(v)+' pm berasal dari '+f(sensitivity)+' × ('+e+'). Kembali ke grafik dan ubah suhu saja. Kedua puncak bergeser bersama, selisihnya tetap.'
+  });
   const errors=actual.map((x,i)=>Math.abs(target[i]-x));
   const win=errors.every(x=>x===0);
   const x=v=>300+v*.94;
@@ -80,4 +91,15 @@ function draw(){
   $('tip').textContent=errors[0]?'Bagi pergeseran acuan dengan '+thermal+' untuk mencari ΔT.':'Kurangi target sensor dengan target acuan, lalu bagi '+sensitivity.toLocaleString('id-ID')+'.';
   result(errors[0]+' pm',errors[1]+' pm',win?'Selisih '+(actual[1]-actual[0])+' pm menunjukkan '+strain.value+' µε.':errors[0]?'Suhu menggeser kedua puncak bersama. Lihat selisihnya.':'Acuan tepat. Selisih saat ini '+(actual[1]-actual[0])+' pm.',win);
 }
-start();
+if(science.learning)science.lesson({
+  title:'Bagaimana memisahkan regangan dari pengaruh suhu?',
+  expression:'Δλ<sub>sensor</sub> − Δλ<sub>acuan</sub> = K<sub>ε</sub> ε',
+  definition:'Pemanasan 2 °C menggeser kedua puncak 20 pm. Kurangi pergeseran acuan dari sensor. Setiap 1 µε regangan menambah selisih 1,2 pm.',
+  axis:'Selisih pergeseran (pm) terhadap regangan (µε)',
+  variable:'Regangan ε',unit:'µε',min:-100,max:100,step:5,start:50,
+  samples:[['Tertekan',-50],['Netral',0],['Tertarik',50]],
+  fn:e=>1.2*e,
+  example:(e,v)=>(20+v)+' − 20 = 1,2 × ('+e+') = '+v+' pm',
+  insight:(e,v)=>e===0?'Kedua puncak bergeser 20 pm. Selisih nol berarti serat tidak meregang meski suhunya naik.':(e<0?'Kompresi memberi selisih negatif. ':'Tarikan memberi selisih positif. ')+'Pengaruh suhu hilang karena kedua puncak mengalami pergeseran suhu yang sama.'
+});
+else start();

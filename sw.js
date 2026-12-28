@@ -2,8 +2,8 @@ const scope=self.registration.scope;
 const local=['localhost','127.0.0.1','[::1]'].includes(self.location.hostname);
 const refresh=url=>local&&/\.(css|js)$/.test(url.pathname);
 const prefix='mr-portfolio-'+new URL(scope).pathname+'-';
-const version=prefix+'r2';
-const asset=url=>url.href.startsWith(scope)&&/\.(css|js|woff2|svg|png|webp|csv|py)$/.test(url.pathname);
+const version=prefix+'r3';
+const asset=url=>url.href.startsWith(scope)&&/\.(css|js|wasm|woff2|svg|png|webp|csv|py)$/.test(url.pathname);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==version)await caches.delete(name);

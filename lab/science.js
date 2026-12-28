@@ -1,119 +1,114 @@
 'use strict';
-// Each instrument supplies two views of the same measurements and a transfer question.
-window.science=(()=>{
-  const el=id=>document.getElementById(id);
-  const caption=document.querySelector('figcaption');
-  const free=document.body.classList.contains('free-study');
-  const tabs=document.createElement('div');
-  tabs.className='views';
-  tabs.setAttribute('role','group');
-  tabs.setAttribute('aria-label','Tampilan data');
-  if(caption.firstChild.nodeType===Node.TEXT_NODE)caption.firstChild.remove();
-  caption.prepend(tabs);
-  const next=el('next');
-  let alternate=false,study,confirmed=false;
-  const review=document.createElement('dialog');
-  review.className='review';
-  review.setAttribute('aria-labelledby','question');
-  review.innerHTML='<header><span></span><button aria-label="Tutup"><i class="mr-icon mr-clear" aria-hidden="true"></i></button></header><p class="evidence"></p><h2 id="question"></h2><div class="answers"></div><p class="reason" role="status"></p><button class="advance" hidden></button>';
-  document.body.append(review);
-  const answers=review.querySelector('.answers'),reason=review.querySelector('.reason'),advance=review.querySelector('.advance');
-  const close=review.querySelector('header button');
-  close.onclick=()=>review.close();
-  advance.onclick=()=>{review.close();next.click()};
-  function report(match,message){
-    el('status').textContent=message;
-    el('status').classList.toggle('success',match);
-    next.hidden=!match;
-    next.textContent=confirmed?advance.textContent:'Uji pemahaman';
-    next.setAttribute('aria-haspopup',confirmed?'false':'dialog');
+const by=id=>document.getElementById(id),svg=by('instrument');
+const sea='#006b68',fire='#b04625',dark='#12343d',mist='#e4f2ef',rule='#d6e4e1';
+const fmt=(x,n=2)=>Number(x.toFixed(n)).toLocaleString('id-ID',{maximumFractionDigits:n});
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const line=(d,c=sea,w=2,dash='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+const plot=(n,fn,c,w,dash)=>line('M'+times(n+1,i=>fn(i/n).join(' ')+' '),c,w,dash);
+const dot=(x,y,r=5,c=sea)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const box=(x,y,w,h,c=mist,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const label=(x,y,t,c=dark,align='start',size=19)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" fill="'+c+'">'+t+'</text>';
+const marker=(x,y)=>dot(x,y,14,'#ffffff')+dot(x,y,10,fire)+dot(x,y,3,'white');
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const range=(key,title,min,max,step,unit)=>({key,title,min,max,step,unit});
+const choices=(key,items)=>({key,items});
+function discover({initial,steps,draw,drag,animate}){
+ let i=0,state,step,controls,asked=false;
+ const history=[],names=['Amati','Temukan','Buktikan','Periksa','Eksplorasi bebas'];
+ const forward=by('next'),back=by('back'),params=by('params');
+ const value=f=>typeof f==='function'?f(state,i):f;
+ function update(){
+  const [art,caption]=draw(state,i);
+  svg.innerHTML=art;
+  by('caption').textContent=caption;
+  svg.setAttribute('aria-label',caption);
+  for(const c of controls){
+   const v=state[c.key];
+   if(c.items)c.nodes.forEach((b,j)=>b.setAttribute('aria-pressed',String(c.items[j][0]===v)));
+   else{
+    c.input.value=v;
+    const text=typeof c.unit==='function'?c.unit(v):fmt(v,3)+' '+c.unit;
+    c.output.textContent=text;
+    c.input.setAttribute('aria-valuetext',text);
+   }
   }
-  next.addEventListener('click',event=>{
-    if(confirmed||next.hidden||free)return;
-    event.stopImmediatePropagation();
-    const {evidence,question,correct,others,clue,why}=study();
-    const level=progress.current();
-    review.querySelector('header span').textContent='Level '+(level+1)+' / '+progress.total;
-    review.querySelector('.evidence').textContent=evidence;
-    el('question').textContent=question;
-    answers.replaceChildren();
-    reason.textContent='';
-    advance.hidden=true;
-    const choices=[correct,...others];
-    for(let i=choices.length-1;i>0;i--){
-      const j=Math.floor(Math.random()*(i+1));
-      [choices[i],choices[j]]=[choices[j],choices[i]];
-    }
-    for(const text of choices){
-      const b=document.createElement('button');
-      b.textContent=text;
-      b.onclick=()=>{
-        if(confirmed)return;
-        if(text!==correct){
-          b.className='miss';
-          b.disabled=true;
-          reason.textContent=clue;
-          reason.scrollIntoView({block:'nearest'});
-          return;
-        }
-        confirmed=true;
-        b.className='hit';
-        for(const button of answers.children)button.disabled=true;
-        reason.textContent=why;
-        progress.pass(level);
-        window.recordSolution(level,why);
-        advance.textContent=next.textContent=progress.complete()?'Main dari awal':'Level berikutnya';
-        next.setAttribute('aria-haspopup','false');
-        advance.hidden=false;
-        advance.focus({preventScroll:true});
-        advance.scrollIntoView({block:'nearest'});
-      };
-      answers.append(b);
-    }
-    review.showModal();
-    review.scrollTop=0;
-  },true);
-  function views(labels,redraw,question){
-    study=question;
-    tabs.replaceChildren();
-    confirmed=alternate=false;
-    labels.forEach((label,i)=>{
-      const button=document.createElement('button');
-      button.textContent=label;
-      button.setAttribute('aria-pressed',i===0);
-      button.onclick=()=>{
-        alternate=!!i;
-        for(const b of tabs.children)b.setAttribute('aria-pressed',b===button);
-        redraw();
-      };
-      tabs.append(button);
-    });
+  const ok=!step.goal||step.goal(state);
+  by('equation').textContent=value(step.formula)||'';
+  by('finding').textContent=(asked&&!ok&&step.hint?value(step.hint):value(step.note))||'';
+  forward.textContent=i===4?'Mulai lagi':ok?(i===3?'Eksplorasi bebas':'Lanjut'):asked?'Tutup petunjuk':'Petunjuk';
+  forward.classList.toggle('ready',ok);
+ }
+ function change(key,v){
+  if(v===state[key])return;
+  state[key]=v;asked=false;update();
+ }
+ function enter(n,restore=false){
+  i=n;step=steps[n];asked=false;
+  state=restore?history[n]:{...(n?state:initial),...value(step.set)};
+  by('task').textContent=value(step.task);
+  by('progress').textContent=i===4?names[i]:names[i]+'  '+(i+1)+' / 4';
+  back.hidden=!i;by('reset').hidden=i===4;
+  svg.onkeydown=null;
+  svg.removeAttribute('tabindex');
+  if(step.keys){
+   svg.setAttribute('tabindex','0');
+   svg.onkeydown=e=>{
+    if(!e.key.startsWith('Arrow'))return;
+    e.preventDefault();Object.assign(state,step.keys(e.key,state));update();
+   }
   }
-  // Flat tracks and filled signal traces use the same palette as the optical paths.
-  function track(x,y,width,height){
-    return '<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="8" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>';
+  svg.classList.toggle('active',!!drag&&!!step.touch);
+  params.replaceChildren();
+  controls=value(step.controls)||[];
+  for(const c of controls){
+   if(c.items){
+    const row=document.createElement('div');row.className='options';
+    c.nodes=c.items.map(([v,text])=>{
+     const b=document.createElement('button');b.textContent=text;
+     b.onclick=()=>change(c.key,v);row.append(b);return b;
+    });params.append(row);
+   }else{
+    const row=document.createElement('label');
+    row.innerHTML='<span>'+c.title+'</span><output></output><input type="range">';
+    c.input=row.querySelector('input');c.output=row.querySelector('output');
+    Object.assign(c.input,{id:'input-'+c.key,min:c.min,max:c.max,step:c.step});
+    row.htmlFor=c.input.id;
+    c.input.oninput=()=>change(c.key,c.input.valueAsNumber);
+    params.append(row);
+   }
   }
-  function trace(points,baseline){
-    const ends=[[points.at(-1)[0],baseline],[points[0][0],baseline]];
-    return '<polygon points="'+points.concat(ends).join(' ')+'" fill="var(--electric)" opacity=".24"/>'+
-      line(points,'var(--electric)',4);
+  update();
+ }
+ forward.onclick=()=>{
+  if(step.goal&&!step.goal(state)){asked=!asked;update();return}
+  history[i]={...state};enter((i+1)%steps.length);
+  by('task').focus({preventScroll:true});
+ };
+ back.onclick=()=>{if(i)enter(i-1,true)};
+ by('reset').onclick=()=>enter(0);
+ by('concept').onclick=()=>by('theory').showModal();
+ function move(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const pair=drag(p.x,p.y,state,i,e.type);
+  if(!pair)return;
+  if(!Array.isArray(pair)){Object.assign(state,pair);update();return}
+  const [key,v]=pair,c=controls.find(c=>c.key===key);
+  if(!c)return;
+  if(c.items){if(c.items.some(item=>item[0]===v))change(key,v)}
+  else{c.input.value=v;change(key,c.input.valueAsNumber)}
+ }
+ svg.onpointerdown=e=>{
+  if(!step.touch||!e.isPrimary)return;
+  svg.setPointerCapture(e.pointerId);move(e)
+ };
+ svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+ enter(0);
+ if(animate){
+  let last=0;
+  function tick(t){
+   if(!document.hidden&&!by('theory').open)animate(state,Math.min(.06,(t-last)/1000),i);
+   last=t;requestAnimationFrame(tick);
   }
-  // Signed horizontal bars share one scale. A hollow mark denotes the target.
-  function bars(rows,max,unit,signed=true){
-    const step=276/rows.length;
-    const zero=signed?295:146;
-    const x=v=>zero+v/max*(444-zero);
-    return '<g font-size="23" fill="var(--ink)">'+
-      '<path d="M'+zero+' 20V298" stroke="var(--muted)" stroke-width="1.5"/>'+
-      rows.map(([label,value,goal],i)=>{
-        const y=22+step*(i+.5),end=x(value);
-        return '<text x="12" y="'+(y+7)+'">'+label+'</text>'+
-          track(134,y-16,322,32)+
-          '<path d="M'+zero+' '+(y-16)+'v32" stroke="var(--muted)" stroke-width="1.5"/>'+
-          '<rect x="'+Math.min(zero,end)+'" y="'+(y-10)+'" width="'+Math.abs(end-zero)+'" height="20" rx="4" fill="var(--electric)"/>'+
-          (goal==null?'':'<circle cx="'+x(goal)+'" cy="'+y+'" r="10" fill="white" stroke="var(--accent)" stroke-width="4"/>')+
-          '<text x="590" y="'+(y+7)+'" text-anchor="end">'+value.toLocaleString('id-ID',{maximumFractionDigits:2})+unit+'</text>';
-      }).join('')+'<text x="'+zero+'" y="338" text-anchor="middle" fill="var(--muted)">0</text></g>';
-  }
-  return {report,views,bars,track,trace,get alternate(){return alternate}};
-})();
+  requestAnimationFrame(tick);
+ }
+}

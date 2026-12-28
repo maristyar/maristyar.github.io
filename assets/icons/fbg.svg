@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+  <title>Kisi Bragg dan pergeseran panjang gelombang Bragg Δλ</title>
+  <style>
+    text {font:italic 23px Georgia,serif;fill:#123641}
+    @media(max-width:100px){text{font-size:33px} .curves{stroke-width:5} .shift{stroke-width:3.5}}
+  </style>
+  <defs>
+    <path id="peak" d="M8 143C41 143 53 141 61 113C70 81 72 51 83 51S96 81 105 113C113 141 125 143 158 143"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 10H233V52H7Z" fill="#edf7f5"/>
+    <path d="M7 10H233M7 52H233" stroke="#74aba8" stroke-width="2"/>
+    <path d="M7 31H233" stroke="#b2d8d4" stroke-width="19" stroke-linecap="butt"/>
+    <path d="M82 31H158" stroke="#006b68" stroke-width="19" stroke-dasharray="6 4" stroke-linecap="butt"/>
+    <path d="M10 25H65l-6 -5m6 5-6 5M175 25H230l-6 -5m6 5-6 5" stroke="#006b68" stroke-width="3"/>
+    <path d="M65 38H10l6 -5m-6 5 6 5" stroke="#b44625" stroke-width="3"/>
+  </g>
+  <g transform="translate(0 59)">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="curves" stroke-width="3.6">
+      <use href="#peak" stroke="#006b68"/>
+      <use href="#peak" x="74" stroke="#b44625" stroke-dasharray="7 7"/>
+    </g>
+    <path class="shift" d="M83 40H157M91 33L83 40L91 47M149 33L157 40L149 47" stroke="#123641" stroke-width="2.4"/>
+  </g>
+  <text x="120" y="29" text-anchor="middle">Δλ</text>
+  </g>
+</svg>

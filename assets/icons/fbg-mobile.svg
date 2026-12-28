@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" fill="none">
+  <title>Kisi serat Bragg dan pergeseran puncak pantulan</title>
+  <defs>
+    <path id="fiber" d="M2 38H168"/>
+    <path id="peak" d="M186 66C205 66 210 63 215 39C219 17 227 17 231 39S240 66 260 66"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#fiber" stroke="#80bab5" stroke-width="31"/>
+    <use href="#fiber" stroke="#eaf6f4" stroke-width="29"/>
+    <use href="#fiber" stroke="#b0ddd8" stroke-width="11"/>
+    <path d="M62.5 38H107.5" stroke="#006b68" stroke-width="16" stroke-dasharray="3 3"/>
+    <g stroke-linecap="round" stroke-width="2.2">
+      <path d="M8 32H51l-6 -4m6 4-6 4M119 32H162l-6 -4m6 4-6 4" stroke="#006b68"/>
+      <path d="M51 44H8l6 -4m-6 4 6 4" stroke="#b44625"/>
+      <use href="#peak" stroke="#006b68"/>
+      <use href="#peak" x="54" stroke="#b44625" stroke-dasharray="4 4"/>
+      <path d="M223 14H236M265 14H277M228 10L223 14L228 18M272 10L277 14L272 18" stroke="#123641" stroke-width="1.5"/>
+    </g>
+  </g>
+  <text x="250" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic" fill="#123641">Δλ</text>
+</svg>

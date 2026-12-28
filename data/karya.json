@@ -14,7 +14,7 @@
     "short": "Uji akselerometer FBG pada pendorong bawah air",
     "related": [
       "artikel-4",
-      "lab-3"
+      "lab-19"
     ]
   },
   {
@@ -32,7 +32,7 @@
     "short": "Konsistensi sensor FBG tiga sumbu pada pendorong AUV",
     "related": [
       "artikel-3",
-      "lab-2"
+      "lab-8"
     ]
   },
   {
@@ -486,24 +486,6 @@
     "labOrder": 2
   },
   {
-    "id": "lab-6",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Simulasi",
-    "title": "Secrets of Bragg",
-    "short": "Baca Sensor FBG / Teka-teki Bragg / Simulasi / Bragg Shift / Fotonika",
-    "en": "Secrets of Bragg",
-    "detail": "Serat memanas atau tertarik? Pisahkan kedua efek dari pergeseran dua puncak.",
-    "abstract": "Is the fiber heating up or stretching? Use two spectral peaks to separate the effects.",
-    "related": [
-      "publication-1",
-      "publication-2"
-    ],
-    "url": "lab/sensor-fbg/",
-    "labGroup": "science",
-    "labOrder": 2
-  },
-  {
     "id": "lab-7",
     "kind": "lab",
     "year": "2026",
@@ -521,78 +503,6 @@
     "added": 9,
     "preview": "Lewati karang dan selami celah di bawah jaring.",
     "labGroup": "games",
-    "labOrder": 1
-  },
-  {
-    "id": "lab-8",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Simulasi",
-    "title": "The Phantom Frequency",
-    "short": "Bongkar Aliasing / Frekuensi Semu / Phantom Frequency / Pengolahan sinyal",
-    "en": "The Phantom Frequency",
-    "detail": "Tiga frekuensi menghasilkan sampel yang sama. Temukan laju terendah yang membedakan sumbernya.",
-    "abstract": "Three frequencies produce identical samples. Find the lowest sampling rate that identifies the source.",
-    "related": [
-      "artikel-4"
-    ],
-    "url": "lab/aliasing/",
-    "added": 2,
-    "labGroup": "science",
-    "labOrder": 3
-  },
-  {
-    "id": "lab-2",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Simulasi",
-    "title": "Symphony of Waves",
-    "short": "Susun Gelombang / Orkestra Sinus / Wave Mixer / Pengolahan sinyal",
-    "url": "lab/gelombang/",
-    "detail": "Bangun ulang sinyal dari spektrumnya. Bisakah Anda menyetel dua frekuensi yang saling terhubung?",
-    "en": "Symphony of Waves",
-    "abstract": "Rebuild a signal from its spectrum, then tune two frequencies with linked controls.",
-    "related": [
-      "publication-2"
-    ],
-    "added": 3,
-    "labGroup": "science",
-    "labOrder": 4
-  },
-  {
-    "id": "lab-3",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Simulasi",
-    "title": "Echoes of the Deep",
-    "short": "Lacak Suara Bawah Air / Jejak Suara / Echo Hunt / Akustik",
-    "url": "lab/hidrofon/",
-    "detail": "Lacak sumber suara dengan tiga hidrofon saat petunjuk di peta mulai menghilang.",
-    "en": "Echoes of the Deep",
-    "abstract": "Track a sound source with three hydrophones as the map clues disappear.",
-    "related": [
-      "artikel-4",
-      "publication-1"
-    ],
-    "added": 5,
-    "labGroup": "science",
-    "labOrder": 5
-  },
-  {
-    "id": "lab-4",
-    "kind": "lab",
-    "year": "2026",
-    "type": "Simulasi",
-    "title": "A Tale of Photons",
-    "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya / Simulasi / Photon Split / Fotonika interaktif",
-    "url": "lab/pisahkan-cahaya/",
-    "detail": "Susun celah pandu gelombang agar dua warna cahaya tiba di jalur yang berbeda.",
-    "en": "A Tale of Photons",
-    "abstract": "Choose waveguide gaps to route two wavelengths of light to separate outputs.",
-    "related": [
-      "publication-10"
-    ],
-    "labGroup": "science",
     "labOrder": 1
   },
   {
@@ -624,6 +534,7 @@
   },
   {
     "id": "record-fbg",
+    "preview": "Ketua tim pelaksana di BRIN",
     "kind": "record",
     "year": "2026",
     "type": "Pendanaan riset",
@@ -744,7 +655,7 @@
     "added": 4,
     "short": "Tic Tac Toe / Three in a Row / Tiga Segaris / Stack Duel / Tiga Lapis / Adu Tumpuk / Shifting Three / Tiga Bergilir / Triple Play / Strategy",
     "labGroup": "games",
-    "labOrder": 5
+    "labOrder": 6
   },
   {
     "id": "lab-11",
@@ -776,7 +687,7 @@
     "short": "Rubik 1x3x3 Floppy Cube Ivy Cube 2x2 Pyraminx 3x3 / Cube Atlas / Tutorial 3D / The Cube Academy",
     "added": 6,
     "labGroup": "games",
-    "labOrder": 6
+    "labOrder": 9
   },
   {
     "id": "lab-14",
@@ -793,5 +704,133 @@
     "added": 5.5,
     "labGroup": "games",
     "labOrder": 4
+  },
+  {
+    "id": "lab-15",
+    "title": "The Sixty-Four Squares",
+    "kind": "lab",
+    "type": "Strategi",
+    "year": "2026",
+    "en": "The Sixty-Four Squares",
+    "preview": "Bermain catur, belajar notasi, dan pecahkan 100 puzzle.",
+    "detail": "Bermain catur berdua atau melawan komputer. Pelajari notasi, taktik, dan strategi melalui 56 pelajaran dan 100 puzzle.",
+    "url": "lab/catur/",
+    "abstract": "Play chess against a friend or the computer. Explore notation, tactics and strategy with 56 lessons and 100 puzzles.",
+    "short": "Catur chess skakmat notasi Stockfish strategi",
+    "added": 5.25,
+    "labGroup": "games",
+    "labOrder": 8
+  },
+  {
+    "id": "lab-21",
+    "preview": "Rakit gerbang logika dan uji 42 rangkaian.",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Logika",
+    "title": "The Logic Factory",
+    "short": "Logika gerbang digital PCB XOR AND full adder rangkaian",
+    "url": "lab/pabrik-logika/",
+    "detail": "Rakit 42 rangkaian gerbang logika, dari satu gerbang hingga penjumlah biner lengkap.",
+    "en": "The Logic Factory",
+    "abstract": "Solve 42 logic circuits by matching every output in the truth table.",
+    "labGroup": "games",
+    "labOrder": 5,
+    "added": 15
+  },
+  {
+    "id": "lab-22",
+    "preview": "Gabungkan keping senilai. Satu keping akan terkunci setiap empat langkah.",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Strategi",
+    "title": "The Power of Two",
+    "short": "Pangkat dua strategi geser 2048 angka",
+    "url": "lab/pangkat-dua/",
+    "detail": "Gabungkan keping senilai di papan 5 × 5. Rencanakan langkah saat satu keping terkunci selama dua giliran.",
+    "en": "The Power of Two",
+    "abstract": "Merge equal tiles around temporary locks on a five-by-five board.",
+    "labGroup": "games",
+    "labOrder": 7,
+    "added": 16
+  },
+  {
+    "id": "lab-19",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Simulasi",
+    "title": "The Invisible Force",
+    "short": "Sensor FBG serat optik suhu kantilever gaya tesis regangan The Bending Beam massa beban suhu",
+    "url": "lab/kantilever/",
+    "detail": "Timbang benda misterius dengan serat optik. Cari tahu mengapa suhu bisa menipu sensor.",
+    "en": "The Invisible Force",
+    "abstract": "Weigh a mystery mass with an optical fibre and find out how heat can fool the sensor.",
+    "labGroup": "science",
+    "labOrder": 1,
+    "added": 13
+  },
+  {
+    "id": "lab-4",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Simulasi",
+    "title": "The Two Paths",
+    "short": "Fotonika diplexer directional coupler pandu gelombang optik A Tale of Photons kopling port",
+    "url": "lab/pisahkan-cahaya/",
+    "detail": "Rancang pemisah cahaya 1310 dan 1550 nm dengan mengatur panjang dua pandu yang berdekatan.",
+    "en": "The Two Paths",
+    "abstract": "Route 1310 and 1550 nm light to separate ports by changing the coupling length.",
+    "related": [
+      "publication-10"
+    ],
+    "labGroup": "science",
+    "labOrder": 3
+  },
+  {
+    "id": "lab-8",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Simulasi",
+    "title": "The Wrong Frequency",
+    "short": "FBG sinyal digital Fourier FFT DFT spektrum sampling getaran pendorong bawah air The Phantom Frequency roda kamera aliasing",
+    "en": "The Wrong Frequency",
+    "detail": "Atur kamera sampai roda yang berputar maju tampak diam, lalu pulihkan arah geraknya.",
+    "abstract": "Freeze a moving wheel with a camera, then recover its direction.",
+    "related": [
+      "artikel-4"
+    ],
+    "url": "lab/aliasing/",
+    "added": 2,
+    "labGroup": "science",
+    "labOrder": 2
+  },
+  {
+    "id": "lab-23",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Simulasi",
+    "title": "The Confident Mistake",
+    "en": "The Confident Mistake",
+    "url": "lab/batas-keputusan/",
+    "detail": "Uji prediksi getaran mesin. Tambahkan contoh yang terlewat saat pelatihan dan lihat keputusan berubah.",
+    "abstract": "Test a vibration classifier and add missing training examples to change its decision.",
+    "short": "KNN pengolahan analisis data machine learning klasifikasi AI tetangga terdekat The Decision Boundary AI bias data latih",
+    "labGroup": "science",
+    "labOrder": 4,
+    "added": 17
+  },
+  {
+    "id": "lab-24",
+    "kind": "lab",
+    "year": "2026",
+    "type": "Simulasi",
+    "title": "The Missing Power",
+    "en": "The Missing Power",
+    "url": "lab/sel-surya/",
+    "detail": "Pasang beban pada sel surya dan cari titik daya maksimum saat awan melintas.",
+    "abstract": "Connect a load to a solar cell and recover maximum power when a cloud passes.",
+    "short": "Energi terbarukan sel surya organik PV I-V divais elektronika ramah lingkungan MPP Chasing the Sun beban daya",
+    "labGroup": "science",
+    "labOrder": 5,
+    "added": 18
   }
 ]

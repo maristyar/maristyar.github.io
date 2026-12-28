@@ -3,77 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Phantom Frequency — Maristya Rahmadiansyah</title>
+<title>The Wrong Frequency - Maristya Rahmadiansyah</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
 <link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
 <link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
 <link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
-<link rel="stylesheet" href="../eksperimen.css?v=layout21">
-<script defer src="../levels.js?v=layout15"></script>
-<script defer src="../eksperimen.js?v=science1"></script>
-<script defer src="../konsep.js?v=layout14"></script>
-<script defer src="../science.js?v=2"></script>
-<script defer src="lab.js?v=science2"></script>
-<link rel="stylesheet" href="../levels.css?v=layout13">
+<link rel="stylesheet" href="../lab.css?v=layout21">
+
 <link rel="stylesheet" href="../../assets/css/research.css?v=17">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="../../assets/js/navigation.js?v=1"></script>
-<link rel="stylesheet" href="../science.css?v=1">
+<link rel="stylesheet" href="../science.css?v=11">
+
+
 <link rel="stylesheet" href="../mobile.css?v=1">
 <!-- metadata -->
-<meta name="description" content="Tiga frekuensi menghasilkan sampel yang sama. Temukan laju terendah yang membedakan sumbernya.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Ambil sampel getaran pendorong dan bandingkan sinyal asli dengan puncak spektrum yang terbaca.">
 <link rel="canonical" href="https://maristyar.github.io/lab/aliasing/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Phantom Frequency — Maristya Rahmadiansyah">
-<meta property="og:description" content="Tiga frekuensi menghasilkan sampel yang sama. Temukan laju terendah yang membedakan sumbernya.">
+<meta property="og:description" content="Ambil sampel getaran pendorong dan bandingkan sinyal asli dengan puncak spektrum yang terbaca.">
 <meta property="og:url" content="https://maristyar.github.io/lab/aliasing/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-8.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Phantom Frequency","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"url":"https://maristyar.github.io/lab/aliasing/","inLanguage":"id"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The Phantom Frequency","description":"Ambil sampel getaran pendorong dan bandingkan sinyal asli dengan puncak spektrum yang terbaca.","image":"https://maristyar.github.io/images/lab-8.png","author":{"@type":"Person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional"},"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"educationalUse":"interactive simulation","url":"https://maristyar.github.io/lab/aliasing/","inLanguage":"id"}</script>
 <!-- end metadata -->
 </head>
-<body class="science">
+<body>
 <header class="site-header">
 <a class="brand" href="../../index.html"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
-<button id="concept" aria-haspopup="dialog" aria-controls="theory">Konsep</button>
+<button id="concept" aria-haspopup="dialog" aria-controls="theory">Model</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
-<main>
-<h1 lang="en">The Phantom <em>Frequency</em><b>.</b></h1>
-<p data-task="Pilih dugaan frekuensi. Ubah jumlah sampel per detik sampai hanya satu kandidat yang melalui semua titik. Temukan kandidat itu.">Temukan frekuensi asli getaran.</p>
-<section aria-label="The Phantom Frequency">
-<figure>
-<figcaption>Sampel getaran<span id="stage" tabindex="-1"></span></figcaption>
-<div class="viewport"><div id="arena"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 600 360" role="img" aria-label="Sampel getaran"></svg></div></div>
-<div class="axis">Titik adalah sampel. Garis adalah dugaan.</div>
-</figure>
-<div class="tuning">
-<div id="controls"></div>
-<div class="results"><div>Kandidat cocok<strong id="left"></strong></div><div>Galat RMS<strong id="right"></strong></div></div>
-<p id="status" role="status"></p>
-<p hidden id="tip" aria-live="polite"></p>
-<div class="actions"><button hidden id="next"></button>
-<button id="hint" aria-controls="tip" aria-expanded="false"><i class="mr-icon mr-help" aria-hidden="true"></i>Petunjuk</button>
-<button type="button" id="reset" aria-label="Ulangi level ini" title="Ulangi level ini">Ulangi</button>
-<button type="button" id="reset-all" aria-label="Reset ke level 1" title="Reset ke level 1">Reset</button>
-</div>
-
-
-</div>
-</section>
-
+<main class="study">
+<h1 lang="en">The Wrong Frequency<b>.</b></h1>
+<p>Mengapa roda tampak berputar mundur?</p>
+<div class="bench">
+<figure><svg id="instrument" viewBox="0 0 520 360" role="img" aria-label="Atur kamera sampai roda yang berputar maju tampak diam, lalu pulihkan arah geraknya."></svg>
+<figcaption id="caption"></figcaption></figure>
+<div class="notes">
+<div class="line"><span id="progress"></span><button id="reset">Ulangi</button></div>
+<h2 id="task" tabindex="-1"></h2>
+<div id="params"></div>
+<div id="equation"></div>
+<div id="finding" role="status"></div>
+<div class="actions"><button id="back">Kembali</button><button id="next">Lanjut</button></div>
+</div></div>
 </main>
-<dialog id="theory" aria-labelledby="theory-title">
-  <h2 id="theory-title">Mengapa frekuensi bisa menyamar?</h2>
-  <p id="task"></p>
-  <p>Bayangkan sensor yang mengamati getaran motor. Jika pengamatan terlalu jarang, sinyal cepat bisa terlihat lambat. Efek ini disebut aliasing. Di sini ketiga kandidat adalah gelombang kosinus dengan amplitudo dan fase awal yang sama.</p>
-  <p>Misalnya, pada 10 sampel per detik, kosinus 2 Hz, 8 Hz, dan 12 Hz menghasilkan urutan nilai yang sama. Mengukur ulang dengan laju berbeda bisa memisahkan ketiganya. Mengubah laju pada rekaman lama saja tidak memulihkan informasi yang hilang.</p>
-  <p>Grafik menampilkan satu detik. Galat RMS adalah akar rata-rata kuadrat selisih dugaan dan sampel. Galat nol saja belum cukup jika beberapa kandidat masih cocok. Untuk sinyal terbatas pita, pilih laju lebih dari dua kali frekuensi tertinggi untuk menghindari aliasing.</p>
-<!-- related --><nav class="connections" aria-label="Karya terkait"><a href="../../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/"><span>Artikel</span> Analisis Spektrum Frekuensi dengan Fourier Transform</a></nav><!-- end related -->
-<form method="dialog"><button autofocus>Tutup</button></form>
-</dialog><script defer src="../../assets/js/offline.js"></script>
-<script defer src="../panel.js?v=2"></script>
+<dialog id="theory" aria-labelledby="question"><h2 id="question">Gerak semu pada kamera</h2><p>Satu penanda membedakan satu putaran penuh. Kamera hanya merekam sudut penanda setiap 1/fₛ detik. Animasi diperlambat agar setiap bingkai terlihat.</p><p>Kita membaca perpindahan sudut terpendek antarbingkai. Frekuensi tampak adalah f − n fₛ, dengan n bilangan bulat terdekat ke f/fₛ. Tanda negatif berarti mundur. Tepat setengah putaran, arahnya ambigu. Untuk satu penanda, gunakan fₛ > 2f agar gerak terbaca tanpa aliasing.</p><form method="dialog"><button>Tutup</button></form></dialog>
+<script src="../science.js?v=11"></script>
+<script src="lab.js?v=11"></script>
+<script defer src="../../assets/js/offline.js"></script>
 </body></html>

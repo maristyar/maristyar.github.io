@@ -25,9 +25,6 @@ mobile.addEventListener('change', () => {
   if (sheet.open) closeSheet();
   for (const picker of pickers) picker.open = false;
 });
-query.addEventListener('keydown', event => {
-  if (mobile.matches && event.key === 'Enter' && !event.isComposing) query.blur();
-});
 new ResizeObserver(([entry]) => {
   query.placeholder = entry.contentRect.width < 68 ? 'Cari' : 'Cari karya';
 }).observe(query);
@@ -118,6 +115,7 @@ document.querySelector('#top').onclick = () => {
 const works = [...document.querySelectorAll('article')].map(node => ({
   node,
   category: node.closest('section').dataset.category,
+  labGroup: node.closest('.lab-group')?.dataset.group,
   year: node.querySelector('time').textContent,
   text: [node.textContent.replace(node.querySelector('.project-date')?.textContent || '',''),node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
 }));
@@ -196,7 +194,8 @@ function render() {
   const words = query.value.toLowerCase().trim().split(/\s+/);
   saveFilters();
   const matches = works.filter(w => words.every(word => w.text.includes(word)));
-  const inCategory = matches.filter(w => category === 'semua' || w.category === category);
+  const belongs = (w, key) => key === 'semua' ? w.category !== 'lab' || w.labGroup === 'games' : w.category === key;
+  const inCategory = matches.filter(w => belongs(w, category));
   const inYear = w => !activeYear || w.year === activeYear;
   const results = inCategory.filter(inYear);
 
@@ -204,7 +203,7 @@ function render() {
     if (link === current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
     const key = link.hash.slice(1);
-    link.dataset.count = matches.filter(w => inYear(w) && (key === 'semua' || key === w.category)).length;
+    link.dataset.count = matches.filter(w => inYear(w) && belongs(w, key)).length;
   }
   yearLabel.textContent = activeYear || (english?'Year':'Tahun');
   const counts = new Map();
@@ -263,6 +262,11 @@ function render() {
   document.querySelector('#count').textContent = total
     ? (shown < total ? shown+' dari ' : '') + total + unit + (activeYear ? ' pada '+activeYear : '')
     : 'Tidak ada hasil yang cocok. Coba tahun atau kata lain.';
+  if(!total && category==='semua' && matches.some(w=>w.category==='lab'&&inYear(w))){
+    const link=document.createElement('a');
+    link.className='more';link.href='#lab';link.textContent='Lihat hasil di Lab →';
+    document.querySelector('#count').replaceChildren(link);
+  }
 }
 
 clear.onclick = () => {
@@ -279,7 +283,90 @@ function refresh() {
   revealResults();
   render();
 }
-query.addEventListener('input', refresh);
+// Search across the entire catalogue. The underlying list keeps its category filter.
+const suggestions=document.querySelector('#suggestions');
+let highlighted=-1;
+const candidates=works.map(work=>({
+  ...work,
+  title:work.node.querySelector('h3').textContent.trim(),
+  label:work.node.closest('.lab-group')?.getAttribute('aria-label')||work.node.closest('section').querySelector('h2').textContent.trim()
+}));
+function dismiss(){
+  suggestions.hidden=true;
+  highlighted=-1;
+  query.setAttribute('aria-expanded','false');
+  query.removeAttribute('aria-activedescendant');
+}
+function selectSuggestion(item){
+  dismiss();
+  const link=item.node.querySelector('h3 a');
+  if(link&&link.origin===location.origin){
+    location.assign(link.href);
+    return;
+  }
+  query.value=item.title;
+  location.hash=item.category;
+  refresh();
+  query.blur();
+  item.node.tabIndex=-1;
+  item.node.focus({preventScroll:true});
+  item.node.scrollIntoView({block:'center'});
+}
+function suggest(){
+  dismiss();
+  if(document.activeElement!==query)return;
+  const term=query.value.trim().toLowerCase();
+  const words=term.split(/\s+/);
+  const rank=item=>{
+    const title=item.title.toLowerCase();
+    return title.startsWith(term)?0:title.includes(term)?1:item.label.toLowerCase().includes(term)?2:3;
+  };
+  const pool=candidates.filter(w=>(!activeYear||w.year===activeYear)&&words.every(word=>w.text.includes(word)));
+  const rows=term?pool.sort((a,b)=>rank(a)-rank(b)).slice(0,6):
+    ['games','science','signature','artikel'].map(key=>pool.find(w=>(w.labGroup||w.category)===key)).filter(Boolean);
+  // Keep cross-category matches discoverable for broad terms such as FBG.
+  const extra=pool.find(w=>w.labGroup==='science'||w.labGroup==='signature');
+  if(term&&extra&&!rows.includes(extra)&&!rows.some(w=>w.labGroup==='science'||w.labGroup==='signature'))rows[rows.length-1]=extra;
+  suggestions.replaceChildren();
+  if(!rows.length)return;
+  for(const item of rows){
+    const row=document.createElement('div'),name=document.createElement('span'),meta=document.createElement('small');
+    row.id='suggest-'+item.node.id;
+    row.setAttribute('role','option');
+    row.setAttribute('aria-selected','false');
+    name.textContent=item.title;
+    meta.textContent=item.label+' / '+item.year;
+    row.append(name,meta);
+    row.onclick=()=>selectSuggestion(item);
+    suggestions.append(row);
+  }
+  suggestions.hidden=false;
+  suggestions.scrollTop=0;
+  query.setAttribute('aria-expanded','true');
+}
+suggestions.onmousedown=e=>e.preventDefault();
+query.addEventListener('focus',suggest);
+query.addEventListener('click',suggest);
+query.addEventListener('input',()=>{refresh();suggest()});
+query.addEventListener('blur',dismiss);
+query.addEventListener('keydown',event=>{
+  if(event.isComposing)return;
+  if(event.key==='Escape'&&!suggestions.hidden){event.preventDefault();dismiss();return}
+  if(event.key==='Enter'){
+    if(highlighted>=0){event.preventDefault();suggestions.children[highlighted].click()}
+    else {dismiss();if(mobile.matches)query.blur()}
+    return;
+  }
+  if(!['ArrowUp','ArrowDown'].includes(event.key))return;
+  if(suggestions.hidden)suggest();
+  if(suggestions.hidden)return;
+  event.preventDefault();
+  const rows=[...suggestions.children],d=event.key==='ArrowDown'?1:-1;
+  highlighted=highlighted<0?(d===1?0:rows.length-1):(highlighted+d+rows.length)%rows.length;
+  rows.forEach((row,i)=>row.setAttribute('aria-selected',i===highlighted));
+  query.setAttribute('aria-activedescendant',rows[highlighted].id);
+  rows[highlighted].scrollIntoView({block:'nearest'});
+});
 function switchCategory() {
   const previous = links.find(link => link.hasAttribute('aria-current'));
   refresh();

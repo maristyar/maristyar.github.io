@@ -82,7 +82,7 @@
       update();
     }
   }
-  if(study){
+  if(study&&!study.closest(".experiment-modes")){
     const free=document.body.classList.contains('free-study');
     const {trigger}=picker('Mode',()=>['Eksplorasi','Tantangan'].map((label,i)=>({
       label,short:free?label:'Mode',active:free===(i===0),choose:()=>study.click()

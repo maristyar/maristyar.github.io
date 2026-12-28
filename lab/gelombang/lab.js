@@ -28,7 +28,7 @@ function begin(){
   intro.dataset.task=level<7?'Gabungkan '+sliders.length+' gelombang sinus hingga kurva toska mengikuti target merah bata.':'Kontrol berpasangan. '+(level===9?'Setiap penggeser juga menambah amplitudo frekuensi berikutnya sebesar nilainya.':'Penggeser 1 Hz juga menambah amplitudo 2 Hz sebesar nilainya.')+' Cocokkan kedua kurva.';
   if(freeStudy){
     $('stage').textContent='Eksplorasi';
-    intro.textContent='Ciptakan pola gelombang sendiri.';
+    intro.textContent='Susun sinyal getaran FBG.';
     intro.dataset.task='Ubah satu penggeser setiap kali dan lihat cara pola bergabung.';
     document.querySelector('.axis').textContent='Jumlah empat gelombang selama satu detik';
     $('left').parentNode.firstChild.textContent='Puncak mutlak';
@@ -45,6 +45,20 @@ function draw(){
     for(let i=level===9?values.length-1:1;i>0;i--)values[i]+=values[i-1];
   }
   const delta=values.map((a,i)=>target[i]-a);
+  const f=science.format,terms=t=>values.map((a,i)=>a*Math.sin(2*Math.PI*(i+1)*t));
+  const total=t=>terms(t).reduce((a,b)=>a+b,0);
+  science.formula({
+    title:'Mengapa dua gelombang bisa saling menghapus?',
+    expression:'y(t) = Σ Aₖ sin(2πkt)',
+    value:'y(0,1) = '+f(total(.1)),
+    definition:'Pada waktu t detik, jumlahkan simpangan setiap gelombang. k adalah frekuensi dalam Hz dan Aₖ amplitudo bertanda pada spektrum. Sumbu tegak menunjukkan simpangan total.',
+    variable:'Waktu t',unit:'s',min:0,max:1,step:.001,start:.1,fn:total,
+    example:(t,v)=>'y('+f(t)+') ≈ '+terms(t).map(a=>a<-.0005?'('+f(a)+')':f(a)).join(' + ')+' ≈ '+f(v),
+    insight:t=>{
+      const a=terms(t);
+      return a.some(n=>n<-.001)&&a.some(n=>n>.001)?'Ada simpangan positif dan negatif. Keduanya saling mengurangi pada saat ini.':Math.abs(total(t))<.001?'Simpangan total hampir nol. Geser waktu untuk mencari puncaknya.':'Simpangan yang searah saling menguatkan. Bandingkan pada waktu lain.'
+    }
+  });
   const error=Math.hypot(...delta)/Math.sqrt(2);
   const win=error===0;
   const i=delta.findIndex(Boolean);
@@ -69,4 +83,17 @@ function draw(){
   result(error.toFixed(2).replace('.',','),delta.filter(n=>!n).length+' / '+target.length,
     win?(level>=7?'Kopling terimbangi. Galat RMS nol.':'Jumlah gelombang tepat sama dengan target.'):level>=7?(level===9?'Setiap penggeser juga mengubah frekuensi berikutnya.':'Penggeser 1 Hz ikut mengubah 2 Hz.'):'Selisih terbesar ada di '+(1+delta.map(Math.abs).indexOf(Math.max(...delta.map(Math.abs))))+' Hz. Periksa spektrum.',win);
 }
-start();
+if(science.learning){
+  const a=t=>Math.sin(2*Math.PI*t),b=t=>Math.sin(6*Math.PI*t);
+  science.lesson({
+    title:'Kapan dua getaran saling meniadakan?',
+    expression:'y(t) = y₁(t) + y₂(t)',
+    definition:'Dua getaran 1 Hz dan 3 Hz menggeser puncak FBG. Garis utuh adalah jumlah kedua pergeseran pada saat yang sama.',
+    axis:'Pergeseran puncak FBG (pm) terhadap waktu (s)',
+    variable:'Waktu t',unit:'s',min:0,max:1,step:.001,start:.125,
+    samples:[['Searah',.125],['Berlawanan',.2],['Saling hapus',.25]],
+    fn:t=>a(t)+b(t),components:[a,b],
+    example:(t,v)=>science.format(a(t))+' + ('+science.format(b(t))+') ≈ '+science.format(v),
+    insight:(t,v)=>Math.abs(a(t))<.001?'Kedua gelombang melewati titik nol bersamaan.':Math.abs(v)<.001?'Simpangan sama besar dan berlawanan arah. Keduanya saling meniadakan meski masing-masing masih bergetar.':Math.abs(b(t))<.001?'Simpangan kedua nol. Hasilnya sama dengan simpangan pertama.':a(t)*b(t)<0?'Simpangan berbeda tanda. Gelombang yang satu mengurangi simpangan yang lain.':'Simpangan searah saling menguatkan.'
+  });
+}else start();
