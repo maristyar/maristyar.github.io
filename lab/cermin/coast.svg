@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 756">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#628fb5"/><stop offset=".53" stop-color="#f6b395"/><stop offset="1" stop-color="#ffdf99"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#759d9c"/><stop offset=".15" stop-color="#277183"/><stop offset=".53" stop-color="#125266"/><stop offset=".85" stop-color="#146273"/><stop offset="1" stop-color="#2b9192"/></linearGradient>
+ <radialGradient id="glint"><stop stop-color="#ffe29c" stop-opacity=".8"/><stop offset="1" stop-color="#ffdf9b" stop-opacity="0"/></radialGradient>
+ <pattern id="ripples" width="173" height="119" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#b2eade" stroke-linecap="round">
+   <path d="M7 12q13-2 26 0t18 0m6 1h6M101 90l13-1 12 1 10-1M35 68q6-3 12 0t12 0M128 21h12m6 0h3" stroke-width="2" opacity=".25"/>
+   <path d="M73 43h31m-23 5h14M10 104h15m134-50h9M63 96h7M118 10h8M32 35h9" opacity=".46"/>
+   <path d="M4 55q12-4 28 0m52 23q18-5 35 0m7-41h26M48 111h17m83-14h13" stroke-width="3" stroke="#082f4d" opacity=".25"/>
+  </g>
+ </pattern>
+ <g id="gull" fill="none" stroke="#3e4b61" stroke-width="2" stroke-linecap="round"><path d="M-9-3Q-3-4 0 1Q3-4 9-3"/></g>
+ <g id="pine"><path d="M0 0l-6 18h3l-6 12H9L3 18h3Z" fill="#1e4746"/></g>
+ <g id="rock"><path d="M-19 0l4-9 9-5 13 2L18 0Z" fill="#243c46"/><path d="M-19 0l4-9 9-5 13 2-10 4-3 6Z" fill="#916e60"/><path d="M-19 2q14 4 26 0h14" stroke="#c4e5cf" stroke-width="2" fill="none"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h440v108H0z"/>
+<circle cx="274" cy="74" r="88" fill="url(#glint)"/>
+<circle cx="274" cy="74" r="26" fill="#fff3c4"/>
+<path fill="#ffe6bf" opacity=".8" d="M0 39l28-2q9-11 24-6 14-14 29 2l23 3 38 5H0ZM440 22l-44-3q-18-11-34 0l-29 5h107ZM194 63l37-3 39 4ZM308 79l55-4 56 5Z"/>
+<use href="#gull" x="178" y="33"/><use href="#gull" x="207" y="23"/><use href="#gull" transform="translate(155 49) scale(.65)"/>
+<path fill="#917884" d="M0 67l34 3 27 12 37-15 21 12 14 2 49 19 18-4 54 10H0Zm440-14-47 16-14 10-11-3-70 30h142Z"/>
+<path fill="#345363" d="M0 67L56 88l17-4 48 17 33 5H0Zm440 9-25 2-43 19-32 8h100Z"/>
+<path fill="url(#sea)" d="M0 105h440v651H0z"/>
+<ellipse cx="274" cy="106" rx="83" ry="148" fill="url(#glint)" opacity=".55"/>
+<path d="M236 106h73m-64 4h44m7 0h6m-51 6h53m-64 7h33m6 0h16m-50 8h41m-27 9h35m-42 7h16m11 8h17m-32 10h21m-28 15h8" stroke="#ffe5a7" stroke-width="2" opacity=".85"/>
+<path fill="url(#ripples)" d="M0 105h440v651H0z"/>
+<use href="#pine" x="8" y="61"/><use href="#pine" x="19" y="68"/><use href="#pine" x="431" y="61"/><use href="#pine" x="412" y="71"/>
+<use href="#rock" x="8" y="103"/><use href="#rock" x="34" y="106"/><use href="#rock" x="423" y="109"/>
+<use href="#rock" transform="translate(12 705) scale(1.4)"/><use href="#rock" x="34" y="719"/>
+<use href="#rock" transform="translate(422 693) scale(1.4)"/><use href="#rock" x="394" y="704"/>
+</svg>

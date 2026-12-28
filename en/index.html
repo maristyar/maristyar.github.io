@@ -6,7 +6,7 @@
 <title>Research and engineering | Maristya Rahmadiansyah</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/paraf.png?v=white5">
 <link rel="stylesheet" href="../assets/css/game.css?v=layout21">
-<link rel="stylesheet" href="../assets/css/portfolio.css?v=layout28">
+<link rel="stylesheet" href="../assets/css/portfolio.css?v=layout32">
 <link rel="stylesheet" href="../assets/css/controls.css?v=layout21">
 <link rel="stylesheet" href="../assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="../assets/css/navigation.css?v=nav8">
@@ -61,7 +61,7 @@
       <div class="filters"><a href="#publication">Publications</a><a href="#copyright">Patents and copyright</a><a href="#projects">Projects</a><a href="#record">Professional Record</a><a href="#artikel">Articles</a><a href="#lab">Lab</a></div>
       <a id="top" class="nav-link" href="#profile" aria-label="Back to top"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
     </nav>
-    <div id="catalog"><section id="publication" data-category="publication">
+    <div id="catalog" class="focused"><section id="publication" data-category="publication">
         <div class="section-title"><h2>Publications</h2></div>
         <article id="publication-1">
           <div class="meta"><time>2026</time> Journal</div>
@@ -75,7 +75,7 @@
           <div class="meta"><time>2024</time> Journal</div>
           <div><h3><a href="https://doi.org/10.55981/jet.596" target="_blank" rel="noopener noreferrer">Performance Comparison of PID, FOPID, and NN-PID Controller for AUV Steering Problem</a></h3><p>Jurnal Elektronika dan Telekomunikasi, 24(1), pp. 72–79</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">This study examines and compares three Autonomous Underwater Vehicles (AUV) steering control techniques utilizing the following three control algorithms: Proportional-Integral-Derivative (PID), Fractional Order PID (FOIPD), and Neural Network-PID (NN-PID). The objective of this investigation is to gain a comprehensive understanding of each controller's response in terms of step input scenarios, trajectory changes, and when encountering disturbances. The response analysis will evaluate the strengths and weaknesses of the controller by examining parameters such as Rise Time, Settling Time, Settling Min, Settling Max, Overshoot, Peak, and Peak Time for each controller response. To determine the accuracy performance of each controller strategy, the root mean square error (RMSE) technique will be applied, allowing users to confidently select the most suitable controller option. FOPID displays the best settling time of 3.2218 seconds, and PID stands out in rise time, achieving 0.4725 seconds. The results indicate that NN-PID is the top performer as it reduces overshoot to 0.3022%. Among the three controllers that were tested, FOPID had the smallest RMSE value, while the NN-PID control's slower response and larger error resulted in a smaller overshoot than PID and FOPID. This factor is due to the online learning process on NN-PID, which requires time. Based on the simulation results, FOPID outperforms PID in settling time and produces the smallest error due to the inclusion of parameters λ and μ, leading to improved control performance.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
-        <article id="publication-4">
+        <article id="publication-4" class="same-year">
           <div class="meta"><time>2024</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1109/ICRAMET62801.2024.10809250" target="_blank" rel="noopener noreferrer">The Robustness of Linear Quadratic Regulator (LQR) and Linear Quadratic Regulator Tracker (LQRT) Cascaded With Line-Of-Sight (LOS) Guidance Law for Quadrotor to Accomplish SAR Mission</a></h3><p>ICRAMET 2024, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Linear Quadratic Regulator (LQR) algorithm with several patterns is commonly used in quadrotors to examine their capabilities in maintaining positions during search and rescue (SAR) missions. The robustness of conventional LQR and Linear Quadratic Regulator Tracker (LQRT) algorithms cascaded with line-of-sight (LOS) guidance law along a square pattern is compared with and without disturbance and presented in this paper. The systems were analyzed using the root-mean-square error (RMSE) value and time domain response. The results indicate that LQR control without disturbance exhibits a faster response time to reaching the set point, yet it produces a higher overshoot. However, LQRT exhibits a faster settling time and a slight overshoot, while slower in reaching the desired position. Conversely, during the disturbance, LQR control ends with marginally stable for the heave, and the RMSE value remains elevated. Additionally, both end with fluctuated pitch angle position, but LQRT outperforms due to a smaller peak-to-peak deviation. Furthermore, LQRT exhibits a more robust response and stability, with no significant RMSE value change. Therefore, LQRT is the optimal choice for quadrotor utilization in SAR missions and can potentially benefit practitioners, particularly when the mission is under uncertain environment.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
@@ -83,15 +83,15 @@
           <div class="meta"><time>2023</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366558" target="_blank" rel="noopener noreferrer">Transmitter and Receiver Design for Visible Light Communication System with Off-the-Shelf LED Towards its Implementation Possibility for Vehicle to Vehicle/Infrastructure (V2V/V2I) Communication</a></h3><p>ICRAMET 2023, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Spectrum crunch is one of the challenges that arises as a result of the growth of radio communication technology due to its limited spectrum availability. Visible light communication (VLC), utilizing a light-emitting diode (LED) to transmit data and a photodiode to receive it, emerges as one of the solution options for transmitting and receiving data wirelessly due to its speed and much broader spectrum. In this paper, we present a design of a metal-oxide-semiconductor field-effect transistor (MOSFET) as source follower and a non-inverting summing amplifier-based transmitter of a VLC system utilizing off-the-shelf available indoor LED, then experimentally demonstrate the system performance by applying Manchester code to improve DC balance so as the midpoint signal will always have a certain fixed value. Furthermore, the impact of the link distance between the transmitter and the receiver on the performance is investigated by sending 1 Mbps of signal data speed and varying the distance from 50cm to 200cm with an interval of 50cm. The results show that the received encoded signal achieves the DC-balanced data even in a dynamic position and is successfully transmitted at the furthest distance of 200cm. These preliminary results open up the possibility of its application in Vehicle to Vehicle or Vehicle to Infrastructure Communication (V2V and V2I).</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
-        <article id="publication-6">
+        <article id="publication-6" class="same-year">
           <div class="meta"><time>2023</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1109/ICRAMET60171.2023.10366642" target="_blank" rel="noopener noreferrer">Hybrid Control Strategy for Underactuated AUVs to Overcoming Environmental Uncertainties</a></h3><p>ICRAMET 2023, IEEE, pp. 325–330</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Autonomous Underwater Vehicles (AUVs) have transformed marine operations, from deep-sea exploration to environmental monitoring. However, the unpredictable underwater currents and environmental uncertainties pose formidable challenges, especially for underactuated AUVs. This paper introduces a groundbreaking hybrid control strategy amalgamating Line-of-Sight (LOS), Linear Discrete Model Predictive Control (LDMPC), and the Pole-Placement Method. This triad approach is designed to leverage the unique strengths of each method, offering superior resilience against environmental vagaries. Through rigorous simulations, mainly mimicking ocean current disturbances, our results demonstrate the strategy’s exceptional robustness. The AUV’s trajectory mirrored the desired path in pristine conditions, emphasizing the control strategy’s effectiveness. Despite disturbances, the strategy proved adept at counteracting external disruptions, ensuring steadfast and secure navigation. This research marks a significant stride towards enhancing AUVs’ operational efficiency and safety in intricate marine settings.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
-        <article id="publication-7">
+        <article id="publication-7" class="same-year">
           <div class="meta"><time>2023</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1109/IC3INA60834.2023.10285745" target="_blank" rel="noopener noreferrer">Oceanic Dynamic Positioning through Hierarchical LQR Algorithm-Driven Advancements for Underactuated Remotely Operated Underwater Vehicles</a></h3><p>IC3INA 2023, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Marine biodiversity mapping is crucial for conservation efforts. However, the dynamic underwater environment poses challenges in achieving accurate and stable mapping using remotely operated vehicles (ROVs). This research evaluates three control algorithms, proportional-integral-derivative (PID), model predictive (MPC), and linear quadratic regulator (LQR), for ROV dynamic positioning through simulations. Using a mathematical model of the ROV, the study tests position-hold capabilities and disturbance rejection. The LQR outperforms the other methods, demonstrating rapid response times and effective disturbance recovery. In contrast, MPC shows degraded tracking, and PID exhibits sluggish responses. Introducing a multi-stage control architecture with an inner LQR loop further enhances trajectory tracking. The findings suggest that the LQR, especially when optimized and adaptive, provides superior dynamic positioning for ROVs in maritime applications. Future work aims to implement this control approach in a real-world ROV system.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
-        <article id="publication-8">
+        <article id="publication-8" class="same-year">
           <div class="meta"><time>2023</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1088/1742-6596/2498/1/012038" target="_blank" rel="noopener noreferrer">Characterization of Spectroradiometric Based Luminous Flux Measurements for LED Luminaires at BRIN Indonesia</a></h3><p>Journal of Physics: Conference Series, 2498, 012038</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Light Emitting Diode (LED) luminaires are known to have higher efficacy compared to other types of light sources. Therefore, this type of luminaire has been deployed to replace existing conventional types of light sources as means of energy-saving around the world. LED efficacy is commonly measured using a photometer mounted in a goniophotometer or an integrating sphere system. However, due to the different spectral properties of the LEDs compared with the source used in the photometer calibration, mismatch correction needs to be applied in the measurement process. Due to the arduous process of obtaining the correction, the measurement of luminous flux using a spectroradiometer is proposed in this study. By utilizing this device, the mismatch correction does not need to be applied. The measurements of several commercially available LED and energy-saving compact fluorescent luminaires (CFL) show that current LED has twice the efficacy of the CFLs. The LED shows efficacy in the range of 114 lumen/watt. The measurement uncertainty associated with the efficacy of the LED is 4.2%. It is expected that the quality assurance and the accuracy of LEDs luminaires measurement and testing in Indonesia can be improved by using the integrating sphere with the spectroradiometer measurement method.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
@@ -99,7 +99,7 @@
           <div class="meta"><time>2022</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1109/ICITISEE57756.2022.10057689" target="_blank" rel="noopener noreferrer">Performance of Low-cost GPS-RTK for Navigating AGV Outdoors</a></h3><p>ICITISEE 2022, IEEE</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">Nowadays, low-cost GPS-RTK device has an accuracy of 1 cm level. Therefore, the device can be used for navigating AGV outdoors autonomously, following the programmed track. Using two low-cost GPS-RTK receivers separated at a distance on the AGV, an absolute bearing value of AGV can be calculated and obtained to follow the path between two setup waypoints. This work evaluates the performance of the low-cost GPS-RTK devices, especially to know the devices' characteristic of updating data rate to track the route at various speeds while turning the curve, which is a critical point in controlling the AGV movements. Experiment results show that higher bearing error occurs as the AGV speed increases when making a turn.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
-        <article id="publication-10">
+        <article id="publication-10" class="same-year">
           <div class="meta"><time>2022</time> Conference</div>
           <div><h3><a href="https://doi.org/10.1145/3575882.3575892" target="_blank" rel="noopener noreferrer">The Consideration of Attenuation and Chromatic Dispersion Parameters to Long-Haul Optical Communication</a></h3><p>IC3INA 2022, ACM, pp. 50–54</p><div class="paper-tools"><details class="paper-abstract"><summary>Abstract</summary><p lang="en">In long-haul communication, fiber optic cable plays an important role as transmission medium. The C-Band is the typical spectrum used in common optical link implementation, especially for long-range. Generally, dense wavelength division multiplexing (DWDM) uses specific wavelength spectrum based on grid stated in ITU-T G.694.1 recommendation, in which it is proposed to acquire several wavelengths to be used as the channels in the system of DWDM communication-based sensor network. In this paper, C-band DWDM channel determination method is presented. The selected DWDM channels are determined by considering lower attenuation and chromatic dispersion in the G.652.D-based fiber optic from Corning SMF-28 fiber optic technical datasheet towards entire wavelength in C-Band area, thus the optimum channels could be discovered. As conclusion, our research found the attenuation parameter has much more significant effect to Q-factor and BER values compared to the chromatic dispersion effect and the top-five most optimized channels are listed.</p></details><button type="button" class="cite-paper" aria-haspopup="dialog">Cite</button></div></div>
         </article>
@@ -110,7 +110,7 @@
           <div class="meta"><time>2026</time> Copyright</div>
           <div><h3>Three-axis FBG time series for locating underwater sound sources.</h3><p>EC002026067905</p></div>
         </article>
-        <article id="copyright-2">
+        <article id="copyright-2" class="same-year">
           <div class="meta"><time>2026</time> Patent application</div>
           <div><h3><a href="https://www.dgip.go.id/index.php/berita-resmi/2935/download#page=143" target="_blank" rel="noopener noreferrer">Underwater acoustic localization with a fibre sensor array and a physics-informed graph neural network.</a></h3><p>P00202604674</p></div>
         </article>
@@ -118,7 +118,7 @@
           <div class="meta"><time>2025</time> Copyright</div>
           <div><h3>FertControlPro, version 2.</h3><p>EC002025132927</p></div>
         </article>
-        <article id="copyright-4">
+        <article id="copyright-4" class="same-year">
           <div class="meta"><time>2025</time> Patent application</div>
           <div><h3><a href="https://dgip.go.id/berita-resmi/2440/download#page=97" target="_blank" rel="noopener noreferrer">Optical fibre automation for fuel loading in ports.</a></h3><p>P00202507136</p></div>
         </article>
@@ -126,15 +126,15 @@
           <div class="meta"><time>2024</time> Copyright</div>
           <div><h3>Monitoring and control of a port fuel station.</h3><p>000665581</p></div>
         </article>
-        <article id="copyright-6">
+        <article id="copyright-6" class="same-year">
           <div class="meta"><time>2024</time> Copyright</div>
           <div><h3>Handling bulk solids with PLC and SCADA.</h3><p>000649827</p></div>
         </article>
-        <article id="copyright-7">
+        <article id="copyright-7" class="same-year">
           <div class="meta"><time>2024</time> Patent application</div>
           <div><h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/da9760e8432ab3873eb4077be3244d08.pdf#page=77" target="_blank" rel="noopener noreferrer">Aircraft-to-ground communication using submarine optical fibre.</a></h3><p>P00202406513</p></div>
         </article>
-        <article id="copyright-8">
+        <article id="copyright-8" class="same-year">
           <div class="meta"><time>2024</time> Patent application</div>
           <div><h3><a href="https://www.dgip.go.id/uploads/berita_resmi/file/cda006aba062f78a03153c78a6b22690.pdf#page=48" target="_blank" rel="noopener noreferrer">Underwater sensing and communications between two shore stations.</a></h3><p>P00202405985</p></div>
         </article>
@@ -142,7 +142,7 @@
           <div class="meta"><time>2023</time> Copyright</div>
           <div><h3>Vacuum pan monitoring and control.</h3><p>000556684</p></div>
         </article>
-        <article id="copyright-10">
+        <article id="copyright-10" class="same-year">
           <div class="meta"><time>2023</time> Copyright</div>
           <div><h3>Control of a bagasse-fired boiler.</h3><p>000556677</p></div>
         </article>
@@ -151,51 +151,51 @@
         <div class="section-title"><h2>Projects</h2></div>
         <article id="projects-1">
           <div class="meta"><time>2024</time> Industry</div>
-          <div><h3>Export Urea Warehouse Construction Project</h3><p>Oct 2022 – Apr 2024</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M8 12h8v8H8Z"/><path d="M3 20V9l9-5 9 5v11H3ZM8 20v-8h8v8M8 16h8" stroke="currentColor"/></svg><h3>Export Urea Warehouse Construction Project</h3><p>Oct 2022 – Apr 2024</p></div>
         </article>
         <article id="projects-2">
           <div class="meta"><time>2024</time> Industry</div>
-          <div><h3>Phonska V Sub Warehouse Buffer Project</h3><p>Oct 2022 – Apr 2024</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M3 7h18v4H3Z"/><path d="M3 20V7h18v13H3ZM3 11h18M7 20v-5h5v5M12 15h5v5" stroke="currentColor"/></svg><h3>Phonska V Sub Warehouse Buffer Project</h3><p>Oct 2022 – Apr 2024</p></div>
         </article>
         <article id="projects-3">
           <div class="meta"><time>2023</time> Industry</div>
-          <div><h3>AKPI Terminal Development at JIIPE</h3><p>Dec 2023</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M3 12l9-3 9 3-3 5H6Z"/><path d="M12 3v3M6 11V7q0-1 1-1h10q1 0 1 1v4M6 17l-3-5 9-3 9 3-3 5M12 9v8M3 20q2.25 1.5 4.5 0t4.5 0 4.5 0 4.5 0" stroke="currentColor"/></svg><h3>AKPI Terminal Development at JIIPE</h3><p>Dec 2023</p></div>
         </article>
         <article id="projects-4">
           <div class="meta"><time>2021</time> Automation</div>
-          <div><h3>Filling Station On Shore Phase II</h3><p>Jan 2021</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M5 6q0-2 2-2h4q2 0 2 2v5H5Z"/><path d="M3 21h12M5 21V6q0-2 2-2h4q2 0 2 2v15M5 11h8M13 14h2q2 0 2 2t2 2 2-2V9l-3-3" stroke="currentColor"/></svg><h3>Filling Station On Shore Phase II</h3><p>Jan 2021</p></div>
         </article>
         <article id="projects-5">
           <div class="meta"><time>2020</time> Automation</div>
-          <div><h3>Filling Station On Shore Phase I</h3><p>Jun – Nov 2020</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M5 10h14v6H5Z"/><path d="M3 20h18M5 20V9a7 5 0 0 1 14 0v11M5 10h14M5 16h14" stroke="currentColor"/></svg><h3>Filling Station On Shore Phase I</h3><p>Jun – Nov 2020</p></div>
         </article>
         <article id="projects-6">
           <div class="meta"><time>2020</time> Automation</div>
-          <div><h3>Real Time &amp; Automated CIP</h3><p>Oct 2019 – Jan 2020</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M12 8s-3 4-3 5a3 3 0 0 0 6 0c0-1-3-5-3-5Z"/><path d="M4 10a8 8 0 0 1 15-2M19 4v4h-4M20 14a8 8 0 0 1-15 2M5 20v-4h4M12 8s-3 4-3 5a3 3 0 0 0 6 0c0-1-3-5-3-5Z" stroke="currentColor"/></svg><h3>Real Time &amp; Automated CIP</h3><p>Oct 2019 – Jan 2020</p></div>
         </article>
         <article id="projects-7">
           <div class="meta"><time>2019</time> Control systems</div>
-          <div><h3>Conveyor Control System</h3><p>Nov 2018 – Dec 2019</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M8 5h8v9H8Z"/><path d="M6 14h12a3 3 0 0 1 0 6H6a3 3 0 0 1 0-6ZM8 14V5h8v9M12 5v3M7 17h.1M17 17h.1" stroke="currentColor"/></svg><h3>Conveyor Control System</h3><p>Nov 2018 – Dec 2019</p></div>
         </article>
         <article id="projects-8">
           <div class="meta"><time>2019</time> Automation</div>
-          <div><h3>Upgrading Operator Workstation for Frac 1 Plant</h3><p>Jul – Nov 2019</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M4 5h16v11H4Z"/><path d="M5 4h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM12 17v3M8 20h8M6 11h3l2-4 2 7 2-4h3" stroke="currentColor"/></svg><h3>Upgrading Operator Workstation for Frac 1 Plant</h3><p>Jul – Nov 2019</p></div>
         </article>
         <article id="projects-9">
           <div class="meta"><time>2019</time> Training</div>
-          <div><h3>Wonderware System Platform Training</h3><p>Jul 2019</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M3 9l9-5 9 5-9 5Z"/><path d="M3 9l9-5 9 5-9 5ZM6 11v5q6 5 12 0v-5M21 9v7" stroke="currentColor"/></svg><h3>Wonderware System Platform Training</h3><p>Jul 2019</p></div>
         </article>
         <article id="projects-10">
           <div class="meta"><time>2019</time> Control systems</div>
-          <div><h3>Vacuum Pan Control System</h3><p>Jan – Jun 2019</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M5 10h14v4l-7 5-7-5Z"/><path d="M5 7q7-6 14 0v7l-7 5-7-5ZM5 10h14M12 19v2M12 3v11M9 14h6" stroke="currentColor"/></svg><h3>Vacuum Pan Control System</h3><p>Jan – Jun 2019</p></div>
         </article>
         <article id="projects-11">
           <div class="meta"><time>2018</time> Automation</div>
-          <div><h3>Terminal Automation System</h3><p>Oct – Nov 2018</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M3 6h18v8H3Z"/><path d="M4 20h16M6 20v-6M18 20v-6M3 14V6h18v8ZM9 9v2M15 9v2" stroke="currentColor"/></svg><h3>Terminal Automation System</h3><p>Oct – Nov 2018</p></div>
         </article>
         <article id="projects-12">
           <div class="meta"><time>2018</time> Control systems</div>
-          <div><h3>Boiler Control System</h3><p>Oct 2017 – Sep 2018</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" opacity=".13" d="M12 20c-5 0-4-5 0-9 4 4 5 9 0 9Z"/><path d="M5 20V10q0-3 3-3h8q3 0 3 3v10ZM8 7V3M16 7V3M12 20c-5 0-4-5 0-9 4 4 5 9 0 9Z" stroke="currentColor"/></svg><h3>Boiler Control System</h3><p>Oct 2017 – Sep 2018</p></div>
         </article>
       </section>
       <section id="record" data-category="record">
@@ -204,7 +204,7 @@
           <div class="meta"><time>2026</time> Scholarship</div>
           <div><h3>Indonesia Endowment Fund for Education (LPDP) Scholarship</h3><p>Master’s in Electrical Engineering, Universitas Indonesia (2026–2028)</p></div>
         </article>
-        <article id="record-fbg">
+        <article id="record-fbg" class="same-year">
           <div class="meta"><time>2026</time> Research funding</div>
           <div><h3>Augmentasi Data Generatif Berbasis Conditional VAE pada Lokalisasi Sumber Akustik Bawah Air Menggunakan Sensor FBG</h3><p>Research team lead for BRIN’s Underwater Detector Network Research and Innovation Programme</p></div>
         </article>
@@ -216,19 +216,19 @@
           <div class="meta"><time>2024</time> Certification</div>
           <div><h3>Insinyur Profesional Madya (IPM)</h3><p>The Institution of Engineers Indonesia (PII), valid 2024–2029</p></div>
         </article>
-        <article id="record-lift">
+        <article id="record-lift" class="same-year">
           <div class="meta"><time>2024</time> Certification</div>
           <div><h3>Elevator and Escalator Specialist (Ahli Madya)</h3><p>LSP Petakindo Konstruksi Mandiri on behalf of BNSP, valid 2024–2029</p></div>
         </article>
-        <article id="record-auv">
+        <article id="record-auv" class="same-year">
           <div class="meta"><time>2024</time> Research funding</div>
           <div><h3>Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) untuk Pemetaan Keanekaragaman Hayati Bawah Air</h3><p>Principal investigator for BRIN’s Autonomous Electric Vehicle System Prototype Programme</p></div>
         </article>
-        <article id="record-drone">
+        <article id="record-drone" class="same-year">
           <div class="meta"><time>2024</time> Research</div>
           <div><h3>Drone Berbasis Simultaneous Localization and Mapping (SLAM) untuk Deteksi Manusia dalam Kebakaran</h3><p>Technical sub-coordinator for control systems at the BRIN Research Center for Electronics</p></div>
         </article>
-        <article id="record-multisensor">
+        <article id="record-multisensor" class="same-year">
           <div class="meta"><time>2024</time> Research funding</div>
           <div><h3>Karakterisasi Multi Sensor untuk Monitoring Cepat Perubahan Lingkungan Terintegrasi dengan Jaringan Telekomunikasi Optik Jarak Jauh (&gt;200 km)</h3><p>Signal processing and control lead at BRIN. The research was funded through an endowment managed by LPDP.</p></div>
         </article>
@@ -236,7 +236,7 @@
           <div class="meta"><time>2023</time> Supervision</div>
           <div><h3>Design and fabrication of an autonomous underwater vehicle</h3><p>Internship supervisor for two students from Politeknik Negeri Jakarta at BRIN (2023–2024)</p></div>
         </article>
-        <article id="record-auv-2023">
+        <article id="record-auv-2023" class="same-year">
           <div class="meta"><time>2023</time> Research funding</div>
           <div><h3>Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air</h3><p>Principal investigator for BRIN’s Autonomous Electric Vehicle Systems Programme</p></div>
         </article>
@@ -245,23 +245,23 @@
         <div class="section-title"><h2>Articles</h2><p class="language-note">Full articles open in Indonesian.</p></div>
         <article id="artikel-1">
           <div class="meta"><time>2026</time> Photonics</div>
-          <div><h3><a href="../artikel/diplexer-directional-coupler/">Why my diplexer failed in 3D</a></h3><p>In a silica directional coupler, 99.67% of the 1310 nm input reached the intended output in 2D. In 3D that share fell to 64.7%. Tracking both ports distinguishes leakage into the other channel from loss. The next design step is to estimate coupling lengths with the actual cross section.</p><div class="mini-chart" aria-label="1310 nm power at the intended output"><span>2D</span><meter value="99.67" max="100" aria-label="Simulation 2D"></meter><span>99.67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulation 3D"></meter><span>64.7%</span></div></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24H48C80 24 76 54 108 54H132C164 54 160 24 192 24H220" stroke="currentColor"/><path d="M20 96H48C80 96 76 66 108 66H132C164 66 160 96 192 96H220" stroke="var(--accent)"/><circle cx="220" cy="24" r="5" fill="currentColor" stroke="none"/><circle cx="220" cy="96" r="5" fill="var(--accent)" stroke="none"/></svg><h3><a href="../artikel/diplexer-directional-coupler/">Why my diplexer failed in 3D</a></h3><p>In a silica directional coupler, 99.67% of the 1310 nm input reached the intended output in 2D. In 3D that share fell to 64.7%. Tracking both ports distinguishes leakage into the other channel from loss. The next design step is to estimate coupling lengths with the actual cross section.</p><div class="mini-chart" aria-label="1310 nm power at the intended output"><span>2D</span><meter value="99.67" max="100" aria-label="Simulation 2D"></meter><span>99.67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulation 3D"></meter><span>64.7%</span></div></div>
         </article>
         <article id="artikel-2">
           <div class="meta"><time>2026</time> Solar energy</div>
-          <div><h3><a href="../artikel/floating-pv/">Are floating solar panels always cooler?</a></h3><p>Moving a panel onto water changes its ventilation as well as its surroundings. Compare heat-loss coefficients at the same wind speed before attributing a temperature difference to water. The article explores how those assumptions affect energy estimates for Cirata and Sutami.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 76L73 32H196L173 76ZM60 55H183M91 76L114 32M132 76L155 32M30 89q15 -8 30 0t30 0t30 0t30 0t30 0t30 0" stroke="currentColor"/><circle cx="45" cy="29" r="11" fill="var(--accent)" stroke="none"/></svg><h3><a href="../artikel/floating-pv/">Are floating solar panels always cooler?</a></h3><p>Moving a panel onto water changes its ventilation as well as its surroundings. Compare heat-loss coefficients at the same wind speed before attributing a temperature difference to water. The article explores how those assumptions affect energy estimates for Cirata and Sutami.</p></div>
         </article>
         <article id="artikel-3">
           <div class="meta"><time>2025</time> Signal processing</div>
-          <div><h3><a href="../artikel/algoritma-super-cepat-fourier-transform/">How a fast Fourier transform saves work</a></h3><p>A direct discrete Fourier transform repeats many of the same calculations. Start with eight samples, split even and odd indices, then reuse the shorter transforms. The radix-2 algorithm reduces the growth in work from quadratic to N log N.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20,60 22,64 24,68 26,71 28,74 30,75 32,76 34,76 36,74 38,72 40,69 42,66 44,62 46,58 48,54 50,51 52,48 54,46 56,44 58,44 60,45 62,46 64,49 66,52 68,56 70,60 72,64 74,68 76,71 78,74 80,75 82,76 84,76 86,74 88,72 90,69 92,66 94,62 96,58 98,54 100,51 102,48 104,46 106,44 108,44 110,45 112,46 114,49 116,52 118,56 120,60 122,64 124,68 126,71 128,74 130,75 132,76 134,76 136,74 138,72 140,69 142,66 144,62 146,58 148,54 150,51 152,48 154,46 156,44 158,44 160,45 162,46 164,49 166,52 168,56 170,60 172,64 174,68 176,71 178,74 180,75 182,76 184,76 186,74 188,72 190,69 192,66 194,62 196,58 198,54 200,51 202,48 204,46 206,44 208,44 210,45 212,46 214,49 216,52 218,56 220,60 " stroke="currentColor"/><path d="M70 88V29M120 88V15M170 88V44" stroke="var(--accent)"/></svg><h3><a href="../artikel/algoritma-super-cepat-fourier-transform/">How a fast Fourier transform saves work</a></h3><p>A direct discrete Fourier transform repeats many of the same calculations. Start with eight samples, split even and odd indices, then reuse the shorter transforms. The radix-2 algorithm reduces the growth in work from quadratic to N log N.</p></div>
         </article>
         <article id="artikel-4">
           <div class="meta"><time>2025</time> Signal processing</div>
-          <div><h3><a href="../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">What frequencies are in a signal?</a></h3><p>A square wave makes its harmonics visible in a spectrum. I build up the Fourier series, move to sampled data, and compare direct and matrix implementations of the discrete Fourier transform.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 94v-5" stroke="currentColor"/><path d="M36 94v-5" stroke="currentColor"/><path d="M42 94v-5" stroke="currentColor"/><path d="M48 94v-5" stroke="currentColor"/><path d="M54 94v-6" stroke="currentColor"/><path d="M60 94v-10" stroke="currentColor"/><path d="M66 94v-20" stroke="currentColor"/><path d="M72 94v-40" stroke="currentColor"/><path d="M78 94v-63" stroke="currentColor"/><path d="M84 94v-73" stroke="var(--accent)"/><path d="M90 94v-63" stroke="currentColor"/><path d="M96 94v-40" stroke="currentColor"/><path d="M102 94v-20" stroke="currentColor"/><path d="M108 94v-10" stroke="currentColor"/><path d="M114 94v-6" stroke="currentColor"/><path d="M120 94v-5" stroke="currentColor"/><path d="M126 94v-6" stroke="currentColor"/><path d="M132 94v-8" stroke="currentColor"/><path d="M138 94v-12" stroke="currentColor"/><path d="M144 94v-21" stroke="currentColor"/><path d="M150 94v-33" stroke="currentColor"/><path d="M156 94v-44" stroke="currentColor"/><path d="M162 94v-49" stroke="var(--accent)"/><path d="M168 94v-44" stroke="currentColor"/><path d="M174 94v-33" stroke="currentColor"/><path d="M180 94v-21" stroke="currentColor"/><path d="M186 94v-12" stroke="currentColor"/><path d="M192 94v-8" stroke="currentColor"/><path d="M198 94v-6" stroke="currentColor"/><path d="M204 94v-5" stroke="currentColor"/><path d="M210 94v-5" stroke="currentColor"/></svg><h3><a href="../artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/">What frequencies are in a signal?</a></h3><p>A square wave makes its harmonics visible in a spectrum. I build up the Fourier series, move to sampled data, and compare direct and matrix implementations of the discrete Fourier transform.</p></div>
         </article>
         <article id="artikel-5">
           <div class="meta"><time>2025</time> Deep learning</div>
-          <div><h3><a href="../artikel/matematika-di-balik-deep-learning/">The mathematics behind deep learning</a></h3><p>How does a network learn to distinguish handwritten digits? Follow each step from the input pixels through forward propagation and gradient updates, then compare the NumPy implementation with a higher-level library.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 30L120 15 192 30" stroke="#8cbab5"/><path d="M48 30L120 45 192 30" stroke="#8cbab5"/><path d="M48 30L120 75 192 30" stroke="#8cbab5"/><path d="M48 30L120 105 192 30" stroke="#8cbab5"/><path d="M48 60L120 15 192 60" stroke="#8cbab5"/><path d="M48 60L120 45 192 60" stroke="#8cbab5"/><path d="M48 60L120 75 192 60" stroke="#8cbab5"/><path d="M48 60L120 105 192 60" stroke="#8cbab5"/><path d="M48 90L120 15 192 90" stroke="#8cbab5"/><path d="M48 90L120 45 192 90" stroke="#8cbab5"/><path d="M48 90L120 75 192 90" stroke="#8cbab5"/><path d="M48 90L120 105 192 90" stroke="#8cbab5"/><circle cx="48" cy="30" r="6" fill="currentColor" stroke="none"/><circle cx="192" cy="30" r="6" fill="currentColor" stroke="none"/><circle cx="48" cy="60" r="6" fill="currentColor" stroke="none"/><circle cx="192" cy="60" r="6" fill="currentColor" stroke="none"/><circle cx="48" cy="90" r="6" fill="currentColor" stroke="none"/><circle cx="192" cy="90" r="6" fill="currentColor" stroke="none"/><circle cx="120" cy="15" r="6" fill="var(--accent)" stroke="none"/><circle cx="120" cy="45" r="6" fill="var(--accent)" stroke="none"/><circle cx="120" cy="75" r="6" fill="var(--accent)" stroke="none"/><circle cx="120" cy="105" r="6" fill="var(--accent)" stroke="none"/></svg><h3><a href="../artikel/matematika-di-balik-deep-learning/">The mathematics behind deep learning</a></h3><p>How does a network learn to distinguish handwritten digits? Follow each step from the input pixels through forward propagation and gradient updates, then compare the NumPy implementation with a higher-level library.</p></div>
         </article>
       </section>
       <section id="lab" data-category="lab">
@@ -270,57 +270,57 @@
           <div class="lab-label">Games &amp; Puzzles</div>
           <article id="lab-7">
           <div class="meta"><time>2026</time> Reflexes</div>
-          <div><h3><a href="../lab/navigasi-auv/">Beneath the Reef</a></h3><p>Rise over coral and dive under hanging nets as the vehicle accelerates. See how far you can travel without a collision.</p></div>
+          <div><h3><a href="../lab/navigasi-auv/">Beneath the Reef</a></h3><p>Rise over coral and dive under hanging nets as the vehicle accelerates. See how far you can travel without a collision.</p><img class="mini-auv" src="../lab/navigasi-auv/preview.webp" width="960" height="400" alt="" loading="lazy"></div>
         </article>
 <article id="lab-1">
           <div class="meta"><time>2026</time> Logic</div>
-          <div><h3><a href="../lab/cermin/">The Laser Labyrinth</a></h3><p>Turn each mirror by 90 degrees. Reach the detector with as few turns as possible.</p><svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg></div>
+          <div><h3><a href="../lab/cermin/">The Laser Labyrinth</a></h3><p>Rotate the mirrors on the rafts to guide the laser from the pier to the lighthouse.</p><img class="mini-auv" src="../lab/cermin/preview.webp?v=coast1" width="960" height="400" alt="" loading="lazy"></div>
         </article>
 <article id="lab-11">
           <div class="meta"><time>2026</time> Reflexes</div>
-          <div><h3><a href="../lab/lintasan-foton/">Chasing the Light</a></h3><p>Fly a seaplane toward a lighthouse at sunset. Collect batteries, clear floating booms and skim beneath bridges.</p></div>
+          <div><h3><a href="../lab/lintasan-foton/">Chasing the Light</a></h3><p>Fly a seaplane toward a lighthouse at sunset. Collect batteries, clear floating booms and skim beneath bridges.</p><img class="mini-auv" src="../lab/lintasan-foton/preview.webp?v=coast1" width="960" height="400" alt="" loading="lazy"></div>
         </article>
 <article id="lab-14">
           <div class="meta"><time>2026</time> Strategy</div>
-          <div><h3><a href="../lab/snake/">The Freight Line</a></h3><p>Pick up containers at the port and avoid your own freight cars across eleven speed levels.</p></div>
+          <div><h3><a href="../lab/snake/">The Freight Line</a></h3><p>Pick up containers at the port and avoid your own freight cars across eleven speed levels.</p><img class="mini-auv" src="../lab/snake/preview.webp?v=port1" width="960" height="400" alt="" loading="lazy"></div>
         </article>
 <article id="lab-9">
           <div class="meta"><time>2026</time> Strategy</div>
-          <div><h3><a href="../lab/triple-play/">Three in a Row</a></h3><p>Play Classic, Stack Duel or Shifting Three with a friend or challenge the computer at three difficulty levels.</p></div>
+          <div><h3><a href="../lab/triple-play/">Three in a Row</a></h3><p>Play Classic, Stack Duel or Shifting Three with a friend or challenge the computer at three difficulty levels.</p><img class="mini-auv" src="../lab/triple-play/preview.svg" width="960" height="400" alt="" loading="lazy"></div>
         </article>
 <article id="lab-13">
           <div class="meta"><time>2026</time> Logic</div>
-          <div><h3><a href="../lab/rubik/">Twist by Twist</a></h3><p>Explore five twisty puzzles with interactive 3D lessons and practice for 1×3×3, Ivy Cube, 2×2, Pyraminx and 3×3.</p></div>
+          <div><h3><a href="../lab/rubik/">Twist by Twist</a></h3><p>Explore five twisty puzzles with interactive 3D lessons and practice for 1×3×3, Ivy Cube, 2×2, Pyraminx and 3×3.</p><img class="mini-auv" src="../lab/rubik/preview.webp" width="960" height="400" alt="" loading="lazy"></div>
         </article>
         </div>
         <div class="lab-group" data-group="science" role="group" aria-label="Science Experiments">
           <div class="lab-label">Science Experiments</div>
           <article id="lab-4">
           <div class="meta"><time>2026</time> Simulation</div>
-          <div><h3><a href="../lab/pisahkan-cahaya/">A Tale of Photons</a></h3><p>Choose waveguide gaps so that 1310 nm stays on the upper path while 1550 nm crosses to the lower one. The model uses simulated coupling lengths for straight guides.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24H48C80 24 76 54 108 54H132C164 54 160 24 192 24H220" stroke="currentColor"/><path d="M20 96H48C80 96 76 66 108 66H132C164 66 160 96 192 96H220" stroke="var(--accent)"/><circle cx="220" cy="24" r="5" fill="currentColor" stroke="none"/><circle cx="220" cy="96" r="5" fill="var(--accent)" stroke="none"/></svg><h3><a href="../lab/pisahkan-cahaya/">A Tale of Photons</a></h3><p>Choose waveguide gaps to route two wavelengths of light to separate outputs.</p></div>
         </article>
 <article id="lab-6">
           <div class="meta"><time>2026</time> Simulation</div>
-          <div><h3><a href="../lab/sensor-fbg/">Secrets of Bragg</a></h3><p>Match two spectral shifts to separate fibre strain from temperature changes using a reference grating.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46H220M20 74H220M20 60H78M162 60H220" stroke="currentColor"/><path d="M85 51l-4 18" stroke="var(--accent)"/><path d="M92 51l-4 18" stroke="var(--accent)"/><path d="M99 51l-4 18" stroke="var(--accent)"/><path d="M106 51l-4 18" stroke="var(--accent)"/><path d="M113 51l-4 18" stroke="var(--accent)"/><path d="M120 51l-4 18" stroke="var(--accent)"/><path d="M127 51l-4 18" stroke="var(--accent)"/><path d="M134 51l-4 18" stroke="var(--accent)"/><path d="M141 51l-4 18" stroke="var(--accent)"/><path d="M148 51l-4 18" stroke="var(--accent)"/><path d="M155 51l-4 18" stroke="var(--accent)"/></svg><h3><a href="../lab/sensor-fbg/">Secrets of Bragg</a></h3><p>Is the fiber heating up or stretching? Use two spectral peaks to separate the effects.</p></div>
         </article>
 <article id="lab-8">
           <div class="meta"><time>2026</time> Simulation</div>
-          <div><h3><a href="../lab/aliasing/">The Phantom Frequency</a></h3><p>Three vibrations leave the same trace. Change the sampling rate to identify the source.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20,60 22,70 24,79 26,85 28,88 30,87 32,82 34,73 36,64 38,53 40,44 42,36 44,32 46,32 48,36 50,44 52,53 54,64 56,73 58,82 60,87 62,88 64,85 66,79 68,70 70,60 72,50 74,41 76,35 78,32 80,33 82,38 84,47 86,56 88,67 90,76 92,84 94,88 96,88 98,84 100,76 102,67 104,56 106,47 108,38 110,33 112,32 114,35 116,41 118,50 120,60 122,70 124,79 126,85 128,88 130,87 132,82 134,73 136,64 138,53 140,44 142,36 144,32 146,32 148,36 150,44 152,53 154,64 156,73 158,82 160,87 162,88 164,85 166,79 168,70 170,60 172,50 174,41 176,35 178,32 180,33 182,38 184,47 186,56 188,67 190,76 192,84 194,88 196,88 198,84 200,76 202,67 204,56 206,47 208,38 210,33 212,32 214,35 216,41 218,50 220,60 " stroke="#87b8b5"/><path d="M20,60 22,62 24,64 26,65 28,67 30,69 32,70 34,72 36,73 38,75 40,76 42,78 44,79 46,80 48,82 50,83 52,84 54,85 56,85 58,86 60,87 62,87 64,88 66,88 68,88 70,88 72,88 74,88 76,88 78,87 80,87 82,86 84,85 86,85 88,84 90,83 92,82 94,80 96,79 98,78 100,76 102,75 104,73 106,72 108,70 110,69 112,67 114,65 116,64 118,62 120,60 122,58 124,56 126,55 128,53 130,51 132,50 134,48 136,47 138,45 140,44 142,42 144,41 146,40 148,38 150,37 152,36 154,35 156,35 158,34 160,33 162,33 164,32 166,32 168,32 170,32 172,32 174,32 176,32 178,33 180,33 182,34 184,35 186,35 188,36 190,37 192,38 194,40 196,41 198,42 200,44 202,45 204,47 206,48 208,50 210,51 212,53 214,55 216,56 218,58 220,60 " stroke="currentColor"/><circle cx="20" cy="60" r="4" fill="var(--accent)" stroke="none"/><circle cx="60" cy="86.6295824562643" r="4" fill="var(--accent)" stroke="none"/><circle cx="100" cy="76.45798706418925" r="4" fill="var(--accent)" stroke="none"/><circle cx="140" cy="43.54201293581076" r="4" fill="var(--accent)" stroke="none"/><circle cx="180" cy="33.3704175437357" r="4" fill="var(--accent)" stroke="none"/><circle cx="220" cy="59.99999999999999" r="4" fill="var(--accent)" stroke="none"/></svg><h3><a href="../lab/aliasing/">The Phantom Frequency</a></h3><p>Three frequencies produce identical samples. Find the lowest sampling rate that identifies the source.</p></div>
         </article>
 <article id="lab-2">
           <div class="meta"><time>2026</time> Simulation</div>
-          <div><h3><a href="../lab/gelombang/">Symphony of Waves</a></h3><p>Shape your own wave or follow a target, starting with two sliders.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20,60 22,64 24,68 26,72 28,75 30,79 32,82 34,85 36,87 38,89 40,90 42,91 44,92 46,92 48,91 50,90 52,89 54,87 56,85 58,82 60,79 62,75 64,72 66,68 68,64 70,60 72,56 74,52 76,48 78,45 80,41 82,38 84,35 86,33 88,31 90,30 92,29 94,28 96,28 98,29 100,30 102,31 104,33 106,35 108,38 110,41 112,45 114,48 116,52 118,56 120,60 122,64 124,68 126,72 128,75 130,79 132,82 134,85 136,87 138,89 140,90 142,91 144,92 146,92 148,91 150,90 152,89 154,87 156,85 158,82 160,79 162,75 164,72 166,68 168,64 170,60 172,56 174,52 176,48 178,45 180,41 182,38 184,35 186,33 188,31 190,30 192,29 194,28 196,28 198,29 200,30 202,31 204,33 206,35 208,38 210,41 212,45 214,48 216,52 218,56 220,60 " stroke="currentColor"/><path d="M20,76 22,78 24,79 26,79 28,79 30,78 32,76 34,74 36,71 38,68 40,65 42,61 44,58 46,54 48,51 50,48 52,45 54,43 56,42 58,41 60,41 62,42 64,43 66,45 68,47 70,50 72,53 74,56 76,60 78,63 80,67 82,70 84,73 86,75 88,77 90,78 92,79 94,79 96,78 98,77 100,75 102,72 104,69 106,66 108,62 110,59 112,55 114,52 116,49 118,46 120,44 122,42 124,41 126,41 128,41 130,42 132,44 134,46 136,49 138,52 140,55 142,59 144,62 146,66 148,69 150,72 152,75 154,77 156,78 158,79 160,79 162,78 164,77 166,75 168,73 170,70 172,67 174,64 176,60 178,57 180,53 182,50 184,47 186,45 188,43 190,42 192,41 194,41 196,42 198,43 200,45 202,48 204,51 206,54 208,58 210,61 212,65 214,68 216,71 218,74 220,76 " stroke="var(--accent)"/></svg><h3><a href="../lab/gelombang/">Symphony of Waves</a></h3><p>Rebuild a signal from its spectrum, then tune two frequencies with linked controls.</p></div>
         </article>
 <article id="lab-3">
           <div class="meta"><time>2026</time> Simulation</div>
-          <div><h3><a href="../lab/hidrofon/">Echoes of the Deep</a></h3><p>Locate a flight recorder, a buoy and mysterious sound sources using arrival times at three hydrophones.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 33q12 -6 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0M55 40V82M185 40V82M85 72q35 -32 70 0M100 81q20 -19 40 0" stroke="currentColor"/><circle cx="120" cy="92" r="6" fill="var(--accent)" stroke="none"/><circle cx="55" cy="82" r="5" fill="currentColor" stroke="none"/><circle cx="185" cy="82" r="5" fill="currentColor" stroke="none"/></svg><h3><a href="../lab/hidrofon/">Echoes of the Deep</a></h3><p>Track a sound source with three hydrophones as the map clues disappear.</p></div>
         </article>
         </div>
         <div class="lab-group" data-group="signature" role="group" aria-label="Signature">
           <div class="lab-label">Signature</div>
           <article id="lab-5">
           <div class="meta"><time>2026</time> Interactive</div>
-          <div><h3><a href=".././?lab=1#play">From Noise to Knowledge</a></h3><p>Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials.</p></div>
+          <div><svg class="work-art" aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="120" cy="60" r="2" fill="var(--accent)" stroke="none"/><circle cx="126.75463180551151" cy="55.57563770675253" r="3" fill="currentColor" stroke="none"/><circle cx="105.91210499828264" cy="60.742453494443545" r="4" fill="currentColor" stroke="none"/><circle cx="133.74673064521392" cy="66.32217231372708" r="2" fill="currentColor" stroke="none"/><circle cx="116.51346437554041" cy="48.18374573047048" r="3" fill="currentColor" stroke="none"/><circle cx="108.00186480465607" cy="71.32148888884893" r="4" fill="var(--accent)" stroke="none"/><circle cx="143.65368818696265" cy="56.181480305744195" r="2" fill="currentColor" stroke="none"/><circle cx="96.51718357244025" cy="52.686954140262024" r="3" fill="currentColor" stroke="none"/><circle cx="129.710412570045" cy="75.9390978282657" r="4" fill="currentColor" stroke="none"/><circle cx="131.4375147496483" cy="43.35950805154583" r="2" fill="currentColor" stroke="none"/><circle cx="91.3630977629458" cy="68.04823079288511" r="3" fill="var(--accent)" stroke="none"/><circle cx="151.65005601461124" cy="65.94799323620241" r="4" fill="currentColor" stroke="none"/><circle cx="102.61750871875795" cy="42.02152289906857" r="2" fill="currentColor" stroke="none"/><circle cx="112.27501480064763" cy="81.13094549046784" r="3" fill="currentColor" stroke="none"/><circle cx="150.5980114690332" cy="47.07892381066002" r="4" fill="currentColor" stroke="none"/><circle cx="81.58857017494125" cy="57.026392566922844" r="2" fill="var(--accent)" stroke="none"/><circle cx="145.7958693177947" cy="78.34247326317073" r="3" fill="currentColor" stroke="none"/><circle cx="121.67782598303936" cy="35.28185759428048" r="4" fill="currentColor" stroke="none"/><circle cx="90.093174489231" cy="78.05573160059237" r="2" fill="currentColor" stroke="none"/><circle cx="163.54104550251157" cy="58.77368504968805" r="3" fill="currentColor" stroke="none"/><circle cx="85.64260706498405" cy="42.823124898422016" r="4" fill="var(--accent)" stroke="none"/><circle cx="126.14579434805373" cy="87.24706436039148" r="2" fill="currentColor" stroke="none"/><circle cx="146.75730379281936" cy="36.88600402903127" r="3" fill="currentColor" stroke="none"/><circle cx="73.21998587078797" cy="66.33931385131389" r="4" fill="currentColor" stroke="none"/><circle cx="162.52732259547616" cy="74.59156125401626" r="2" fill="currentColor" stroke="none"/><circle cx="104.75946894488916" cy="31.42761058754531" r="3" fill="var(--accent)" stroke="none"/><circle cx="98.6578261791917" cy="87.78532313968772" r="4" fill="currentColor" stroke="none"/><circle cx="167.9131750934336" cy="47.93525984996981" r="2" fill="currentColor" stroke="none"/><circle cx="70.18941805801683" cy="49.2852375865653" r="3" fill="currentColor" stroke="none"/><circle cx="145.10426006185983" cy="88.58530051667715" r="4" fill="currentColor" stroke="none"/><circle cx="133.90247814065842" cy="28.212902042535163" r="2" fill="var(--accent)" stroke="none"/><circle cx="73.20238869237701" cy="78.09956041798333" r="3" fill="currentColor" stroke="none"/><circle cx="175.7624458628344" cy="65.70945420351254" r="4" fill="currentColor" stroke="none"/><circle cx="84.77078413998393" cy="32.774922480187115" r="2" fill="currentColor" stroke="none"/><circle cx="115.25832233127655" cy="94.86984280777496" r="3" fill="currentColor" stroke="none"/><circle cx="163.37612429749942" cy="35.861560474338084" r="4" fill="var(--accent)" stroke="none"/><circle cx="60.001153950200674" cy="60.22327151473666" r="2" fill="currentColor" stroke="none"/><circle cx="165.10786588834605" cy="84.48470862803222" r="3" fill="currentColor" stroke="none"/><circle cx="114.22545435503127" cy="23.176153593983393" r="4" fill="currentColor" stroke="none"/><circle cx="82.31660187909604" cy="89.87952714120695" r="2" fill="currentColor" stroke="none"/><circle cx="182.20755108404825" cy="53.15314585191194" r="3" fill="var(--accent)" stroke="none"/><circle cx="65.75493750881473" cy="39.58700535644351" r="4" fill="currentColor" stroke="none"/><circle cx="137.22589664154583" cy="97.48568599561867" r="2" fill="currentColor" stroke="none"/><circle cx="149.8471682480609" cy="24.96726163820619" r="3" fill="currentColor" stroke="none"/><circle cx="57.84160593427272" cy="73.89533220117869" r="4" fill="currentColor" stroke="none"/><circle cx="182.17287542756773" cy="75.11396976259157" r="2" fill="var(--accent)" stroke="none"/><circle cx="90.85041155750208" cy="23.256176876815374" r="3" fill="currentColor" stroke="none"/><circle cx="99.91473543389694" cy="99.32899150793816" r="4" fill="currentColor" stroke="none"/><circle cx="179.71149247946488" cy="38.918407087818736" r="2" fill="currentColor" stroke="none"/><circle cx="51.533818558495014" cy="51.25600093922634" r="3" fill="currentColor" stroke="none"/><circle cx="161.05541055892792" cy="94.5427731223426" r="4" fill="var(--accent)" stroke="none"/><circle cx="128.69899035731376" cy="17.470505245949482" r="2" fill="currentColor" stroke="none"/><circle cx="65.17720492564338" cy="88.10704556663036" r="3" fill="currentColor" stroke="none"/><circle cx="192.75777123232137" cy="61.50679166106933" r="4" fill="currentColor" stroke="none"/><circle cx="67.55733116632535" cy="29.114470462422844" r="2" fill="currentColor" stroke="none"/><circle cx="123.93678418682208" cy="104.43445310674926" r="3" fill="var(--accent)" stroke="none"/><circle cx="167.54653673617386" cy="25.327854638305972" r="4" fill="currentColor" stroke="none"/><circle cx="45.24793194324968" cy="66.35343967044851" r="2" fill="currentColor" stroke="none"/><circle cx="182.81811954757777" cy="85.83405094719453" r="3" fill="currentColor" stroke="none"/><circle cx="102.61359166544271" cy="15.109281472885137" r="4" fill="currentColor" stroke="none"/><circle cx="81.96563088406013" cy="100.48727251548169" r="2" fill="var(--accent)" stroke="none"/><circle cx="194.2367536809792" cy="45.439588431384806" r="3" fill="currentColor" stroke="none"/><circle cx="48.285890588180024" cy="40.49227988572153" r="4" fill="currentColor" stroke="none"/><circle cx="151.16864886560074" cy="103.79800815152944" r="2" fill="currentColor" stroke="none"/><circle cx="146.53109424414166" cy="14.716488941833909" r="3" fill="currentColor" stroke="none"/><circle cx="48.908251246300495" cy="82.81549414960611" r="4" fill="var(--accent)" stroke="none"/><circle cx="198.7061873237692" cy="72.0797759790516" r="2" fill="currentColor" stroke="none"/><circle cx="75.22623654687628" cy="18.886600259188725" r="3" fill="currentColor" stroke="none"/><circle cx="106.63292754162265" cy="108.82290133330153" r="4" fill="currentColor" stroke="none"/><circle cx="185.29512889026557" cy="29.191614590288935" r="2" fill="currentColor" stroke="none"/><circle cx="36.5704969755207" cy="56.22819817171902" r="3" fill="var(--accent)" stroke="none"/><circle cx="177.68185316893448" cy="96.85389224219193" r="4" fill="currentColor" stroke="none"/><circle cx="118.94750822833362" cy="9.092228353763048" r="2" fill="currentColor" stroke="none"/><circle cx="63.07431208898214" cy="98.22836355520154" r="3" fill="currentColor" stroke="none"/><circle cx="205.5933652683347" cy="54.84642881732325" r="4" fill="currentColor" stroke="none"/><circle cx="50.618146514564216" cy="28.903102622718322" r="2" fill="var(--accent)" stroke="none"/></svg><h3><a href=".././?lab=1#play">From Noise to Knowledge</a></h3><p>Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials.</p></div>
         </article>
         </div>
       </section></div>

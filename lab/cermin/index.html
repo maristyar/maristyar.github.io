@@ -10,25 +10,25 @@
 <link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css">
-<link rel="stylesheet" href="../eksperimen.css?v=layout21">
-<script defer src="../levels.js?v=layout13"></script>
-<script defer src="../eksperimen.js?v=layout10"></script>
-<script defer src="../konsep.js?v=layout13"></script>
-<script defer src="../instrumen.js?v=2"></script>
-<script defer src="lab.js?v=lab21"></script>
+<link rel="stylesheet" href="../lab.css?v=layout21">
+<script defer src="../levels.js?v=layout15"></script>
+<script defer src="../eksperimen.js?v=layout11"></script>
+<script defer src="../konsep.js?v=layout14"></script>
+<script defer src="lab.js?v=coast3"></script>
 <link rel="stylesheet" href="../levels.css?v=layout13">
 <link rel="stylesheet" href="../../assets/css/research.css?v=17">
-<link rel="stylesheet" href="../instrumen.css?v=2">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="../../assets/js/navigation.js?v=1"></script>
+<link rel="stylesheet" href="coast.css?v=2">
 <link rel="stylesheet" href="../mobile.css?v=1">
 <!-- metadata -->
-<meta name="description" content="Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.">
+<meta name="description" content="Putar cermin di atas rakit untuk mengarahkan laser dari dermaga ke mercusuar.">
 <link rel="canonical" href="https://maristyar.github.io/lab/cermin/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Laser Labyrinth — Maristya Rahmadiansyah">
-<meta property="og:description" content="Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.">
+<meta property="og:description" content="Putar cermin di atas rakit untuk mengarahkan laser dari dermaga ke mercusuar.">
 <meta property="og:url" content="https://maristyar.github.io/lab/cermin/">
 <meta property="og:image" content="https://maristyar.github.io/images/lab-1.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,18 +41,20 @@
 <button id="concept" aria-haspopup="dialog" aria-controls="theory">Konsep</button>
 <a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
 </header>
-<main>
+<main class="coast">
 <h1 lang="en">The Laser <em>Labyrinth</em><b>.</b></h1>
-<p data-task="Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.">Putar cermin agar sinar mengenai target.</p>
-<section aria-label="The Laser Labyrinth">
-<figure>
-<figcaption>Lintasan sinar<span id="stage" tabindex="-1"></span></figcaption>
-<div class="viewport"><div id="arena" class="mirror-board"><svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 720 360" role="img" aria-label="Lintasan sinar. Pilih cermin untuk memutarnya 90°"></svg></div></div>
-<div class="axis">Pilih cermin untuk memutarnya 90°</div>
-</figure>
-<div class="tuning">
-<div id="controls"></div>
-<div class="results"><div>Putaran<strong id="left"></strong></div><div>Pantulan<strong id="right"></strong></div></div>
+<p data-task="Arahkan laser dari dermaga ke sensor merah mercusuar dengan sesedikit mungkin putaran cermin.">Pantulkan laser dari dermaga ke mercusuar.</p>
+<div class="stats">
+<span id="stage" tabindex="-1"></span>
+<span>Putaran <strong id="left"></strong></span>
+<span>Pantulan <strong id="right"></strong></span>
+</div>
+<div class="channel"><div id="arena" aria-label="Papan cermin" role="group">
+<svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="0 0 440 756" role="img" aria-label="Lintasan sinar"></svg>
+</div></div>
+<div class="tuning" data-levels="42">
+<progress class="levels" aria-label="Level selesai" value="0" max="42"></progress>
+<div id="controls" hidden></div>
 <p id="status" role="status"></p>
 <p hidden id="tip" aria-live="polite"></p>
 <div class="actions"><button hidden id="next"></button>
@@ -63,13 +65,20 @@
 
 
 </div>
-</section>
-
 </main>
+<dialog id="outcome" class="reset-dialog" aria-labelledby="outcome-title" aria-describedby="outcome-info">
+  <h2 id="outcome-title"></h2>
+  <p id="outcome-info"></p>
+  <form method="dialog">
+    <button value="view">Lihat papan</button>
+    <button value="continue" autofocus></button>
+  </form>
+</dialog>
 <dialog id="theory" aria-labelledby="theory-title">
   <h2 id="theory-title">Bagaimana cermin membelokkan sinar?</h2>
   <p id="task"></p>
-  <p>Sudut datang sama dengan sudut pantul jika keduanya diukur terhadap garis normal cermin. Dalam permainan ini, sinar selalu mengenai cermin pada sudut 45° sehingga lintasannya berbelok 90°.</p><p>Warna merah bata pada cermin menandakan bahwa sinar mengenainya. Putaran menghitung tindakan Anda, sedangkan pantulan menghitung berapa kali sinar mengenai cermin pada lintasan saat ini.</p>
+  <p>Mulai level 6, jumlah putaran dibatasi. Mulai level 11, sinar harus melewati semua kristal emas dalam satu lintasan menuju mercusuar. Kristal yang terkena sinar berubah menjadi toska.</p>
+  <p>Sudut datang sama dengan sudut pantul jika keduanya diukur terhadap garis normal cermin. Dalam permainan ini, sinar selalu mengenai cermin pada sudut 45° sehingga lintasannya berbelok 90°.</p><p>Cermin yang terkena sinar menyala toska. Ketuk cermin untuk memutarnya 90°. Sensor merah di mercusuar berubah menjadi hijau saat menerima sinar. Putaran menghitung tindakan Anda, sedangkan pantulan menghitung berapa kali sinar mengenai cermin pada lintasan saat ini.</p>
   <a class="read" href="../../karya.html#lab">Jelajahi Lab lainnya<i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a>
   <form method="dialog"><button autofocus>Tutup</button></form>
 </dialog><script defer src="../../assets/js/offline.js"></script>

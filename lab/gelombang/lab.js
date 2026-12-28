@@ -2,7 +2,26 @@
 const targets=[[7,4],[5,-4,3],[-3,6,-5],[4,3,-2,2],[-4,5,2,-3],[3,-4,5,-3,1],
   [-4,-2,2,4,-3],[5,-3,2,1],[-4,2,3,-1,2],[3,-2,1,2,1]];
 let sliders;
+function interpret(){
+  const v=targets[level],i=level%v.length,a=v[i];
+  const evidence='Amplitudo komponen '+(i+1)+' Hz adalah '+a+'.';
+  if(level>=7){
+    const n=level===9?2:1;
+    return {evidence,question:'Penggeser '+n+' Hz dinaikkan satu langkah. Amplitudo mana yang berubah?',
+      correct:n+' Hz dan '+(n+1)+' Hz',others:['Hanya '+n+' Hz','Semua komponen'],
+      clue:'Periksa hubungan antar-penggeser di level ini.',
+      why:'Satu langkah menambah 1 pada dua komponen yang berdekatan. Keduanya perlu diperhitungkan saat menyetel sinyal.'};
+  }
+  if(level%2)return {evidence,question:'Jika tanda komponen ini dibalik, apa yang terjadi pada RMS sinyal selama satu detik?',
+    correct:'Tetap sama',others:['Selalu naik','Selalu turun'],clue:'RMS untuk komponen ini bergantung pada kuadrat amplitudonya.',
+    why:'Komponen sinus berfrekuensi bulat saling ortogonal dalam satu detik. Bentuk sinyal berubah, tetapi jumlah kuadrat amplitudo tetap.'};
+  const time=1/(4*(i+1));
+  return {evidence,question:'Jika komponen ini dihapus, berapa perubahan sinyal pada t = 1/'+4*(i+1)+' detik?',
+    correct:String(-a),others:[String(a),'0'],clue:'Sinus bernilai +1 pada seperempat siklus. Kurangi kontribusi komponen itu.',
+    why:'Pada seperempat siklus, sinus bernilai 1. Kontribusinya '+a+' pada t ≈ '+time.toLocaleString('id-ID')+' detik. Menghapusnya mengubah jumlah sebesar '+(-a)+'.'};
+}
 function begin(){
+  science.views(['Sinyal','Spektrum'],draw,interpret);
   sliders=(freeStudy?[0,0,0,0]:targets[level]).map((_,i)=>range((i+1)+' Hz',-8,8,i===0?2:0,1,'',draw));
   const intro=document.querySelector('main > p');
   intro.textContent=level<7?'Padukan '+sliders.length+' gelombang sesuai pola.':'Atur pasangan gelombang sesuai pola.';
@@ -32,10 +51,13 @@ function draw(){
   // Same vertical scale for both traces, including extreme combinations.
   const scale=16/Math.max(24,values.reduce((sum,x)=>sum+Math.abs(x),0));
   svg.setAttribute('aria-label','Amplitudo target dari 1 Hz: '+target.join(', ')+'. Hasil: '+values.join(', '));
-  svg.innerHTML=grid()+'<path d="M0 180H600" stroke="var(--muted)"/>'+
-    '<g transform="translate(0 '+(180*(1-scale))+') scale(1 '+scale+')">'+
-    line(wave(values),'var(--electric)',8)+(freeStudy?'':line(wave(target),'var(--accent)',5,'12 7'))+'</g>'+
-    '<g fill="var(--ink)" font-size="20"><text x="6" y="348">0 s</text><text x="300" y="348" text-anchor="middle">0,5 s</text><text x="594" y="348" text-anchor="end">1 s</text></g>';
+  const signal=weights=>wave(weights).map(([x,y])=>[24+x*.92,164+(y-180)*scale*.8]);
+  svg.innerHTML=science.track(8,20,584,288)+
+    '<path d="M24 164H576M300 20V308" stroke="var(--muted)" stroke-dasharray="5 5"/>'+
+    science.trace(signal(values),164)+(freeStudy?'':line(signal(target),'var(--accent)',4,'10 7'))+
+    '<g fill="var(--ink)" font-size="23"><text x="12" y="344">0 s</text><text x="300" y="344" text-anchor="middle">0,5 s</text><text x="588" y="344" text-anchor="end">1 s</text></g>';
+  document.querySelector('.axis').textContent=science.alternate?(freeStudy?'Amplitudo bertanda tiap frekuensi':'Batang toska = hasil, lingkaran = target'):(freeStudy?'Jumlah empat gelombang selama satu detik':'Toska = hasil, garis putus-putus = target');
+  if(science.alternate)svg.innerHTML=science.bars(values.map((v,i)=>[(i+1)+' Hz',v,freeStudy?null:target[i]]),level>=7&&!freeStudy?16:8,'');
   if(freeStudy){
     const peak=Math.max(...wave(values).map(([,y])=>Math.abs(y-180)/10));
     svg.setAttribute('aria-label','Amplitudo dari 1 Hz: '+values.join(', '));
@@ -45,6 +67,6 @@ function draw(){
   }
   $('tip').textContent=win?'Semua amplitudo sudah tepat.':(delta[i]>0?'Naikkan':'Turunkan')+' penggeser '+(i+1)+' Hz. Amati selisih kurva.';
   result(error.toFixed(2).replace('.',','),delta.filter(n=>!n).length+' / '+target.length,
-    win?(level>=7?'Kopling terimbangi. Galat RMS nol.':'Jumlah gelombang tepat sama dengan target.'):'Geser hingga garis toska menutupi garis putus-putus.',win);
+    win?(level>=7?'Kopling terimbangi. Galat RMS nol.':'Jumlah gelombang tepat sama dengan target.'):level>=7?(level===9?'Setiap penggeser juga mengubah frekuensi berikutnya.':'Penggeser 1 Hz ikut mengubah 2 Hz.'):'Selisih terbesar ada di '+(1+delta.map(Math.abs).indexOf(Math.max(...delta.map(Math.abs))))+' Hz. Periksa spektrum.',win);
 }
 start();

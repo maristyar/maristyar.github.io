@@ -28,6 +28,11 @@ function range(name,min,max,value,step,unit,callback){
 function result(left,right,message,win){
   $('left').textContent=left;
   $('right').textContent=right;
+  if(window.science){
+    window.science.report(win,message);
+    solved=win;
+    return;
+  }
   if(win){
     progress.pass(level);
     message=window.recordSolution(level,message);
@@ -35,13 +40,13 @@ function result(left,right,message,win){
   $('status').textContent=win?(progress.complete()?'Semua level tuntas! '+message:'Berhasil! '+message):message;
   $('status').classList.toggle('success',win);
   $('next').hidden=!win;
-  $('next').textContent=level===9?'Kembali ke level 1':'Level berikutnya';
+  $('next').textContent=level===progress.total-1?'Kembali ke level 1':'Level berikutnya';
   solved=win;
 }
 function start(){
   level=progress.current();
   moves=0;solved=false;
-  $('stage').textContent='Level '+(level+1)+' / 10';
+  $('stage').textContent='Level '+(level+1)+' / '+progress.total;
   $('controls').replaceChildren();
   $('tip').hidden=true;
   $('hint').setAttribute('aria-expanded','false');

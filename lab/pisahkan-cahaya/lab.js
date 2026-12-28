@@ -34,7 +34,28 @@ function button(parent,label,action){
   $(parent).append(el);
   return el;
 }
+function interpret(){
+  const index=progress.current(), values=power(pieces,size), [a,b]=totals(pieces,size);
+  const evidence='Di penerima tujuan, 1310 nm mendapat '+fmt(values[0])+'% dan 1550 nm mendapat '+fmt(values[1])+'%.';
+  if(index%3===0){
+    const k=index%2, leak=100-values[k];
+    return {evidence,question:'Dalam model tanpa rugi ini, berapa daya '+(k?'1550':'1310')+' nm yang tiba di jalur yang salah?',
+      correct:fmt(leak)+'%',others:[fmt(values[k])+'%',fmt(100-values[1-k],2)===fmt(leak)?'50%':fmt(100-values[1-k])+'%'],
+      clue:'Jumlah daya di dua keluaran untuk satu panjang gelombang adalah 100%.',
+      why:'Sisa '+fmt(leak)+'% masuk ke jalur lain. Kebocoran ke port lain berbeda dari daya yang diserap bahan.'};
+  }
+  if(index%3===1)return {evidence,question:'Jika urutan semua segmen dibalik, bagaimana daya akhirnya dalam model ini?',
+    correct:'Kedua daya tetap',others:['Kedua daya tertukar','Daya 1310 nm menjadi nol'],
+    clue:'Periksa apa yang terjadi pada jumlah L/L₀ saat urutannya dibalik.',
+    why:'Jumlah L/L₀ tetap '+fmt(a)+' dan '+fmt(b)+'. Model ini menjumlahkan fase dan mengabaikan rugi sambungan.'};
+  const k=index%2;
+  return {evidence,question:'Jika ditambah satu panjang kopling L₀ untuk '+(k?'1550':'1310')+' nm, apa yang terjadi pada daya warna itu?',
+    correct:'Daya kedua port bertukar',others:['Daya kedua port tetap','Daya kedua port menjadi nol'],
+    clue:'Satu L₀ menambah sudut kopling sebesar π/2.',
+    why:'Setelah tambahan π/2, cos² berubah menjadi sin². Daya di penerima tujuan turun menjadi '+fmt(100-values[k])+'%.'};
+}
 function start(){
+  science.views(['Jalur','Fase'],render,interpret);
   const index=progress.current();
   const [count,length,goal,ids]=freeStudy?[3,1130,0,[0,3,5,7,10,12]]:challenges[index];
   pieces=Array(count).fill(null);
@@ -42,7 +63,8 @@ function start(){
   active=0;size=length;target=goal;options=ids;
   $('stage').textContent='Level '+(index+1)+' / 10';
   $('size').textContent=count+' × '+size.toLocaleString('id-ID')+' µm';
-  $('mission').textContent='Target daya tiap penerima minimal '+String(goal).replace('.',',')+'%.';
+  if(!freeStudy)document.querySelector('main > p').textContent='Kirim minimal '+String(goal).replace('.',',')+'% daya ke tiap tujuan.';
+  $('mission').textContent='1310 nm ke atas, 1550 nm ke bawah.';
   document.querySelector('.axis').textContent=count===1?'Pilih ukuran celah untuk mengubah jalur sinyal':'Ketuk segmen untuk menggantinya';
   if(freeStudy){
     $('stage').textContent='Eksplorasi';
@@ -122,7 +144,49 @@ function plot(){
     drawing+='<circle cx="552" cy="'+(y+(lane?17:-17))+'" r="7" fill="'+colors[lane]+'"/>'+
       '<text x="591" y="'+(y+(lane?24:-10))+'" text-anchor="middle" fill="var(--ink)" font-size="21">'+(lane?'1550':'1310')+'</text>';
   }
+  if(science.alternate){
+    const sums=totals(pieces,size);
+    const upper=Math.max(4,Math.ceil(Math.max(...sums)));
+    const x=n=>148+n*452/upper;
+    const ticks=Array.from({length:upper+1},(_,i)=>'<text x="'+x(i)+'" y="272" text-anchor="middle">'+i+'</text>').join('');
+    $('board').innerHTML='<g font-size="23" fill="var(--ink)">'+ticks+sums.map((v,k)=>{
+      const y=76+k*112;
+      return '<text x="8" y="'+(y+7)+'">'+(k?'1550':'1310')+' nm</text><path d="M148 '+y+'H600" stroke="var(--line)" stroke-width="6"/>'+
+        Array.from({length:upper+1},(_,i)=>i%2===k?'<circle cx="'+x(i)+'" cy="'+y+'" r="10" fill="white" stroke="'+colors[k]+'" stroke-width="4"/>':'').join('')+
+        '<path d="M'+x(v)+' '+(y-16)+'v32" stroke="var(--ink)" stroke-width="6"/><text x="'+x(v)+'" y="'+(y-26)+'" text-anchor="middle">'+fmt(v)+'</text>';
+    }).join('')+'</g>';
+    $('board').setAttribute('aria-label','Jumlah L/L₀ untuk 1310 dan 1550 nm: '+sums.map(n=>fmt(n)).join(' dan '));
+    document.querySelector('.axis').textContent='Σ L/L₀ ideal: genap untuk 1310, ganjil untuk 1550.';
+    return;
+  }
+  $('board').setAttribute('aria-label','Daya sepanjang dua pandu untuk 1310 dan 1550 nm');
+  document.querySelector('.axis').textContent='Lebar pita menunjukkan daya di tiap jalur.';
   $('board').innerHTML=drawing+ribbons+'<clipPath id="pathways">'+ribbons+'</clipPath><g clip-path="url(#pathways)"><rect class="pulse" x="-19" width="18" height="300" fill="#fff" opacity=".85"/></g>';
+}
+// Order does not affect the phase sum. Search distinct multisets and keep as many
+// of the player's segments as possible, then suggest just one change.
+function hint(){
+  if(freeStudy)return 'Tukar urutan segmen dan periksa daya akhir.';
+  if(success)return 'Periksa fase akhir kedua warna.';
+  if(pieces.length<3)return 'Buka Fase. Dekatkan garis gelap ke lingkaran di kedua jalur.';
+  let best;
+  function visit(path,first){
+    if(path.length<pieces.length){
+      for(let i=first;i<options.length;i++)visit([...path,options[i]],i);
+      return;
+    }
+    if(Math.min(...power(path,size))<target)return;
+    const missing=path.slice(),replace=[];
+    pieces.forEach((id,i)=>{
+      const found=missing.indexOf(id);
+      if(found<0)replace.push(i);
+      else missing.splice(found,1);
+    });
+    if(!best||replace.length<best.replace.length)best={replace,missing};
+  }
+  visit([],0);
+  const slot=best.replace.includes(active)?active:best.replace[0];
+  return 'Coba celah '+gap(best.missing[0])+' di posisi '+(slot+1)+'. Amati pergeseran kedua fase.';
 }
 function render(){
   const ready=pieces.every(v=>v!==null);
@@ -140,22 +204,16 @@ function render(){
     output.textContent=fmt(v)+'%';
     output.classList.toggle('good',v>=target);
   });
-  const [a,b]=totals(pieces,size);
-  $('status').textContent=success?window.recordSolution(progress.current(),'Celah mengatur jarak transfer setiap warna.'):
-    !ready?'Pilih celah untuk posisi '+(active+1)+'. Amati perubahan daya.':
-    'Ganti segmen. Sinyal '+(values[0]<values[1]?'1310':'1550')+' nm paling banyak bocor ke jalur lain.';
-  if(freeStudy)$('status').textContent='Ubah celah dan bandingkan kedua warna.';
-  $('status').className=success?'success':'';
-  $('tip').textContent='Toska '+fmt(a)+'/2, merah bata '+fmt(b)+'/3. Celah kecil memperkuat kopling.';
-  if(freeStudy)$('tip').textContent='Tukar urutan segmen. Pola di sepanjang jalur berubah, tetapi daya akhirnya sama.';
-  $('next').hidden=!success;
-  if(success){
-    progress.pass(progress.current());
-    $('next').textContent=progress.complete()?'Main dari awal':'Level berikutnya';
-  }
+  const weakest=values[0]<values[1]?0:1;
+  const message=freeStudy?'Bandingkan peralihan daya dan jumlah fase.':success?'Kedua target tercapai. Kebocoran terbesar '+fmt(100-Math.min(...values))+'%.':
+    !ready?'Isi posisi '+(active+1)+'. Celah yang sama boleh dipakai lagi.':
+    'Daya '+(weakest?'1550':'1310')+' nm kurang '+fmt(target-values[weakest])+' poin persentase.';
+  if(!$('tip').hidden)$('tip').textContent=hint();
+  science.report(success,message);
   plot();
 }
 function selectSegment(e){
+  if(science.alternate)return false;
   const rect=$('board').getBoundingClientRect();
   const i=Math.floor(((e.clientX-rect.left)*640/rect.width-32)*pieces.length/480);
   if(i<0||i>=pieces.length)return false;
@@ -171,6 +229,7 @@ $('board').ondrop=e=>{
 };
 $('hint').onclick=()=>{
   $('tip').hidden=!$('tip').hidden;
+  if(!$('tip').hidden)$('tip').textContent=hint();
   $('hint').setAttribute('aria-expanded',String(!$('tip').hidden));
 };
 $('reset').onclick=()=>window.restartLab();

@@ -7,7 +7,7 @@ const delay=()=>Math.max(82,230-Math.floor(score/3)*16);
 let previous,train,cargo,dir,queue,score,best=0,state='ready',frame,time,clock=0,elapsed=0;
 try{best=Number(localStorage.getItem(key))||0}catch{}
 function reset(){
-  previous=null;train=[[9,8],[8,8],[7,8],[6,8],[6,9],[6,10],[5,10],[4,10],[3,10],[3,9]];
+  previous=null;train=[[8,8]];
   dir=[1,0];queue=[];score=clock=elapsed=0;cargo=[13,8];updateStats();
 }
 function updateStats(){
@@ -32,7 +32,7 @@ switchPad.onclick=()=>{
 };
 pad.onchange=()=>controls(state);
 function controls(mode){
-  $('notice').textContent=({ready:'',play:'',pause:'Dijeda',over:'Skor '+score+'   Rekor '+best+'\n' + (pad.matches?'Ketuk papan':'Tekan Spasi')+' untuk main lagi',won:'Papan penuh! 279 peti'})[mode];
+  $('notice').textContent=({ready:'',play:'',pause:'Dijeda',over:'Skor '+score+'   Rekor '+best+'\n' + (pad.matches?'Ketuk papan':'Tekan Spasi')+' untuk main lagi',won:'Papan penuh! '+score+' peti'})[mode];
   const touch=pad.matches;
   $('toggle').setAttribute('aria-label',({play:'Jeda',pause:'Lanjut',ready:'Mulai',over:'Main lagi',won:'Main lagi'})[mode]);
   $('toggle').classList.toggle('playing',mode==='play');

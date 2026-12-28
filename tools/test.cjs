@@ -210,22 +210,23 @@ const errors=[],replayed=new Set();
  await p.fill('#query','penerbangan');
  if(await p.locator('.lab-label:visible').count()!==1||!await p.locator('#lab-11').isVisible())errors.push('Lab topic filter');
  for(const dir of ['sensor-fbg','pisahkan-cahaya','gelombang']){
-   await go('lab/'+dir+'/'+(dir==='gelombang'?'?mode=bebas':''));
+   await go('lab/'+dir+'/'+'?mode=bebas');
    if(!await p.locator('.free-study').count()||await p.locator('#next').isVisible())errors.push('explore '+dir);
    await p.click('.study-toggle');
    if(await p.locator('.free-study').count())errors.push('challenge '+dir);
  }
- await go('lab/gelombang/');await p.fill('#r0','7');await p.fill('#r2','4');await p.locator('#next').click();await p.reload();
+ await go('lab/gelombang/');await p.fill('#r0','7');await p.fill('#r2','4');await p.locator('#next').click();await p.getByRole('button',{name:'-7',exact:true}).click();await p.reload();
  if(!/2 /.test(await p.innerText('#stage')))errors.push('progress');
 for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg','aliasing']){
  await go('lab/'+dir+'/?mode=tantangan');
  await p.evaluate(()=>localStorage.clear());await p.reload();
- for(let i=0;i<10;i++){
+ const total=dir==='cermin'?42:10;
+ for(let i=0;i<total;i++){
  const solved=await p.evaluate(({i,dir})=>{
   if(progress.current()!==i||!document.querySelector('#next').hidden)return false;
   const adjust=(input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))};
   if(dir==='cermin'){
-   for(let k=0;k<12&&!solved;k++){const n=solution();if(n<0)break;mirrors[n].btn.click()}
+   for(let k=0;k<24&&!solved;k++){const n=solution();if(n<0)break;mirrors[n].btn.click()}
   }else if(dir==='gelombang'){
     let prev=0;
     sliders.forEach((s,j)=>{
@@ -234,8 +235,8 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
     })
   }else if(dir==='sensor-fbg'){
     const [a,b]=[...svg.querySelectorAll('text')].filter(n=>n.textContent.startsWith('Target')).map(n=>Number(n.textContent.split(' ')[1]));
-    adjust(temperature,a/10);
-    adjust(strain,Math.round((b-a)/1.2));
+    adjust(temperature,a/thermal);
+    adjust(strain,Math.round((b-a)/sensitivity));
   }else if(dir==='aliasing'){
     const buttons=document.querySelectorAll('.choices button');
     for(const b of buttons){b.click();if(solved||$('right').textContent!=='0,00')return false}
@@ -257,11 +258,27 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
   return !document.querySelector('#next').hidden
  },{i,dir});
  if(!solved){errors.push(dir+' solution '+i);break}
+ if(dir!=='cermin'){
+   const checked=await p.evaluate(()=>{
+     const {correct,why,clue}=interpret();
+     document.querySelector('#next').click();
+     const review=document.querySelector('.review'),buttons=[...review.querySelectorAll('.answers button')];
+     const advance=review.querySelector('.advance'),reason=review.querySelector('.reason');
+     if(!review.open||new Set(buttons.map(b=>b.textContent)).size!==3)return false;
+     buttons.find(b=>b.textContent!==correct).click();
+     if(!advance.hidden||reason.textContent!==clue)return false;
+     buttons.find(b=>b.textContent===correct).click();
+     review.close();
+     return !advance.hidden&&reason.textContent===why;
+   });
+   if(!checked)throw Error(dir+' review '+i)
+ }
  for(const [width,height] of [[320,568],[568,320],[375,667]]){
  await p.setViewportSize({width,height});
  const over=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
  if(over>0)errors.push([dir,'win',i,width,over])
  }
+ if(dir==='cermin')await p.click('#outcome [value=view]');
  if(i===0&&!replayed.has(dir)){
   await p.click('.lab-menu');
   await p.locator('.lab-options div').getByText('Ulangi level ini',{exact:true}).click();
@@ -271,7 +288,7 @@ for(const dir of ['cermin','gelombang','hidrofon','pisahkan-cahaya','sensor-fbg'
   // Replay once after checking that the saved level was reset.
   replayed.add(dir);i--;continue
  }
- if(i<9)await p.locator('#next').evaluate(el=>el.click())
+ if(i<total-1)await p.locator('#next').evaluate(el=>el.click())
  }
  console.log(dir,'completed',await p.innerText('#stage'));
 }

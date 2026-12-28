@@ -119,7 +119,7 @@ const works = [...document.querySelectorAll('article')].map(node => ({
   node,
   category: node.closest('section').dataset.category,
   year: node.querySelector('time').textContent,
-  text: [node.textContent,node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
+  text: [node.textContent.replace(node.querySelector('.project-date')?.textContent || '',''),node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
 }));
 
 const params = new URLSearchParams(location.search);
@@ -192,6 +192,7 @@ catalog.addEventListener('click', event => {
 function render() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   const category = current.hash.slice(1);
+  catalog.classList.toggle('focused', category !== 'semua');
   const words = query.value.toLowerCase().trim().split(/\s+/);
   saveFilters();
   const matches = works.filter(w => words.every(word => w.text.includes(word)));
@@ -240,6 +241,11 @@ function render() {
       }
     }
     shown += visible.length;
+    let lastYear;
+    if (['publication','copyright','record'].includes(key)) for (const item of visible) {
+      item.node.classList.toggle('same-year', item.year === lastYear);
+      lastYear = item.year;
+    }
     for (const w of works) {
       if (w.category !== key) continue;
       const hidden = !visible.includes(w);

@@ -1,5 +1,6 @@
 // Run from the project root with node tools/build.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import {illustration} from './illustrations.mjs';
 const read=f=>readFileSync(f,'utf8').replace(/\r/g,'');
 const write=(f,s)=>writeFileSync(f,s);
 const works=JSON.parse(read('data/karya.json'));
@@ -39,15 +40,19 @@ function connections(w){
  }).join('');
  return links?'<nav class="connections" aria-label="Karya terkait">'+links+'</nav>':'';
 }
-function entry(w,en=false,hidden=false){
+function entry(w,en=false,hidden=false,sameYear=false){
  const titleOnly=!en&&w.kind==='projects';
  const link=w.url?'<a href="'+esc(w.url)+'"'+(w.url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(w.title)+'</a>':esc(w.title);
- const visual=w.id==='lab-14'&&!en?'<img class="mini-auv" src="lab/snake/preview.webp?v=port1" width="960" height="400" alt="Kereta dan peti kemas di pelabuhan saat senja">':w.id==='lab-13'&&!en?'<img class="mini-auv" src="lab/rubik/preview.webp" width="960" height="400" alt="Rubik 2×2 dan 3×3">':w.id==='lab-11'&&!en?'<img class="mini-auv" src="lab/lintasan-foton/preview.webp?v=coast1" width="960" height="400" alt="Pesawat amfibi melintasi selat menuju mercusuar saat senja">':!en&&w.id==='lab-9'?'<img class="mini-auv" src="'+w.url+'preview.svg" alt="" width="320" height="126">':w.id==='lab-7'&&!en?'<img class="mini-auv" src="lab/navigasi-auv/preview.webp" alt="AUV mendekati karang dan jaring yang menggantung dari permukaan." width="1680" height="720" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':w.id==='lab-1'?'<svg class="mini-laser" viewBox="0 0 320 56" aria-hidden="true"><path d="M5 43H82V13H301" stroke="var(--electric)" stroke-width="3" fill="none"/><path d="M71 54L93 32M71 24L93 2" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="305" cy="13" r="8" fill="white" stroke="var(--accent)" stroke-width="4"/></svg>':'';
+ const preview={
+  'lab-1':'preview.webp?v=coast1','lab-7':'preview.webp','lab-9':'preview.svg',
+  'lab-11':'preview.webp?v=coast1','lab-13':'preview.webp','lab-14':'preview.webp?v=port1'
+ }[w.id];
+ const visual=preview?'<img class="mini-auv" src="'+esc(w.url+preview)+'" width="960" height="400" alt="" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.7" max="100" aria-label="Simulasi 3D"></meter><span>64,7%</span></div>':'';
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
- return `<article id="${w.id}"${w===featured?' data-featured':''}${hidden?" hidden":""}${w.short&&!en?' data-short="'+esc(w.short)+'"':''}>
+ return `<article id="${w.id}"${sameYear?' class="same-year"':''}${w===featured?' data-featured':''}${hidden?" hidden":""}${w.short&&!en?' data-short="'+esc(w.short)+'"':''}>
           <div class="meta"><time>${w.year}</time> ${esc(w.type)}</div>
-          <div><h3>${link}</h3>${!titleOnly&&w.kind!=='publication'&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${titleOnly?'':'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
+          <div>${illustration(w)}<h3>${link}</h3>${!titleOnly&&w.kind!=='publication'&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${titleOnly?'<p class="project-date">'+esc(w.detail)+'</p>':'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
         </article>`;
 }
 function rowsFor(items,en,limit){
@@ -62,7 +67,7 @@ function rowsFor(items,en,limit){
         </div>`;
    }).join('\n        ');
  }
- return items.map((w,i)=>en?englishEntry(w):entry(w,false,i>=limit)).join('\n        ');
+ return items.map((w,i)=>en?englishEntry(w,['publication','copyright','record'].includes(w.kind)&&items[i-1]?.year===w.year):entry(w,false,i>=limit)).join('\n        ');
 }
 let previewCount=0;
 const sectionPattern=/<section data-category="([^"]+)"[^>]*>[\s\S]*?<\/section>/g;
@@ -89,7 +94,7 @@ const types={
  'Fotonika':'Photonics','Energi surya':'Solar energy','Pengolahan sinyal':'Signal processing',
  'Optika':'Optics','Akustik':'Acoustics','Fotonika interaktif':'Photonics','Satu level':'Single level'
 };
-function englishEntry(w){
+function englishEntry(w,sameYear=false){
  const original=['publication','projects'].includes(w.kind);
  const link=w.url&&!w.url.startsWith('http')?'../'+w.url:w.url;
  let detail=w.detailEn||w.abstract||w.detail;
@@ -99,7 +104,7 @@ function englishEntry(w){
    months.forEach((m,i)=>detail=detail.replaceAll(m,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]));
  }
  return entry({...w,title:original?w.title:w.en,type:w.typeEn||types[w.type]||w.type,url:link,
-   summary:'',detail},true);
+   summary:'',detail},true,false,sameYear);
 }
 // English uses the archive's components, with permanent sections and fragment links.
 const areas={publication:'Publications',copyright:'Patents and copyright',projects:'Projects',record:'Professional Record',artikel:'Articles',lab:'Lab'};
@@ -140,7 +145,7 @@ ${style}
       <div class="filters">${Object.entries(areas).map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')}</div>
       <a id="top" class="nav-link" href="#profile" aria-label="Back to top"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
     </nav>
-    <div id="catalog">${sections.join('\n      ')}</div>
+    <div id="catalog" class="focused">${sections.join('\n      ')}</div>
   </main>
   <footer class="closing">
     <div><h2>Let’s talk<span>.</span></h2><p>I welcome collaborations in photonics and signal processing.</p></div>
@@ -203,9 +208,10 @@ for(const [path,title,desc,w] of pages){
 <!-- end metadata -->`;
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=17">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout28').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/eksperimen\.css\?v=\w+/g,'eksperimen.css?v=layout21').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work30').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=17').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout14').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout32').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/eksperimen\.css\?v=\w+/g,'eksperimen.css?v=layout21').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work31').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=17').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=layout13');
+ if(f==='index.html')s=s.replace('game.css?v=layout21','game.css?v=signal1');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal1');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  s=s.replace(/(icons\/scientist\.svg)(?:\?v=\w+)?(?:#light)?/g,'$1?v=paraf1');
  s=s.replace(/<link rel="icon"[^>]+>/g,'<link rel="icon" type="image/png" sizes="64x64" href="'+(en?'../':root)+'assets/icons/paraf.png?v=white5">');

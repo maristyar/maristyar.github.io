@@ -24,8 +24,8 @@ function record(){
  if(++changes===1){row.attempts++;save()}
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('#next,#reset')){changes=0;won=false}
- if(e.target.closest('#arena button,#parts button,#controls button'))record();
+ if(e.target.closest('#next:not([aria-haspopup="dialog"]),#reset')){changes=0;won=false}
+ if(e.target.closest('#arena button:not(.views button,.lab-picker),#parts button,#controls button'))record();
 },true);
 let dragging=false, counted=false;
 document.addEventListener('pointerdown',e=>{

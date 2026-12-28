@@ -2,8 +2,7 @@
 // Keep free exploration separate from the saved challenge sequence.
 const freeStudy=(()=>{
   const choice=new URLSearchParams(location.search).get('mode');
-  const wave=location.pathname.includes('/gelombang/');
-  const free=choice==='bebas'||(!wave&&choice!=='tantangan');
+  const free=choice==='bebas';
   const caption=document.querySelector('figcaption');
   const switcher=document.createElement('a');
   switcher.href=free?'?mode=tantangan':'?mode=bebas';

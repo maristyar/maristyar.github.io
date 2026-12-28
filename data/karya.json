@@ -474,9 +474,9 @@
     "title": "The Laser Labyrinth",
     "short": "Arahkan Laser / Labirin Laser / Laser Maze / Optika",
     "url": "lab/cermin/",
-    "detail": "Arahkan sinar toska ke detektor merah bata dengan sesedikit mungkin putaran cermin.",
+    "detail": "Putar cermin di atas rakit untuk mengarahkan laser dari dermaga ke mercusuar.",
     "en": "The Laser Labyrinth",
-    "abstract": "Turn each mirror by 90 degrees. Reach the detector with as few turns as possible.",
+    "abstract": "Rotate the mirrors on the rafts to guide the laser from the pier to the lighthouse.",
     "preview": "Putar cermin untuk mengarahkan sinar ke detektor.",
     "related": [
       "publication-5"
@@ -493,8 +493,8 @@
     "title": "Secrets of Bragg",
     "short": "Baca Sensor FBG / Teka-teki Bragg / Simulasi / Bragg Shift / Fotonika",
     "en": "Secrets of Bragg",
-    "detail": "Ubah suhu dan regangan untuk melihat pergeseran dua puncak spektrum sensor serat optik.",
-    "abstract": "Match two spectral shifts to separate fibre strain from temperature changes using a reference grating.",
+    "detail": "Serat memanas atau tertarik? Pisahkan kedua efek dari pergeseran dua puncak.",
+    "abstract": "Is the fiber heating up or stretching? Use two spectral peaks to separate the effects.",
     "related": [
       "publication-1",
       "publication-2"
@@ -531,8 +531,8 @@
     "title": "The Phantom Frequency",
     "short": "Bongkar Aliasing / Frekuensi Semu / Phantom Frequency / Pengolahan sinyal",
     "en": "The Phantom Frequency",
-    "detail": "Tiga getaran berbeda meninggalkan jejak yang sama. Ubah cara mengukur untuk menemukan sumbernya.",
-    "abstract": "Three vibrations leave the same trace. Change the sampling rate to identify the source.",
+    "detail": "Tiga frekuensi menghasilkan sampel yang sama. Temukan laju terendah yang membedakan sumbernya.",
+    "abstract": "Three frequencies produce identical samples. Find the lowest sampling rate that identifies the source.",
     "related": [
       "artikel-4"
     ],
@@ -549,9 +549,9 @@
     "title": "Symphony of Waves",
     "short": "Susun Gelombang / Orkestra Sinus / Wave Mixer / Pengolahan sinyal",
     "url": "lab/gelombang/",
-    "detail": "Bentuk gelombang sendiri atau ikuti pola sasaran. Mulai dengan dua penggeser.",
+    "detail": "Bangun ulang sinyal dari spektrumnya. Bisakah Anda menyetel dua frekuensi yang saling terhubung?",
     "en": "Symphony of Waves",
-    "abstract": "Shape your own wave or follow a target, starting with two sliders.",
+    "abstract": "Rebuild a signal from its spectrum, then tune two frequencies with linked controls.",
     "related": [
       "publication-2"
     ],
@@ -567,9 +567,9 @@
     "title": "Echoes of the Deep",
     "short": "Lacak Suara Bawah Air / Jejak Suara / Echo Hunt / Akustik",
     "url": "lab/hidrofon/",
-    "detail": "Lacak kotak hitam, pelampung, dan sinyal misterius dari waktu tiba bunyi di tiga hidrofon.",
+    "detail": "Lacak sumber suara dengan tiga hidrofon saat petunjuk di peta mulai menghilang.",
     "en": "Echoes of the Deep",
-    "abstract": "Locate a flight recorder, a buoy and mysterious sound sources using arrival times at three hydrophones.",
+    "abstract": "Track a sound source with three hydrophones as the map clues disappear.",
     "related": [
       "artikel-4",
       "publication-1"
@@ -586,9 +586,9 @@
     "title": "A Tale of Photons",
     "short": "Pisahkan Dua Sinyal Cahaya / Simpang Cahaya / Simulasi / Photon Split / Fotonika interaktif",
     "url": "lab/pisahkan-cahaya/",
-    "detail": "Ubah celah pandu gelombang dan amati pembagian daya cahaya 1310 dan 1550 nm.",
+    "detail": "Susun celah pandu gelombang agar dua warna cahaya tiba di jalur yang berbeda.",
     "en": "A Tale of Photons",
-    "abstract": "Choose waveguide gaps so that 1310 nm stays on the upper path while 1550 nm crosses to the lower one. The model uses simulated coupling lengths for straight guides.",
+    "abstract": "Choose waveguide gaps to route two wavelengths of light to separate outputs.",
     "related": [
       "publication-10"
     ],
