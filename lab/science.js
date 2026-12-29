@@ -85,8 +85,8 @@ function discover({initial,steps,draw,drag,animate}){
   history[i]={...state};enter((i+1)%steps.length);
   by('task').focus({preventScroll:true});
  };
- back.onclick=()=>{if(i)enter(i-1,true)};
- by('reset').onclick=()=>enter(0);
+ back.onclick=()=>{if(i){enter(i-1,true);by('task').focus({preventScroll:true})}};
+ by('reset').onclick=()=>{enter(0);by('task').focus({preventScroll:true})};
  by('concept').onclick=()=>by('theory').showModal();
  function move(e){
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());

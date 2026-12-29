@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const optics=require('../lab/cermin/optics.js');
+const optics=require('../lab/the-laser-labyrinth/optics.js');
 // Independent screen-coordinate walk. Do not reuse the game's trace or direction tables.
 function valid(b){
  const beams=[[b.source,5,0,-1,0]],seen=new Set(),goals=new Set();
@@ -45,7 +45,7 @@ console.log('42 levels and 500 Endless boards verified independently.');
  try{
   const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(4500);
-  await p.goto((process.env.SITE_URL||'http://localhost:8080/mr/')+'lab/cermin/');
+  await p.goto((process.env.SITE_URL||'http://localhost:8080/mr/')+'lab/the-laser-labyrinth/');
   const go='#outcome [value=continue]';
   for(const [i,plan] of plans.entries()){
    assert.equal(await p.innerText('#stage'),'Level '+(i+1)+' / 42');

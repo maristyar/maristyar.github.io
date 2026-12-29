@@ -15,7 +15,7 @@ const instructions=[
  'Sapu minimal 90% titik abu-abu.\nJaga sinyal dengan sapuan pelan.',
  'Tarik magnet ke kelompok sewarna.\nLepaskan saat muncul centang.',
  'Putar titik di tepi lingkaran.\nSejajarkan pola dengan garis acuan.',
- 'Saya mengukur getaran robot bawah air dengan sensor serat optik.'
+ 'Fotonika untuk memahami hidrodinamika dan akustik bawah air.'
 ];
 const compactPlay=matchMedia('(max-width:820px)');
 const hints=[
@@ -81,7 +81,10 @@ function resize(){
  w=canvas.clientWidth;h=canvas.clientHeight;scale=matchMedia('(max-width: 820px)').matches
    ? Math.min(w*1.075,h*1.06,Math.max(1,(h/2-23)/ring))
    : Math.min(w,h*1.035);
- const d=Math.min(devicePixelRatio,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)
+ const d=Math.min(devicePixelRatio,2);
+ if(canvas.width!==Math.round(w*d))canvas.width=Math.round(w*d);
+ if(canvas.height!==Math.round(h*d))canvas.height=Math.round(h*d);
+ ctx.setTransform(d,0,0,d,0,0)
 }
 new ResizeObserver(resize).observe(canvas);resize();
 function center(i){
@@ -107,7 +110,7 @@ const rotationError=i=>wrap(angles[i]-goals[i]);
 // Normalized dot product between each rotated stroke and its reference.
 const match=i=>(1+Math.cos(rotationError(i)))/2;
 const tolerance=.15;
-let sweepingAt=0,fastUntil=0;
+let sweepingAt=0,fastUntil=0,dragged=false;
 let transition=null,settle=0,buttonState='';
 const pause=.22,fade=.14;
 const unit=x=>Math.max(0,Math.min(1,x));
@@ -115,6 +118,14 @@ function smooth(x){x=unit(x);return x*x*x*(10+x*(-15+6*x))}
 const panel=['phase','instruction','label','value','feedback','action','counter','metric'];
 const progressRow=document.querySelector('#play .row');
 const readout=document.querySelector('#play .readout');
+const finalPanel=[heading,$('phase'),$('copybox'),document.querySelector('#play .panel'),readout];
+function revealText(progress){
+ // Use the same clock as the particles, including when the tab is paused.
+ finalPanel.forEach((el,i)=>{
+  const alpha=smooth((progress-[.56,.66,.71,.69,.69][i])/.29);
+  el.style.opacity=alpha===1?'':String(alpha);
+ });
+}
 function layoutPlay(){
  (compactPlay.matches?progressRow:readout).append($('metric'));
  updateInstructions();
@@ -129,10 +140,10 @@ compactPlay.addEventListener('change',layoutPlay);
 function nextStage(){
  if(phase>=3||transition)return;
  if(lightMotion){stage(phase+1);return}
- transition={elapsed:0,from:phase,duration:[1.26,1.18,1.42][phase],switched:false};
+ transition={elapsed:0,from:phase,duration:[1.26,1.18,1.92][phase],switched:false};
+ $('action').disabled=true;
+ if(phase===2)return;
  for(const id of panel)$(id).animate([{opacity:1},{opacity:0}],{duration:fade*1000});
- if(phase===2)heading.animate([{opacity:1},{opacity:0}],{duration:fade*1000});
- $('action').disabled=true
 }
 function advance(dt){
  if(!transition){
@@ -142,19 +153,29 @@ function advance(dt){
  return
  }
  const tr=transition;tr.elapsed+=dt;
+ if(tr.from===2&&!tr.switched){
+  for(const el of finalPanel)el.style.opacity=String(1-smooth(tr.elapsed/fade));
+ }
  if(!tr.switched&&tr.elapsed>=fade){
  // Sample the moving field at the handoff, after the outgoing text fades.
  for(const p of points){
   p.sx=p.x;p.sy=p.y;p.vx=p.vy=0;p.before=p.color;
-  p.delay=tr.from===2?(p.period?.48:(p.target[0]+.45)*.34):Math.hypot(p.x,p.y)*.3;
+  p.delay=tr.from===2?(p.period?.24:(p.target[0]+.45)*.12):Math.hypot(p.x,p.y)*.3;
  }
+ const before=canvas.getBoundingClientRect(),oldScale=scale;
  tr.switched=true;stage(tr.from+1);
- const reveal=phase===3;
- const appear=(el,delay)=>el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
- {duration:reveal?500:320,delay,easing:'ease-out',fill:'backwards'});
- if(reveal)appear(heading,860);
- for(const id of panel)appear($(id),reveal?(id==='instruction'?1160:1010):70);
+ if(phase===3){
+  // Preserve the screen position when the final score changes the mobile layout.
+  resize();
+  const after=canvas.getBoundingClientRect();
+  tr.shift=(before.top+before.bottom-after.top-after.bottom)/2;
+  tr.ratio=oldScale/scale;
+ }else{
+  for(const id of panel)$(id).animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+   {duration:320,delay:70,easing:'ease-out',fill:'backwards'});
  }
+ }
+ if(tr.from===2&&tr.switched)revealText((tr.elapsed-fade)/(tr.duration-fade));
  if(tr.elapsed>=tr.duration){transition=null;$('action').disabled=false}
 }
 function ui(){
@@ -171,7 +192,8 @@ function ui(){
  const detail=$('details').getAttribute('aria-expanded')==='true';
 
  const summary=detail?'Noise tersaring '+filtered+'. Sinyal terjaga '+kept+'. Kualitas adalah rata-rata keduanya.':lightMotion?'Titik-titik ini membentuk inisial saya.':'Sapu inisial saya dan lihat titiknya kembali.';
- $('feedback').textContent=done?['Sinyal terlihat.','Semua magnet terkunci.','Ketiga bagian menyatu.',summary][phase]:phase===0&&down&&removed>=requiredNoise?'Lepaskan untuk melanjutkan.':tip;
+ const message=done?['Sinyal terlihat.','Semua magnet terkunci.','Ketiga bagian menyatu.',summary][phase]:phase===0&&down?sweepMessage():tip;
+ if($('feedback').textContent!==message)$('feedback').textContent=message;
  const state=phase+'-'+done;
  if(done)$('action').removeAttribute('aria-expanded');
  else $('action').setAttribute('aria-expanded',String(tip===hints[phase]));
@@ -188,6 +210,7 @@ function stage(n){
  settle=0;
  if(n===0){
   transition=null;$('action').disabled=false;
+  revealText(1);
   for(const el of [heading,...panel.map($)])el.getAnimations().forEach(a=>a.cancel());
  }
  if(n===0||n===3){
@@ -255,6 +278,10 @@ function nearest(arr,pos,r){
  arr.forEach((a,i)=>{let d=dist(a,pos);if(d<r){r=d;index=i}});
  return index
 }
+function sweepMessage(){
+ if(removed>=requiredNoise)return 'Lepaskan untuk melanjutkan.';
+ return tip||(performance.now()<fastUntil?'Perlambat sapuan agar sinyal tetap utuh.':'');
+}
 // Uji jarak ke seluruh segmen agar sapuan cepat tetap mengenai titik.
 function sweep(a,b,moving=false){
  const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
@@ -282,14 +309,14 @@ function start(pos){
  if(transition)return;
  focusPoint=pos;down=true;
  if(done&&phase!==3){down=false;return}
- if(phase===0){sweepingAt=performance.now();sweep(pos,pos)}
+ if(phase===0){dragged=false;sweepingAt=performance.now();sweep(pos,pos)}
  if(phase===1){
- held=nearest(magnets,pos,.084);
+ held=nearest(magnets,pos,Math.max(.084,23/scale));
  if(held>=0&&locks[held])held=-1;
  if(held>=0){tip='';move(pos)}else{tip='Ambil salah satu magnet yang belum terkunci.';ui()}
  }
  if(phase===2){
- if(dist(pos,dialPos(angles[aligned]))<.095){held=aligned;rotationFeedback()}
+ if(dist(pos,dialPos(angles[aligned]))<Math.max(.095,23/scale)){held=aligned;rotationFeedback()}
  else{down=false;tip='Ambil titik besar di tepi lingkaran.'}
  ui()
  }
@@ -301,16 +328,24 @@ function move(pos){
  if(phase===2&&held>=0&&Math.hypot(...pos)>.06){
  angles[held]=angleAt(pos);rotationFeedback()
  }
- if(phase===0&&prev)sweep(prev,pos,true);
+ if(phase===0&&prev){
+  if(!dragged&&dist(prev,pos)>0){
+   dragged=true;
+   if(tip===tapHint){tip='';ui()}
+  }
+  sweep(prev,pos,true);
+ }
  if(phase===1&&held>=0){
  magnets[held]=pos;
  magnetFeedback(charge(held))
  }
 }
+const tapHint='Tahan lalu geser untuk menyapu titik abu-abu.';
 function release(pos,cancel=false){
  if(!down)return;
  if(!cancel)move(pos);
  down=false;
+ if(phase===0&&!cancel&&!dragged&&!tip&&pointer!==null)tip=tapHint;
  if(phase===1&&held>=0){
  if(!cancel&&charge(held)===1){magnets[held]=center(held);locks[held]=true;tip='Terkunci!'}
  else{
@@ -437,8 +472,15 @@ function frame(t){
  const tr=transition?.switched?transition:null;
  const blend=tr?unit((tr.elapsed-fade)/(tr.duration-fade)):1;
  const controls=tr?smooth((blend-.56)/.44):transition?1-smooth(transition.elapsed/fade):1;
- const flick=tr?Math.sin(blend*Math.PI):0;
+ const final=tr?.from===2;
+ const growth=final?smooth(blend/.88):1;
+ const flick=tr&&!final?Math.sin(blend*Math.PI):0;
  ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);
+ if(final){
+  const zoom=1+(tr.ratio-1)*(1-growth);
+  ctx.translate(0,tr.shift*(1-growth));
+  ctx.scale(zoom,zoom);
+ }
  ctx.setLineDash([2,5]);
  for(const r of [.18,.32,.404])circle(0,0,scale*(r+flick*.022),colors[0]+'33');
  ctx.setLineDash([]);
@@ -448,7 +490,13 @@ function frame(t){
  const tilt=Math.PI/30*Math.sin(clock*.14),ct=Math.cos(tilt),st=Math.sin(tilt);
  const purity=unit(removed/requiredNoise)*(1-lost/signalCount);
  clarity+=(purity-clarity)*(lightMotion?1:1-Math.exp(-dt*3));
- if(phase===0&&down&&focusPoint&&!done&&!tr)sweep(focusPoint,focusPoint);
+ if(phase===0&&down&&focusPoint&&!done&&!tr){
+  sweep(focusPoint,focusPoint);
+  if(!tip&&removed<requiredNoise){
+   const message=sweepMessage();
+   if($('feedback').textContent!==message)$('feedback').textContent=message;
+  }
+ }
  const rot=angles.map((_,i)=>[Math.cos(rotationError(i)),Math.sin(rotationError(i))]);
  if(phase===2&&!done){ctx.globalAlpha=controls;reference()}
  const signalScale=1+.23*clarity*(phase===0?1:tr?.from===0?1-smooth(blend):0);
@@ -495,22 +543,29 @@ function frame(t){
   x+=(dx-.52*dy)*force;y+=(dy+.52*dx)*force;
  }
  if(tr){
- const a=smooth((blend-p.delay)/(1-p.delay));
- const bend=a*(1-a)*(phase===3?.32:g===1?-.68:.68);
+ const end=final?(p.period?.92:.8):1;
+ const a=smooth((blend-p.delay)/(end-p.delay));
+ const bend=a*(1-a)*(final?(p.period?.36:0):g===1?-.68:.68);
  p.x=p.sx+(x-p.sx)*a-(y-p.sy)*bend;
  p.y=p.sy+(y-p.sy)*a+(x-p.sx)*bend;
  if(phase===1&&!p.noise){
   const swirl=1.7*a*(1-a)*(1-a);
   p.x-=p.sy*swirl;p.y+=p.sx*swirl;
  }
- if(a<.34+.31*(i%13)/13&&p.before)color=p.before
+ if(!final&&a<.34+.31*(i%13)/13&&p.before)color=p.before
  }else{
  const drag=Math.pow(.87,dt*60);
  p.vx*=drag;p.vy*=drag;p.x+=(x-p.x)*k+p.vx*dt*60;p.y+=(y-p.y)*k+p.vy*dt*60
  }
  p.color=color;
  ctx.globalAlpha=p.a*(p.noise?.85:phase===0?.76:phase===2&&g>aligned?.22:.82);
- const radius=p.size*Math.min(1.25,scale/510+.2)*(p.noise?1.14:phase===3?1.24:signalScale);
+ const radius=p.size*Math.min(1.25,scale/510+.2)*(p.noise?1.14:phase===3?1+.24*growth:signalScale);
+ if(final&&p.before&&color!==p.before&&growth<1){
+  const alpha=ctx.globalAlpha;
+  ctx.globalAlpha=alpha*(1-growth);
+  ctx.drawImage(dots[p.before],p.x*scale-radius,p.y*scale-radius,radius*2,radius*2);
+  ctx.globalAlpha=alpha*growth;
+ }
  if(!lightMotion&&(down||tr)&&i%4===0){
  const dx=p.x-prevX,dy=p.y-prevY;
  if(dx*dx+dy*dy>.00002){

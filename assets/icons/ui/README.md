@@ -5,3 +5,5 @@ For icon-only buttons put aria-label on the button. Icons inherit currentColor. 
 Standalone files are in svg/. All paths are original. Platform logos are outside this set.
 
 Use mr-language with the destination language label (EN or ID) in the header.
+
+Run node tools/build.mjs after editing the SVG files to regenerate the embedded CSS masks.

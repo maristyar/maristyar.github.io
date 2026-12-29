@@ -5,7 +5,7 @@ const root=process.env.SITE_URL||'http://localhost:8080/mr/';
 try{
 const p=await b.newPage();
 p.on('pageerror',e=>{console.error(e);process.exitCode=1});
-for(const path of ['artikel/diplexer-directional-coupler/','lab/kantilever/','lab/navigasi-auv/','karya.html#semua','en/']){
+for(const path of ['artikel/diplexer-3d/','lab/the-invisible-force/','lab/beneath-the-reef/','karya.html#semua','en/']){
  await p.goto(root+path);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await p.waitForFunction(async()=>!!await caches.match(location.pathname),null,{timeout:9000});
@@ -16,7 +16,7 @@ for(const path of ['artikel/diplexer-directional-coupler/','lab/kantilever/','la
   await document.fonts.ready;
   const loaded=[...document.fonts].filter(f=>f.status==='loaded');
   if(location.pathname.includes('/artikel/'))return loaded.length>1&&!!document.querySelector('.measure')?.textContent;
-  if(location.pathname.includes('/lab/navigasi-auv/')){
+  if(location.pathname.includes('/lab/beneath-the-reef/')){
     document.querySelector('#go').click();
     return loaded.length>1&&document.querySelector('#go').textContent==='Naik';
   }

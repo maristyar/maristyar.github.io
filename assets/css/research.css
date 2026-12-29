@@ -171,7 +171,7 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
  #play .steps, #play .tag::before, #about .waves, #about .contact small,
  .tuning .levels { display:none }
  #about .research img { width:15px; height:15px }
- #about .research { gap:4px clamp(9px,3.4vw,20px) }
+ #about .research { row-gap:4px }
  #about .research a { font-size:15px; font-weight:500 }
  #about .social { margin-top:6px }
  #play #music[aria-pressed=false] { background:transparent }
@@ -223,7 +223,7 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
  }
  .resume-reading::after {
    content:''; width:16px; height:16px; background:currentColor;
-   mask:url("../icons/ui/svg/arrow-right.svg") center/contain no-repeat;
+   mask:var(--icon-arrow-right) center/contain no-repeat;
  }
 }
 
@@ -294,4 +294,12 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
 @media(max-width:820px) and (orientation:portrait){
  .contents[open] nav { padding:6px 0 16px }
  #catalog .paper-abstract[open] p { margin:12px 0 16px }
+}
+
+/* Keep the board steady as hints and sweep feedback appear. */
+@media(max-width:820px) and (orientation:portrait){
+ #play .intro{container-type:inline-size}
+ #play .intro h1{font-size:min(54px,8.65cqi);text-wrap:balance}
+ #play .panel:not(:has(.final-score)) #feedback{min-height:2.8em;margin:0 0 6px;line-height:1.4}
+ #play #action.is-hint{padding-block:0}
 }

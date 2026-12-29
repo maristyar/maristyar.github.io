@@ -5,11 +5,11 @@ mount.className='experiment';mount.id='percobaan';
 const fmt=n=>n.toLocaleString('id-ID',{maximumFractionDigits:3});
 let title,label,range,description,anchor,calc;
 switch(key){
-case 'diplexer-directional-coupler':
+case 'diplexer-3d':
  title='Ke mana daya yang hilang?';anchor='langkah-berikutnya';label='Panjang gelombang';range=[0,1,1,0];
  description='Bandingkan bagian daya masukan yang tiba di jalur tujuan, di jalur lain, dan yang tidak tercatat di dua keluaran. Angka berasal dari tabel simulasi di atas.';
  calc=i=>{const a=i?[99.84,.06,66.7,24.9]:[99.67,.05,64.7,34.6];return [(i?1550:1310)+' nm', ['2D','3D'].map((d,j)=>{let x=a[2*j],y=a[2*j+1];return '<div><strong>'+d+'</strong> '+fmt(x)+'% sampai, '+fmt(y)+'% bocor, '+fmt(100-x-y)+'% tersisa<div class="power"><i style="width:'+x+'%"></i><b style="width:'+y+'%"></b></div></div>'}).join('')]};break;
-case 'floating-pv':
+case 'plts-terapung':
  title='Berapa kenaikan suhu sel?';anchor='sensor';label='Radiasi matahari';range=[100,1100,50,800];
  description='Ubah juga kecepatan angin pada tabel koefisien. Untuk contoh Orlando, ΔT = 0,9 × (1 − 0,2) × G / (22,299 + 2,183 × v). Ini estimasi tunak, dengan daya serap dan efisiensi tetap.';
  calc=g=>{const v=document.querySelector('#kecepatan').valueAsNumber;return [g+' W/m²','Pada angin '+fmt(v)+' m/s, sel diperkirakan '+fmt(.72*g/(22.299+2.183*v))+' °C di atas suhu udara.']};break;

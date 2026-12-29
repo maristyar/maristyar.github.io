@@ -54,6 +54,10 @@ const headings = links.map(link => document.getElementById(link.hash.slice(1)));
 const sidebar = contents.parentElement;
 const title = document.querySelector('h1');
 const readingTitle = document.querySelector('.reading-title');
+const summary=contents.querySelector('summary');
+const currentSection=document.createElement('span');
+currentSection.className='current-section';
+summary.append(currentSection);
 let active;
 
 function syncContents() {
@@ -64,6 +68,7 @@ function syncContents() {
   if (active === next) return;
   active?.removeAttribute('aria-current');
   active = next;
+  currentSection.textContent=active?.textContent.trim()||'';
   if (!active) return;
   active.setAttribute('aria-current', 'location');
   if (!compact.matches && contents.open) {
@@ -112,8 +117,27 @@ new ResizeObserver(([entry]) => {
 }).observe(document.querySelector('article'));
 document.fonts.ready.then(fitMath);
 document.addEventListener('reading-size', fitMath);
-contents.addEventListener('click', event => {
-  if (compact.matches && event.target.closest('a')) contents.open = false;
+function closeContents(){
+ if(!compact.matches||!contents.open)return;
+ contents.open=false;
+ sidebar.scrollTop=0;
+}
+contents.addEventListener('click',event=>{
+ if(event.target.closest('a')&&!event.ctrlKey&&!event.metaKey)closeContents();
+});
+contents.addEventListener('toggle',()=>{
+ if(!contents.open){sidebar.scrollTop=0;return}
+ if(!compact.matches||!active)return;
+ const offset=active.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
+ sidebar.scrollTop+=offset-sidebar.clientHeight/2;
+});
+document.addEventListener('pointerdown',event=>{
+ if(!contents.contains(event.target))closeContents();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||!compact.matches||!contents.open)return;
+ closeContents();
+ summary.focus({preventScroll:true});
 });
 
 async function copyCode(code) {

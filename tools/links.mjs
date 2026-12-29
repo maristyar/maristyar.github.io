@@ -1,11 +1,18 @@
 // Validate generated pages and optionally probe external links with HEAD.
 import fs from 'node:fs';
-const base='https://maristyar.github.io/';
+import {base} from './seo.mjs';
 const pages=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const links=new Set(),errors=[];
+const seenTitles=new Set(),seenDescriptions=new Set();
+if(!pages.length||new Set(pages).size!==pages.length)errors.push('Empty or duplicate sitemap entries');
+if(!fs.readFileSync('robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))errors.push('Incorrect sitemap in robots.txt');
 const filename=url=>decodeURIComponent(url.pathname.slice(1))+(url.pathname.endsWith('/')?'index.html':'');
 for(const page of pages){
  const file=filename(new URL(page)),text=fs.readFileSync(file,'utf8');
+ for(const [,href] of text.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)){
+  const url=new URL(href,page);
+  if(url.origin===new URL(base).origin && href.split(/[?#]/)[0].endsWith('/'))errors.push(file+' folder link '+href);
+ }
  const ids=new Set();
  for(const [,id] of text.matchAll(/\sid="([^"]+)"/g)){
   if(ids.has(id))errors.push(file+' duplicate '+id);
@@ -21,7 +28,33 @@ for(const page of pages){
    if(!target.includes('id="'+id+'"')&&!(['karya.html','en/index.html'].includes(path)&&(id==='semua'||target.includes('data-category="'+id+'"')))&&id!=='percobaan'&&!/^(persamaan|tabel|gambar)-\d+$/.test(id))errors.push(file+' fragment '+id);
   }
  }
- JSON.parse(text.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+ const one=(regex,label)=>{
+  const matches=[...text.matchAll(regex)];
+  if(matches.length!==1||!matches[0][1].trim())errors.push(file+' missing or duplicate '+label);
+  return matches[0]?.[1];
+ };
+ const title=one(/<title>(.*?)<\/title>/g,'title');
+ const description=one(/<meta name="description" content="([^"]*)"/g,'description');
+ if(seenTitles.has(title)||seenDescriptions.has(description))errors.push(file+' reused title or description');
+ seenTitles.add(title);seenDescriptions.add(description);
+ if(one(/<link rel="canonical" href="([^"]*)"/g,'canonical')!==page||
+    one(/<meta property="og:url" content="([^"]*)"/g,'og:url')!==page)errors.push(file+' URL mismatch');
+ if(!/<meta name="robots" content="index,follow/.test(text))errors.push(file+' indexing directive');
+ if(['karya.html','en/index.html'].includes(file)){
+  for(const [lang,path] of [['id','karya.html'],['en','en/']]){
+   if(!text.includes('hreflang="'+lang+'" href="'+base+path+'"'))errors.push(file+' missing alternate '+lang);
+  }
+ }
+ const json=one(/<script type="application\/ld\+json">(.*?)<\/script>/g,'JSON-LD');
+ if(!json)continue;
+ const schema=JSON.parse(json);
+ if(schema.url!==page||schema.inLanguage!==text.match(/<html lang="([^"]+)"/)?.[1]||
+    schema.image!==one(/<meta property="og:image" content="([^"]*)"/g,'og:image'))errors.push(file+' inconsistent JSON-LD');
+ if(file.startsWith('artikel/')){
+  const article=schema.mainEntity;
+  if(article?.['@type']!=='Article'||!article.author?.name||!article.headline||!article.image||
+     article.dateModified!==text.match(/<time datetime="([^"]+)"/)?.[1])errors.push(file+' article metadata');
+ }
 }
 console.log(pages.length,'pages,',links.size,'external URLs,',errors.length,'local problems');
 if(errors.length){console.log(errors);process.exitCode=1}

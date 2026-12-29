@@ -71,7 +71,7 @@ const errors=[],replayed=new Set();
      await tap(4);await p.waitForSelector('#tiles .O');
    }
    }
- }else if(path==='lab/rubik/'){
+ }else if(path==='lab/twist-by-twist/'){
   await p.setViewportSize({width:390,height:844});
   const chooseCube=async size=>{
    await p.click('.title .lab-picker');
@@ -153,17 +153,17 @@ const errors=[],replayed=new Set();
    }
   });
   await p.setViewportSize({width:1280,height:800});
- }else if(path==='lab/snake/'){
+ }else if(path==='lab/the-freight-line/'){
   await p.keyboard.press('Space');
   await p.waitForSelector('#garden[data-state=play]');
   await p.waitForFunction(()=>document.querySelector('#score').textContent==='1');
   await p.keyboard.press('ArrowUp');await p.keyboard.press('Space');
   await p.waitForSelector('#garden[data-state=pause]');
   await p.click('#concept');await p.keyboard.press('Escape');
- }else if(path==='lab/catur/'){
+ }else if(path==='lab/the-sixty-four-squares/'){
    await p.click('#concept');await p.keyboard.press('Escape');
    if(await p.locator('#board button').count()!==64)errors.push('chess board');
- }else if(path==='lab/navigasi-auv/'||path==='lab/lintasan-foton/'||path==='lab/pabrik-logika/'||path==='lab/pangkat-dua/'){
+ }else if(path==='lab/beneath-the-reef/'||path==='lab/chasing-the-light/'||path==='lab/the-logic-factory/'||path==='lab/the-power-of-two/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(await p.locator('main.study').count()){
  await p.click('#concept');await p.keyboard.press('Escape');
@@ -194,6 +194,20 @@ const errors=[],replayed=new Set();
  if(report>1)errors.push([path,width,height,report])
  }
  }
+ for(const width of [320,1280]){
+  await p.setViewportSize({width,height:width===320?568:800});
+  await go('');
+  const board=await p.locator('#plot').boundingBox();
+  await p.click('#plot');
+  if(!await p.innerText('#feedback')||(await p.locator('#plot').boundingBox()).height!==board.height)errors.push('Sweep guidance '+width);
+  await go('karya.html#lab');
+  await p.keyboard.press('/');
+  await p.locator('#query:focus').fill('LPDP');
+  await p.keyboard.press('Enter');
+  await p.click('#count button');
+  await p.waitForSelector('[data-category="record"] article:visible');
+  if(await p.inputValue('#query')!=='LPDP')errors.push('Cross-category search '+width);
+ }
  await p.setViewportSize({width:1280,height:800});await go('karya.html#semua');
  const categories=await p.locator('#catalog section').evaluateAll(nodes=>nodes.map(n=>n.dataset.category));
  if(await p.locator('#catalog.overview [data-category=record] article:visible').count()!==1)errors.push('Record preview');
@@ -207,7 +221,7 @@ const errors=[],replayed=new Set();
  if(await p.locator('.lab-group article:visible').getAttribute('id')!==await p.locator('.lab-group[data-group=games] article').first().getAttribute('id'))errors.push('Lab preview');
  await p.fill('#query','The Invisible Force');
  if(!await p.locator('#suggest-lab-19').isVisible())errors.push('Science suggestion');
- await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/kantilever/');
+ await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/the-invisible-force/index.html');
  await go('karya.html#semua');
  await p.fill('#query','From Noise');
  if(!await p.locator('#suggest-lab-5').isVisible())errors.push('Signature suggestion');
@@ -230,7 +244,7 @@ const errors=[],replayed=new Set();
  await p.fill('#query','penerbangan');
  if(await p.locator('.lab-label:visible').count()!==1||!await p.locator('#lab-11').isVisible())errors.push('Lab topic filter');
 
- await go('lab/pabrik-logika/');
+ await go('lab/the-logic-factory/');
  await p.evaluate(()=>{
   start(0);
   for(let n=0;n<42;n++){
@@ -248,11 +262,11 @@ const errors=[],replayed=new Set();
   }
  });
  for(const [dir,solutions] of Object.entries({
-  kantilever:[['mass',2],['mass',4],['guess','mass'],['guess',1]],
-  aliasing:[['fps',5],['fps',6],['fps',17],['guess',2]],
-  'pisahkan-cahaya':[['L',1931],['L',3862],['L',4930],['guess',1]],
-  'batas-keputusan':[['guess',1],['n',3],['k',7],['guess',1]],
-  'sel-surya':[['r',50],['r',35],['r',69],['guess',0]]
+  'the-invisible-force':[['mass',2],['mass',4],['guess','mass'],['guess',1]],
+  'the-wrong-frequency':[['fps',5],['fps',6],['fps',17],['guess',2]],
+  'the-two-paths':[['L',1931],['L',3862],['L',4930],['guess',1]],
+  'the-confident-mistake':[['guess',1],['n',3],['k',7],['guess',1]],
+  'the-missing-power':[['r',50],['r',35],['r',69],['guess',0]]
  })){
   await p.setViewportSize({width:390,height:844});await go('lab/'+dir+'/');
   for(let i=0;i<=4;i++){
@@ -281,7 +295,7 @@ const errors=[],replayed=new Set();
   await p.click('#next');if(!(await p.innerText('#progress')).includes('Amati'))throw Error(dir+' reset');
   console.log('discovery',dir)
  }
- for(const dir of ['cermin']){
+ for(const dir of ['the-laser-labyrinth']){
  await go('lab/'+dir+'/?mode=tantangan');
  await p.evaluate(()=>localStorage.clear());await p.reload();
  const total=42;
@@ -297,7 +311,7 @@ const errors=[],replayed=new Set();
  const over=await p.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
  if(over>0)errors.push([dir,'win',i,width,over])
  }
- if(dir==='cermin')await p.click('#outcome [value=view]');
+ if(dir==='the-laser-labyrinth')await p.click('#outcome [value=view]');
  if(i===0&&!replayed.has(dir)){
   await p.click('.lab-menu');
   await p.locator('.lab-options div').getByText('Ulangi level ini',{exact:true}).click();
@@ -315,7 +329,7 @@ const errors=[],replayed=new Set();
  await p.setViewportSize({width:390,height:844});
  await p.clock.install({time:new Date('2026-01-01T12:00:00Z')});
  await p.clock.pauseAt(new Date('2026-01-01T12:01:00Z'));
- await go('lab/navigasi-auv/');
+ await go('lab/beneath-the-reef/');
  const tap=selector=>p.locator(selector).evaluate(el=>el.click());
  await tap('#ocean');await p.clock.runFor(650);await p.keyboard.press('ArrowUp');
  await p.clock.runFor(1150);
@@ -335,7 +349,7 @@ const errors=[],replayed=new Set();
  await p.reload();
  if(await p.innerText('#best')!==best)errors.push('AUV record');
  console.log('AUV best',best);
- await go('lab/lintasan-foton/');
+ await go('lab/chasing-the-light/');
  // Cross into the gate just after its centre passes. The original single-frame test missed this.
  await p.keyboard.press('Space');await p.clock.runFor(1220);await p.keyboard.press('ArrowRight');await p.clock.runFor(550);
  if(parseInt(await p.innerText('#percent'))>50)errors.push('photon gate');

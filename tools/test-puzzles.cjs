@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
-const Circuit=require('../lab/pabrik-logika/circuit.js');
-const Power=require('../lab/pangkat-dua/engine.js');
+const Circuit=require('../lab/the-logic-factory/circuit.js');
+const Power=require('../lab/the-power-of-two/engine.js');
 let last=0;
 for(let n=0;n<42;n++){
  const s=Circuit.make(n);

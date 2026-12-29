@@ -179,6 +179,4 @@ to{transform:scaleX(1)}
 #play h1.identity span{font-size:.82em}
 #play #action.ready.is-hint{background:transparent;color:var(--electric)}
 #play #action.ready.is-hint::after{display:none}
-@media(max-width:820px){
-  #play #copybox p{white-space:pre-line}
-}
+#play #copybox p{white-space:pre-line}

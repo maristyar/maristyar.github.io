@@ -90,7 +90,7 @@ function update(){
  meter.value=topMeter.value=Math.min(1,Math.max(0,(innerHeight-r.top)/r.height));
 }
 // Save a block and an offset within it so text resizing doesn't lose the paragraph.
-const bookmarkKey='mr:reading:'+location.pathname;
+const bookmarkKey='mr:reading:'+location.pathname.replace(/index\.html$/, '').replace('/diplexer-3d/', '/diplexer-directional-coupler/').replace('/plts-terapung/', '/floating-pv/');
 const revision=$('.byline time')?.dateTime;
 const blocks=[...article.children].filter(node=>!node.matches('script,style'));
 const readingLine=()=>$('.reading-title').offsetHeight+(innerWidth<=820 ? $('aside').offsetHeight : 0)+20;

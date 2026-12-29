@@ -1,8 +1,8 @@
 // Run with Node 24 and Playwright from the project root.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const {Chess}=require('../lab/catur/vendor/chess.js');
-const {lessons,challenges,position}=require('../lab/catur/course.js');
-const {drills,branches}=require('../lab/catur/training.js');
+const {Chess}=require('../lab/the-sixty-four-squares/vendor/chess.js');
+const {lessons,challenges,position}=require('../lab/the-sixty-four-squares/course.js');
+const {drills,branches}=require('../lab/the-sixty-four-squares/training.js');
 for(const [type,rule,...tasks] of drills)for(const [setup,from,to] of tasks){
  const g=position(setup);
  assert(!g.isAttacked(g.findPiece({type:'k',color:'b'})[0],'w'));
@@ -58,7 +58,7 @@ console.log('55 forced mates verified against all replies.');
  const at=s=>p.locator('[data-square='+s+']');
  const move=async(a,d)=>{await at(a).click();await at(d).click()};
  const wait=txt=>p.locator('#note').filter({hasText:txt}).waitFor();
- await p.goto(root+'lab/catur/');await p.evaluate(()=>document.fonts.ready);
+ await p.goto(root+'lab/the-sixty-four-squares/');await p.evaluate(()=>document.fonts.ready);
  for(const [width,height] of [[320,568],[360,640],[375,667],[390,844],[412,915],[568,320],[844,390],[1024,768],[1280,720],[820,900],[768,1024]]){
   await p.setViewportSize({width,height});
   let actionsTop;
@@ -163,7 +163,9 @@ console.log('55 forced mates verified against all replies.');
  assert.deepEqual(errors,[]);
  await p.goto(root+'karya.html#lab');
  const ids=await p.locator('[data-group="games"] article').evaluateAll(nodes=>nodes.map(n=>n.id));
- assert.deepEqual(ids.slice(-3),['lab-15','lab-9','lab-13']);
+ const games=require('../data/karya.json').filter(w=>w.labGroup==='games').sort((a,b)=>a.labOrder-b.labOrder);
+ assert.deepEqual(ids,games.map(w=>w.id));
+ assert.equal(await p.locator('#lab-15 h3 a').getAttribute('href'),'lab/the-sixty-four-squares/index.html');
  console.log('Layout, AI, local play, PGN, review, study, puzzle, saves and catalogue OK.');
  }finally{await b.close()}
 })();

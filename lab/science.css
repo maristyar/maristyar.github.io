@@ -73,3 +73,11 @@
 }
 
 .study .options:has(button:nth-child(5)) button{white-space:nowrap;padding-inline:2px}
+
+.study .actions button,.study .options button{touch-action:manipulation}
+.study button:focus-visible{outline:2px solid var(--electric);outline-offset:3px}
+@media(min-height:670px) and (orientation:portrait){
+ .study .actions button,.study .options button{min-height:42px}
+ .study .line button{min-height:36px}
+ #params input{height:34px}
+}

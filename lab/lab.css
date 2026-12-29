@@ -163,7 +163,7 @@ dialog.lab-options { padding:0 18px 18px; width:min(100%,440px) }
   color:var(--ink); font:500 16px/1.35 var(--body); border-radius:10px; text-align:left
 }
 :is(.lab-options,.prediction) div button::before {
-  content:""; flex:none; width:18px; height:18px; mask:url("../assets/icons/ui/svg/check.svg") center/contain no-repeat
+  content:""; flex:none; width:18px; height:18px; mask:var(--icon-check) center/contain no-repeat
 }
 :is(.lab-options,.prediction) div button[aria-pressed=true] {
   background:color-mix(in srgb,var(--electric) 9%,white); color:var(--electric); font-weight:600
@@ -206,7 +206,7 @@ dialog.lab-options { padding:0 18px 18px; width:min(100%,440px) }
 #theory .prediction.retry div button[aria-pressed=true] {
   color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,white)
 }
-#theory .prediction.retry div button[aria-pressed=true]::before { mask-image:url("../assets/icons/ui/svg/clear.svg") }
+#theory .prediction.retry div button[aria-pressed=true]::before { mask-image:var(--icon-clear) }
 #theory .prediction.retry [role=status]:not(:empty) { color:var(--ink) }
 
 /* On phones keep only the current task and its controls on the board. */

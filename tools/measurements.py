@@ -6,8 +6,8 @@ import numpy as np
 from openpyxl import load_workbook
 
 root = Path(__file__).resolve().parents[1] / 'artikel'
-opt = root / 'diplexer-directional-coupler'
-pv = root / 'floating-pv'
+opt = root / 'diplexer-3d'
+pv = root / 'plts-terapung'
 wb = load_workbook(opt / 'Ringkasan_Hasil_S1_S5.xlsx', read_only=True, data_only=True)
 s1, s2, s3, s4, s5 = [list(w.values) for w in wb.worksheets[:5]]
 wb.close()
