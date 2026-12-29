@@ -59,3 +59,17 @@
  #params input{height:20px}
  .study button{min-height:30px}
 }
+
+@media(max-width:380px){
+ .study .options {gap:4px}
+ .study .options button {padding:4px 2px;font-size:12px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ .study #caption{display:none}
+ .study .bench{gap:4px}
+ .study .notes{width:100%}
+ .study #finding{margin:4px 0 6px}
+ .study #params label{line-height:1.1}
+}
+
+.study .options:has(button:nth-child(5)) button{white-space:nowrap;padding-inline:2px}

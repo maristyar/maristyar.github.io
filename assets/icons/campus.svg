@@ -1,18 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 84" fill="none" stroke-linejoin="round" stroke-linecap="round">
-  <title>Ilustrasi kampus di tepi danau</title>
-  <g fill="#e3f1ef">
-    <path d="M0 64Q10 41 27 54Q45 29 62 53Q77 32 92 60L182 60Q197 35 213 51Q224 31 245 59H367Q383 34 397 50Q414 25 429 55Q451 40 466 64Z"/>
-    <path d="M238 64V45H303V64M333 64V45H397V64"/>
-  </g>
+  <title>Kampus di tepi danau dengan bendera Merah Putih</title>
   <g stroke="#137875" stroke-width="1.8">
-    <path d="M10 64H470M37 64V50M75 64V44M204 64V44M222 64V51M419 64V41M442 64V51"/>
-    <path d="M18 60Q22 39 37 46Q55 20 72 45Q85 39 93 58M182 61Q188 40 199 43Q211 29 224 46Q234 42 239 52M398 58Q412 22 430 42Q448 38 462 60"/>
-    <path d="M94 64V49H172V64M86 49L105 35H162L180 49ZM115 49V64M131 49V64M147 49V64"/>
-    <path d="M236 64V44H399V64M229 44L253 31H383L406 44ZM248 50H386M248 57H386"/>
-    <path d="M298 64V32H337V64" fill="white"/>
-    <path d="M288 32L317.5 12L347 32ZM304 42H331M304 49H331M304 56H331" fill="#d0eae6"/>
-    <path d="M317.5 12V2"/>
+    <g fill="#e3f1ef">
+      <path d="M16 64Q18 42 37 46Q54 19 72 45Q86 42 89 64Z"/>
+      <path d="M180 64Q184 40 199 43Q211 26 224 46Q233 44 241 64Z"/>
+      <path d="M391 64Q405 24 429 42Q451 36 464 64Z"/>
+    </g>
+    <path d="M37 64V52M75 64V51M204 64V46M222 64V53M419 64V46M442 64V51"/>
+    <path fill="white" d="M94 49H172V64H94Z"/>
+    <path d="M115 49V64M131 49V64M147 49V64"/>
+    <path fill="#d0eae6" d="M86 49L105 35H162L180 49Z"/>
+    <path fill="#e3f1ef" d="M236 44H399V64H236Z"/>
+    <path d="M248 50H287M248 57H287M348 50H387M348 57H387"/>
+    <path fill="#d0eae6" d="M229 44L253 32H298V44ZM337 32H383L406 44H337Z"/>
+    <path fill="white" d="M298 32H337V64H298Z"/>
+    <path d="M304 42H331M304 49H331M304 56H331"/>
+    <path fill="#d0eae6" d="M288 32L317.5 15L347 32Z"/>
+    <path d="M317.5 15V1.5M10 64H470"/>
   </g>
-  <path d="M317.5 3H329L326 6L329 9H317.5Z" fill="#b44625"/>
+  <path fill="white" stroke="#839e9c" stroke-width=".65" d="M318 2H333V12H318Z"/>
+  <path fill="#e21b22" d="M318 2H333V7H318Z"/>
   <path d="M55 71H175M82 78H109M145 76H205M228 71H351M295 78H372M395 72H441" stroke="#94c8c2" stroke-width="2"/>
 </svg>

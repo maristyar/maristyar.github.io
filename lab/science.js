@@ -18,10 +18,11 @@ function discover({initial,steps,draw,drag,animate}){
  const forward=by('next'),back=by('back'),params=by('params');
  const value=f=>typeof f==='function'?f(state,i):f;
  function update(){
-  const [art,caption]=draw(state,i);
+  const [art,caption,description=caption]=draw(state,i);
   svg.innerHTML=art;
+  if(animate)animate(state,0,i);
   by('caption').textContent=caption;
-  svg.setAttribute('aria-label',caption);
+  svg.setAttribute('aria-label',description);
   for(const c of controls){
    const v=state[c.key];
    if(c.items)c.nodes.forEach((b,j)=>b.setAttribute('aria-pressed',String(c.items[j][0]===v)));
@@ -46,7 +47,7 @@ function discover({initial,steps,draw,drag,animate}){
   i=n;step=steps[n];asked=false;
   state=restore?history[n]:{...(n?state:initial),...value(step.set)};
   by('task').textContent=value(step.task);
-  by('progress').textContent=i===4?names[i]:names[i]+'  '+(i+1)+' / 4';
+  by('progress').textContent=i===4?names[i]:names[i]+' — '+(i+1)+' dari 4';
   back.hidden=!i;by('reset').hidden=i===4;
   svg.onkeydown=null;
   svg.removeAttribute('tabindex');
@@ -102,6 +103,8 @@ function discover({initial,steps,draw,drag,animate}){
   svg.setPointerCapture(e.pointerId);move(e)
  };
  svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+ svg.onpointerup=e=>{if(step.touch&&svg.hasPointerCapture(e.pointerId))move(e)};
+ svg.onpointercancel=()=>update();
  enter(0);
  if(animate){
   let last=0;

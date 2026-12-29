@@ -21,16 +21,29 @@ function beam(s,i){
  line('M26 182H494',rule)+label(30,213,'Acuan '+ref+' pm',sea)+label(490,213,'Sensor '+reading+' pm',fire,'end')+
  line('M32 328H488',rule)+curve(reading,fire)+curve(ref,sea)+
  label(260,354,'Pergeseran panjang gelombang (pm)',dark,'middle',17);
- return [art,'Pergeseran sensor '+reading+' pm, acuan '+ref+' pm.'];
+ return [art,s.mass?'Jarak kedua puncak = '+(reading-ref)+' pm':'Tanpa beban, kedua puncak berimpit.',
+  'Pergeseran sensor '+reading+' pm, acuan '+ref+' pm.'];
 }
+let heldMass;
 discover({
  initial:{mass:0,heat:0},draw:beam,
- drag(x,y){if(y>115&&y<180&&x>=59&&x<379)return ['mass',25*(1+Math.floor((x-59)/80))]},
+ drag(x,y,s,i,event){
+  if(event==='pointerdown'){
+   heldMass=y>115&&y<180&&x>=59&&x<379?25*(1+Math.floor((x-59)/80)):0;
+   if(heldMass)svg.insertAdjacentHTML('beforeend','<g id="held" opacity=".85">'+weight(0,0,heldMass)+'</g>');
+  }
+  const held=by('held');
+  if(!held)return;
+  if(event==='pointerup'){
+   held.remove();
+   if(x>370&&y<132||y>112&&y<185&&Math.abs(x-(19+heldMass*3.2))<40)return ['mass',heldMass];
+  }else held.setAttribute('transform','translate('+x+' '+(y+22)+')');
+ },
  steps:[
- {hint:'Pilih beban kedua di gambar atau tombol 50 g.',task:'Letakkan 50 g di ujung balok.',touch:true,controls:[weights],goal:s=>s.mass===50,
- note:s=>!s.mass?'Ketuk beban di gambar. Perhatikan puncak jingga saat balok melentur.':s.mass===50?'Puncak jingga bergeser 100 pm. Kisi pada balok ikut meregang.':'Beban '+s.mass+' g menggeser puncak '+shift(s)+' pm. Bandingkan dengan 50 g.'},
+ {hint:'Beban 50 g ada di urutan kedua. Perhatikan puncak jingga saat balok melengkung.',task:'Letakkan 50 g di ujung balok.',touch:true,controls:[weights],goal:s=>s.mass===50,
+ note:s=>!s.mass?'Seret beban ke tanda + atau ketuk tombol 50 g.':s.mass===50?'Puncak jingga bergeser 100 pm. Kisi pada balok ikut meregang.':'Beban '+s.mass+' g menggeser puncak '+shift(s)+' pm. Bandingkan dengan 50 g.'},
  {hint:'Dua kali 50 g adalah 100 g.',task:'Gandakan beban. Apakah pergeserannya juga dua kali lipat?',controls:[weights],goal:s=>s.mass===100,
- formula:'Δλ = k m     (k = 2 pm/g)',note:s=>s.mass===100?'Ya. Dari 100 menjadi 200 pm. Sekarang Anda bisa menimbang dari cahaya.':'Pada 50 g, pergeseran 100 pm. Pilih 100 g untuk menguji hubungan ini.'},
+ formula:'Δλ = k m     (k = 2 pm/g)',note:s=>s.mass===100?'Pergeseran naik dari 100 ke 200 pm. Setiap tambahan 1 g menggeser puncak 2 pm.':'Pada 50 g, pergeseran 100 pm. Pilih 100 g untuk menguji hubungan ini.'},
  {hint:'Bagi angka sensor berwarna jingga dengan 2.',task:'Berapa massa benda misterius?',set:()=>({mass:[25,50,75][Math.floor(Math.random()*3)],guess:null}),
  controls:[choices('guess',[25,50,75].map(m=>[m,m+' g']))],goal:s=>s.guess===s.mass,formula:'m = Δλ / k',
  note:s=>s.guess===null?'Baca pergeseran puncak sensor. Setiap gram menggesernya 2 pm.':s.guess===s.mass?'Tepat. '+shift(s)+' pm dibagi 2 pm/g memberi '+s.mass+' g.':'Beban '+s.guess+' g seharusnya memberi '+2*s.guess+' pm. Coba lagi.'},

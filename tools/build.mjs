@@ -137,7 +137,7 @@ ${style}
   <main>
     <div class="mast">
       <h1>Research &amp; <span>Engineering</span><b>.</b></h1>
-      <p>I’m a scientist at Badan Riset dan Inovasi Nasional. I studied Engineering Physics at Institut Teknologi Bandung and am pursuing a master’s in Electrical Engineering at Universitas Indonesia.</p>
+      <p>At Indonesia’s National Research and Innovation Agency (BRIN), I use fiber optic sensors to measure vibrations from underwater robot thrusters. I studied Engineering Physics at ITB and am pursuing a master’s in Electrical Engineering at Universitas Indonesia.</p>
       <div class="scholar" role="group" aria-label="Google Scholar metrics">
         <span><strong>20</strong> citations</span><span><strong>3</strong> h-index</span><span><strong>0</strong> i10-index</span>
       </div>
@@ -216,10 +216,10 @@ for(const [path,title,desc,w] of pages){
 <!-- end metadata -->`;
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=17">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13',s.includes('optika.js')||path==='lab/kalibrasi-fbg/'?'konsep.js?v=layout15':'konsep.js?v=layout14').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout34').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/eksperimen\.css\?v=\w+/g,'eksperimen.css?v=layout21').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work33').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=17').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/portfolio\.css\?v=\w+/g,'portfolio.css?v=layout34').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout17').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/portfolio\.js\?v=\w+/g,'portfolio.js?v=work33').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=17').replace(/reading\.js\?v=\w+/g,'reading.js?v=work26');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- if(f==='index.html')s=s.replace('game.css?v=layout21','game.css?v=signal2');
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal2');
+ if(f==='index.html')s=s.replace('game.css?v=layout21','game.css?v=signal4');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal7');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  s=s.replace(/(icons\/scientist\.svg)(?:\?v=\w+)?(?:#light)?/g,'$1?v=paraf1');
  s=s.replace(/<link rel="icon"[^>]+>/g,'<link rel="icon" type="image/png" sizes="64x64" href="'+(en?'../':root)+'assets/icons/paraf.png?v=white5">');

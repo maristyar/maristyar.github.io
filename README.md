@@ -96,7 +96,7 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 
 **Tautan dalam artikel.** Pertahankan rujukan yang diperlukan untuk memahami isi dan tautan kembali ke daftar Artikel. Hindari blok “Baca juga” serta rekomendasi Artikel atau Lab di bawah eksperimen dan di akhir artikel. Skrip `models.js` hanya menampilkan eksperimen. Build menyaring `related` pada halaman artikel agar hanya publikasi ilmiah yang muncul.
 
-**Lab** — Gunakan [Lab Cermin](lab/cermin/index.html) untuk contoh papan atau [The Bending Beam](lab/kantilever/index.html) untuk penggeser.
+**Lab** — Gunakan [Lab Cermin](lab/cermin/index.html) untuk contoh papan atau [The Invisible Force](lab/kantilever/index.html) untuk penggeser.
 
 1. Buat `lab/<slug>/index.html` dan `lab.js`. Simpan CSS khusus di folder itu hanya jika diperlukan.
 2. Pertahankan deskripsi satu baris di bawah judul. Simpan instruksi lengkap di `data-task` pada paragraf pengantar. Jika instruksi berubah tiap level, perbarui juga `intro.dataset.task`.
@@ -108,7 +108,7 @@ Gunakan `labGroup` untuk kategori dan `labOrder` untuk urutan di dalamnya. Build
 | Kategori | labGroup | Urutan |
 |---|---|---|
 | Games & Puzzles | `games` | Beneath the Reef, The Laser Labyrinth, Chasing the Light, The Freight Line, The Logic Factory, Three in a Row, The Power of Two, The Sixty-Four Squares, Twist by Twist |
-| Science Experiments | `science` | The Bending Beam, A Tale of Photons, The Phantom Frequency, The Decision Boundary, Chasing the Sun |
+| Science Experiments | `science` | The Invisible Force, The Wrong Frequency, The Two Paths, The Confident Mistake, The Missing Power |
 | Signature | `signature` | From Noise to Knowledge |
 
 Pilih label `type` dari Interaktif, Simulasi, Refleks, Logika, atau Strategi sesuai aktivitas utama. Simpan topik dan judul lama dalam `short` agar tetap bisa dicari.
@@ -125,15 +125,17 @@ Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir.
 
 **Science Experiments**
 
-Gunakan [science.js](lab/science.js) dan [science.css](lab/science.css). Mulai dengan satu prediksi yang bisa dilewati, lanjutkan dengan manipulasi grafik atau penggeser, lalu berikan satu temuan dan persamaan yang menjelaskannya. Tombol Model menjelaskan asumsi. Gunakan data simulasi berlabel dan pertahankan tautan lama melalui pengalihan.
+Science Through Discovery dimulai dari fenomena yang bisa diuji. Ikuti empat tahap Amati, Temukan, Buktikan dan Periksa, lalu buka eksplorasi bebas. Pengunjung boleh kembali ke percobaan sebelumnya. Tombol Model memuat asumsi. Data bersifat sintetis dan semua contoh berjalan di browser.
 
-| Eksperimen | Hal yang bisa diuji |
+| Eksperimen | Yang diuji |
 |---|---|
-| [The Bending Beam](lab/kantilever/) | Lendutan kantilever dan kompensasi suhu dua FBG |
-| [A Tale of Photons](lab/pisahkan-cahaya/) | Pembagian daya 1310 dan 1550 nm pada dua pandu |
-| [The Phantom Frequency](lab/aliasing/) | Puncak spektrum sampel ketika laju pencuplikan berubah |
-| [The Decision Boundary](lab/batas-keputusan/) | Perubahan kelas getaran saat jumlah tetangga KNN berubah |
-| [Chasing the Sun](lab/sel-surya/) | Titik daya maksimum sel surya |
+| [The Invisible Force](lab/kantilever/) | Kalibrasi massa, benda misterius dan kompensasi suhu pada sensor FBG |
+| [The Wrong Frequency](lab/aliasing/) | Gerak semu dan batas laju kamera untuk satu penanda roda |
+| [The Two Paths](lab/pisahkan-cahaya/) | Pemisahan daya 1310 dan 1550 nm setelah celah pandu berubah |
+| [The Confident Mistake](lab/batas-keputusan/) | Pengaruh contoh latih dan jumlah tetangga terhadap keputusan KNN |
+| [The Missing Power](lab/sel-surya/) | Pencocokan hambatan beban dengan intensitas cahaya sel surya |
+
+Pakai fungsi discover di [science.js](lab/science.js) serta [science.css](lab/science.css). Setiap lab mendefinisikan tahap, kontrol, kondisi keberhasilan, petunjuk dan gambar di lab.js. Tambahkan jalur solusi dan pemeriksaan ukuran layar di [test.cjs](tools/test.cjs). Pertahankan ID serta URL ketika merevisi eksperimen. Edisi sebelumnya disimpan secara lokal di `.backup/science-before-discovery-1798474525849/`.
 
 **Games & Puzzles**
 

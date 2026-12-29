@@ -66,8 +66,8 @@
   content:"";
   display:block;
   margin-top:14px;
-  aspect-ratio:480/78;
-  background:url(../icons/campus.svg) center/contain no-repeat;
+  aspect-ratio:480/84;
+  background:url(../icons/campus.svg?v=2) center/contain no-repeat;
 }
 @media(min-width:961px){
   #catalog.overview [data-category=publication] {grid-column:span 8}

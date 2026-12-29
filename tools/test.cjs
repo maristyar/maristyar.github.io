@@ -205,7 +205,7 @@ const errors=[],replayed=new Set();
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#semua');
  if(await p.locator('.lab-group article:visible').getAttribute('id')!==await p.locator('.lab-group[data-group=games] article').first().getAttribute('id'))errors.push('Lab preview');
- await p.fill('#query','The Bending Beam');
+ await p.fill('#query','The Invisible Force');
  if(!await p.locator('#suggest-lab-19').isVisible())errors.push('Science suggestion');
  await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/kantilever/');
  await go('karya.html#semua');
@@ -220,7 +220,7 @@ const errors=[],replayed=new Set();
  if(await p.locator('.lab-group article:visible').count())errors.push('Science in Semua');
  await p.fill('#query','');
  await go('karya.html#lab');
- const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[19,4,8,23,24],signature:[5]};
+ const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[19,8,4,23,24],signature:[5]};
  if((await p.locator('.lab-label:visible').allTextContents()).join('|')!=='Games & Puzzles|Science Experiments|Signature')errors.push('Lab group order');
  for(const [key,ids] of Object.entries(expectedLabs)){
    const articles=p.locator('[data-group="'+key+'"] article:visible');
@@ -247,37 +247,39 @@ const errors=[],replayed=new Set();
    if(n<41)popup.querySelector('div button').click();
   }
  });
- for(const dir of ['kantilever','pisahkan-cahaya','aliasing','batas-keputusan','sel-surya']){
-  await go('lab/'+dir+'/');
-  await p.locator('.options button').first().click();
-  const correct=await p.evaluate(dir=>{
-   const change=(id,value)=>{by(id).value=value;by(id).dispatchEvent(new Event('input'))};
-   switch(dir){
-    case 'kantilever':
-     change('r0',120);change('r2',5);
-     return svg.textContent.includes('3,2 mm')&&by('finding').textContent.includes('1.200 pm');
-    case 'pisahkan-cahaya':
-     change('r0',3862);return by('finding').textContent.includes('100% dan 99,');
-    case 'aliasing':
-     return Math.abs(spectrum(Array.from({length:8},(_,j)=>Math.cos(2*Math.PI*10*j/8)))[2]-1)<1e-8;
-    case 'batas-keputusan':return classify(35,36,1).high&&!classify(35,36,5).high;
-    case 'sel-surya':
-     change('r0',.629);return by('finding').textContent.includes('maksimum tercapai');
+ for(const [dir,solutions] of Object.entries({
+  kantilever:[['mass',2],['mass',4],['guess','mass'],['guess',1]],
+  aliasing:[['fps',5],['fps',6],['fps',17],['guess',2]],
+  'pisahkan-cahaya':[['L',1931],['L',3862],['L',4930],['guess',1]],
+  'batas-keputusan':[['guess',1],['n',3],['k',7],['guess',1]],
+  'sel-surya':[['r',50],['r',35],['r',69],['guess',0]]
+ })){
+  await p.setViewportSize({width:390,height:844});await go('lab/'+dir+'/');
+  for(let i=0;i<=4;i++){
+   if(i<4){
+    if(await p.locator('#next.ready').count())throw Error(dir+' solved at start '+i);
+    await p.locator('#next').click();
+    if(await p.innerText('#next')!=='Tutup petunjuk')throw Error('hint');
+    const [key,v]=solutions[i];
+    const answer=v==='mass'?Number((await p.innerText('#caption')).match(/\d+/)[0])/50-1:v;
+    if(key==='mass'||key==='guess')await p.locator('.options button').nth(answer).click();
+    else await p.fill('#input-'+key,String(answer));
+    if(!await p.locator('#next.ready').count())throw Error(dir+' unsolved '+i+' '+await p.innerText('#finding'));
    }
-  },dir);
-  if(!correct)errors.push(['model',dir]);
-  for(const [width,height] of [[320,568],[568,320],[390,844],[1280,800]]){
-   await p.setViewportSize({width,height});
-   const ok=await p.evaluate(()=>{
-    for(const input of document.querySelectorAll('#params input'))for(const key of ['max','min']){
-      input.value=input[key];input.dispatchEvent(new Event('input'));
-      if(/NaN|Infinity|undefined/.test(document.querySelector('main').innerHTML))return false;
-    }
-    return document.documentElement.scrollHeight<=innerHeight&&document.documentElement.scrollWidth<=innerWidth&&by('finding').textContent.length>10
-   });
-   if(!ok)errors.push(['experiment',dir,width]);
+   for(const [width,height] of [[320,568],[568,320],[390,844],[1280,800]]){
+    await p.setViewportSize({width,height});
+    const measurements=await p.evaluate(()=>{
+     const root=document.documentElement,area=by('instrument').getBoundingClientRect(),btn=by('next').getBoundingClientRect();
+     return [root.scrollWidth-innerWidth,root.scrollHeight-innerHeight,Math.round(btn.bottom-innerHeight),Math.round(area.height),/NaN|Infinity|undefined/.test(document.querySelector('main').innerHTML)];
+    });
+    if(measurements.slice(0,3).some(v=>v>1)||measurements[3]<85||measurements[4])errors.push([dir,i,width,measurements]);
+   }
+   if(i<4)await p.click('#next');
   }
-  await p.click('#reset');await p.click('#skip');await p.click('#concept');await p.keyboard.press('Escape')
+  await p.click('#back');await p.click('#next');
+  if(await p.innerText('#progress')!=='Eksplorasi bebas')throw Error(dir+' back');
+  await p.click('#next');if(!(await p.innerText('#progress')).includes('Amati'))throw Error(dir+' reset');
+  console.log('discovery',dir)
  }
  for(const dir of ['cermin']){
  await go('lab/'+dir+'/?mode=tantangan');

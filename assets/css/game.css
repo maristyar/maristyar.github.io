@@ -141,7 +141,7 @@ input{margin:5px 0}
 
 #action.ready{background:var(--ink)}
 
-#action.ready:after{content:"";position:absolute;inset:0;background:#ffffff20;transform-origin:left;animation:advance 1.05s linear}
+#action.ready:after{content:"";position:absolute;inset:0;background:#ffffff20;transform-origin:left;animation:advance .22s linear}
 
 @keyframes advance{from{transform:scaleX(0)}
 to{transform:scaleX(1)}
@@ -175,3 +175,10 @@ to{transform:scaleX(1)}
   #play .panel:has(.final-score) #action { margin-top:14px }
 }
 #play #plot:focus-visible { outline:2px solid var(--electric); outline-offset:2px; border-radius:12px }
+
+#play h1.identity span{font-size:.82em}
+#play #action.ready.is-hint{background:transparent;color:var(--electric)}
+#play #action.ready.is-hint::after{display:none}
+@media(max-width:820px){
+  #play #copybox p{white-space:pre-line}
+}
