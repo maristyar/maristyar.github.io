@@ -542,6 +542,7 @@ html:has(.filter-sheet[open]) { overflow:hidden }
   #catalog.focused [data-category="projects"]:not([hidden]) { grid-template-columns:1fr; gap:12px }
   #catalog.focused [data-category="projects"] article:not([hidden]) { padding:16px; border-radius:13px }
   #catalog.focused [data-category="projects"] .meta { margin-bottom:5px }
+  #catalog.focused [data-category="projects"] .project-heading h3 { padding-right:52px; text-wrap:balance }
   #catalog.focused [data-category="artikel"] article:not([hidden]) {
     --thumb:clamp(78px,23vw,130px);
     display:block; padding:0; min-height:0; margin-bottom:26px;

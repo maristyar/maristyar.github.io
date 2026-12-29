@@ -18,6 +18,7 @@ const instructions=[
  'Fotonika untuk memahami hidrodinamika dan akustik bawah air.'
 ];
 const compactPlay=matchMedia('(max-width:820px)');
+const portraitPlay=matchMedia('(max-width:820px) and (orientation:portrait)');
 const hints=[
  'Ikuti pusaran. Cincin merah bata berarti sapuan terlalu cepat.',
  'Dekati pusat kelompok sewarna sampai magnet berubah menjadi centang.',
@@ -191,7 +192,7 @@ function ui(){
  $('details').hidden=phase!==3;
  const detail=$('details').getAttribute('aria-expanded')==='true';
 
- const summary=detail?'Noise tersaring '+filtered+'. Sinyal terjaga '+kept+'. Kualitas adalah rata-rata keduanya.':lightMotion?'Titik-titik ini membentuk inisial saya.':'Sapu inisial saya dan lihat titiknya kembali.';
+ const summary=detail?'Noise tersaring '+filtered+'. Sinyal terjaga '+kept+'.\nKualitas adalah rata-rata keduanya.':lightMotion?'Titik-titik ini membentuk inisial saya.':'Usap huruf MR. Titik-titik akan menyebar lalu menyatu kembali.';
  const message=done?['Sinyal terlihat.','Semua magnet terkunci.','Ketiga bagian menyatu.',summary][phase]:phase===0&&down?sweepMessage():tip;
  if($('feedback').textContent!==message)$('feedback').textContent=message;
  const state=phase+'-'+done;
@@ -305,10 +306,23 @@ function sweep(a,b,moving=false){
  }
  if(before!==removed+lost)ui()
 }
+// A short impulse remains visible after the finger leaves the monogram.
+function scatter([x,y]){
+ if(lightMotion)return;
+ const radius=brushRadius*1.55;
+ for(const p of points){
+  if(p.gone||p.noise)continue;
+  const dx=p.x-x,dy=p.y-y,d2=dx*dx+dy*dy;
+  if(d2>=radius*radius)continue;
+  const push=.042*(1-d2/(radius*radius))**2/Math.max(.006,Math.sqrt(d2));
+  p.vx=dx*push;p.vy=dy*push;
+ }
+}
 function start(pos){
  if(transition)return;
  focusPoint=pos;down=true;
  if(done&&phase!==3){down=false;return}
+ if(phase===3)scatter(pos);
  if(phase===0){dragged=false;sweepingAt=performance.now();sweep(pos,pos)}
  if(phase===1){
  held=nearest(magnets,pos,Math.max(.084,23/scale));
@@ -324,6 +338,7 @@ function start(pos){
 function move(pos){
  if(transition)return;
  const prev=focusPoint;focusPoint=pos;
+ if(down&&phase===3){scatter(pos);return}
  if(!down||(done&&phase!==0))return;
  if(phase===2&&held>=0&&Math.hypot(...pos)>.06){
  angles[held]=angleAt(pos);rotationFeedback()
@@ -475,6 +490,7 @@ function frame(t){
  const final=tr?.from===2;
  const growth=final?smooth(blend/.88):1;
  const flick=tr&&!final?Math.sin(blend*Math.PI):0;
+ const spiralSize=portraitPlay.matches&&phase===0?Math.min(1.13,.485*w/(scale*.416)):1;
  ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);
  if(final){
   const zoom=1+(tr.ratio-1)*(1-growth);
@@ -501,7 +517,7 @@ function frame(t){
  if(phase===2&&!done){ctx.globalAlpha=controls;reference()}
  const signalScale=1+.23*clarity*(phase===0?1:tr?.from===0?1-smooth(blend):0);
  const drift=phase===0?.003*(1-.85*clarity):phase===3?.0006:.002;
- const k=lightMotion?1:1-Math.exp(-dt*12);
+ const k=lightMotion?1:1-Math.exp(-dt*(phase===3?6:12));
  if(phase===1&&held>=0)magnetFeedback(charges[held]);
  const magnetRadius=Math.max(19,.042*scale);
  // Keep the cluster visible around the handle on small screens.
@@ -514,7 +530,7 @@ function frame(t){
  if(phase===0||p.noise){
  const order=p.noise?0:clarity*.29;
  const u=p.u+order*(p.cleanU-p.u),v=p.v+order*(p.cleanV-p.v);
- const major=.416*(u*cos-v*sin),minor=.314*(u*sin+v*cos);
+ const major=.416*spiralSize*(u*cos-v*sin),minor=.314*spiralSize*(u*sin+v*cos);
  x=major*ct-minor*st;y=major*st+minor*ct;
  }else if(phase===1){
  const f=fields[g],m=magnets[g],pull=charges[g];
