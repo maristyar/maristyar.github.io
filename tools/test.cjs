@@ -21,6 +21,99 @@ const errors=[],replayed=new Set();
  const perf=performance.getEntriesByType('navigation')[0];
  return [Math.round(perf.domContentLoadedEventEnd),Math.round(perf.loadEventEnd),document.querySelectorAll('article').length,document.querySelectorAll('.experiment').length]});
  console.log(path||'home',info.join(','));
+ if(path==='lab/pendulum-terbalik/'||path==='lab/diplexer-dc/'){
+   const previous=p.viewportSize();
+   for(const width of [320,390,430,1280]){
+     await p.setViewportSize({width,height:850});
+     if(width<=820){
+       const pendulum=path.includes('pendulum');
+       const modes=pendulum?['#signals [data-key=x]','#signals [data-key=u]','#signals [data-key=deg]']:['#spec','#prop'];
+       for(const mode of modes){
+         await p.click(mode);
+         if(await p.locator('#axis').evaluate(e=>!e.textContent||e.offsetHeight>Math.ceil(parseFloat(getComputedStyle(e).lineHeight))||e.scrollWidth>e.clientWidth))errors.push([path,width,mode,'caption']);
+       }
+       if(pendulum)for(const key of ['id','results']){
+         await p.click('#tabs [data-key='+key+']');
+         if(await p.locator('#explain table').evaluate(t=>{
+           const cells=t.rows[0].cells;
+           return Math.abs(cells[cells.length-1].offsetWidth-cells[cells.length-2].offsetWidth)>1||
+             [...t.querySelectorAll('td')].some(c=>c.scrollWidth>c.clientWidth+1);
+         }))errors.push([path,width,key,'columns']);
+       }
+     }
+     const missingRange=await p.locator('main input[type=number]').evaluateAll(inputs=>inputs.some(el=>{
+       const hint=document.getElementById(el.getAttribute('aria-describedby'));
+       return !hint?.textContent||!hint.previousElementSibling.matches('button.range-info');
+     }));
+     if(missingRange)errors.push([path,width,'input bounds']);
+     const infoButton=p.locator('.range-info').first();
+     await infoButton.focus();
+     await infoButton.press('Enter');
+     const tip=p.locator('[role=tooltip]:visible');
+     if(await tip.count()!==1||await tip.evaluate(e=>e.getBoundingClientRect().left<0||e.getBoundingClientRect().right>innerWidth))errors.push([path,width,'range tooltip']);
+     await p.keyboard.press('Escape');
+     if(await tip.count())errors.push([path,width,'dismiss range']);
+     const badButtons=await p.locator('main button:not(.range-info)').evaluateAll(buttons=>buttons.filter(b=>{
+       const css=getComputedStyle(b);
+       return css.padding!=='12px 14px'||css.borderRadius!=='8px'||b.offsetHeight<44;
+     }).map(b=>b.id||b.textContent));
+     if(badButtons.length)errors.push([path,width,'button spacing',badButtons]);
+     const uneven=await p.evaluate(()=>{
+       const rect=e=>e.getBoundingClientRect();
+       const blocks=document.querySelectorAll('.workspace aside,#panels,.dc .section,.dc .results,.analysis,.lab-note');
+       return [...blocks].filter(e=>{
+         if(getComputedStyle(e).borderTopWidth==='0px')return false;
+         const before=rect(e).top-rect(e.previousElementSibling).bottom;
+         const after=parseFloat(getComputedStyle(e).paddingTop);
+         return before<18||Math.abs(before-after)>1;
+       }).map(e=>e.id||e.className||e.tagName);
+     });
+     if(uneven.length||!await p.locator('.lab-note h2').isVisible())errors.push([path,width,'divider spacing',uneven]);
+   }
+   if(path.includes('pendulum')){
+     const bar=()=>p.locator('#time').evaluate(e=>e.offsetWidth);
+     const initialWidth=await bar();
+     for(let i=0;i<3;i++){
+       await p.click('#speed');
+       if(await bar()!==initialWidth)errors.push('Speed shifts time bar');
+     }
+     const systemHeight=await p.locator('#settings').evaluate(e=>e.offsetHeight);
+     for(const tab of [1,2,0]){
+       await p.click('#panels [data-key="'+tab+'"]');
+       if(await p.locator('#settings').evaluate(e=>e.offsetHeight)!==systemHeight)errors.push(['Pendulum tab height',tab]);
+       const gap=await p.evaluate(()=>document.querySelector('.analysis').getBoundingClientRect().top-document.querySelector('#pulse').getBoundingClientRect().bottom);
+       if(Math.abs(gap-24)>1)errors.push(['Pendulum desktop gap',tab,gap]);
+     }
+   }
+   if(path.includes('pendulum')){
+     for(const [length,mass] of [['0.5','0.1'],['1','0.2']]){
+       await p.fill('#L',length);await p.press('#L','Enter');
+       if(await p.inputValue('#m')!==mass)errors.push(['Mass scaling',length]);
+     }
+     for(const [key,value] of [['rail','5'],['push','10'],['width','1']]){
+       await p.fill('#'+key,value);await p.press('#'+key,'Enter');
+     }
+     const track=await p.evaluate(()=>{
+       const time=document.querySelector('#time');
+       return [0,95,120,0].map(i=>{
+         time.value=i;time.dispatchEvent(new Event('input'));
+         const axis=document.querySelector('#scene0 .axes');
+         const arm=document.querySelector('#scene0 line[stroke-width="5"]');
+         return [Number(axis.dataset.origin),Number(axis.dataset.scale),arm.getTotalLength()];
+       });
+     });
+     if(track[0][0]===track[2][0]||track[0][0]!==track[3][0]||
+        track.some(([x,scale,length])=>scale!==track[0][1]||Math.abs(length-scale)>.01))errors.push('Cart tracking');
+     await p.click('#defaults');
+   }
+   const choice=p.locator(path.includes('pendulum')?'#panels button:nth-child(2)':'#upper');
+   await choice.hover();
+   if(await choice.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(234, 243, 241)')errors.push([path,'choice hover']);
+   await choice.click();
+   if(await choice.evaluate(e=>getComputedStyle(e).backgroundColor)!=='rgb(222, 239, 235)')errors.push([path,'choice active']);
+   await p.click(path.includes('pendulum')?'#defaults':'#reset');
+   await p.setViewportSize(previous);
+ }
  if(path.startsWith('artikel/')){
  await p.locator('#focus-mode').click();await p.keyboard.press('Escape');
  await p.locator('#test-value').press('End');
@@ -165,6 +258,99 @@ const errors=[],replayed=new Set();
    if(await p.locator('#board button').count()!==64)errors.push('chess board');
  }else if(path==='lab/beneath-the-reef/'||path==='lab/chasing-the-light/'||path==='lab/the-logic-factory/'||path==='lab/the-power-of-two/'){
  await p.click('#concept');await p.keyboard.press('Escape');
+ }else if(path==='lab/diplexer-dc/'){
+   await p.click('#before');
+   if(await p.inputValue('#length')!=='3862')errors.push('Diplexer preset');
+   await p.click('#design');
+   if(await p.inputValue('#length')!=='3109')errors.push('Diplexer correction');
+   const previous=p.viewportSize();
+   for(const width of [320,360,390,430,540,541]){
+    await p.setViewportSize({width,height:800});
+    const cramped=await p.locator('.dc button:not(.range-info)').evaluateAll(buttons=>buttons.filter(button=>{
+     const box=button.getBoundingClientRect(),range=document.createRange();
+     range.selectNodeContents(button);
+     const text=range.getBoundingClientRect();
+     return box.height<44||text.height>25||text.left-box.left<13.5||box.right-text.right<13.5||box.right>document.body.clientWidth-18;
+    }).map(button=>button.id));
+    if(cramped.length)errors.push(['Diplexer buttons',width,cramped]);
+   }
+   await p.setViewportSize(previous);
+ }else if(path==='lab/pendulum-terbalik/'){
+   await p.click('#run');await p.waitForFunction(()=>Number(document.querySelector('#time').value)>2);
+   await p.click('#run');await p.click('#rewind');
+   if(await p.locator('#views article').count()!==2)errors.push('Pendulum views');
+   const viewport=p.viewportSize();
+   const scales=new Map();
+   for(const width of [1280,390,320]){
+     await p.setViewportSize({width,height:820});
+     for(const start of ['balance','swing']){
+       await p.click('#startMode [data-key='+start+']');
+       const drift=await p.evaluate(()=>{
+         const time=document.querySelector('#time'),lengths=[];
+         for(const index of [0,25,45,95,150,250,0]){
+           time.value=index;
+           time.dispatchEvent(new Event('input'));
+           for(const arm of document.querySelectorAll('#views line[stroke-width="5"]')){
+             lengths.push(arm.getTotalLength()*arm.getScreenCTM().a);
+           }
+         }
+         return lengths.length===14?Math.max(...lengths)-Math.min(...lengths):Infinity;
+       });
+       if(drift>.05)errors.push(['Pendulum rod length',width,start,drift]);
+       for(const signal of ['x','u','deg']){
+         await p.click('#signals [data-key='+signal+']');
+         const ticks=await p.locator('#graph text').evaluateAll(list=>list.map(t=>t.textContent.replace(/ s$/,'')).join('|'));
+         if(width===1280)scales.set(start+signal,ticks);
+         else if(!ticks||ticks!==scales.get(start+signal))errors.push(['Pendulum grid',width,start,signal]);
+       }
+     }
+   }
+   await p.setViewportSize(viewport);
+   await p.click('#defaults');
+ }else if(await p.locator('main.science-lab').count()){
+   if(path.includes('signal-processing')){
+    await p.click('.shape');
+    await p.click('#waveTypes button:nth-child(3)');
+    const map=()=>p.getAttribute('#scalogram image','href');
+    const original=await map();
+    await p.click('#morlet button:last-child');
+    if(!original||await map()===original||!await p.locator('#end1').isVisible())errors.push('Wavelet analysis');
+    await p.click('#counts button:last-child');
+    await p.fill('#amp5','2.75');await p.press('#amp5','Enter');
+    await p.click('#counts button:first-child');
+    await p.click('#counts button:last-child');
+    if(await p.inputValue('#amp5')!=='2.75'||await p.locator('#tones .tone:visible').count()!==5)errors.push('Signal rows');
+    await p.click('#reset');
+    if(await p.locator('#tones .tone:visible').count()!==1)errors.push('Signal reset');
+   }
+   const values=()=>p.locator('#metrics').innerText();
+   const initial=await values();
+   await p.click('#tune');
+   if(initial===await values())errors.push([path,'action']);
+   await p.click('#reset');
+   if(initial!==await values())errors.push([path,'reset']);
+   if(await p.locator('#modes button').count())await p.click('#modes button:last-child');
+   const settings=()=>p.locator('#inputs input[type=number]').evaluateAll(list=>list.map(e=>e.value).join());
+   const before=await settings();
+   await p.click('#plotData',{position:{x:120,y:80}});
+   if(before===await settings())errors.push([path,'plot input']);
+   await p.setViewportSize({width:390,height:844});
+   await p.locator('.response').evaluate(e=>window.scrollBy(0,e.getBoundingClientRect().top+40));
+   await p.waitForFunction(()=>document.querySelector('#plotData circle'));
+   const header=await p.locator('.site-header').boundingBox();
+   const panel=await p.locator('.response').boundingBox();
+   if(Math.abs(panel.y-header.height)>1)errors.push([path,'mobile plot position']);
+   const plot=await p.locator('#plotData').boundingBox(),previous=await settings();
+   await p.mouse.move(plot.x+90,plot.y+50);await p.mouse.down();
+   await p.mouse.move(plot.x+260,plot.y+50,{steps:5});await p.mouse.up();
+   if(previous===await settings())errors.push([path,'drag plot']);
+   await p.setViewportSize({width:320,height:568});
+   if(await p.locator('.response').evaluate(e=>getComputedStyle(e).position==='sticky'))errors.push([path,'short screen']);
+   for(const width of [320,390,1280]){
+    await p.setViewportSize({width,height:800});
+    if(await p.locator('.math').evaluateAll(list=>list.some(e=>!e.querySelector('math')||e.scrollWidth>e.clientWidth+1)))errors.push([path,width,'formula']);
+   }
+   await p.setViewportSize({width:1280,height:720});
  }else if(await p.locator('main.study').count()){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path.startsWith('lab/')){
@@ -187,7 +373,7 @@ const errors=[],replayed=new Set();
  }
  }
  }
- if(document.querySelector('#ocean,#tiles,.match,main canvas:not(#plot)'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
+ if(document.querySelector('#ocean,#tiles,.match,main:not(.bench) canvas:not(#plot)'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
  if(document.querySelector('#play'))overflow=Math.max(overflow,document.querySelector('#play footer').getBoundingClientRect().bottom+scrollY-innerHeight);
  return Math.max(overflow,html.scrollWidth-innerWidth)
  });
@@ -219,9 +405,9 @@ const errors=[],replayed=new Set();
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#semua');
  if(await p.locator('.lab-group article:visible').getAttribute('id')!==await p.locator('.lab-group[data-group=games] article').first().getAttribute('id'))errors.push('Lab preview');
- await p.fill('#query','The Invisible Force');
- if(!await p.locator('#suggest-lab-19').isVisible())errors.push('Science suggestion');
- await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/the-invisible-force/index.html');
+ await p.fill('#query','Pendulum Terbalik');
+ if(!await p.locator('#suggest-lab-25').isVisible())errors.push('Science suggestion');
+ await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/pendulum-terbalik/index.html');
  await go('karya.html#semua');
  await p.fill('#query','From Noise');
  if(!await p.locator('#suggest-lab-5').isVisible())errors.push('Signature suggestion');
@@ -234,7 +420,7 @@ const errors=[],replayed=new Set();
  if(await p.locator('.lab-group article:visible').count())errors.push('Science in Semua');
  await p.fill('#query','');
  await go('karya.html#lab');
- const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[19,8,4,23,24],signature:[5]};
+ const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[25,26,27,28,29],signature:[5]};
  if((await p.locator('.lab-label:visible').allTextContents()).join('|')!=='Games & Puzzles|Science Experiments|Signature')errors.push('Lab group order');
  for(const [key,ids] of Object.entries(expectedLabs)){
    const articles=p.locator('[data-group="'+key+'"] article:visible');
@@ -261,40 +447,6 @@ const errors=[],replayed=new Set();
    if(n<41)popup.querySelector('div button').click();
   }
  });
- for(const [dir,solutions] of Object.entries({
-  'the-invisible-force':[['mass',2],['mass',4],['guess','mass'],['guess',1]],
-  'the-wrong-frequency':[['fps',5],['fps',6],['fps',17],['guess',2]],
-  'the-two-paths':[['L',1931],['L',3862],['L',4930],['guess',1]],
-  'the-confident-mistake':[['guess',1],['n',3],['k',7],['guess',1]],
-  'the-missing-power':[['r',50],['r',35],['r',69],['guess',0]]
- })){
-  await p.setViewportSize({width:390,height:844});await go('lab/'+dir+'/');
-  for(let i=0;i<=4;i++){
-   if(i<4){
-    if(await p.locator('#next.ready').count())throw Error(dir+' solved at start '+i);
-    await p.locator('#next').click();
-    if(await p.innerText('#next')!=='Tutup petunjuk')throw Error('hint');
-    const [key,v]=solutions[i];
-    const answer=v==='mass'?Number((await p.innerText('#caption')).match(/\d+/)[0])/50-1:v;
-    if(key==='mass'||key==='guess')await p.locator('.options button').nth(answer).click();
-    else await p.fill('#input-'+key,String(answer));
-    if(!await p.locator('#next.ready').count())throw Error(dir+' unsolved '+i+' '+await p.innerText('#finding'));
-   }
-   for(const [width,height] of [[320,568],[568,320],[390,844],[1280,800]]){
-    await p.setViewportSize({width,height});
-    const measurements=await p.evaluate(()=>{
-     const root=document.documentElement,area=by('instrument').getBoundingClientRect(),btn=by('next').getBoundingClientRect();
-     return [root.scrollWidth-innerWidth,root.scrollHeight-innerHeight,Math.round(btn.bottom-innerHeight),Math.round(area.height),/NaN|Infinity|undefined/.test(document.querySelector('main').innerHTML)];
-    });
-    if(measurements.slice(0,3).some(v=>v>1)||measurements[3]<85||measurements[4])errors.push([dir,i,width,measurements]);
-   }
-   if(i<4)await p.click('#next');
-  }
-  await p.click('#back');await p.click('#next');
-  if(await p.innerText('#progress')!=='Eksplorasi bebas')throw Error(dir+' back');
-  await p.click('#next');if(!(await p.innerText('#progress')).includes('Amati'))throw Error(dir+' reset');
-  console.log('discovery',dir)
- }
  for(const dir of ['the-laser-labyrinth']){
  await go('lab/'+dir+'/?mode=tantangan');
  await p.evaluate(()=>localStorage.clear());await p.reload();

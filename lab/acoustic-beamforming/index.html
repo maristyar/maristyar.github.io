@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acoustic Beamforming — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../diplexer-dc/lab.css?v=layout21">
+<link rel="stylesheet" href="../science-layout.css?v=7">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=5">
+<script defer src="../experiment.js?v=4"></script>
+<script defer src="../input-range.js?v=3"></script>
+<script defer src="lab.js?v=5"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=27">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Arahkan larik hidrofon ke sumber suara dan amati pengaruh jarak antarsensor.">
+<link rel="canonical" href="https://maristyar.github.io/lab/acoustic-beamforming/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Acoustic Beamforming — Maristya Rahmadiansyah">
+<meta property="og:description" content="Arahkan larik hidrofon ke sumber suara dan amati pengaruh jarak antarsensor.">
+<meta property="og:url" content="https://maristyar.github.io/lab/acoustic-beamforming/">
+<meta property="og:image" content="https://maristyar.github.io/images/acoustic-beamforming.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acoustic Beamforming — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Acoustic Beamforming — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Arahkan larik hidrofon ke sumber suara dan amati pengaruh jarak antarsensor.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/acoustic-beamforming.png">
+<meta name="twitter:image:alt" content="Acoustic Beamforming — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/acoustic-beamforming/#page","url":"https://maristyar.github.io/lab/acoustic-beamforming/","name":"Acoustic Beamforming — Maristya Rahmadiansyah","inLanguage":"id","description":"Arahkan larik hidrofon ke sumber suara dan amati pengaruh jarak antarsensor.","image":"https://maristyar.github.io/images/acoustic-beamforming.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Acoustic Beamforming","item":"https://maristyar.github.io/lab/acoustic-beamforming/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/acoustic-beamforming/#work","name":"Acoustic Beamforming","url":"https://maristyar.github.io/lab/acoustic-beamforming/","inLanguage":"id","description":"Arahkan larik hidrofon ke sumber suara dan amati pengaruh jarak antarsensor.","image":"https://maristyar.github.io/images/acoustic-beamforming.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Analisis sinyal"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/acoustic-beamforming/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Pola arah larik hidrofon"}}</script>
+<!-- end metadata -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc science-lab">
+<h1>Acoustic Beamforming<span>.</span></h1>
+<p class="lead">Seberapa baik larik hidrofon menangkap suara dari satu arah di bawah air?</p>
+<div class="workspace">
+<section aria-label="Pola penerimaan">
+<div class="line"><h2>Pola penerimaan</h2><div class="lab-choice" id="modes"></div></div>
+<svg id="view" role="img" aria-label="Pola penerimaan"></svg>
+<div class="extra"><div class="line"><h2>Propagasi gelombang</h2><button id="motion">Putar</button></div>
+<svg id="waves" role="img" aria-label="Muka gelombang dari sumber menuju hidrofon"></svg>
+<p>Jingga menandai sumber, titik gelap menandai hidrofon. Skema dan kecepatan animasi tidak berskala.</p></div>
+<div class="response">
+<div class="response-head"><h2>Spektrum spasial</h2><span id="liveValue"></span></div>
+<p id="axis"></p>
+<svg id="plotData" role="img" aria-label="Spektrum spasial"></svg>
+<div id="legend"></div>
+</div>
+</section>
+<aside>
+<div class="line"><h2>Larik hidrofon</h2><button id="reset">Reset</button></div>
+<div id="inputs"></div>
+<button id="tune">Arahkan ke sumber</button>
+</aside>
+</div>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<dl id="metrics"></dl>
+<p id="reading" aria-live="polite"></p>
+<p>Garis jingga menunjukkan arah sumber, sedangkan garis hijau menunjukkan fokus manual. Sudut nol mengarah ke depan. Grafik polar menunjukkan amplitudo Delay-and-Sum. Pada spektrum spasial, setiap kurva dinormalisasi terhadap puncaknya sendiri. Bandingkan lokasi dan ketajaman puncak, bukan tinggi antaralgoritma.</p>
+</section>
+<section class="lab-note"><h2>Estimasi arah datang</h2>
+<table class="compare"><thead><tr><th>Metode</th><th>Estimasi<small>°</small></th><th>Galat absolut<small>°</small></th></tr></thead><tbody id="direction"></tbody></table>
+<p>Direction of Arrival (DOA) diestimasi dari puncak tertinggi setiap kurva pada grid 0,25°. Ubah Signal-to-Noise Ratio (SNR) untuk menguji pengaruh derau. Nilai lebih rendah berarti derau lebih kuat. Saat beberapa puncak sama tinggi, satu hasil saja tidak menjamin arah yang unik.</p>
+</section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Satu sumber nada murni berada pada jarak dan sudut pilihan. Larik linear memakai jarak antartetangga yang sama. Pada larik melingkar, jarak tersebut adalah panjang tali busur antara dua sensor berurutan. Panjang gelombang bergantung pada cepat rambat dan frekuensi.</p>
+<div class="math">\lambda=c/f</div>
+<p>Selisih jarak dari sumber ke sensor ke-n terhadap pusat larik menghasilkan selisih fase. Di sini r adalah jarak ke pusat dan rₙ jarak ke sensor. Setiap sensor menerima amplitudo yang sama dengan derau kompleks independen.</p>
+<div class="math">\phi_n=2\pi(r-r_n)/\lambda</div>
+<p>Estimator menggunakan pendekatan gelombang bidang dengan posisi sensor dalam meter. Steering vector berisi fase untuk semua arah uji. Pada jarak dekat, asumsi ini dapat menimbulkan galat.</p>
+<div class="math">a_n=e^{i2\pi(x_n\sin\theta+y_n\cos\theta)/\lambda}</div>
+<p>Kovarians sampel dihitung dari 96 snapshot sintetis yang sama untuk ketiga metode. Superskrip H menyatakan transpose konjugat. Penambahan kecil pada diagonal menjaga kestabilan numerik.</p>
+<div class="math">R=\frac{1}{96}\sum_j z_jz_j^H+\alpha I</div>
+<p>Delay-and-Sum (DAS) menyejajarkan fase dan merata-ratakan N kanal. Grafik polar memakai magnitudo hasil penjumlahan untuk fokus pilihan.</p>
+<div class="math">P_{\rm DAS}=a^HRa/N^2</div>
+<p>Minimum Variance Distortionless Response (MVDR) meminimalkan daya keluaran sambil mempertahankan respons satu pada arah uji.</p>
+<div class="math">P_{\rm MVDR}=1/(a^HR^{-1}a)</div>
+<p>Multiple Signal Classification (MUSIC) memanfaatkan ortogonalitas terhadap subruang derau. Untuk satu sumber, u adalah vektor eigen utama dan penyebut mengukur sisa proyeksi pada subruang derau.</p>
+<div class="math">P_{\rm MUSIC}=1/(N-|u^Ha|^2)</div>
+<p>Pemindaian dibatasi pada setengah bidang depan. Larik linear memiliki ambiguitas depan dan belakang. Model mengabaikan pantulan, redaman, serta variasi cepat rambat. Simulasi memakai satu sumber dan derau, tanpa sumber pengganggu koheren.</p>
+</section>
+</main>
+<script defer src="../../assets/js/offline.js"></script>
+</body></html>

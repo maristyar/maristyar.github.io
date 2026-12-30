@@ -234,13 +234,13 @@ for(const [path,title,desc,w] of pages){
    {'@type':item.kind==='artikel'?'Article':item.labGroup==='games'?'VideoGame':'LearningResource',name:item.title,url:base+item.url}
  })):null;
  const meta=metadata({path,title,desc,w,source:s,listing});
- if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=25">\n</head>');
+ if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=27">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout41').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work36').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=25').replace(/reading\.js\?v=\w+/g,'reading.js?v=work27');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout42').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work36').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=27').replace(/reading\.js\?v=\w+/g,'reading.js?v=work27');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
  if(f==='index.html')s=s.replace('game.css?v=layout21','game.css?v=signal5');
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal14');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal15');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  s=s.replace(/(icons\/scientist\.svg)(?:\?v=\w+)?(?:#light)?/g,'$1?v=paraf1');
  s=s.replace(/<link rel="icon"[^>]+>/g,'<link rel="icon" type="image/png" sizes="64x64" href="'+(en?'../':root)+'assets/icons/paraf.png?v=white5">');

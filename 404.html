@@ -10,6 +10,11 @@
 const root=location.protocol==='file:' ? './' : location.pathname.match(/^\/mr\//i)?.[0] || '/';
 document.querySelector('base').href=root;
 const routes={
+  "lab/the-missing-power": "karya.html#lab",
+  "lab/the-confident-mistake": "karya.html#lab",
+  "lab/the-wrong-frequency": "karya.html#lab",
+  "lab/the-two-paths": "karya.html#lab",
+  "lab/the-invisible-force": "karya.html#lab",
   "portfolio.html": "karya.html",
   "lab/cermin": "lab/the-laser-labyrinth/",
   "lab/navigasi-auv": "lab/beneath-the-reef/",
@@ -20,22 +25,22 @@ const routes={
   "lab/catur": "lab/the-sixty-four-squares/",
   "lab/pabrik-logika": "lab/the-logic-factory/",
   "lab/pangkat-dua": "lab/the-power-of-two/",
-  "lab/kantilever": "lab/the-invisible-force/",
-  "lab/pisahkan-cahaya": "lab/the-two-paths/",
-  "lab/aliasing": "lab/the-wrong-frequency/",
-  "lab/batas-keputusan": "lab/the-confident-mistake/",
-  "lab/sel-surya": "lab/the-missing-power/",
+  "lab/kantilever": "karya.html#lab",
+  "lab/pisahkan-cahaya": "karya.html#lab",
+  "lab/aliasing": "karya.html#lab",
+  "lab/batas-keputusan": "karya.html#lab",
+  "lab/sel-surya": "karya.html#lab",
   "artikel/diplexer-directional-coupler": "artikel/diplexer-3d/",
   "artikel/floating-pv": "artikel/plts-terapung/",
   "lab/from-noise-to-knowledge": "#play",
-  "lab/gelombang": "lab/the-wrong-frequency/",
-  "lab/hidrofon": "lab/the-invisible-force/",
-  "lab/interferometer": "lab/the-two-paths/",
-  "lab/kalibrasi-fbg": "lab/the-invisible-force/",
-  "lab/mode-pandu": "lab/the-two-paths/",
-  "lab/redaman-serat": "lab/the-two-paths/",
-  "lab/sensor-fbg": "lab/the-invisible-force/",
-  "lab/sudut-kritis": "lab/the-two-paths/",
+  "lab/gelombang": "karya.html#lab",
+  "lab/hidrofon": "karya.html#lab",
+  "lab/interferometer": "karya.html#lab",
+  "lab/kalibrasi-fbg": "karya.html#lab",
+  "lab/mode-pandu": "karya.html#lab",
+  "lab/redaman-serat": "karya.html#lab",
+  "lab/sensor-fbg": "karya.html#lab",
+  "lab/sudut-kritis": "karya.html#lab",
   "lab/tic-tac-toe": "lab/three-in-a-row/#classic",
   "lab/tiga-bergilir": "lab/three-in-a-row/#shifting",
   "lab/tiga-lapis": "lab/three-in-a-row/#stack"
@@ -51,7 +56,7 @@ if(Object.hasOwn(routes,key)){
 <link rel="icon" href="assets/icons/paraf.png?v=white5">
 <link rel="stylesheet" href="assets/css/game.css?v=layout21">
 <link rel="stylesheet" href="assets/css/site-header.css?v=layout16">
-<link rel="stylesheet" href="assets/css/research.css?v=25">
+<link rel="stylesheet" href="assets/css/research.css?v=27">
 <style>
 body{min-height:100svh;display:grid}
 main{display:block;align-self:center;text-align:center;padding:0 12px 10svh}

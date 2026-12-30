@@ -7,18 +7,18 @@ const rust='var(--accent)';
 const coupler=path('M20 24H48C80 24 76 54 108 54H132C164 54 160 24 192 24H220')+
  path('M20 96H48C80 96 76 66 108 66H132C164 66 160 96 192 96H220',rust)+dot(220,24,5,'currentColor')+dot(220,96,5);
 const drawings={
- 'lab-23':path('M112 12L132 37L101 63L127 84L109 109')+repeat(9,i=>dot(32+25*(i%3),30+27*Math.floor(i/3)+9*Math.cos(i*7),5,'currentColor')+dot(151+25*(i%3),30+27*Math.floor(i/3)+8*Math.sin(i*5),5)),
- 'lab-24':path('M20 12V100H224M20 100C96 60 169 -48 218 100')+path('M20 30H157V100',rust)+dot(157,30,6),
- 'lab-19':path('M30 17V102M30 42Q125 42 212 82M30 49Q125 49 212 89')+path('M53 37H94M173 67V35H213V82ZM187 35V24H199V35',rust),
+ 'lab-27':path('M14 42H226M14 72H226M15 57H72M62 49L72 57L62 65')+repeat(11,i=>path('M'+(90+6*i)+' 44v26',rust))+path('M86 90H28L38 82M28 90L38 98',rust),
+ 'lab-28':path(wave(3,27))+path('M'+repeat(161,i=>(16+i*1.3)+','+(60+27*Math.sin(i*6*Math.PI/160)+10*Math.sin(i*1.3))+' '),rust),
+ 'lab-29':repeat(8,i=>dot(22+i*28,99,4,'currentColor'))+path('M120 91Q121 -6 176 12Q204 39 120 91M120 91Q91 44 78 68Q76 83 120 91')+path('M120 91L176 12',rust)+dot(176,12),
+ 'lab-26':coupler,
+ 'lab-25':path('M16 102H224M96 78H144V94H96ZM120 78V14')+path('M120 78L147 20M61 85H84M77 78L84 85L77 92',rust)+dot(147,20,7)+dot(103,98,4,'currentColor')+dot(137,98,4,'currentColor'),
 
  'artikel-1':coupler,
  'artikel-2':path('M50 76L73 32H196L173 76ZM60 55H183M91 76L114 32M132 76L155 32M30 89q15 -8 30 0t30 0t30 0t30 0t30 0t30 0')+dot(45,29,11),
  'artikel-3':path(wave(4,16))+path('M70 88V29M120 88V15M170 88V44',rust),
  'artikel-4':repeat(31,i=>{const x=30+i*6;return path('M'+x+' 94v-'+Math.round(5+68*Math.exp(-((i-9)**2)/6)+44*Math.exp(-((i-22)**2)/9)),i===9||i===22?rust:'currentColor')}),
  'artikel-5':repeat(3,i=>repeat(4,j=>path('M48 '+(30+i*30)+'L120 '+(15+j*30)+' 192 '+(30+i*30),'#8cbab5')))+repeat(3,i=>dot(48,30+i*30,6,'currentColor')+dot(192,30+i*30,6,'currentColor'))+repeat(4,j=>dot(120,15+j*30,6)),
- 'lab-4':coupler,
  'lab-5':repeat(76,i=>dot(120+Math.sin(i*2.4)*Math.sqrt(i)*10,60+Math.cos(i*2.4)*Math.sqrt(i)*6,2+i%3,i%5?'currentColor':rust)),
- 'lab-8':repeat(2,j=>'<g stroke="currentColor" transform="translate('+(63+j*114)+' 60)"><circle r="43"/><circle r="35"/>'+repeat(8,i=>'<path transform="rotate('+i*45+')" d="M0 -6V-34"/>')+dot(0,0,6,'currentColor')+dot(j?-28:28,-28,6)+'</g>')
 };
 // Project pictograms use the UI's 24-unit grid. The second path is a light wash.
 const projects={

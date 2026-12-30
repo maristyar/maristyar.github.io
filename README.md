@@ -37,7 +37,7 @@ Untuk melihat situs yang sudah ada, cukup jalankan server. Jika Apache tidak akt
 | Daftar isi, rumus, fitur baca, sitasi | [article.js](assets/js/article.js), [reading.js](assets/js/reading.js), [citations.js](assets/js/citations.js), [article.css](assets/css/article.css), [research.css](assets/css/research.css) |
 | Eksperimen di artikel | [models.js](assets/js/models.js) |
 | Lab | `lab/<slug>/index.html` dan `lab.js`. Gaya bersama ada di [lab.css](lab/lab.css). The Laser Labyrinth memakai [eksperimen.js](lab/the-laser-labyrinth/eksperimen.js), [levels.js](lab/the-laser-labyrinth/levels.js), dan [konsep.js](lab/the-laser-labyrinth/konsep.js) |
-| Visual Lab | Lima eksperimen sains memakai [science.js](lab/science.js) dan [science.css](lab/science.css). The Laser Labyrinth menyimpan material SVG di [lab.js](lab/the-laser-labyrinth/lab.js) serta papan di [coast.css](lab/the-laser-labyrinth/coast.css) dan [coast.svg](lab/the-laser-labyrinth/coast.svg). Pertahankan rasio 440:756 agar tombol dan sinar tetap sejajar. |
+| Visual Lab | The Laser Labyrinth menyimpan material SVG di [lab.js](lab/the-laser-labyrinth/lab.js) serta papan di [coast.css](lab/the-laser-labyrinth/coast.css) dan [coast.svg](lab/the-laser-labyrinth/coast.svg). Pertahankan rasio 440:756 agar tombol dan sinar tetap sejajar. |
 | Akses luring | [offline.js](assets/js/offline.js) dan [sw.js](sw.js). Pertahankan `sw.js` di akar situs agar cakupannya benar |
 | Pratinjau tautan | `images/<slug>.png` dibuat oleh [previews.cjs](tools/previews.cjs) |
 
@@ -97,7 +97,7 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 
 **Tautan dalam artikel.** Pertahankan rujukan yang diperlukan untuk memahami isi dan tautan kembali ke daftar Artikel. Hindari blok “Baca juga” serta rekomendasi Artikel atau Lab di bawah eksperimen dan di akhir artikel. Skrip `models.js` hanya menampilkan eksperimen. Build menyaring `related` pada halaman artikel agar hanya publikasi ilmiah yang muncul.
 
-**Lab** — Gunakan [The Laser Labyrinth](lab/the-laser-labyrinth/index.html) untuk contoh papan atau [The Invisible Force](lab/the-invisible-force/index.html) untuk penggeser.
+**Lab** — Gunakan [The Laser Labyrinth](lab/the-laser-labyrinth/index.html) untuk contoh papan atau [Pendulum Terbalik](lab/pendulum-terbalik/index.html) untuk simulasi kendali.
 
 1. Buat `lab/<slug>/index.html` dan `lab.js`. Simpan CSS khusus di folder itu hanya jika diperlukan.
 2. Pertahankan deskripsi satu baris di bawah judul. Simpan instruksi lengkap di `data-task` pada paragraf pengantar. Jika instruksi berubah tiap level, perbarui juga `intro.dataset.task`.
@@ -109,7 +109,7 @@ Gunakan `labGroup` untuk kategori dan `labOrder` untuk urutan di dalamnya. Build
 | Kategori | labGroup | Urutan |
 |---|---|---|
 | Games & Puzzles | `games` | Beneath the Reef, The Laser Labyrinth, Chasing the Light, The Freight Line, The Logic Factory, Three in a Row, The Power of Two, The Sixty-Four Squares, Twist by Twist |
-| Science Experiments | `science` | The Invisible Force, The Wrong Frequency, The Two Paths, The Confident Mistake, The Missing Power |
+| Science Experiments | `science` | Pendulum Terbalik |
 | Signature | `signature` | From Noise to Knowledge |
 
 Pilih label `type` dari Interaktif, Simulasi, Refleks, Logika, atau Strategi sesuai aktivitas utama. Simpan topik dan judul lama dalam `short` agar tetap bisa dicari.
@@ -126,17 +126,13 @@ Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir.
 
 **Science Experiments**
 
-Science Through Discovery dimulai dari fenomena yang bisa diuji. Ikuti empat tahap Amati, Temukan, Buktikan dan Periksa, lalu buka eksplorasi bebas. Pengunjung boleh kembali ke percobaan sebelumnya. Tombol Model memuat asumsi. Data bersifat sintetis dan semua contoh berjalan di browser.
+[Fiber Bragg Grating](lab/fiber-bragg-grating/index.html) menghitung refleksi dan transmisi 1–5 kisi seragam dengan Coupled Mode Theory. WDM menggunakan pendekatan perkalian transmisi tanpa pantulan berulang. Setiap sensor memiliki periode, indeks efektif, panjang, modulasi, suhu dan regangan tersendiri. [Signal Processing](lab/signal-processing/index.html) menggabungkan hingga lima sinus, gelombang persegi, chirp atau impuls dalam satu detik pada 512, 1.024 atau 2.048 Hz. Bandingkan FFT, spectrogram STFT dan scalogram CWT Morlet. Window berlaku untuk FFT tampilan dan STFT. Low-Pass Filter dan Notch Filter memakai FFT blok asli. [Acoustic Beamforming](lab/acoustic-beamforming/index.html) membandingkan estimasi arah Delay-and-Sum, MVDR dan MUSIC pada data satu sumber sintetis dengan 96 snapshot. Fokus manual hanya memengaruhi pola penerimaan.
 
-| Eksperimen | Yang diuji |
-|---|---|
-| [The Invisible Force](lab/the-invisible-force/) | Kalibrasi massa, benda misterius dan kompensasi suhu pada sensor FBG |
-| [The Wrong Frequency](lab/the-wrong-frequency/) | Gerak semu dan batas laju kamera untuk satu penanda roda |
-| [The Two Paths](lab/the-two-paths/) | Pemisahan daya 1310 dan 1550 nm setelah celah pandu berubah |
-| [The Confident Mistake](lab/the-confident-mistake/) | Pengaruh contoh latih dan jumlah tetangga terhadap keputusan KNN |
-| [The Missing Power](lab/the-missing-power/) | Pencocokan hambatan beban dengan intensitas cahaya sel surya |
+Ketiga simulasi menggunakan `lab/experiment.js` dan `lab/experiment.css` bersama gaya dasar Diplexer DC. Sediakan pengaturan angka dan slider untuk setiap aksi ketuk grafik. Pertahankan interval grid ketika ukuran layar berubah. Pada lebar hingga 820 px, grafik respons menerima ketukan dan geseran horizontal. Geseran vertikal tetap menggulir halaman. Grafik beserta nilai utama mengikuti pengguna selama pengaturan parameter bila tinggi layar minimal 650 px. Jalankan `node tools/test-experiments.cjs` untuk memeriksa model dan `node tools/test.cjs` untuk menguji interaksinya.
 
-Pakai fungsi discover di [science.js](lab/science.js) serta [science.css](lab/science.css). Setiap lab mendefinisikan tahap, kontrol, kondisi keberhasilan, petunjuk dan gambar di lab.js. Tambahkan jalur solusi dan pemeriksaan ukuran layar di [test.cjs](tools/test.cjs). Pertahankan ID serta URL ketika merevisi eksperimen.
+[Diplexer DC](lab/diplexer-dc/index.html) memakai model moda terkopel 2D dengan kalibrasi dari 13 sampel celah di artikel diplexer. Uji konsistensi data dengan `node tools/test-diplexer.cjs` setelah memperbarui artikel atau model.
+
+[Pendulum Terbalik](lab/pendulum-terbalik/index.html) membandingkan dua pengendali pada kereta yang sama. Model fisika dan identifikasi tersedia di [model.js](lab/pendulum-terbalik/model.js). Mode Swing-up memakai gerak kereta untuk mengangkat batang dari posisi bawah sebelum beralih ke pengendali pilihan. Grafik sudut menampilkan besar simpangan dari tegak pada mode ini. Antarmuka memakai SVG lokal. Pengaturan ulang tidak membutuhkan server.
 
 **Games & Puzzles**
 
@@ -154,14 +150,40 @@ Pakai fungsi discover di [science.js](lab/science.js) serta [science.css](lab/sc
 
 ```powershell
 node tools/build.mjs
-node tools/previews.cjs the-invisible-force
+node tools/previews.cjs pendulum-terbalik
 node tools/build.mjs
 node tools/links.mjs
 ```
 
-Ganti `the-invisible-force` dengan nama folder atau ID halaman baru. Langkah pratinjau memerlukan server aktif dan Playwright. Tanpa argumen, skrip membuat ulang semua gambar sosial. Untuk mengubah entri tanpa halaman baru, lewati langkah pratinjau jika gambarnya tidak berubah.
+Ganti `pendulum-terbalik` dengan nama folder atau ID halaman baru. Langkah pratinjau memerlukan server aktif dan Playwright. Tanpa argumen, skrip membuat ulang semua gambar sosial. Untuk mengubah entri tanpa halaman baru, lewati langkah pratinjau jika gambarnya tidak berubah.
 
 ## Perilaku antarmuka
+
+### Konsistensi antarmuka Lab
+
+Gunakan [science-layout.css](lab/science-layout.css) untuk komponen bersama Pendulum Terbalik, Diplexer DC, dan simulasi berikutnya. Muat setelah CSS simulasi. Saat menambah simulasi, sertakan kelas halaman dalam cakupan aturan bersama. Periksa pula [mobile.css](lab/mobile.css) yang dimuat paling akhir oleh build. Simpan aturan khusus permainan satu layar terpisah dari halaman simulasi yang dapat digulir.
+
+| Komponen | Standar |
+| --- | --- |
+| Istilah teknis | Pertahankan istilah asli yang lazim di bidangnya bila terjemahan Indonesia terasa janggal atau mengaburkan makna. Gunakan nama yang konsisten pada tombol, label, grafik, rumus dan catatan. Jelaskan fungsi dalam bahasa Indonesia saat pertama diperkenalkan. Contoh yang dipakai di Signal Processing adalah Low-Pass Filter, Notch Filter, cutoff frequency dan center frequency. |
+| Identitas | Gunakan IBM Plex Serif untuk judul halaman dan IBM Plex Sans untuk kontrol dan isi. Pakai warna situs melalui `--ink`, `--electric`, `--accent`, `--muted` dan `--line`. Pertahankan tampilan minimalis tanpa ornamen tambahan. |
+| Navigasi | Samakan tautan kembali ke Lab dengan Games & Puzzles. Gunakan `.site-header`, `.nav-link` dan ikon `.mr-arrow-left` dari pustaka situs. Periksa posisi, ukuran, bobot dan jarak ikon pada desktop dan ponsel. |
+| Tombol | Gunakan `--button-padding` sebesar 12 px atas dan bawah serta 14 px kiri dan kanan. Tinggi minimum 44 px, tinggi baris 20 px, radius 8 px. Ukuran teks 14 px dan 13 px hingga lebar 980 px. Ikon dan tanda pilihan mendapat ruang tersendiri di dalam tombol. Pertahankan padding pada semua ukuran layar. |
+| Kelompok pilihan | Pakai `.lab-choice` dengan jarak 6 px dan `aria-pressed`. Terapkan pola yang sama untuk Sistem, Kendali A/B, Masukan, grafik, preset, dan analisis. Pilihan biasa berwarna redup dengan bobot 500. Hover memakai latar `#eaf3f1`, pilihan aktif `#deefeb` dengan bobot 600. Keduanya memakai teks hijau situs. Pilihan aktif tetap jelas ketika disorot. |
+| Interaksi | Tombol utama memakai latar hijau dan teks putih. Saat disorot, latar menjadi warna tinta. Jangan beri garis bawah pada tombol. Aktifkan hover hanya pada perangkat yang mendukungnya. Sediakan fokus keyboard yang terlihat dan hormati preferensi pengurangan gerak. |
+| Pemilih | Tampilkan singkatan dan nama lengkap pengendali. Ikuti pola Kategori di Karya dengan menu dekat tombol pada desktop dan panel dari bawah hingga 820 px. Tandai pilihan aktif. Uji Escape, tombol tutup, ketukan di luar, dan pengembalian fokus. |
+| Ponsel | Jaga ruang kiri dan kanan konten minimal 20 px. Jika ruang sempit, singkat label dengan nama aksesibel lengkap atau pindahkan kontrol ke baris berikutnya. Jangan mengecilkan padding. Tumpuk visual pendulum dengan skala sama. Gunakan skala piksel per meter yang sama untuk X dan Y di kedua panel. Tetapkan skala dari panjang batang. Acuan tinggi nol berada di engsel. Geser tampilan horizontal saat kereta mendekati tepi tanpa mengubah skala. Panjang lengan di layar harus tetap saat bergerak dan saat waktu digeser. Jika kereta mencapai ujung rel, tampilkan sisi dan waktu berhenti pada panel terkait. Pertahankan proporsi gambar, label port, dan keterbacaan nilai. |
+| Garis pemisah | Gunakan garis 1 px berwarna `--line`. Jarak bagian utama di kedua sisi garis mengikuti `--divider-gap`, 24 px pada desktop dan 22 px hingga 820 px. Periksa juga ruang optik di sekitar slider dan tombol. Hindari margin bawaan judul atau aturan potret yang menghapus jarak atas. |
+| Catatan | Gunakan `section.lab-note` dengan garis pemisah, judul h2, paragraf dan persamaan untuk Cara membaca hasil serta Cara kerja dan batas model. Judul 17 px pada desktop dan 16 px pada ponsel. Isi 14 px, tinggi baris 1,6 dan lebar maksimum 85ch. Parameter dan catatan selalu terbuka tanpa tombol buka-tutup. |
+| Batas input | Tampilkan rentang dan satuan lewat ikon informasi di setiap parameter saat diarahkan, difokuskan dengan keyboard atau diketuk. Gunakan `lab/input-range.js`. Ambil batas dari atribut input. Lebar tombol kecepatan tetap untuk semua kecepatan. Massa batang mengikuti panjang dengan massa linear 0,1–1 kg/m sebagai asumsi simulasi. Nilai awal 0,2 kg/m, panjang 1 m, massa kereta 0,5 kg dan dorongan 3 N dari detik 1 hingga 2. Perbarui batas waktu dorongan saat durasi atau waktu mulai berubah. Nyatakan nilai tetap untuk sudut awal Swing-up. Batas rel dapat diatur antara 0,5 dan 10 m per sisi, dengan nilai awal 2 m. Batasi target posisi hingga 5 cm sebelum ujung rel. Pada desktop, tinggi tab Sistem menentukan tinggi panel Kendali A dan Kendali B. Pada ponsel, sesuaikan tinggi dengan isi tab. |
+| Grafik respons | Di ponsel, beri setiap mode keterangan satu baris beserta satuan sumbu. Periksa Sudut, Posisi, Gaya, Lintasan dan Spektrum pada lebar 320 px. Pada desktop, gunakan sisa tinggi panel pengaturan untuk grafik Pendulum. Sisakan 24 px dari tepi bawah tombol dorongan ke garis Perbandingan, termasuk setelah berpindah antara Sistem, Kendali A, dan Kendali B. Untuk mode Stabilisasi dan Swing-up, batas minimum, maksimum, interval, dan jumlah garis grid kedua sumbu wajib sama di desktop dan ponsel untuk data yang sama. Ukuran fisik grafik boleh menyesuaikan layar. Skala Pendulum harus mencakup kedua kurva selama seluruh simulasi dan tetap saat dijeda atau diputar. |
+| Tabel dan rumus | Semua tabel Science Experiments memakai kelas `compare` di `lab/science-layout.css` mengikuti Sensitivitas sensor FBG. Rata tengah, satuan di bawah nama metrik, pemisah horizontal tipis, sorotan hijau hanya untuk baris aktif. Gunakan lebar kolom tetap dan angka tabular. Pada ponsel, tampilkan metrik per baris agar A dan B sejajar. Gunakan lebar yang sama untuk kolom A dan B, ratakan nilainya di tengah, dan letakkan satuan identifikasi pada label metrik. Jaga angka dan pangkat tetap utuh. Render persamaan dan simbol matematis diagram dengan KaTeX lokal. Jelaskan besaran, satuan, asumsi dan batas model. Hindari panah gulir di sisi persamaan. |
+
+**Pemeriksaan sebelum menyelesaikan perubahan**
+
+1. Jalankan `node tools/build.mjs`, `node tools/links.mjs`, `node tools/test-pendulum.cjs` dan `node tools/test-diplexer.cjs`.
+2. Dengan server lokal aktif, jalankan `node tools/test.cjs`. Pengujian Lab memeriksa padding, tinggi dan radius tombol, warna hover dan aktif, jarak garis, serta keberadaan catatan. Perbarui pengujian bersama saat standar berubah.
+3. Periksa hasil render pada lebar 320, 390, 430, 820 dan 1280 px, termasuk di kedua sisi batas tata letak. Bandingkan komponen sejenis di kedua Lab. Pastikan teks tidak terpotong, tombol tidak saling berhimpitan, dan halaman tidak bergulir horizontal.
 
 Di beranda, satu ketukan memberi petunjuk untuk menggeser. Jaga posisi papan ketika umpan balik muncul. Di Karya, tekan `/` untuk mencari. Saat hasil kosong, pengunjung dapat beralih kategori atau melepas filter tahun tanpa mengetik ulang. Di artikel versi ponsel, daftar isi menampilkan nama bagian aktif saat tertutup. Tekan Escape atau ketuk di luar daftar untuk menutupnya.
 
@@ -210,6 +232,7 @@ Build dan pemeriksaan tautan lokal cukup menggunakan Node.js. Untuk tes browser,
 $env:SITE_URL = "http://localhost:8080/mr/"
 $env:BROWSER = "chrome"
 node tools/links.mjs
+node tools/test-pendulum.cjs
 node tools/test.cjs
 node tools/test-puzzles.cjs
 node tools/offline.cjs

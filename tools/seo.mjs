@@ -11,6 +11,11 @@ const person={
 };
 const site={'@type':'WebSite','@id':base+'#website',name:author,url:base};
 const topics={
+ 'lab-27':'Pergeseran spektrum FBG',
+ 'lab-28':'Penyaringan sinyal dengan FFT',
+ 'lab-29':'Pola arah larik hidrofon',
+ 'lab-26':'Kopling daya optik pada diplexer 2D',
+ 'lab-25':'Simulasi PD, PID, penempatan kutub, LQR, LQI dan MPC',
  'lab-1':'Teka-teki laser dan cermin',
  'lab-7':'Navigasi robot bawah air',
  'lab-9':'Tiga variasi tic-tac-toe',
@@ -20,11 +25,6 @@ const topics={
  'lab-15':'Belajar dan bermain catur',
  'lab-21':'Latihan gerbang logika digital',
  'lab-22':'Teka-teki pangkat dua',
- 'lab-19':'Simulasi sensor serat optik FBG',
- 'lab-4':'Simulasi diplexer 1310 dan 1550 nm',
- 'lab-8':'Eksperimen aliasing dan laju sampel',
- 'lab-23':'Simulasi klasifikasi KNN',
- 'lab-24':'Titik daya maksimum sel surya'
 };
 const descriptions={
  'artikel-1':'Mengapa daya keluaran diplexer 1310 nm turun dari 99,67% menjadi 64,7%? Bandingkan simulasi pandu gelombang 2D dan 3D di OptiBPM.',
@@ -32,11 +32,6 @@ const descriptions={
  'artikel-3':'Pelajari algoritma Fast Fourier Transform (FFT) lewat delapan sampel, diagram kupu-kupu, serta contoh FFT dan IFFT dengan Python.',
  'artikel-4':'Hitung spektrum frekuensi sinyal sensor dengan transformasi Fourier diskret (DFT), mulai dari gelombang kotak dan deret Fourier.',
  'artikel-5':'Bagaimana jaringan saraf mengenali tulisan tangan? Ikuti perhitungan deep learning dengan NumPy dan bandingkan hasilnya dengan Keras.',
- 'lab-19':'Gunakan sensor Fiber Bragg Grating (FBG) virtual untuk menimbang benda dan memisahkan pengaruh suhu dari regangan pada kantilever.',
- 'lab-4':'Atur panjang kopling dua pandu gelombang dan amati bagaimana diplexer memisahkan cahaya 1310 nm dan 1550 nm.',
- 'lab-8':'Amati aliasing pada roda berputar. Ubah laju pengambilan gambar sampai roda tampak diam atau berputar terbalik.',
- 'lab-23':'Uji klasifikasi getaran mesin dengan KNN. Amati pengaruh data latih dan jumlah tetangga terhadap hasil prediksi.',
- 'lab-24':'Cari titik daya maksimum sel surya dengan mengubah hambatan beban dan intensitas cahaya dalam simulasi interaktif.'
 };
 export function pageInfo(w){
  const topic=topics[w.id];

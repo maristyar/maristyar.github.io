@@ -1,0 +1,76 @@
+.science-lab #liveValue{display:none}
+.science-lab .options{display:flex;flex-wrap:wrap;margin:8px 0 14px}
+.science-lab .options button{flex:1 0 auto}
+.science-lab .options button[hidden]{display:none}
+.science-lab .key{color:var(--muted);font:500 14px var(--body);margin-top:12px}
+.science-lab .extra .line .key{margin:0}
+.science-lab .extra svg{cursor:default;margin-top:10px}
+.science-lab #waves{overflow:hidden;background:white;border:1px solid var(--line);border-radius:16px}
+.science-lab .extra{margin:12px 0 var(--divider-gap)}
+.science-lab:has(#waves) #legend{gap:5px 10px;font-size:12px}
+.science-lab:has(#waves) #legend span:before{width:12px;margin-right:4px}
+.science-lab:has(#waves) #legend span:last-child:before{border-top-style:dotted}
+.science-lab #view:has(+.extra){margin-bottom:12px}
+@media(min-width:821px) and (max-height:1020px){main.science-lab .workspace>section:has(.extra){position:static}}
+.science-lab .extra p{font-size:13px;color:var(--muted);margin:8px 0}
+.science-lab .field .line{font-size:13px}
+.science-lab .field .line label{min-width:0}
+.science-lab .field .line input{flex:none}
+.science-lab .field .line small:not(.input-range){min-width:22px}
+@media(max-width:440px){
+
+ .science-lab .response-head h2{font-size:15px}
+}
+@media(min-width:821px){
+ .science-lab .workspace>section{align-self:start;position:sticky;top:calc(var(--header-height) + 6px)}
+}
+@media(max-height:800px){.science-lab .workspace>section{position:static}}
+
+.science-lab #view{border:1px solid var(--line);border-radius:16px;background:#fff;margin:14px 0 var(--divider-gap);cursor:default}
+.science-lab .line:has(#modes){flex-wrap:wrap}
+.science-lab #plotData{cursor:crosshair}
+.science-lab #legend{margin-top:6px}
+.science-lab #metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:12px}
+.science-lab dt{color:var(--muted);font-size:14px}
+.science-lab dd{font-weight:500;margin:4px 0 0;font-size:18px}
+.science-lab .math{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:14px 0}
+.science-lab .math::-webkit-scrollbar{display:none}
+.science-lab .field{margin:16px 0}
+.science-lab .field input[type=range]{min-height:32px}
+.science-lab #plotHint{color:var(--muted);text-align:center;font-size:13px;margin:8px auto 0}
+.science-lab .field input[type=number]{width:82px}
+.science-lab #tune{margin-bottom:0}
+@media(max-width:820px){
+ .science-lab .workspace{display:block}
+ .science-lab .workspace>section{display:contents}
+ .science-lab .response{background:var(--paper);padding:10px 0 var(--divider-gap);border-bottom:1px solid var(--line)}
+ .science-lab #view{margin:12px 0 8px}
+ .science-lab .response-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .science-lab #liveValue{display:block;color:var(--electric);font:600 14px var(--body);white-space:nowrap}
+ .science-lab #plotData{touch-action:pan-y pinch-zoom;user-select:none}
+ .science-lab #axis{margin:4px 0}
+ .science-lab #legend{margin-top:2px}
+ .science-lab #plotData.scrubbing~#plotHint{color:var(--electric);font-weight:600}
+ .science-lab #plotHint{font-size:12px;margin-top:6px;text-wrap:balance}
+ .science-lab aside{border-top:0}
+ .science-lab #modes:empty{display:none}
+ .science-lab .field input[type=range]{height:40px;margin-top:0}
+ .science-lab #inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+ .science-lab .field{margin:8px 0}
+}
+@media(max-width:820px) and (min-height:650px){
+ .science-lab .response{position:sticky;top:var(--header-height);z-index:2}
+ .science-lab aside :is(input,button){scroll-margin-top:330px}
+ .science-lab .field .input-range{z-index:2}
+}
+@media(max-width:600px){
+ .science-lab #inputs{display:block}
+ .science-lab #metrics{display:block}
+ .science-lab #metrics div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0}
+ .science-lab dd{font-size:16px;margin:0}
+ .science-lab .math{font-size:15px}
+}
+@media(max-width:440px){
+ .science-lab .line:has(#modes){flex-direction:column;align-items:stretch}
+ .science-lab #modes button{flex:1}
+}

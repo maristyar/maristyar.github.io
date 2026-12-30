@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Processing — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../diplexer-dc/lab.css?v=layout21">
+<link rel="stylesheet" href="../science-layout.css?v=7">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=5">
+<link rel="stylesheet" href="lab.css">
+<script defer src="../experiment.js?v=4"></script>
+<script defer src="../input-range.js?v=3"></script>
+<script defer src="lab.js?v=5"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=27">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Bandingkan sinyal sebelum dan sesudah penyaringan dalam domain waktu dan frekuensi.">
+<link rel="canonical" href="https://maristyar.github.io/lab/signal-processing/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Signal Processing — Maristya Rahmadiansyah">
+<meta property="og:description" content="Bandingkan sinyal sebelum dan sesudah penyaringan dalam domain waktu dan frekuensi.">
+<meta property="og:url" content="https://maristyar.github.io/lab/signal-processing/">
+<meta property="og:image" content="https://maristyar.github.io/images/signal-processing.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Processing — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Signal Processing — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Bandingkan sinyal sebelum dan sesudah penyaringan dalam domain waktu dan frekuensi.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/signal-processing.png">
+<meta name="twitter:image:alt" content="Signal Processing — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/signal-processing/#page","url":"https://maristyar.github.io/lab/signal-processing/","name":"Signal Processing — Maristya Rahmadiansyah","inLanguage":"id","description":"Bandingkan sinyal sebelum dan sesudah penyaringan dalam domain waktu dan frekuensi.","image":"https://maristyar.github.io/images/signal-processing.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Signal Processing","item":"https://maristyar.github.io/lab/signal-processing/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/signal-processing/#work","name":"Signal Processing","url":"https://maristyar.github.io/lab/signal-processing/","inLanguage":"id","description":"Bandingkan sinyal sebelum dan sesudah penyaringan dalam domain waktu dan frekuensi.","image":"https://maristyar.github.io/images/signal-processing.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Analisis sinyal"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/signal-processing/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Penyaringan sinyal dengan FFT"}}</script>
+<!-- end metadata -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc science-lab">
+<h1>Signal Processing<span>.</span></h1>
+<p class="lead">Bagaimana menghilangkan gangguan tanpa kehilangan sinyal yang ingin diukur?</p>
+<div class="workspace">
+<section aria-label="Amplitudo (V) · Waktu (ms)">
+<div class="line"><h2>Amplitudo (V) · Waktu (ms)</h2><div class="lab-choice" id="modes"></div></div>
+<svg id="view" role="img" aria-label="Amplitudo (V) · Waktu (ms)"></svg>
+<div class="extra"><h2>Spectrogram masukan</h2><p>Frekuensi (Hz) · Waktu (s)</p><svg id="waterfall" role="img" aria-label="Spectrogram masukan"></svg><p>Warna terang ke gelap menunjukkan −60 hingga 0 dB relatif terhadap puncak.</p></div>
+<div class="extra"><h2>Wavelet · Scalogram</h2>
+<div class="line"><span class="key">Parameter Morlet</span><div id="morlet" class="lab-choice" role="group" aria-label="Parameter Morlet"></div></div>
+<p>Frekuensi logaritmik (Hz) · Waktu (s)</p>
+<svg id="scalogram" role="img" aria-label="Scalogram Morlet pada sinyal masukan"></svg>
+<p>Skala warna sama, dengan acuan puncak masing-masing grafik.</p></div>
+<div class="response">
+<div class="response-head"><h2>Spektrum amplitudo</h2><span id="liveValue"></span></div>
+<p id="axis"></p>
+<svg id="plotData" role="img" aria-label="Spektrum amplitudo"></svg>
+<div id="legend"></div>
+</div>
+</section>
+<aside>
+<div class="line"><h2>Sinyal dan filter</h2><button id="reset">Reset</button></div>
+<div id="components">
+<div id="countLabel">Jumlah sinyal</div>
+<div id="counts" class="lab-choice" role="group" aria-labelledby="countLabel"></div>
+<div id="tones"></div>
+</div>
+<div class="key">Sampling rate (Hz)</div><div id="rates" class="lab-choice options"></div>
+<div class="key">Window</div><div id="windows" class="lab-choice options"></div>
+<dialog id="wavePicker" aria-labelledby="waveTitle"><div class="line"><h2 id="waveTitle"></h2><form method="dialog"><button>Tutup</button></form></div><div id="waveTypes" class="lab-choice options"></div></dialog>
+<div id="inputs"></div>
+<button id="tune">Rekam ulang derau</button>
+</aside>
+</div>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<dl id="metrics"></dl>
+<p id="reading" aria-live="polite"></p>
+<p id="alias"></p>
+<p>Pilih bentuk setiap sinyal melalui tombol di samping nomornya. Garis titik gelap menunjukkan acuan pada grafik waktu. Garis jingga putus-putus menunjukkan masukan yang terkontaminasi, garis hijau menunjukkan keluaran. Untuk melihat aliasing, gunakan sinus 400 Hz dengan sampling rate 512 Hz. Puncaknya muncul di 112 Hz.</p>
+<p>Low-Pass Filter melewatkan frekuensi hingga batas yang dipilih. Notch Filter menghilangkan komponen dalam pita ±2 Hz di sekitar frekuensi pusat. Garis vertikal pada spektrum menunjukkan frekuensi yang dipilih.</p>
+</section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Rekaman berdurasi satu detik. Grafik waktu memperlihatkan 125 ms pertama, atau seluruh rekaman jika ada chirp atau impuls. Waktu sampel ke-n ditentukan oleh sampling rate. Setiap komponen memiliki amplitudo puncak dalam volt.</p>
+<div class="math">t_n=n/F_s</div>
+<div class="math">s_n=\sum_j A_j g_j(t_n)</div>
+<p>Sinus dan gelombang persegi memakai fase awal dalam derajat yang dikonversi ke radian. Gelombang persegi bernilai positif pada setengah siklus pertama dan negatif pada setengah berikutnya. Chirp menyapu frekuensi awal ke akhir secara linear selama satu detik. Impuls mengisi satu sampel terdekat dengan waktu pilihan.</p>
+<div class="math">\phi(t)=2\pi(f_0t+kt^2/2)+\phi_0</div>
+<p>Untuk chirp, k adalah selisih frekuensi dibagi durasi dalam detik. Untuk sinus dan persegi, k bernilai nol. Gangguan sinusoidal 0,6 V dan derau acak ditambahkan ke acuan. Parameter derau mengatur simpangan baku.</p>
+<div class="math">x_n=s_n+0{,}6\sin(2\pi f_g t_n)+\eta_n</div>
+<p>Batas Nyquist adalah setengah sampling rate. Frekuensi lebih tinggi terlipat ke rentang pengamatan. Filter setelah sampling tidak dapat memisahkan komponen yang telah terlipat ke frekuensi sama.</p>
+<div class="math">f_a=|f-F_s\,\mathrm{round}(f/F_s)|</div>
+<p>Fast Fourier Transform (FFT) menghitung transformasi Fourier diskret dari N sampel. Window mengalikan setiap sampel sebelum analisis spektrum. Rectangular memakai bobot satu. Hann dan Hamming meredam tepi rekaman sehingga spectral leakage berkurang dengan konsekuensi puncak lebih lebar.</p>
+<div class="math">X_k=\sum_{n=0}^{N-1}w_n x_n e^{-2\pi i kn/N}</div>
+<div class="math">w_n=a-b\cos(2\pi n/N)</div>
+<p>Koefisien a dan b masing-masing 0,5 dan 0,5 untuk Hann serta 0,54 dan 0,46 untuk Hamming. Spektrum satu sisi dibagi jumlah bobot dan digandakan kecuali di DC dan Nyquist. Spectrogram menggunakan Short-Time Fourier Transform (STFT) dengan 128 sampel per frame dan pergeseran 16 sampel. Sumbu waktu menunjukkan titik tengah frame.</p>
+<p>Continuous Wavelet Transform (CWT) membandingkan sinyal dengan wavelet Morlet pada berbagai skala dan waktu. Pilih Chirp untuk melihat lintasan frekuensi atau Impuls untuk melihat peristiwa singkat. Berbeda dari STFT yang memakai panjang frame tetap, CWT memakai jendela lebih pendek pada frekuensi tinggi.</p>
+<div class="math">W(a,b)=\frac{1}{a}\int x(t)\psi^*((t-b)/a)\,dt</div>
+<p>Skala a mengatur lebar wavelet dan b menggeser pusatnya. Tanda bintang berarti konjugat kompleks. Normalisasi amplitudo digunakan agar sinus dengan amplitudo sama mudah dibandingkan lintas skala.</p>
+<div class="math">f_c=\omega_0/(2\pi a)</div>
+<p>Parameter Morlet yang lebih besar meningkatkan pemisahan frekuensi tetapi memperlebar respons waktu. Model memakai 49 frekuensi dalam enam oktaf, komponen frekuensi positif, koreksi DC, dan zero-padding. Interpretasikan tepi rekaman serta frekuensi dekat Nyquist dengan hati-hati karena respons dapat terpotong.</p>
+<div class="math">Y_k=H_kX_k</div>
+<p>Untuk pemrosesan, FFT memakai blok asli tanpa window tambahan. Filter digital ideal mengalikan bin positif dan negatif dengan satu atau nol sebelum invers FFT. Model satu blok ini mengabaikan latensi dan transien filter perangkat nyata.</p>
+<div class="math">\mathrm{SNR}=10\log_{10}\frac{\sum s_n^2}{\sum(y_n-s_n)^2}</div>
+<p>Signal-to-Noise Ratio (SNR) membandingkan energi acuan dengan energi galat, termasuk distorsi. Untuk SNR masukan, sampel masukan menggantikan keluaran.</p>
+<p><a href="../../artikel/algoritma-super-cepat-fourier-transform/index.html">Pelajari algoritma FFT →</a></p>
+</section>
+</main>
+<script defer src="../../assets/js/offline.js"></script>
+</body></html>

@@ -281,7 +281,8 @@ function nearest(arr,pos,r){
 }
 function sweepMessage(){
  if(removed>=requiredNoise)return 'Lepaskan untuk melanjutkan.';
- return tip||(performance.now()<fastUntil?'Perlambat sapuan agar sinyal tetap utuh.':'');
+ // On small screens the brush ring already signals speed without flashing text.
+ return tip||(!compactPlay.matches&&performance.now()<fastUntil?'Perlambat sapuan agar sinyal tetap utuh.':'');
 }
 // Uji jarak ke seluruh segmen agar sapuan cepat tetap mengenai titik.
 function sweep(a,b,moving=false){

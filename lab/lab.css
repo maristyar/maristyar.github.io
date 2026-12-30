@@ -129,8 +129,8 @@ dialog button { color:var(--electric) }
   #status,#tip { min-height:0; margin:4px 0 }
 }
 .site-header { gap:clamp(12px,1.4vw,18px) }
-.site-header #concept,.site-header .nav-link { font-size:15px; line-height:1 }
-@media(max-width:480px){ .site-header #concept,.site-header .nav-link { font-size:14px } }
+.site-header #concept { font-size:15px; line-height:1 }
+@media(max-width:480px){ .site-header #concept { font-size:14px } }
 #reset-all { color:var(--accent) }
 #reset-all:hover { color:var(--ink) }
 .actions { gap:4px; flex-wrap:nowrap }
@@ -211,7 +211,7 @@ dialog.lab-options { padding:0 18px 18px; width:min(100%,440px) }
 
 /* On phones keep only the current task and its controls on the board. */
 @media(max-width:820px),(max-height:530px) and (orientation:landscape){
-  .site-header :is(.nav-link,#concept,.lab-menu),main :is(button,figcaption,output,strong,.pair,.results div,.lab-picker),.tuning #status.success { font-weight:500 }
+  .site-header :is(#concept,.lab-menu),main :is(button,figcaption,output,strong,.pair,.results div,.lab-picker),.tuning #status.success { font-weight:500 }
   main :is(.results div,#stage,#size,.axis,.pair),.tuning #controls .pair { font-weight:400; color:var(--muted) }
   .results strong { color:var(--ink) }
   .site-header .lab-menu { min-height:44px; padding-inline:6px }

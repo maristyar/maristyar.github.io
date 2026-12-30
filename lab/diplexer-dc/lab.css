@@ -1,0 +1,88 @@
+body{font-variant-numeric:tabular-nums}
+body main.dc{display:block;width:var(--page-width);max-height:none;margin:auto;padding:22px 0 54px}
+.dc h1{font-size:clamp(32px,4vw,50px);margin:0 0 8px}
+.dc h1 span{display:inline;color:var(--accent)}
+.dc h2{font:600 17px var(--body);letter-spacing:-.02em;margin:0}
+.dc p{max-width:85ch;font-size:14px;line-height:1.6}
+.lead{margin-bottom:24px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:32px}
+.workspace>*{min-width:0}
+.dc aside{border-left:1px solid var(--line);padding-left:26px}
+.line,.scan,#legend,.channel header{display:flex;align-items:center;gap:10px}
+.line,.channel header{justify-content:space-between}
+#presets .short{display:none}
+#presets{margin-bottom:16px}
+#device{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.channel{padding:14px 20px 8px}
+.channel+.channel{border-top:1px solid var(--line)}
+.channel header{padding:0;font-weight:600;font-size:15px}
+.channel header small{font-size:13px;font-weight:500;color:var(--muted)}
+.dc svg{display:block;width:100%;font:12px var(--body);fill:var(--muted);touch-action:pan-y;cursor:crosshair}
+.scan{padding:12px 0 var(--divider-gap);border-bottom:1px solid var(--line);margin-bottom:var(--divider-gap);gap:16px}
+.dc input{margin:0;min-width:0}
+#playback{flex:none}
+#tune{width:100%;margin:10px 0}
+#distance{min-width:82px;text-align:right}
+
+#legend{justify-content:center;flex-wrap:wrap;font-size:13px;gap:8px 18px}
+#legend span:before{content:"";display:inline-block;width:18px;vertical-align:middle;border-top:2px solid;margin-right:6px}
+#legend span+span:before{border-top-style:dashed}
+.field{display:block;margin:12px 0;font-weight:500;font-size:14px}
+.field .line{gap:4px}
+.field input[type=number]{font:500 16px var(--body);color:var(--ink);cursor:text;text-align:right;width:74px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:white;appearance:textfield}
+.field input::-webkit-inner-spin-button{appearance:none}
+.field small{font:400 13px var(--body);min-width:24px;color:var(--muted)}
+.field label{margin-right:auto}
+.field input[type=range]{display:block;margin-top:3px}
+.option{font:500 14px var(--body);min-height:42px}
+#bends{width:19px;height:19px;cursor:pointer}
+.dc .section,.results{border-top:1px solid var(--line);margin-top:var(--divider-gap);padding-top:var(--divider-gap)}
+.dc #note,.dc #summary{font-size:13px}
+@media(max-width:940px){
+ .workspace{grid-template-columns:minmax(0,1fr) 270px;gap:20px}
+ .dc aside{padding-left:16px}
+}
+@media(max-width:820px){
+ body main.dc{width:min(var(--page-width),calc(100% - 40px));padding-top:12px}
+ .workspace{display:flex;flex-direction:column;gap:var(--divider-gap)}
+ .dc aside{border:0;border-top:1px solid var(--line);padding:var(--divider-gap) 0 0}
+ body main.dc > h1 + p.lead:not(#hint){font-size:14px;line-height:1.5;margin:8px 0 18px;text-wrap:balance}
+ .field input[type=number]{height:40px;width:82px;padding:6px 10px}
+ .dc input[type=range]{height:36px}
+ .option{min-height:48px}
+ .field .line{gap:8px}
+ .field{margin:14px 0}
+ #presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .scan{gap:12px}
+
+ #geometry,#waves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ #geometry .field:last-child{grid-column:1/-1}
+
+}
+@media(max-width:540px){
+ #geometry,#waves{display:block}
+ #presets button span:not(.short){display:none}
+ #presets .short{display:inline}
+ #straight{text-transform:capitalize}
+ .channel{padding:16px 16px 12px}
+ .channel header{font-size:14px}
+ .channel header span{white-space:nowrap}
+ .channel header small{font-size:12px}
+ #distance{font-size:13px;min-width:68px}
+ #legend{font-size:12px;gap:10px}
+ .dc h2{font-size:16px}
+
+}
+@media(max-width:400px){
+ .channel header{display:grid;gap:4px}
+ .channel header small{font-size:13px}
+ .scan{display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+ #playback{justify-self:start}
+ #probe{grid-row:2;grid-column:1/-1}
+ .scan{padding-bottom:calc(var(--divider-gap) - 10px)}
+ #distance{font-size:14px}
+}
+@media(max-width:355px){
+ .dc .line:has(#tabs){flex-direction:column;align-items:stretch}
+ #tabs{display:grid;grid-template-columns:1fr 1fr}
+}

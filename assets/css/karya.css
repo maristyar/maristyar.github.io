@@ -567,7 +567,7 @@ html:has(.filter-sheet[open]) { overflow:hidden }
 @media(max-width:760px){#suggestions{right:0;width:100%;max-height:min(38dvh,var(--space,100dvh))}}
 
 #count button{display:block;color:var(--electric);font-weight:600;min-height:40px;text-align:left}
-#count button:hover{text-decoration:underline;text-underline-offset:3px}
+#count button:hover{color:var(--accent)}
 .summary:has(#count button){align-items:flex-start;padding-block:12px}
 .summary:has(#count button) #clear{align-self:center}
 #suggestions [aria-selected=true] span{display:block}
