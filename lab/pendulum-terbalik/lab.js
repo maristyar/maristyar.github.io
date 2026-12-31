@@ -312,7 +312,7 @@ const tex=String.raw;
 const numberTex=(n,d=3)=>fmt(n,d).replace(',','{,}');
 const matrix=A=>tex`\begin{bmatrix}`+A.map(row=>row.map(v=>numberTex(v)).join(' & ')).join(' \\\\ ')+tex`\end{bmatrix}`;
 function equations(...expressions){
- return '<div class="math">'+expressions.map(latex=>katex.renderToString(latex,{output:'mathml',displayMode:true})).join('')+'</div>';
+ return expressions.map(MRFormula.display).join('');
 }
 const symbols=new Map();
 function inline(source){
@@ -448,6 +448,7 @@ function explain(){
   equations(tex`\varepsilon_i=M_{\rm est}\Delta v_i+b_{\rm est}\Delta x_i`+'-I_i',tex`I_i=I-(m+p)\Delta v_i`,tex`\mathrm{RMSE}=\sqrt{\frac1n\sum_{i=1}^{n}\varepsilon_i^2}`)+
   '<p>Untuk setiap interval, impuls terukur dikoreksi dengan mengurangi kontribusi massa batang dan beban. Selisih antara impuls prediksi dan impuls terkoreksi adalah residu. RMSE merangkum besarnya residu pada interval validasi dalam satuan newton detik.</p>';
  }
+ MRFormula.lab(box);
 }
 init();
 

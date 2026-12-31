@@ -178,7 +178,7 @@ el('tune').onclick=()=>{
  p.length=Diplexer.tune(p);
  update('Panjang terpilih '+fmt(p.length)+' µm. Pencarian menguji 500–8.000 µm setiap 1 µm dengan celah dan lebar tetap.');
 };
-const eq=latex=>katex.renderToString(latex,{displayMode:true,output:'mathml'});
+const eq=MRFormula.display;
 el('math').innerHTML=eq(String.raw`L_0=\frac{\pi}{2C}`)+
  '<p>Koefisien kopling C menentukan panjang pertama saat seluruh daya menyeberang. Panjang ini berbeda untuk setiap panjang gelombang.</p>'+
  eq(String.raw`\phi=\frac{\pi(L+\Delta L)}{2L_0}`)+
@@ -187,5 +187,6 @@ el('math').innerHTML=eq(String.raw`L_0=\frac{\pi}{2C}`)+
  '<p>Kedua fraksi daya berjumlah satu. Setelah dua panjang kopling, daya kembali ke BAR. Setelah tiga, daya berada di CROSS.</p>'+
  eq(String.raw`\mathrm{ER}=10\log_{10}\frac{P_{\rm target}}{P_{\rm lain}}`)+
  '<p>Extinction ratio (ER) membandingkan daya port target terhadap kebocoran di port lain. Nilai 0 dB berarti daya terbagi rata.</p>';
+MRFormula.lab(el('math'));
 window.addEventListener('resize',draw);
 update();

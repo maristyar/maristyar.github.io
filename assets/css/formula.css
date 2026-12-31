@@ -1,0 +1,24 @@
+.equation-number {
+  grid-column:3; justify-self:end; padding-left:8px; font:normal 1em/1.2 var(--body);
+  font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap;
+}
+.formula:target .equation-number { color:var(--electric) }
+.formula .mml-eqn-num { display:none }
+.formula {
+  display:grid; grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+  align-items:center; font-size:1.05em; margin:14px 0; padding:7px 0; text-align:center;
+}
+.formula > :first-child { grid-column:2 }
+.formula .katex { display:block; width:max-content; margin:auto }
+.formula math { display:block math; width:max-content; margin:0 }
+@media(max-width:540px) {
+  .formula { font-size:1em }
+}
+/* Match the base article reading size without changing the lab controls. */
+main:is(.dc,.bench) .formula { font-size:16.8px; line-height:1.75 }
+@media(max-width:820px) {
+  main:is(.dc,.bench) .formula { font-size:15.75px }
+}
+@media(max-width:540px) {
+  main:is(.dc,.bench) .formula { font-size:15px }
+}

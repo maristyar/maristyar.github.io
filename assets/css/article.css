@@ -74,12 +74,6 @@ article :is(figcaption,caption) strong {
 }
 article figcaption { margin-top:10px }
 article caption { caption-side:top; padding-bottom:9px }
-.equation-number {
-  grid-column:3; justify-self:end; padding-left:8px; font:normal 1em/1.2 var(--body);
-  font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap;
-}
-.formula:target .equation-number { color:var(--electric) }
-.formula .mml-eqn-num { display:none }
 figure img { display:block; max-width:100%; height:auto; margin:auto }
 .table-wrap { max-width:100%; overflow-x:auto; margin:20px 0; scrollbar-width:thin }
 .table-wrap table { margin:auto; border-collapse:collapse; font-size:.9em; line-height:1.45; font-variant-numeric:tabular-nums }
@@ -91,13 +85,6 @@ figure img { display:block; max-width:100%; height:auto; margin:auto }
 @media(max-width:540px) {
   .table-wrap :is(td,th) { padding:7px 8px }
 }
-.formula {
-  display:grid; grid-template-columns:minmax(0,1fr) max-content minmax(max-content,1fr);
-  align-items:center; font-size:1.05em; margin:14px 0; padding:7px 0; text-align:center;
-}
-.formula > :first-child { grid-column:2 }
-.formula .katex { display:block; width:max-content; margin:auto }
-.formula math { display:block math; width:max-content; margin:0 }
 pre { overflow:auto; scrollbar-width:thin }
 .note { padding-left:16px; border-left:3px solid var(--accent); font-size:.94em; color:var(--muted) }
 .python,.output { margin:18px 0 }
@@ -160,7 +147,6 @@ footer { border-top:1px solid var(--line); margin-bottom:16px }
   .reading-title { font-size:clamp(15px,4.2vw,17px); line-height:1.12 }
   .reading-title a { font-size:13px }
   footer { font-size:13px; gap:6px }
-  .formula { font-size:1em }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }

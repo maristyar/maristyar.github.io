@@ -15,13 +15,7 @@ function numberIllustrations(article) {
     const number = ++counts[kind];
     item.id ||= kind.toLowerCase() + '-' + number;
     if (equation) {
-      const label = document.createElement('span');
-      label.className = 'equation-number';
-      label.textContent = '(' + number + ')';
-      label.setAttribute('aria-hidden', 'true');
-      item.append(label);
-      item.setAttribute('role', 'group');
-      item.setAttribute('aria-label', 'Persamaan ' + number);
+      const label = MRFormula.number(item, number);
       for (const ref of article.querySelectorAll('a.eq-ref[href="#' + CSS.escape(item.id) + '"]')) {
         ref.textContent = label.textContent;
         ref.setAttribute('aria-label', 'Persamaan ' + number);
@@ -94,19 +88,7 @@ function fitMath() {
   inlineMath.forEach(el => { el.style.zoom = 1; });
   const ratios = inlineMath.map(el => (el.parentElement.clientWidth - 4) / el.getBoundingClientRect().width);
   inlineMath.forEach((el,i) => { if(ratios[i] < 1) el.style.zoom = ratios[i] * .96; });
-  const terms = formulas.map(box => box.firstElementChild);
-  terms.forEach(term => { term.style.zoom = 1; });
-  const limits = formulas.map(box => box.clientWidth - box.lastElementChild.offsetWidth - 2);
-  // Allow for MathML glyph rounding when the browser scales long matrices.
-  const scales = formulas.map((box, i) => {
-    const ratio = limits[i] / terms[i].scrollWidth;
-    return ratio >= 1 ? 1 : ratio * 0.95;
-  });
-  terms.forEach((term, i) => { term.style.zoom = scales[i]; });
-  const widths = terms.map(term => term.getBoundingClientRect().width);
-  terms.forEach((term, i) => {
-    if (widths[i] > limits[i]) term.style.zoom = scales[i] * (limits[i] - 8) / widths[i];
-  });
+  MRFormula.fit(formulas);
   syncContents();
 }
 let lastWidth;

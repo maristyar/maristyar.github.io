@@ -179,6 +179,8 @@ Gunakan [science-layout.css](lab/science-layout.css) untuk komponen bersama Pend
 | Grafik respons | Di ponsel, beri setiap mode keterangan satu baris beserta satuan sumbu. Periksa Sudut, Posisi, Gaya, Lintasan dan Spektrum pada lebar 320 px. Pada desktop, gunakan sisa tinggi panel pengaturan untuk grafik Pendulum. Sisakan 24 px dari tepi bawah tombol dorongan ke garis Perbandingan, termasuk setelah berpindah antara Sistem, Kendali A, dan Kendali B. Untuk mode Stabilisasi dan Swing-up, batas minimum, maksimum, interval, dan jumlah garis grid kedua sumbu wajib sama di desktop dan ponsel untuk data yang sama. Ukuran fisik grafik boleh menyesuaikan layar. Skala Pendulum harus mencakup kedua kurva selama seluruh simulasi dan tetap saat dijeda atau diputar. |
 | Tabel dan rumus | Semua tabel Science Experiments memakai kelas `compare` di `lab/science-layout.css` mengikuti Sensitivitas sensor FBG. Rata tengah, satuan di bawah nama metrik, pemisah horizontal tipis, sorotan hijau hanya untuk baris aktif. Gunakan lebar kolom tetap dan angka tabular. Pada ponsel, tampilkan metrik per baris agar A dan B sejajar. Gunakan lebar yang sama untuk kolom A dan B, ratakan nilainya di tengah, dan letakkan satuan identifikasi pada label metrik. Jaga angka dan pangkat tetap utuh. Render persamaan dan simbol matematis diagram dengan KaTeX lokal. Jelaskan besaran, satuan, asumsi dan batas model. Hindari panah gulir di sisi persamaan. |
 
+Artikel dan Science Experiments menggunakan `assets/css/formula.css` dan `assets/js/formula.js` untuk persamaan blok. Tampilkan satu persamaan per baris di tengah. Hanya artikel yang menampilkan nomor di kanan. Di Lab, tampilkan persamaan tanpa nomor dan gunakan lebar kolom yang sama dengan paragraf (`--reading-width`). Periksa titik tengah rumus terhadap paragraf di sekitarnya. Sesuaikan rumus panjang dengan lebar kolom. Simbol dalam teks dan diagram tidak diberi nomor.
+
 **Pemeriksaan sebelum menyelesaikan perubahan**
 
 1. Jalankan `node tools/build.mjs`, `node tools/links.mjs`, `node tools/test-pendulum.cjs` dan `node tools/test-diplexer.cjs`.
@@ -216,7 +218,15 @@ Warna utama mengikuti `--electric` (#006B68), `--ink` (#102C39), dan `--accent` 
 - `sessionStorage` menyimpan posisi dan filter katalog sementara melalui `mr:catalog:<path>`.
 - `localStorage` menyimpan posisi baca per artikel (`mr:reading:<path>`), ukuran teks (`mr-font`), progres Lab (`mr-sequence-v2-<slug>`), dan riwayat percobaan (`mr-log-1-<slug>`).
 - Data ini berlaku pada browser dan asal situs yang sama. Menghapus data situs akan menghapus progres lokal. Hasil eksperimen pengunjung tidak diunggah.
-- Akses luring memerlukan HTTPS atau localhost dan kunjungan daring terlebih dahulu. Uji halaman yang sudah dikunjungi beserta asetnya.
+
+### Aplikasi MR dan akses offline
+
+Buka situs lewat HTTPS atau localhost. Pada kunjungan pertama, biarkan situs terhubung sampai Profil menampilkan **Siap offline**. Beranda, Karya, artikel, Lab, ikon, font, audio dan mesin catur tersimpan di perangkat. Tautan eksternal tetap memerlukan internet. Browser bisa mengosongkan penyimpanan bila ruang perangkat menipis.
+
+- Pilih **Pasang aplikasi** di Profil jika browser menawarkan pemasangan. Di iPhone atau iPad gunakan menu Bagikan di Safari lalu Tambahkan ke Layar Utama. Buka aplikasi terpasang sekali saat online dan periksa statusnya.
+- Setelah setiap perubahan konten, aset atau gaya, jalankan `node tools/build.mjs` dan sertakan hasil build dalam publikasi. [Manifest](manifest.webmanifest) memakai jalur relatif agar berfungsi di akar situs maupun di subfolder. Simpan [sw.js](sw.js) di akar proyek. File ini dihasilkan dari [service-worker.js](tools/service-worker.js) dan [offline-build.mjs](tools/offline-build.mjs).
+- Build menghasilkan versi berdasarkan SHA-256 isi file. Service worker memakai ulang aset yang sama, mengunduh perubahan dan memeriksa integritas setiap unduhan. Jika pembaruan gagal, versi aktif tetap tersedia. Setelah semua tab dan jendela MR versi lama ditutup, browser dapat mengaktifkan versi baru dan menghapus cache lama tanpa mengubah progres lokal.
+- Untuk pengembangan lokal, gunakan **Bypass for network** di DevTools saat perlu melihat perubahan sebelum build. Matikan opsi itu sebelum menguji akses offline.
 
 ## SEO
 
@@ -236,6 +246,7 @@ node tools/test-pendulum.cjs
 node tools/test.cjs
 node tools/test-puzzles.cjs
 node tools/offline.cjs
+node tools/test-update.cjs
 ```
 
 Akhiri `SITE_URL` dengan garis miring. Kanal browser bawaan adalah `msedge`. Tes utama menggunakan mode kurangi gerakan dan menonaktifkan service worker. Periksa transisi normal dan akses luring secara terpisah.

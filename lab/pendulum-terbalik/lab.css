@@ -81,7 +81,7 @@ aside{border-left:1px solid var(--line);padding-left:26px}
 .analysis{margin-top:var(--divider-gap);border-top:1px solid var(--line);padding-top:var(--divider-gap)}
 #tabs{flex-wrap:wrap}
 #explain{padding-top:18px}
-#explain p{max-width:90ch;margin:12px 0}
+#explain p{margin:12px 0}
 .scroll{overflow:auto}
 .results th:first-child{width:13%}
 .results th:last-child{width:19%}
@@ -100,10 +100,6 @@ aside{border-left:1px solid var(--line);padding-left:26px}
  #graph{height:100%;min-height:0;contain:size}
  .parameters{row-gap:8px}
 }
-.math{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:18px 0;font-size:18px}
-.math .katex{flex:none;overflow:visible;padding:5px 0}
-.math math{width:max-content;margin:0}
-.math{overflow-x:auto;overflow-y:hidden;padding-block:4px}
 
 .parameters input{appearance:textfield}
 .parameters input::-webkit-inner-spin-button,.parameters input::-webkit-outer-spin-button{appearance:none}
@@ -141,7 +137,6 @@ aside{border-left:1px solid var(--line);padding-left:26px}
  body main.bench{width:min(var(--page-width),calc(100% - 40px))}
 
 
- .math{font-size:16px;gap:12px}
 }
 @media(max-width:600px){
  #views{flex-direction:column}
@@ -177,5 +172,4 @@ aside{border-left:1px solid var(--line);padding-left:26px}
  .bench h1{font-size:clamp(27px,8.5vw,31px)}
  .transport{column-gap:5px}
  .parameters{column-gap:10px}
- .math{font-size:14px}
 }

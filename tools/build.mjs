@@ -1,6 +1,7 @@
 // Run from the project root with node tools/build.mjs
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {illustration} from './illustrations.mjs';
+import {buildOffline} from './offline-build.mjs';
 import {base,author,pageInfo,metadata} from './seo.mjs';
 const read=f=>readFileSync(f,'utf8').replace(/\r/g,'');
 const write=(f,s)=>writeFileSync(f,s);
@@ -247,7 +248,28 @@ for(const [path,title,desc,w] of pages){
  // Local file navigation needs an explicit document. Keep canonical URLs unchanged.
  s=s.replace(/(<a\s[^>]*?\bhref=")((?!https?:|\/\/)[^"?#]*\/)(?=["?#])/gi,'$1$2index.html')
     .replace(/icons\/ui\/icons\.css(?:\?v=\w+)?/g,'icons/ui/icons.css?v=3');
+ const appRoot=en?'../':root;
+ if(article||w?.labGroup==='science'){
+  s=s.replace(/<!-- formula -->[\s\S]*?<!-- end formula -->\n?/g,'')
+     .replace(/<link rel="stylesheet" href="\.\.\/\.\.\/assets\/css\/game\.css/, `<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css`)
+     .replace('article.js?v=work24','article.js?v=work25')
+     .replace(/article\.css\?v=layout\d+/g,'article.css?v=layout19')
+     .replace(/science-layout\.css\?v=\w+/g,'science-layout.css?v=formula2')
+     .replace(/(experiment\.(?:js|css)|"lab\.js|lab\.css)\?(?:response|v)=\w+/g,'$1?v=formula1');
+ }
+ s=s.replace(/<!-- app -->[\s\S]*?<!-- end app -->\n?/g,'')
+   .replace('</head>',`<!-- app -->
+<link rel="manifest" href="${appRoot}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${appRoot}assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>`);
  write(f,s);
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(([path])=>'<url><loc>'+base+path+'</loc></url>').join('\n')+'</urlset>\n');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
+buildOffline(pages);

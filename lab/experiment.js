@@ -119,6 +119,7 @@ function experiment({fields,hint,touchHint,probe,modes=[],select=()=>{},render,a
  el('tune').onclick=()=>{action(state);sync()};
  el('reset').onclick=init;
  for(const math of document.querySelectorAll('.math'))katex.render(math.textContent,math,{displayMode:true,output:'mathml'});
+ MRFormula.lab(document.querySelector('main.science-lab'));
  init();
  el('plotHint').textContent=mobile.matches?touchHint:hint;
  mobile.addEventListener('change',layout);

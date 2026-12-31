@@ -16,22 +16,22 @@ main .compare sup{font-size:.72em}
  main .compare,main .compare th{font-size:12px}
 }
 /* Shared spacing for the Pendulum and Diplexer labs. */
-main:is(.bench,.dc){--divider-gap:24px}
+main:is(.bench,.dc){--divider-gap:24px;--reading-width:714px}
 main .lab-note{
  border-top:1px solid var(--line);
  margin-top:var(--divider-gap);
  padding-top:var(--divider-gap);
 }
 main .lab-note h2{margin:0;font:600 17px/1.4 var(--body);letter-spacing:-.02em}
-main .lab-note p,#explain .lab-note p{max-width:85ch;margin:14px 0 0;font:400 14px/1.6 var(--body)}
-.lab-note :is(.math,#math){font-size:17px;margin:16px 0;padding:0}
-.lab-note .math{gap:14px}
-.lab-note .katex{display:block;padding:4px 0}
-.lab-note math{display:block math;width:max-content;margin:0}
+/* Keep the same column even when the equation and paragraph fonts differ. */
+main .lab-note p,#explain p,main div.math,main #math{
+ width:min(100%,var(--reading-width));max-width:100%;margin-inline:0;
+}
+main div.math{text-align:center;justify-items:center}
+main .lab-note p,#explain .lab-note p{margin:14px 0 0;font:400 14px/1.6 var(--body)}
 @media(max-width:820px){
  main:is(.bench,.dc){--divider-gap:22px}
  main .lab-note h2{font-size:16px}
- .lab-note :is(.math,#math){font-size:16px}
 }
 
 /* Shared action, choice and picker buttons. */

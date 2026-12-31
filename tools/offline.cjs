@@ -1,31 +1,54 @@
+// Test a cold start after one online visit, including pages never visited online.
 const {chromium}=require('playwright');
-(async()=>{
-const b=await chromium.launch({channel:process.env.BROWSER||'msedge',headless:true});
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
 const root=process.env.SITE_URL||'http://localhost:8080/mr/';
-try{
-const p=await b.newPage();
-p.on('pageerror',e=>{console.error(e);process.exitCode=1});
-for(const path of ['artikel/diplexer-3d/','lab/pendulum-terbalik/','lab/diplexer-dc/','lab/beneath-the-reef/','karya.html#semua','en/']){
- await p.goto(root+path);
- await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.waitForFunction(async()=>!!await caches.match(location.pathname),null,{timeout:9000});
- await p.waitForTimeout(750);
- await p.context().setOffline(true);
- await p.reload();
- const ok=await p.evaluate(async()=>{
-  await document.fonts.ready;
-  const loaded=[...document.fonts].filter(f=>f.status==='loaded');
-  if(location.pathname.includes('/artikel/'))return loaded.length>1&&!!document.querySelector('.measure')?.textContent;
-  if(location.pathname.includes('/lab/beneath-the-reef/')){
-    document.querySelector('#go').click();
-    return loaded.length>1&&document.querySelector('#go').textContent==='Naik';
+const paths=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname.slice(1));
+(async()=>{
+ const browser=await chromium.launch({channel:process.env.BROWSER||'msedge',headless:true});
+ try{
+  const context=await browser.newContext({reducedMotion:'reduce'});
+  const home=await context.newPage();
+  await home.goto(root);
+  await home.waitForFunction(()=>document.getElementById('offlineStatus').textContent==='Siap offline',null,{timeout:60000});
+  await home.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const count=await home.evaluate(async()=> (await (await caches.open((await caches.keys())[0])).keys()).length);
+  console.log('Cached:',count);
+  await home.close();
+  await context.setOffline(true);
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('requestfailed',r=>{
+   if(r.url().startsWith(root)&&r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url()+' '+r.failure()?.errorText);
+  });
+  for(const path of [...paths,'index.html?lab=1#play','lab/signal-processing/index.html']){
+   const response=await page.goto(root+path);
+   assert.ok(response.ok()&&response.fromServiceWorker(),path);
+   await page.evaluate(()=>document.fonts.ready);
+   assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded')),'font '+path);
+   if(path.startsWith('lab/signal-processing/'))await page.waitForSelector('#scalogram image',{state:'attached'});
+   if(path==='lab/the-sixty-four-squares/'){
+    const move=await page.evaluate(async()=>{
+     const engine=await import('./engine.js');
+     return (await engine.search('startpos',0))?.uci;
+    });
+    assert.match(move,/^[a-h][1-8][a-h][1-8]/);
+   }
+   if(path==='lab/beneath-the-reef/'){
+    await page.click('#ocean');
+    await page.waitForSelector('#ocean[data-state="running"]',{timeout:3000});
+   }
+   if(path==='lab/pendulum-terbalik/')assert.equal(await page.locator('#scene0').count(),1);
+   if(path==='lab/diplexer-dc/')assert.equal(await page.locator('#report tbody tr').count(),2);
+   if(path==='karya.html'||path==='en/')assert.ok(await page.locator('#catalog article').count());
   }
-  if(location.pathname.includes('/lab/'))return loaded.length>1&&!!document.querySelector('#scene0');
-  return !!document.querySelector('.site-header .language')&&!document.querySelector('#trail,.paths')&&!!document.querySelector('#catalog article:not([hidden])')
- });
- console.log(path,ok);
- if(!ok)process.exitCode=1;
- await p.context().setOffline(false);
-}
-}finally{await b.close()}
+  const range=await page.evaluate(async root=>{
+   const res=await fetch(root+'assets/audio/orbit-v2.mp3',{headers:{Range:'bytes=1-32'}});
+   return [res.status,(await res.arrayBuffer()).byteLength];
+  },root);
+  assert.deepEqual(range,[206,32]);
+  assert.equal((await page.goto(root+'missing-offline-page')).status(),404);
+  assert.deepEqual(errors,[]);
+  console.log(paths.length,'offline pages, aliases, audio and 404 OK');
+ }finally{await browser.close()}
 })();

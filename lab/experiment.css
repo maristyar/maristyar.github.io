@@ -33,8 +33,6 @@
 .science-lab #metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:12px}
 .science-lab dt{color:var(--muted);font-size:14px}
 .science-lab dd{font-weight:500;margin:4px 0 0;font-size:18px}
-.science-lab .math{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:14px 0}
-.science-lab .math::-webkit-scrollbar{display:none}
 .science-lab .field{margin:16px 0}
 .science-lab .field input[type=range]{min-height:32px}
 .science-lab #plotHint{color:var(--muted);text-align:center;font-size:13px;margin:8px auto 0}
@@ -68,7 +66,6 @@
  .science-lab #metrics{display:block}
  .science-lab #metrics div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0}
  .science-lab dd{font-size:16px;margin:0}
- .science-lab .math{font-size:15px}
 }
 @media(max-width:440px){
  .science-lab .line:has(#modes){flex-direction:column;align-items:stretch}

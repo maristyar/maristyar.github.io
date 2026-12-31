@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "MR",
+  "short_name": "MR",
+  "lang": "id",
+  "description": "Portofolio Maristya Rahmadiansyah, artikel, permainan, dan simulasi sains.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#006b68",
+  "background_color": "#f5f9f9",
+  "icons": [
+    {
+      "src": "assets/icons/mr-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/mr-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
