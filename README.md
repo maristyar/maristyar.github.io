@@ -26,7 +26,7 @@
   <a href="https://maristyar.github.io/karya.html#record"><kbd>&nbsp;Rekam&nbsp;Jejak&nbsp;</kbd></a>
   <a href="https://maristyar.github.io/karya.html#article"><kbd>&nbsp;Artikel&nbsp;</kbd></a>
   <a href="https://maristyar.github.io/karya.html#lab"><kbd>&nbsp;Lab&nbsp;</kbd></a>
-  <br><br><br><br>
+  <br><br>
   <strong>Riset, kuliah tamu, dan proyek&nbsp;otomasi</strong><br>
   <a href="https://www.linkedin.com/in/maristyar/"><kbd>&nbsp;Hubungi saya di LinkedIn&nbsp; ↗&nbsp;</kbd></a>
 </p>
