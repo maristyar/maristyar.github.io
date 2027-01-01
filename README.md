@@ -30,5 +30,5 @@
 
 <p align="center">
   <sub>Riset, kuliah tamu, dan proyek otomasi</sub><br>
-  <a href="https://www.linkedin.com/in/maristyar/"><strong>Hubungi saya di LinkedIn&nbsp; ↗</strong></a>
+  <a href="https://www.linkedin.com/in/maristyar/"><kbd><strong>in</strong></kbd>&nbsp; <strong>Mari berdiskusi di LinkedIn</strong>&nbsp;↗</a>
 </p>
