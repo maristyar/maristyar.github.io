@@ -1,5 +1,26 @@
 # Riwayat rilis MR
 
+## 1.1.0 — 1 Januari 2027
+
+### Dokumentasi
+
+- Welcome page for GitHub
+- Refine GitHub welcome page
+- Redesign GitHub welcome page
+- Redesign GitHub welcome page
+- Redesign GitHub welcome page
+- Redesign GitHub welcome page
+- Redesign GitHub welcome page
+- Refine GitHub welcome page
+
+### Pemeliharaan
+
+- Clean up gitignore and exclude sensitive files
+
+### Fitur baru
+
+- Improve catalogue, article metadata and navigation
+
 ## 1.0.0 — 1 Januari 2027
 
 Rilis stabil pertama.
