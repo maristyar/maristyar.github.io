@@ -25,7 +25,7 @@ for(const page of pages){
   if(!fs.existsSync(path)){errors.push(file+' missing '+path);continue}
   if(url.hash && path.endsWith('.html')){
    const id=decodeURIComponent(url.hash.slice(1)),target=fs.readFileSync(path,'utf8');
-   if(!target.includes('id="'+id+'"')&&!(['karya.html','en/index.html'].includes(path)&&(id==='semua'||target.includes('data-category="'+id+'"')))&&id!=='percobaan'&&!/^(persamaan|tabel|gambar)-\d+$/.test(id))errors.push(file+' fragment '+id);
+   if(!target.includes('id="'+id+'"')&&!(['karya.html','en/index.html'].includes(path)&&(id==='all'||target.includes('data-category="'+id+'"')))&&id!=='percobaan'&&!/^(persamaan|tabel|gambar)-\d+$/.test(id))errors.push(file+' fragment '+id);
   }
  }
  const one=(regex,label)=>{
@@ -50,7 +50,7 @@ for(const page of pages){
  const schema=JSON.parse(json);
  if(schema.url!==page||schema.inLanguage!==text.match(/<html lang="([^"]+)"/)?.[1]||
     schema.image!==one(/<meta property="og:image" content="([^"]*)"/g,'og:image'))errors.push(file+' inconsistent JSON-LD');
- if(file.startsWith('artikel/')){
+ if(file.startsWith('article/')){
   const article=schema.mainEntity;
   if(article?.['@type']!=='Article'||!article.author?.name||!article.headline||!article.image||
      article.dateModified!==text.match(/<time datetime="([^"]+)"/)?.[1])errors.push(file+' article metadata');

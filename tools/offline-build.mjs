@@ -5,7 +5,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex');
 export function buildOffline(pages){
  const paths=['404.html','manifest.webmanifest',...pages.map(([p])=>p.endsWith('.html')?p:p+'index.html')];
  // Only public runtime files. The catalogue and citations are embedded at build time.
- for(const dir of ['assets','data','artikel','lab']){
+ for(const dir of ['assets','data','article','lab']){
   for(const file of readdirSync(dir,{recursive:true})){
    const path=dir+'/'+file.replaceAll('\\','/');
    if(!/\.(css|js|wasm|woff2|svg|png|webp|mp3|csv|py)$/.test(path))continue;

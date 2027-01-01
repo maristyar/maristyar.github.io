@@ -51,8 +51,15 @@ const paths=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc
    return [res.status,(await res.arrayBuffer()).byteLength];
   },root);
   assert.deepEqual(range,[206,32]);
-  assert.equal((await page.goto(root+'missing-offline-page')).status(),404);
+  for(const path of ['missing-offline-page','portfolio.html','lab/catur/']){
+   const response=await page.goto(root+path);
+   assert.equal(response.status(),404);
+   assert.equal(page.url(),root+path);
+   assert.match(await page.innerText('main h1'),/Halaman tidak ditemukan/);
+   assert.deepEqual(await page.locator('main a').evaluateAll(links=>links.map(a=>a.href)),
+     [root+'index.html#play',root+'karya.html']);
+  }
   assert.deepEqual(errors,[]);
-  console.log(paths.length,'offline pages, aliases, audio and 404 OK');
+  console.log(paths.length,'offline pages, audio and 404 without redirects OK');
  }finally{await browser.close()}
 })();

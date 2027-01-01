@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),sharp=require('sharp');
 const source=JSON.parse(require('node:child_process').execFileSync('python',['tools/measurements.py'],{maxBuffer:24*1024*1024,encoding:'utf8'}));
-const folders=['algoritma-super-cepat-fourier-transform','analisis-spektrum-frekuensi-dengan-fourier-transform','diplexer-3d','plts-terapung','matematika-di-balik-deep-learning'].map(d=>'artikel/'+d+'/');
+const folders=['algoritma-super-cepat-fourier-transform','analisis-spektrum-frekuensi-dengan-fourier-transform','diplexer-3d','plts-terapung','matematika-di-balik-deep-learning'].map(d=>'article/'+d+'/');
 const T='#006b68',R='#ac432a',K='#102c39',M='#48616b',L='#d6e3e3',P='#e7f2f1',W='white';
 const {sin,cos,PI,abs,round,hypot}=Math,tau=2*PI,seq=(n,fn=i=>i)=>Array.from({length:n},(_,i)=>fn(i)),fmt=n=>String(+n.toFixed(3)).replace('.',','),u=n=>+n.toFixed(2);
 const font=fs.readFileSync('assets/fonts/ibm-plex-sans-latin-wght-normal.woff2','base64');

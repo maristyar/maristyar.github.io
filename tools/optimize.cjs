@@ -2,8 +2,8 @@
 const fs=require('fs'),sharp=require('sharp');
 (async()=>{
 let old=0,saved=0,count=0;
-for(const d of fs.readdirSync('artikel')){
- const root='artikel/'+d+'/',file=root+'index.html';
+for(const d of fs.readdirSync('article')){
+ const root='article/'+d+'/',file=root+'index.html';
  if(!fs.existsSync(file))continue;
  let html=fs.readFileSync(file,'utf8');
  for(const [,name] of html.matchAll(/<img [^>]*?src="([^"/]+\.png)"/g)){

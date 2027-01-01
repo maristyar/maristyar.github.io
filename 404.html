@@ -5,58 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Maristya Rahmadiansyah</title>
-<base href="./">
-<script>
-const root=location.protocol==='file:' ? './' : location.pathname.match(/^\/mr\//i)?.[0] || '/';
-document.querySelector('base').href=root;
-const routes={
-  "lab/the-missing-power": "karya.html#lab",
-  "lab/the-confident-mistake": "karya.html#lab",
-  "lab/the-wrong-frequency": "karya.html#lab",
-  "lab/the-two-paths": "karya.html#lab",
-  "lab/the-invisible-force": "karya.html#lab",
-  "portfolio.html": "karya.html",
-  "lab/cermin": "lab/the-laser-labyrinth/",
-  "lab/navigasi-auv": "lab/beneath-the-reef/",
-  "lab/triple-play": "lab/three-in-a-row/",
-  "lab/lintasan-foton": "lab/chasing-the-light/",
-  "lab/rubik": "lab/twist-by-twist/",
-  "lab/snake": "lab/the-freight-line/",
-  "lab/catur": "lab/the-sixty-four-squares/",
-  "lab/pabrik-logika": "lab/the-logic-factory/",
-  "lab/pangkat-dua": "lab/the-power-of-two/",
-  "lab/kantilever": "karya.html#lab",
-  "lab/pisahkan-cahaya": "karya.html#lab",
-  "lab/aliasing": "karya.html#lab",
-  "lab/batas-keputusan": "karya.html#lab",
-  "lab/sel-surya": "karya.html#lab",
-  "artikel/diplexer-directional-coupler": "artikel/diplexer-3d/",
-  "artikel/floating-pv": "artikel/plts-terapung/",
-  "lab/from-noise-to-knowledge": "#play",
-  "lab/gelombang": "karya.html#lab",
-  "lab/hidrofon": "karya.html#lab",
-  "lab/interferometer": "karya.html#lab",
-  "lab/kalibrasi-fbg": "karya.html#lab",
-  "lab/mode-pandu": "karya.html#lab",
-  "lab/redaman-serat": "karya.html#lab",
-  "lab/sensor-fbg": "karya.html#lab",
-  "lab/sudut-kritis": "karya.html#lab",
-  "lab/tic-tac-toe": "lab/three-in-a-row/#classic",
-  "lab/tiga-bergilir": "lab/three-in-a-row/#shifting",
-  "lab/tiga-lapis": "lab/three-in-a-row/#stack"
-};
-const key=location.pathname.slice(root.length).replace(/\/(?:index\.html)?$/,'');
-if(Object.hasOwn(routes,key)){
-  const target=new URL(routes[key],document.baseURI);
-  target.search=location.search;
-  if(!target.hash)target.hash=location.hash;
-  location.replace(target.href);
-}
-</script>
+<base href="/">
+<template id="styles">
 <link rel="icon" href="assets/icons/paraf.png?v=white5">
 <link rel="stylesheet" href="assets/css/game.css?v=layout21">
 <link rel="stylesheet" href="assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="assets/css/research.css?v=27">
+</template>
+<script>
+// Load assets only after resolving the site root for nested missing URLs.
+document.querySelector('base').href=location.protocol==='file:' ? './' : location.pathname.match(/^\/mr\//i)?.[0] || '/';
+document.head.append(document.getElementById('styles').content);
+</script>
 <style>
 body{min-height:100svh;display:grid}
 main{display:block;align-self:center;text-align:center;padding:0 12px 10svh}
@@ -76,7 +36,7 @@ nav a:last-child:is(:hover,:focus-visible){border-color:currentColor}
 </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="index.html#play"><img src="assets/icons/scientist.svg?v=paraf1" width="36" height="36" alt="">Maristya Rahmadiansyah</a></header>
+<header class="site-header"><a class="brand" href="index.html#play"><img loading="lazy" src="assets/icons/scientist.svg?v=paraf1" width="36" height="36" alt="">Maristya Rahmadiansyah</a></header>
 <main>
 <canvas width="1120" height="460" role="img" aria-label="404">404</canvas>
 <h1>Halaman tidak ditemukan<span>.</span></h1>

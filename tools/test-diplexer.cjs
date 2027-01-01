@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const dc=require('../lab/diplexer-dc/model.js');
-const source=fs.readFileSync('artikel/diplexer-3d/kopling.js','utf8');
+const source=fs.readFileSync('article/diplexer-3d/kopling.js','utf8');
 const samples=JSON.parse(source.match(/const samples\s*=\s*(\[[^;]+\]);/)[1]);
 assert.equal(samples.length,13);
 const design={width:5,gap:4.12,length:3109,bends:true,first:1310,second:1550};

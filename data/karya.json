@@ -13,7 +13,7 @@
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.62146/ijecbe.v4i1.226",
     "short": "Uji akselerometer FBG pada pendorong bawah air",
     "related": [
-      "artikel-4",
+      "article-4",
       "lab-27"
     ],
     "summaryEn": "With the thruster submerged, peak-to-peak wavelength shifts along the excitation axis reached 0.1005 nm, compared with about 0.0044 nm in air."
@@ -32,7 +32,7 @@
     "abstractSource": "https://scholar.ui.ac.id/en/publications/consistency-evaluation-of-a-three-axis-fiber-bragg-grating-accele/",
     "short": "Konsistensi sensor FBG tiga sumbu pada pendorong AUV",
     "related": [
-      "artikel-3",
+      "article-3",
       "lab-28"
     ],
     "summaryEn": "Repeated tests yielded a coefficient of variation below 1.3% when the AUV thruster vibration source aligned with the FBG sensor’s Y-axis."
@@ -51,7 +51,7 @@
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.55981/jet.596",
     "short": "PID, FOPID, dan NN-PID untuk kemudi AUV",
     "related": [
-      "artikel-5"
+      "article-5"
     ],
     "summaryEn": "In AUV steering simulations, FOPID achieved the lowest RMSE. NN-PID produced the least overshoot but responded more slowly."
   },
@@ -155,7 +155,7 @@
     "originalAbstract": "In long-haul communication, fiber optic cable plays an important role as transmission medium. The C-Band is the typical spectrum used in common optical link implementation, especially for long-range. Generally, dense wavelength division multiplexing (DWDM) uses specific wavelength spectrum based on grid stated in ITU-T G.694.1 recommendation, in which it is proposed to acquire several wavelengths to be used as the channels in the system of DWDM communication-based sensor network. In this paper, C-band DWDM channel determination method is presented. The selected DWDM channels are determined by considering lower attenuation and chromatic dispersion in the G.652.D-based fiber optic from Corning SMF-28 fiber optic technical datasheet towards entire wavelength in C-Band area, thus the optimum channels could be discovered. As conclusion, our research found the attenuation parameter has much more significant effect to Q-factor and BER values compared to the chromatic dispersion effect and the top-five most optimized channels are listed.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1145/3575882.3575892",
     "related": [
-      "artikel-1",
+      "article-1",
       "lab-26"
     ],
     "summaryEn": "On G.652.D fiber, attenuation affected Q-factor and bit error rate more than chromatic dispersion. The analysis identified five preferred C-band DWDM channels for long-haul transmission."
@@ -274,8 +274,8 @@
     "detailEn": "000556677"
   },
   {
-    "id": "projects-1",
-    "kind": "projects",
+    "id": "project-1",
+    "kind": "project",
     "year": "2022",
     "type": "Industri",
     "title": "Export Urea Warehouse Construction Project",
@@ -291,8 +291,8 @@
     "summaryEn": "Developed a monitoring and control system for the urea export warehouse using Schneider Electric Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA. A fiber optic network connects remote I/O modules across the warehouse."
   },
   {
-    "id": "projects-2",
-    "kind": "projects",
+    "id": "project-2",
+    "kind": "project",
     "year": "2022",
     "type": "Industri",
     "title": "Phonska V Sub Warehouse Buffer Project",
@@ -308,8 +308,8 @@
     "summaryEn": "Integrated remote I/O modules across the Phonska V buffer warehouse over a fiber optic network. Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA support centralized monitoring and control of warehouse operations."
   },
   {
-    "id": "projects-3",
-    "kind": "projects",
+    "id": "project-3",
+    "kind": "project",
     "year": "2023",
     "type": "Industri",
     "title": "AKPI Terminal Development at JIIPE",
@@ -325,8 +325,8 @@
     "summaryEn": "Built a communications system for fuel trucks that connects to the Liquid Controls MASTERLOAD batch controller via LCP and to the Coriolis flowmeter via Modbus RS-485. Integrated the PLC with the ERP system and implemented AVEVA InTouch HMI, AVEVA Historian and AVEVA Reports for Operations for terminal monitoring, process data storage and reporting."
   },
   {
-    "id": "projects-4",
-    "kind": "projects",
+    "id": "project-4",
+    "kind": "project",
     "year": "2021",
     "type": "Otomasi",
     "title": "Filling Station on Shore Phase II",
@@ -342,8 +342,8 @@
     "summaryEn": "Extended the marine fuel dispensing system from Mirah Terminal to Berlian and Jamrud terminals. Integrated field devices at both terminals with the central control and monitoring system."
   },
   {
-    "id": "projects-5",
-    "kind": "projects",
+    "id": "project-5",
+    "kind": "project",
     "year": "2020",
     "type": "Otomasi",
     "title": "Filling Station on Shore Phase I",
@@ -359,8 +359,8 @@
     "summaryEn": "Automated marine fuel dispensing at Mirah Terminal using Modicon M580 Hot Standby and Advantech WebAccess/SCADA. Connected truck-mounted dispensing units to the pier over fiber optics and developed a web interface for transactions."
   },
   {
-    "id": "projects-6",
-    "kind": "projects",
+    "id": "project-6",
+    "kind": "project",
     "year": "2019",
     "type": "Otomasi",
     "title": "Real-Time & Automated CIP",
@@ -376,8 +376,8 @@
     "summaryEn": "Developed a data acquisition system for real-time monitoring of cleaning in place (CIP). MatrikonOPC collects process data from multiple industrial controllers and devices."
   },
   {
-    "id": "projects-7",
-    "kind": "projects",
+    "id": "project-7",
+    "kind": "project",
     "year": "2018",
     "type": "Sistem kendali",
     "title": "Conveyor Control System",
@@ -392,8 +392,8 @@
     "summaryEn": "Integrated a Schneider Electric Modicon M580 PLC with Advantech WebAccess/SCADA to monitor and control material flow along the conveyor line."
   },
   {
-    "id": "projects-8",
-    "kind": "projects",
+    "id": "project-8",
+    "kind": "project",
     "year": "2019",
     "type": "Otomasi",
     "title": "Operator Workstation Upgrade for Frac 1 Plant",
@@ -409,8 +409,8 @@
     "summaryEn": "Upgraded Wonderware software on the operator workstation at the Frac 1 fractionation plant. Automated operational reporting using Dream Report."
   },
   {
-    "id": "projects-9",
-    "kind": "projects",
+    "id": "project-9",
+    "kind": "project",
     "year": "2019",
     "type": "Pelatihan",
     "title": "Wonderware System Platform Training",
@@ -426,8 +426,8 @@
     "short": "instruktur workshop pelatihan otomasi industri"
   },
   {
-    "id": "projects-10",
-    "kind": "projects",
+    "id": "project-10",
+    "kind": "project",
     "year": "2019",
     "type": "Sistem kendali",
     "title": "Vacuum Pan Control System",
@@ -442,8 +442,8 @@
     "summaryEn": "Developed vacuum pan controls for sugar crystallization using Modicon M221, Wonderware InTouch and a Schneider Electric Magelis HMI. Integrated the new controls with the plant's existing ABB System 800xA via Modbus TCP."
   },
   {
-    "id": "projects-11",
-    "kind": "projects",
+    "id": "project-11",
+    "kind": "project",
     "year": "2018",
     "type": "Otomasi",
     "title": "Terminal Automation System",
@@ -458,8 +458,8 @@
     "summaryEn": "Developed a SCADA application in EXOR JMobile for equipment monitoring and process control at the fuel terminal."
   },
   {
-    "id": "projects-12",
-    "kind": "projects",
+    "id": "project-12",
+    "kind": "project",
     "year": "2017",
     "type": "Sistem kendali",
     "title": "Boiler Control System",
@@ -474,72 +474,77 @@
     "summaryEn": "Developed a boiler monitoring and control system. A Siemens SIMATIC S7-300 PLC executes the control logic, while the SIMATIC WinCC Professional interface displays operating parameters."
   },
   {
-    "id": "artikel-1",
-    "kind": "artikel",
+    "id": "article-1",
+    "kind": "article",
     "year": "2026",
     "type": "Fotonika",
     "title": "Mengapa Diplexer Saya Gagal di 3D",
-    "url": "artikel/diplexer-3d/",
+    "url": "article/diplexer-3d/",
     "detail": "Di simulasi 2D, lebih dari 99% daya cahaya 1310 dan 1550 nm sampai di jalur yang tepat. Saat pandu gelombangnya saya buat tiga dimensi, ke mana perginya sepertiga daya itu?",
     "en": "Why my diplexer failed in 3D",
     "abstract": "In a silica directional coupler, 99.67% of the 1310 nm input reached the intended output in 2D. In 3D that share fell to 64.7%. Tracking both ports distinguishes leakage into the other channel from loss. The next design step is to estimate coupling lengths with the actual cross section.",
     "preview": "Berapa daya yang sampai di jalur tujuan pada 1310 nm?",
     "related": [
       "publication-10"
-    ]
+    ],
+    "month": 12
   },
   {
-    "id": "artikel-2",
-    "kind": "artikel",
+    "id": "article-2",
+    "kind": "article",
     "year": "2026",
     "type": "Energi surya",
     "title": "Mengapa PLTS Terapung Tak Selalu Lebih Dingin",
-    "url": "artikel/plts-terapung/",
+    "url": "article/plts-terapung/",
     "detail": "Di satu lokasi, panel terapung lebih dingin. Di lokasi lain, justru lebih panas. Saya menelusuri data angin di Florida dan menguji apa artinya bagi Waduk Cirata dan Sutami.",
     "en": "Are floating solar panels always cooler?",
-    "abstract": "Moving a panel onto water changes its ventilation as well as its surroundings. Compare heat-loss coefficients at the same wind speed before attributing a temperature difference to water. The article explores how those assumptions affect energy estimates for Cirata and Sutami."
+    "abstract": "Moving a panel onto water changes its ventilation as well as its surroundings. Compare heat-loss coefficients at the same wind speed before attributing a temperature difference to water. The article explores how those assumptions affect energy estimates for Cirata and Sutami.",
+    "month": 12
   },
   {
-    "id": "artikel-3",
-    "kind": "artikel",
+    "id": "article-3",
+    "kind": "article",
     "year": "2025",
     "type": "Pengolahan sinyal",
     "title": "Algoritma Super Cepat Fourier Transform",
-    "url": "artikel/algoritma-super-cepat-fourier-transform/",
+    "url": "article/algoritma-super-cepat-fourier-transform/",
     "detail": "Mengapa FFT lebih cepat daripada menghitung DFT secara langsung? Saya menelusuri delapan sampel lewat diagram kupu-kupu, lalu mencoba FFT dan IFFT dengan Python.",
     "en": "How a fast Fourier transform saves work",
     "abstract": "A direct discrete Fourier transform repeats many of the same calculations. Start with eight samples, split even and odd indices, then reuse the shorter transforms. The radix-2 algorithm reduces the growth in work from quadratic to N log N.",
     "related": [
       "publication-2"
-    ]
+    ],
+    "month": 2
   },
   {
-    "id": "artikel-4",
-    "kind": "artikel",
+    "id": "article-4",
+    "kind": "article",
     "year": "2025",
     "type": "Pengolahan sinyal",
     "title": "Analisis Spektrum Frekuensi dengan Fourier Transform",
-    "url": "artikel/analisis-spektrum-frekuensi-dengan-fourier-transform/",
+    "url": "article/analisis-spektrum-frekuensi-dengan-fourier-transform/",
     "detail": "Frekuensi apa saja yang menyusun sinyal yang dibaca sensor? Saya mulai dari gelombang kotak dan deret Fourier, lalu menghitung spektrum sinyal diskret dengan DFT.",
     "en": "What frequencies are in a signal?",
     "abstract": "A square wave makes its harmonics visible in a spectrum. I build up the Fourier series, move to sampled data, and compare direct and matrix implementations of the discrete Fourier transform.",
     "related": [
       "publication-1"
-    ]
+    ],
+    "month": 2
   },
   {
-    "id": "artikel-5",
-    "kind": "artikel",
+    "id": "article-5",
+    "kind": "article",
     "year": "2025",
     "type": "Deep learning",
     "title": "Matematika di Balik Deep Learning",
-    "url": "artikel/matematika-di-balik-deep-learning/",
+    "url": "article/matematika-di-balik-deep-learning/",
     "detail": "Bagaimana jaringan saraf belajar mengenali angka tulisan tangan? Saya menelusuri perhitungannya dengan NumPy, lalu membandingkan hasilnya dengan Keras.",
     "en": "The mathematics behind deep learning",
     "abstract": "How does a network learn to distinguish handwritten digits? Follow each step from the input pixels through forward propagation and gradient updates, then compare the NumPy implementation with a higher-level library.",
     "related": [
       "publication-3"
-    ]
+    ],
+    "month": 1
   },
   {
     "id": "lab-1",
@@ -558,7 +563,8 @@
     ],
     "added": 8,
     "labGroup": "games",
-    "labOrder": 2
+    "labOrder": 2,
+    "month": 12
   },
   {
     "id": "lab-7",
@@ -578,7 +584,8 @@
     "added": 9,
     "preview": "Lewati karang dan selami celah di bawah jaring.",
     "labGroup": "games",
-    "labOrder": 3
+    "labOrder": 3,
+    "month": 12
   },
   {
     "id": "lab-5",
@@ -592,7 +599,8 @@
     "abstract": "Sweep away grey noise, cluster the three colours, then align the fragments to reveal my initials.",
     "added": 1,
     "short": "Satu level",
-    "labGroup": "signature"
+    "labGroup": "signature",
+    "month": 12
   },
   {
     "id": "record-lpdp",
@@ -729,7 +737,8 @@
     "added": 4,
     "short": "Tic Tac Toe / Three in a Row / Tiga Segaris / Stack Duel / Tiga Lapis / Adu Tumpuk / Shifting Three / Tiga Bergilir / Triple Play / Strategy",
     "labGroup": "games",
-    "labOrder": 1
+    "labOrder": 1,
+    "month": 12
   },
   {
     "id": "lab-11",
@@ -745,7 +754,8 @@
     "added": 7,
     "short": "Lintasan Foton / Arus Cahaya / Photon Drift / Penerbangan",
     "labGroup": "games",
-    "labOrder": 4
+    "labOrder": 4,
+    "month": 12
   },
   {
     "id": "lab-13",
@@ -761,7 +771,8 @@
     "short": "Rubik 1x3x3 Floppy Cube Ivy Cube 2x2 Pyraminx 3x3 / Cube Atlas / Tutorial 3D / The Cube Academy",
     "added": 6,
     "labGroup": "games",
-    "labOrder": 6
+    "labOrder": 6,
+    "month": 12
   },
   {
     "id": "lab-14",
@@ -777,7 +788,8 @@
     "short": "kereta kargo gerbong peti kemas pelabuhan snake / Permainan",
     "added": 5.5,
     "labGroup": "games",
-    "labOrder": 5
+    "labOrder": 5,
+    "month": 12
   },
   {
     "id": "lab-15",
@@ -793,7 +805,8 @@
     "short": "Catur chess skakmat notasi Stockfish strategi",
     "added": 5.25,
     "labGroup": "games",
-    "labOrder": 7
+    "labOrder": 7,
+    "month": 12
   },
   {
     "id": "lab-21",
@@ -809,7 +822,8 @@
     "abstract": "Solve 42 logic circuits by matching every output in the truth table.",
     "labGroup": "games",
     "added": 15,
-    "labOrder": 8
+    "labOrder": 8,
+    "month": 12
   },
   {
     "id": "lab-22",
@@ -825,7 +839,8 @@
     "abstract": "Merge equal tiles around temporary locks on a five-by-five board.",
     "labGroup": "games",
     "added": 16,
-    "labOrder": 9
+    "labOrder": 9,
+    "month": 12
   },
   {
     "id": "lab-25",
@@ -839,7 +854,8 @@
     "en": "Inverted Pendulum",
     "abstract": "Balance a pole on a moving cart. Compare six controllers under the same disturbance.",
     "labGroup": "science",
-    "added": 19
+    "added": 19,
+    "month": 12
   },
   {
     "id": "lab-26",
@@ -853,7 +869,8 @@
     "en": "Directional Coupler Diplexer",
     "abstract": "Tune two optical waveguides to separate wavelengths into BAR and CROSS ports in 2D.",
     "labGroup": "science",
-    "added": 20
+    "added": 20,
+    "month": 12
   },
   {
     "id": "lab-27",
@@ -867,7 +884,8 @@
     "en": "Fiber Bragg Grating",
     "abstract": "Separate thermal and strain effects on the Bragg wavelength of a fiber sensor.",
     "labGroup": "science",
-    "added": 21
+    "added": 21,
+    "month": 12
   },
   {
     "id": "lab-28",
@@ -881,7 +899,8 @@
     "en": "Signal Processing",
     "abstract": "Compare a noisy signal before and after filtering in the time and frequency domains.",
     "labGroup": "science",
-    "added": 22
+    "added": 22,
+    "month": 12
   },
   {
     "id": "lab-29",
@@ -896,7 +915,8 @@
     "en": "Acoustic Beamforming",
     "abstract": "Steer a hydrophone array toward a sound source and explore the effect of sensor spacing.",
     "labGroup": "science",
-    "added": 23
+    "added": 23,
+    "month": 12
   },
   {
     "id": "lab-30",
@@ -911,7 +931,8 @@
     "en": "Mini PLC & SCADA",
     "abstract": "Tune a flow controller and explore pump and valve interlocks in a simulated tank.",
     "labGroup": "science",
-    "added": 24
+    "added": 24,
+    "month": 1
   },
   {
     "id": "lab-31",
@@ -926,7 +947,8 @@
     "en": "Handwritten Digit Recognition",
     "abstract": "Draw a digit, explore hidden neurons and retrain a small neural network using MNIST samples.",
     "labGroup": "science",
-    "added": 25
+    "added": 25,
+    "month": 1
   },
   {
     "id": "lab-32",
@@ -941,7 +963,8 @@
     "en": "Fashion Classification",
     "abstract": "Edit Fashion-MNIST images or draw your own and explore six learned filters.",
     "labGroup": "science",
-    "added": 26
+    "added": 26,
+    "month": 1
   },
   {
     "id": "lab-33",
@@ -956,7 +979,8 @@
     "en": "Signal Forecasting",
     "abstract": "Sketch a signal and inspect the gates and forecasts of two recurrent neural networks.",
     "labGroup": "science",
-    "added": 27
+    "added": 27,
+    "month": 1
   },
   {
     "id": "lab-34",
@@ -971,7 +995,8 @@
     "en": "Sensor Calibration",
     "abstract": "Fit four regression models and explore how temperature and noise affect fiber sensor calibration.",
     "labGroup": "science",
-    "added": 28
+    "added": 28,
+    "month": 1
   },
   {
     "id": "lab-35",
@@ -986,6 +1011,7 @@
     "en": "Machine Fault Classification",
     "abstract": "Compare five classifiers on simulated machine vibration features.",
     "labGroup": "science",
-    "added": 29
+    "added": 29,
+    "month": 1
   }
 ]

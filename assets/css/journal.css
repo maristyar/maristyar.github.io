@@ -14,9 +14,9 @@
 }
 #catalog.overview [data-category=publication] {order:1}
 #catalog.overview [data-category=lab] {order:2}
-#catalog.overview [data-category=artikel] {order:3}
+#catalog.overview [data-category=article] {order:3}
 #catalog.overview [data-category=copyright] {order:4}
-#catalog.overview [data-category=projects] {order:5}
+#catalog.overview [data-category=project] {order:5}
 #catalog.overview [data-category=record] {order:6}
 #catalog.overview h2 {font-size:clamp(23px,2.2vw,32px);margin-bottom:20px}
 #catalog.overview article {margin:0 0 18px}
@@ -37,24 +37,24 @@
 #catalog.overview .mini-chart span:nth-child(3n) {text-align:right}
 #catalog.overview .full-list {align-self:flex-start}
 #catalog.overview .mini-auv {margin-top:auto;padding-top:16px;border-radius:0;clip-path:inset(16px 0 0 round 10px)}
-#catalog.overview [data-category=projects] article {margin-bottom:18px}
-#catalog.overview [data-category=projects] article > div:last-child {
+#catalog.overview [data-category=project] article {margin-bottom:18px}
+#catalog.overview [data-category=project] article > div:last-child {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   column-gap:16px;
   row-gap:4px;
   align-items:center;
 }
-#catalog.overview [data-category=projects] .meta {display:none}
-#catalog.overview [data-category=projects] .project-date {
+#catalog.overview [data-category=project] .meta {display:none}
+#catalog.overview [data-category=project] .project-date {
   display:block;grid-area:1/1;margin:0;color:var(--electric);
   font-size:13px;line-height:1.4;
 }
-#catalog.overview [data-category=projects] .work-art {
+#catalog.overview [data-category=project] .work-art {
   display:block;grid-area:1/2/3/3;width:clamp(32px,3vw,42px);color:var(--electric)
 }
 @media(min-width:641px){
-  #catalog.overview [data-category=projects] article {flex:1}
+  #catalog.overview [data-category=project] article {flex:1}
 }
 #catalog.overview [data-category=record] h3 {
   font-size:clamp(18px,1.55vw,21px);
@@ -72,7 +72,7 @@
 @media(min-width:961px){
   #catalog.overview [data-category=publication] {grid-column:span 8}
   #catalog.overview [data-category=lab] {grid-column:span 4}
-  #catalog.overview [data-category=artikel] {grid-column:span 5}
+  #catalog.overview [data-category=article] {grid-column:span 5}
   #catalog.overview [data-category=copyright] {grid-column:span 7}
   #catalog.overview [data-category=publication]:has(#publication-1:not([hidden])) {
     display:grid;grid-template-columns: minmax(0,1fr) 27%;column-gap:clamp(40px,4vw,60px);
@@ -109,8 +109,8 @@
   }
 }
 @media(max-width:360px){
-  #catalog.overview [data-category=projects] .work-art {grid-area:1/2;width:23px}
-  #catalog.overview [data-category=projects] h3 {grid-column:1/-1}
+  #catalog.overview [data-category=project] .work-art {grid-area:1/2;width:23px}
+  #catalog.overview [data-category=project] h3 {grid-column:1/-1}
   #catalog.overview [data-category=record] h2 {font-size:18px}
   #catalog.overview [data-category=record] .full-list {font-size:12px}
 }

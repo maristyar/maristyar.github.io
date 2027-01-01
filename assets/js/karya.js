@@ -116,7 +116,7 @@ const works = [...document.querySelectorAll('article')].map(node => ({
   node,
   category: node.closest('section').dataset.category,
   labGroup: node.closest('.lab-group')?.dataset.group,
-  year: node.querySelector('time').textContent,
+  year: (node.querySelector('time').dateTime || node.querySelector('time').textContent).slice(0,4),
   text: [node.textContent.replace(node.querySelector('.project-date')?.textContent || '',''),node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
 }));
 
@@ -190,9 +190,9 @@ catalog.addEventListener('click', event => {
 const invitations = {
   publication: 'Ingin meneliti sensor serat optik atau pengolahan sinyal bawah air bersama?',
   copyright: 'Tertarik membahas penerapan teknologi ini dalam riset atau industri?',
-  projects: 'Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?',
+  project: 'Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?',
   record: 'Ingin mengundang saya untuk kuliah tamu atau pelatihan teknis?',
-  artikel: 'Ada hasil eksperimen serupa yang ingin Anda diskusikan?',
+  article: 'Ada hasil eksperimen serupa yang ingin Anda diskusikan?',
   lab: 'Ingin menggunakan simulasi ini dalam perkuliahan atau pelatihan?'
 };
 const closing = document.querySelector('.closing p');
@@ -201,11 +201,11 @@ function render() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   const category = current.hash.slice(1);
   closing.textContent = invitations[category] || generalInvitation;
-  catalog.classList.toggle('focused', category !== 'semua');
+  catalog.classList.toggle('focused', category !== 'all');
   const words = query.value.toLowerCase().trim().split(/\s+/);
   saveFilters();
   const matches = works.filter(w => words.every(word => w.text.includes(word)));
-  const belongs = (w, key) => key === 'semua' || w.category === key;
+  const belongs = (w, key) => key === 'all' || w.category === key;
   const inCategory = matches.filter(w => belongs(w, category));
   const inYear = w => !activeYear || w.year === activeYear;
   const results = inCategory.filter(inYear);
@@ -222,7 +222,7 @@ function render() {
   choices.firstElementChild.setAttribute('aria-pressed', !activeYear);
   for (const [year, option] of years) {
     const count = counts.get(year) || 0;
-    const label = count ? count+' entri' : '';
+    const label = count ? count+' karya' : '';
     if (option.dataset.count !== label) option.dataset.count = label;
     const pressed = String(year === activeYear);
     if (option.getAttribute('aria-pressed') !== pressed) option.setAttribute('aria-pressed', pressed);
@@ -235,7 +235,7 @@ function render() {
     option.dataset.count = links[index].dataset.count;
     option.setAttribute('aria-pressed', option.value === current.hash);
   }
-  const overview = category === 'semua' && !query.value.trim() && !activeYear;
+  const overview = category === 'all' && !query.value.trim() && !activeYear;
   catalog.classList.toggle('overview', overview);
   let shown = 0;
   const changedView = catalog.dataset.view !== (overview ? 'overview' : 'list');
@@ -244,7 +244,7 @@ function render() {
     const key = section.dataset.category;
     const items = results.filter(w => w.category === key);
     const visible = !overview ? items : key==='lab' ? items.filter(w=>w.node.hasAttribute('data-featured')) : items.slice(0, Number(section.dataset.preview || 3));
-    if (changedView && ['publication', 'copyright', 'projects'].includes(key)) {
+    if (changedView && ['publication', 'copyright', 'project'].includes(key)) {
       for (const title of section.querySelectorAll('h3')) {
         if (overview) title.title = title.textContent.trim();
         else title.removeAttribute('title');
@@ -264,14 +264,13 @@ function render() {
     section.hidden = !visible.length && !(key === category && !section.querySelector('article'));
     section.querySelector('.full-list').hidden = !overview;
     const source = section.querySelector('.more:not(.full-list)');
-    if (source) source.hidden = overview || category==='semua';
+    if (source) source.hidden = overview || category==='all';
   }
-  clear.hidden = !activeYear && !query.value && category === 'semua';
+  clear.hidden = !activeYear && !query.value && category === 'all';
   const total = results.length;
   catalog.classList.toggle('short', total <= 3);
-  const unit = category === 'record' || category === 'semua' ? ' entri' : ' karya';
   document.querySelector('#count').textContent = total
-    ? (shown < total ? shown+' dari ' : '') + total + unit + (activeYear ? ' pada '+activeYear : '')
+    ? (shown < total ? shown+' dari ' : '') + total + ' karya' + (activeYear ? ' pada '+activeYear : '')
     : 'Tidak ada hasil yang cocok. Coba tahun atau kata lain.';
   if(!total)offerResults(matches.filter(inYear),inCategory);
 }
@@ -286,9 +285,9 @@ function offerResults(elsewhere,inCategory){
     action.onclick=()=>{activeYear='';refresh();animateCatalog();focusResults()};
   }else if(elsewhere.length){
     const targets=new Set(elsewhere.map(item=>item.category));
-    const target=targets.size===1?elsewhere[0].category:'semua';
+    const target=targets.size===1?elsewhere[0].category:'all';
     const label=links.find(link=>link.hash==='#'+target).textContent.trim();
-    action.textContent=target==='semua'?'Cari di semua kategori':'Lihat '+label+' ('+elsewhere.length+')';
+    action.textContent=target==='all'?'Cari di semua kategori':'Lihat '+label+' ('+elsewhere.length+')';
     action.onclick=()=>{location.hash=target;focusResults()};
   }else if(query.value.trim()){
     action.textContent='Hapus kata kunci';
@@ -307,7 +306,7 @@ clear.onclick = () => {
   activeYear = '';
   query.value = '';
   saveFilters();
-  location.hash = 'semua';
+  location.hash = 'all';
   render();
   animateCatalog();
   (categorySelect.offsetWidth ? categorySelect : links[0]).focus({preventScroll:true});
@@ -373,7 +372,7 @@ function suggest(){
   };
   const pool=candidates.filter(w=>(!activeYear||w.year===activeYear)&&words.every(word=>w.text.includes(word)));
   const rows=term?pool.sort((a,b)=>rank(a)-rank(b)).slice(0,6):
-    ['games','science','signature','artikel'].map(key=>pool.find(w=>(w.labGroup||w.category)===key)).filter(Boolean);
+    ['games','science','signature','article'].map(key=>pool.find(w=>(w.labGroup||w.category)===key)).filter(Boolean);
   // Keep cross-category matches discoverable for broad terms such as FBG.
   const extra=pool.find(w=>w.labGroup==='science'||w.labGroup==='signature');
   if(term&&extra&&!rows.includes(extra)&&!rows.some(w=>w.labGroup==='science'||w.labGroup==='signature'))rows[rows.length-1]=extra;

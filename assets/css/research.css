@@ -193,7 +193,7 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
  #catalog.overview article:not([hidden]) ~ article { border:0; padding:0 }
  #catalog.overview h3 a::after { display:none }
  #catalog.overview :is(.mini-chart,.mini-laser) { margin-top:16px }
- #catalog.overview :is([data-category="artikel"],[data-category="lab"]) h3 { font-size:18px; line-height:1.35 }
+ #catalog.overview :is([data-category="article"],[data-category="lab"]) h3 { font-size:18px; line-height:1.35 }
  #catalog.overview [data-category="record"] time { font:600 13px var(--body); letter-spacing:normal }
  #catalog.overview [data-category="record"] .meta { margin-bottom:4px }
 

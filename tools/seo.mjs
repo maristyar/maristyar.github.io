@@ -33,11 +33,11 @@ const topics={
  'lab-22':'Teka-teki pangkat dua',
 };
 const descriptions={
- 'artikel-1':'Mengapa daya keluaran diplexer 1310 nm turun dari 99,67% menjadi 64,7%? Bandingkan simulasi pandu gelombang 2D dan 3D di OptiBPM.',
- 'artikel-2':'Apakah PLTS terapung selalu lebih dingin? Telusuri pengaruh angin pada suhu panel di Florida dan implikasinya bagi Waduk Cirata dan Sutami.',
- 'artikel-3':'Pelajari algoritma Fast Fourier Transform (FFT) lewat delapan sampel, diagram kupu-kupu, serta contoh FFT dan IFFT dengan Python.',
- 'artikel-4':'Hitung spektrum frekuensi sinyal sensor dengan transformasi Fourier diskret (DFT), mulai dari gelombang kotak dan deret Fourier.',
- 'artikel-5':'Bagaimana jaringan saraf mengenali tulisan tangan? Ikuti perhitungan deep learning dengan NumPy dan bandingkan hasilnya dengan Keras.',
+ 'article-1':'Mengapa daya keluaran diplexer 1310 nm turun dari 99,67% menjadi 64,7%? Bandingkan simulasi pandu gelombang 2D dan 3D di OptiBPM.',
+ 'article-2':'Apakah PLTS terapung selalu lebih dingin? Telusuri pengaruh angin pada suhu panel di Florida dan implikasinya bagi Waduk Cirata dan Sutami.',
+ 'article-3':'Pelajari algoritma Fast Fourier Transform (FFT) lewat delapan sampel, diagram kupu-kupu, serta contoh FFT dan IFFT dengan Python.',
+ 'article-4':'Hitung spektrum frekuensi sinyal sensor dengan transformasi Fourier diskret (DFT), mulai dari gelombang kotak dan deret Fourier.',
+ 'article-5':'Bagaimana jaringan saraf mengenali tulisan tangan? Ikuti perhitungan deep learning dengan NumPy dan bandingkan hasilnya dengan Keras.',
 };
 export function pageInfo(w){
  const topic=topics[w.id];
@@ -46,7 +46,7 @@ export function pageInfo(w){
 const alternate={id:'karya.html',en:'en/'};
 const html=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function metadata({path,title,desc,w,source,listing}){
- const en=path==='en/',lang=en?'en':'id',loc=base+path,article=w?.kind==='artikel';
+ const en=path==='en/',lang=en?'en':'id',loc=base+path,article=w?.kind==='article';
  const imagePath='images/'+(w?w.url.split("/")[1]:en?'en':path?'karya':'home')+'.png';
  const png=existsSync(imagePath)?readFileSync(imagePath):null;
  const image=base+imagePath;
@@ -56,7 +56,7 @@ export function metadata({path,title,desc,w,source,listing}){
  if(path){
   const crumbs=[['Beranda',base]];
   if(en)crumbs[0][0]='Home';
-  if(w)crumbs.push(article?['Artikel',base+'karya.html#artikel']:['Lab',base+'karya.html#lab']);
+  if(w)crumbs.push(article?['Artikel',base+'karya.html#article']:['Lab',base+'karya.html#lab']);
   crumbs.push([w?.title||(en?'Research and engineering':'Riset dan Rekayasa'),loc]);
   page.breadcrumb={'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))};
  }

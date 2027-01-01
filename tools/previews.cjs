@@ -38,7 +38,7 @@ const {chromium}=require('playwright'),fs=require('fs');
  `});
  fs.mkdirSync('images',{recursive:true});
  const work=JSON.parse(fs.readFileSync('data/karya.json','utf8'));
- for(const [name,label,category,id] of [['home','From Noise to Knowledge','Fotonika dan analisis sinyal'],['karya','Riset dan Rekayasa','Publikasi, proyek, artikel dan Lab'],['en','Research & Engineering','Optical sensing and signal analysis'],...work.filter(w=>/^(artikel|lab)\//.test(w.url)).map(w=>[w.url.split('/')[1],w.title,w.type,w.id])]){
+ for(const [name,label,category,id] of [['home','From Noise to Knowledge','Fotonika dan analisis sinyal'],['karya','Riset dan Rekayasa','Publikasi, proyek, artikel dan Lab'],['en','Research & Engineering','Optical sensing and signal analysis'],...work.filter(w=>/^(article|lab)\//.test(w.url)).map(w=>[w.url.split('/')[1],w.title,w.type,w.id])]){
  if(process.argv.length>2&&!process.argv.slice(2).some(arg=>arg===name||arg===id))continue;
  await page.evaluate(([title,cat])=>{
    const heading=document.querySelector('h1');

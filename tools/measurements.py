@@ -5,7 +5,7 @@ import re
 import numpy as np
 from openpyxl import load_workbook
 
-root = Path(__file__).resolve().parents[1] / 'artikel'
+root = Path(__file__).resolve().parents[1] / 'article'
 opt = root / 'diplexer-3d'
 pv = root / 'plts-terapung'
 wb = load_workbook(opt / 'Ringkasan_Hasil_S1_S5.xlsx', read_only=True, data_only=True)

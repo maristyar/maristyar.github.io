@@ -91,7 +91,7 @@ function update(){
  meter.value=topMeter.value=Math.min(1,Math.max(0,(innerHeight-r.top)/r.height));
 }
 // Save a block and an offset within it so text resizing doesn't lose the paragraph.
-const bookmarkKey='mr:reading:'+location.pathname.replace(/index\.html$/, '').replace('/diplexer-3d/', '/diplexer-directional-coupler/').replace('/plts-terapung/', '/floating-pv/');
+const bookmarkKey='mr:reading:'+location.pathname.replace(/index\.html$/, '');
 const revision=$('.byline time')?.dateTime;
 const blocks=[...article.children].filter(node=>!node.matches('script,style'));
 const readingLine=()=>$('.reading-title').offsetHeight+(innerWidth<=820 ? $('aside').offsetHeight : 0)+20;
@@ -99,7 +99,17 @@ const resume=document.createElement('button');
 resume.className='resume-reading';
 resume.textContent='Lanjutkan membaca';
 let saved,saveTimer,hasScrolled=false;
-try { saved=JSON.parse(localStorage.getItem(bookmarkKey)) } catch {}
+try {
+  // Move the previous reading position once, without keeping two copies.
+  const previousKey=bookmarkKey.replace('/article/', '/artikel/')
+    .replace('/diplexer-3d/', '/diplexer-directional-coupler/').replace('/plts-terapung/', '/floating-pv/');
+  const previous=localStorage.getItem(previousKey);
+  if(previousKey!==bookmarkKey && previous!==null){
+    if(localStorage.getItem(bookmarkKey)===null)localStorage.setItem(bookmarkKey,previous);
+    localStorage.removeItem(previousKey);
+  }
+  saved=JSON.parse(localStorage.getItem(bookmarkKey));
+} catch {}
 if (!location.hash && saved?.revision===revision && blocks[saved?.index]) {
   resume.onclick=()=>{
     resume.remove();

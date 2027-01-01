@@ -12,7 +12,7 @@ const errors=[],replayed=new Set();
  const go=async path=>{await p.goto(root+path);await p.evaluate(()=>document.fonts.ready)};
  await go('./?lab=1#play');
  if(!await p.locator('#play').isVisible()||await p.locator('link[rel="stylesheet"][href*="lab/"]').count())errors.push('From Noise signature layout');
- for(const path of ['', 'karya.html','en/', ...works.filter(w=>w.url.startsWith("artikel/")||w.url.startsWith("lab/")).map(w=>w.url)]){
+ for(const path of ['', 'karya.html','en/', ...works.filter(w=>w.url.startsWith("article/")||w.url.startsWith("lab/")).map(w=>w.url)]){
  await go(path);
  if(path.startsWith('lab/')&&await p.locator('link[href^="../mobile.css"]').count()!==1)errors.push('Lab layout '+path);
  if(!await p.locator('link[rel="icon"][href$="icons/paraf.png?v=white5"]').count())errors.push('Paraf '+path);
@@ -114,12 +114,12 @@ const errors=[],replayed=new Set();
    await p.click(path.includes('pendulum')?'#defaults':'#reset');
    await p.setViewportSize(previous);
  }
- if(path.startsWith('artikel/')){
+ if(path.startsWith('article/')){
  await p.locator('#focus-mode').click();await p.keyboard.press('Escape');
  await p.locator('#test-value').press('End');
  if(!await p.locator('.measure').textContent())errors.push('model '+path)
  }
- if(await p.locator('.connections a').evaluateAll(links=>links.some(a=>!/(artikel|lab)\//.test(a.pathname))))errors.push('related '+path);
+ if(await p.locator('.connections a').evaluateAll(links=>links.some(a=>!/(article|lab)\//.test(a.pathname))))errors.push('related '+path);
  if(await p.locator('#tiles').count()){
    await p.click('#concept');await p.keyboard.press('Escape');
    await p.setViewportSize({width:320,height:568});
@@ -409,7 +409,7 @@ const errors=[],replayed=new Set();
  }
  for(const [width,height] of [[1366,768],[1152,720],[1024,650],[820,900],[768,1024],[390,844],[375,667],[360,640],[320,568],[844,390],[667,375],[568,320]]){
  await p.setViewportSize({width,height});
- if(path.startsWith("artikel/"))await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+ if(path.startsWith("article/"))await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const report=await p.evaluate(()=>{
  let overflow=0;const html=document.documentElement;
  if(document.querySelector('.tuning')&&!document.querySelector('.lesson')){
@@ -442,23 +442,23 @@ const errors=[],replayed=new Set();
   await p.waitForSelector('[data-category="record"] article:visible');
   if(await p.inputValue('#query')!=='LPDP')errors.push('Cross-category search '+width);
  }
- await p.setViewportSize({width:1280,height:800});await go('karya.html#semua');
+ await p.setViewportSize({width:1280,height:800});await go('karya.html#all');
  const categories=await p.locator('#catalog section').evaluateAll(nodes=>nodes.map(n=>n.dataset.category));
  if(await p.locator('#catalog.overview [data-category=record] article:visible').count()!==1)errors.push('Record preview');
- if(categories.join()!=='publication,copyright,projects,record,artikel,lab')errors.push('overview order');
+ if(categories.join()!=='publication,copyright,project,record,article,lab')errors.push('overview order');
  const years=await p.locator('.year-list button').evaluateAll(nodes=>nodes.map(n=>Number(n.value)));
  if(years.length!==101||years[0]!==2094||years.at(-1)!==1994)errors.push('year range');
  await p.fill('#query','AUV');await p.locator('.filters a').nth(1).click();await p.reload();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
- await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
- await go('karya.html#semua');
+ await go('karya.html?tema=suara#all');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
+ await go('karya.html#all');
  const previews=await p.locator('.lab-group article:visible').evaluateAll(list=>list.map(node=>node.id));
  const latest=works.filter(w=>['games','science'].includes(w.labGroup)).sort((a,b)=>b.added-a.added)[0];
  if(previews.length!==1||previews[0]!==latest.id)errors.push(['Lab preview',previews]);
  await p.fill('#query','Pendulum Terbalik');
  if(!await p.locator('#suggest-lab-25').isVisible())errors.push('Science suggestion');
  await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/pendulum-terbalik/index.html');
- await go('karya.html#semua');
+ await go('karya.html#all');
  await p.fill('#query','From Noise');
  if(!await p.locator('#suggest-lab-5').isVisible())errors.push('Signature suggestion');
  await p.keyboard.press('Escape');

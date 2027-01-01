@@ -184,7 +184,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 @media(min-width:481px) {
   #category-label { white-space:nowrap }
 }
-.picker:has(button[value]:not([value=""]):not([value="#semua"])[aria-pressed=true]) summary { color:var(--electric) }
+.picker:has(button[value]:not([value=""]):not([value="#all"])[aria-pressed=true]) summary { color:var(--electric) }
 @media(max-width:940px) {
 
   .academic { --slot:40px }
@@ -211,6 +211,9 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 .closing h2 { margin:0 0 12px; font-size:clamp(29px,3.5vw,48px); line-height:1.1; letter-spacing:-.025em }
 .closing h2 span { color:var(--accent) }
 .closing p { max-width:56ch; color:#d7e6e5; font-size:15px }
+@media(min-width:901px) {
+  .closing p { max-width:none }
+}
 .closing a { display:inline-flex; align-items:center; min-height:44px; gap:8px; font-size:16px; font-weight:600; white-space:nowrap }
 .closing a .mr-icon { font-size:20px; transition:transform .14s }
 .closing a:is(:hover,:focus-visible) { color:var(--link-on-dark); outline-color:white }
@@ -240,7 +243,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
   margin:0; font-size:clamp(16px,1.25vw,18px); line-height:1.36;
   overflow-wrap:anywhere;
 }
-#catalog.overview :is([data-category="publication"],[data-category="copyright"],[data-category="projects"]) h3 {
+#catalog.overview :is([data-category="publication"],[data-category="copyright"],[data-category="project"]) h3 {
   display:-webkit-box;
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
@@ -249,7 +252,7 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
 #catalog.overview p,#catalog .preview-copy { display:none }
 #catalog.overview .full-list { margin:auto 0 0; font-size:14px; color:var(--electric) }
 #catalog.overview .full-list:hover { color:var(--accent) }
-#catalog.overview :is([data-category="artikel"],[data-category="lab"]) h3 {
+#catalog.overview :is([data-category="article"],[data-category="lab"]) h3 {
   font-size:clamp(22px,1.9vw,28px); line-height:1.22; text-wrap:balance;
 }
 #catalog.overview .preview-copy {
@@ -270,10 +273,10 @@ html { scroll-padding-top:calc(var(--header-height) + 64px) }
   #catalog.overview section:not([data-preview]) article:has(~ article:not([hidden])) h3 {
     min-height:2lh;
   }
-  #catalog.overview :is([data-category="artikel"],[data-category="lab"]) article {
+  #catalog.overview :is([data-category="article"],[data-category="lab"]) article {
     display:flex; flex:1; flex-direction:column;
   }
-  #catalog.overview :is([data-category="artikel"],[data-category="lab"]) article > div:last-child {
+  #catalog.overview :is([data-category="article"],[data-category="lab"]) article > div:last-child {
     display:flex; flex-direction:column; flex:1;
   }
   #catalog.overview :is(.mini-laser,.mini-chart) {
@@ -440,54 +443,54 @@ html:has(.filter-sheet[open]) { overflow:hidden }
     border-radius:50%; background:var(--electric); z-index:1;
   }
 
-#catalog.focused [data-category="projects"]:not([hidden]) { --project-inset:24px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
-#catalog.focused [data-category="projects"] article:not([hidden]) {
+#catalog.focused [data-category="project"]:not([hidden]) { --project-inset:24px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+#catalog.focused [data-category="project"] article:not([hidden]) {
     grid-column:auto; display:block; background:white; border:1px solid var(--line); border-radius:16px;
     padding:22px var(--project-inset); position:relative;
   }
 @media (min-width:681px) {
   @supports (grid-template-rows:subgrid) {
-    #catalog.focused [data-category="projects"] article:not([hidden]) {
+    #catalog.focused [data-category="project"] article:not([hidden]) {
       display:grid; grid-template-columns:minmax(0,1fr); grid-row:span 4; grid-template-rows:subgrid; row-gap:0;
     }
-    #catalog.focused [data-category="projects"] article > div:last-child {
+    #catalog.focused [data-category="project"] article > div:last-child {
       display:grid; grid-row:span 3; grid-template-rows:subgrid;
     }
-    #catalog.focused [data-category="projects"] .project-info {
+    #catalog.focused [data-category="project"] .project-info {
       display:grid; grid-row:span 2; grid-template-rows:subgrid;
     }
   }
 }
-#catalog:not(.overview) [data-category="projects"] .project-date { display:block; font-size:14px; margin-top:6px }
-#catalog.focused [data-category="projects"] :is(.meta,h3){padding-right:48px}
+#catalog:not(.overview) [data-category="project"] .project-date { display:block; font-size:14px; margin-top:6px }
+#catalog.focused [data-category="project"] :is(.meta,h3){padding-right:48px}
 #catalog:not(.overview) .project-info{display:block;margin-top:16px}
 #catalog:not(.overview) .project-info p{font-size:15px;line-height:1.55;color:var(--ink);margin:8px 0 0}
 #catalog:not(.overview) .project-info .project-user{font-size:14px;color:var(--muted);line-height:1.5}
 .project-user strong{color:var(--electric);font-weight:600}
 .project-user span{display:block}
 @media(max-width:760px){
- #catalog.focused [data-category="projects"] :is(.meta,h3){padding-right:38px}
+ #catalog.focused [data-category="project"] :is(.meta,h3){padding-right:38px}
  #catalog:not(.overview) .project-info p{font-size:14px}
 }
-#catalog.focused [data-category="projects"] .work-art {
+#catalog.focused [data-category="project"] .work-art {
     display:block; position:absolute; right:var(--project-inset); width:40px; top:22px; color:var(--electric);
   }
-#catalog.focused :is([data-category="projects"],[data-category="artikel"]) .meta { display:flex; align-items:baseline; gap:14px; margin-bottom:8px }
-#catalog.focused :is([data-category="projects"],[data-category="artikel"]) .meta time { margin:0 }
-#catalog.focused [data-category="artikel"] article:not([hidden]) {
+#catalog.focused :is([data-category="project"],[data-category="article"]) .meta { display:flex; align-items:baseline; gap:14px; margin-bottom:8px }
+#catalog.focused :is([data-category="project"],[data-category="article"]) .meta time { margin:0 }
+#catalog.focused [data-category="article"] article:not([hidden]) {
     position:relative; display:flex; flex-direction:column; justify-content:center; padding-left:29%; min-height:162px; margin-bottom:36px;
   }
-#catalog.focused [data-category="artikel"] .work-art {
+#catalog.focused [data-category="article"] .work-art {
     display:block; position:absolute; top:0; left:0; width:25%; height:100%; padding:18px; border-radius:14px; background:#deeeeb; color:var(--electric);
   }
-#catalog.focused [data-category="artikel"] h3 { font-size:clamp(24px,2vw,29px) }
-#catalog.focused [data-category="artikel"] p { max-width:76ch; font-size:16px; line-height:1.6 }
+#catalog.focused [data-category="article"] h3 { font-size:clamp(24px,2vw,29px) }
+#catalog.focused [data-category="article"] p { max-width:76ch; font-size:16px; line-height:1.6 }
 
 #catalog.focused .lab-group { margin-top:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 24px; margin-bottom:40px }
 #catalog.focused .lab-label { grid-column:1/-1; font:600 24px/1.2 var(--display); margin-bottom:-12px }
-#catalog.focused .lab-group article:not([hidden]) { display:block; grid-column:auto; margin:0; position:relative }
-#catalog.focused .lab-group .meta { display:none }
-#catalog.focused .lab-group article > div:last-child { display:flex; flex-direction:column }
+#catalog.focused .lab-group article:not([hidden]) { display:flex; flex-direction:column; grid-column:auto; margin:0; position:relative }
+#catalog.focused .lab-group article > div:last-child { display:contents }
+#catalog.focused .lab-group article .meta { display:flex; align-items:baseline; gap:10px; margin:0 0 5px; font-size:13px }
 #catalog.focused .lab-group :is(.mini-auv,.work-art) {
     display:block; order:-1; width:100%; height:auto; aspect-ratio:2.4; object-fit:cover;
     background:#deeeeb; color:var(--electric); border-radius:14px; margin-bottom:14px;
@@ -495,17 +498,17 @@ html:has(.filter-sheet[open]) { overflow:hidden }
 #catalog.focused .lab-group .work-art { padding:10px }
 #catalog.focused .lab-group h3 { font-size:22px }
 #catalog.focused .lab-group p { font-size:15px; line-height:1.55 }
-#catalog.focused :is(.lab-group,[data-category="artikel"]) h3 a::before {
+#catalog.focused :is(.lab-group,[data-category="article"]) h3 a::before {
     content:""; position:absolute; inset:0; z-index:1; border-radius:14px;
   }
-#catalog.focused :is(.lab-group,[data-category="artikel"]) a:focus-visible::before { outline:2px solid var(--electric); outline-offset:5px }
+#catalog.focused :is(.lab-group,[data-category="article"]) a:focus-visible::before { outline:2px solid var(--electric); outline-offset:5px }
 /* English keeps its section anchors and profile introduction. */
 .continuous #catalog.focused .section-title {
   position:static; grid-column:1/-1; margin:0 0 18px;
   display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
 }
 .continuous #catalog.focused .language-note { margin:0 }
-.continuous #catalog.focused [data-category="projects"] .section-title { margin-bottom:0 }
+.continuous #catalog.focused [data-category="project"] .section-title { margin-bottom:0 }
 .continuous #catalog.focused .lab-group:last-child { margin-bottom:0 }
 @media(min-width:1001px) {
   .continuous .mast { display:grid; grid-template-columns:1fr auto; align-items:center; gap:14px; margin:12px 0 22px }
@@ -515,11 +518,11 @@ html:has(.filter-sheet[open]) { overflow:hidden }
 }
 @media(max-width:1000px) {
   #catalog.focused .lab-group { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 18px }
-  #catalog.focused [data-category="projects"]:not([hidden]) { --project-inset:18px }
-  #catalog.focused [data-category="projects"] article:not([hidden]) { padding-block:18px }
-  #catalog.focused [data-category="projects"] .work-art { top:16px; width:32px }
-  #catalog.focused [data-category="artikel"] .work-art { padding:10px }
-  #catalog.focused [data-category="artikel"] p { font-size:15px }
+  #catalog.focused [data-category="project"]:not([hidden]) { --project-inset:18px }
+  #catalog.focused [data-category="project"] article:not([hidden]) { padding-block:18px }
+  #catalog.focused [data-category="project"] .work-art { top:16px; width:32px }
+  #catalog.focused [data-category="article"] .work-art { padding:10px }
+  #catalog.focused [data-category="article"] p { font-size:15px }
   #catalog.focused :is([data-category="publication"],[data-category="copyright"],[data-category="record"]) article:not([hidden]) {
     display:block; padding:0 0 22px;
   }
@@ -540,20 +543,20 @@ html:has(.filter-sheet[open]) { overflow:hidden }
   .continuous #catalog.focused .section-title h2 { font-size:26px }
 }
 @media(max-width:680px) {
-  #catalog.focused [data-category="projects"]:not([hidden]) { --project-inset:16px; grid-template-columns:1fr; gap:12px }
-  #catalog.focused [data-category="projects"] article:not([hidden]) { padding-block:16px; border-radius:13px }
-  #catalog.focused [data-category="projects"] .meta { margin-bottom:5px }
-  #catalog.focused [data-category="projects"] .project-heading h3 { padding-right:52px; text-wrap:balance }
-  #catalog.focused [data-category="artikel"] article:not([hidden]) {
+  #catalog.focused [data-category="project"]:not([hidden]) { --project-inset:16px; grid-template-columns:1fr; gap:12px }
+  #catalog.focused [data-category="project"] article:not([hidden]) { padding-block:16px; border-radius:13px }
+  #catalog.focused [data-category="project"] .meta { margin-bottom:5px }
+  #catalog.focused [data-category="project"] .project-heading h3 { padding-right:52px; text-wrap:balance }
+  #catalog.focused [data-category="article"] article:not([hidden]) {
     --thumb:clamp(78px,23vw,130px);
     display:block; padding:0; min-height:0; margin-bottom:26px;
   }
-  #catalog.focused [data-category="artikel"] .work-art {
+  #catalog.focused [data-category="article"] .work-art {
     width:var(--thumb); height:calc(var(--thumb)*.85); padding:5px; border-radius:10px;
   }
-  #catalog.focused [data-category="artikel"] .meta { padding-right:0; gap:8px; margin:0 0 4px calc(var(--thumb) + 14px); font-size:13px; flex-wrap:wrap }
-  #catalog.focused [data-category="artikel"] h3 { margin:0 0 0 calc(var(--thumb) + 14px); font-size:clamp(18px,5vw,22px); min-height:calc(var(--thumb)*.85 - 28px) }
-  #catalog.focused [data-category="artikel"] p { margin-top:12px; line-height:1.55 }
+  #catalog.focused [data-category="article"] .meta { padding-right:0; gap:8px; margin:0 0 4px calc(var(--thumb) + 14px); font-size:13px; flex-wrap:wrap }
+  #catalog.focused [data-category="article"] h3 { margin:0 0 0 calc(var(--thumb) + 14px); font-size:clamp(18px,5vw,22px); min-height:calc(var(--thumb)*.85 - 28px) }
+  #catalog.focused [data-category="article"] p { margin-top:12px; line-height:1.55 }
   #catalog.focused .lab-group { grid-template-columns:1fr; margin-bottom:32px }
   #catalog.focused .lab-label { font-size:21px }
   #catalog.focused .lab-group :is(.mini-auv,.work-art) { margin-bottom:11px }
@@ -611,4 +614,11 @@ html:has(.filter-sheet[open]) { overflow:hidden }
 }
 @media(max-width:680px){
   #catalog.focused .project-expertise { font-size:14px }
+}
+
+#catalog.focused article .meta time[datetime] { font:600 14px/1.5 var(--body); white-space:nowrap; margin:0 }
+#catalog.overview .meta time[datetime] { white-space:nowrap }
+@media(max-width:760px){
+  #catalog.focused article .meta time[datetime] { font-size:13px }
+  #catalog.focused [data-category="article"] .meta { row-gap:0 }
 }

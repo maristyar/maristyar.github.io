@@ -30,8 +30,26 @@ ${classes.join('\n')}
 const appVersion=read('VERSION').trim();
 if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(appVersion))throw Error('Invalid VERSION');
 const works=JSON.parse(read('data/karya.json'));
+const scholar=JSON.parse(read('data/scholar.json'));
+if(![scholar.citations,scholar.h,scholar.i10].every(n=>Number.isSafeInteger(n)&&n>=0)){
+ throw Error('Isi citations, h, dan i10 di data/scholar.json dengan bilangan bulat nonnegatif.');
+}
+function scholarPanel(en){
+ return `<div class="scholar" role="group" aria-label="${en?'Google Scholar metrics':'Statistik Google Scholar'}">
+        <span><strong>${scholar.citations}</strong> ${en?'citations':'sitasi'}</span>
+        <span><strong>${scholar.h}</strong> h-index</span>
+        <span><strong>${scholar.i10}</strong> i10-index</span>
+      </div>`;
+}
 const references=JSON.parse(read('data/sitasi.json'));
-const localPages=works.filter(w=>w.url.startsWith('artikel/')||w.url.startsWith('lab/'));
+const localPages=works.filter(w=>w.url.startsWith('article/')||w.url.startsWith('lab/'));
+function creationDate(w,en=false){
+ if(!['article','lab'].includes(w.kind))return null;
+ if(!Number.isInteger(w.month)||w.month<1||w.month>12)throw Error('Bulan pembuatan (1–12) belum valid: '+w.id);
+ const iso=w.year+'-'+String(w.month).padStart(2,'0');
+ const label=new Intl.DateTimeFormat(en?'en-US':'id-ID',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(iso+'-01T00:00:00Z'));
+ return {iso,label};
+}
 const ids=new Set();
 for(const {id} of works){
  if(!id||ids.has(id))throw Error('ID karya kosong atau ganda: '+id);
@@ -62,7 +80,7 @@ function connections(w){
  const links=(w.related||[]).map(id=>{
    const target=works.find(v=>v.id===id);
    if(!target)throw Error('Unknown related work: '+id);
-   if(!['artikel','lab'].includes(target.kind))return '';
+   if(!['article','lab'].includes(target.kind))return '';
    return '<a href="../../'+esc(target.url)+'"><span>'+(target.kind==='lab'?'Lab':'Artikel')+'</span> '+esc(target.title)+'</a>';
  }).join('');
  return links?'<nav class="connections" aria-label="Karya terkait">'+links+'</nav>':'';
@@ -79,18 +97,20 @@ function projectInfo(w,en,link){
           </div>`;
 }
 function entry(w,en=false,hidden=false,sameYear=false){
- const project=w.kind==='projects';
+ const project=w.kind==='project';
+ const created=creationDate(w,en);
+ const date=created?'<time datetime="'+created.iso+'">'+created.label+'</time>':'<time>'+w.year+'</time>';
  const link=w.url?'<a href="'+esc(w.url)+'"'+(w.url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(w.title)+'</a>':esc(w.title);
  const preview={
   'lab-21':'preview.svg?v=2','lab-22':'preview.svg?v=2','lab-1':'preview.webp?v=coast1','lab-7':'preview.webp','lab-9':'preview.svg','lab-15':'preview.svg?v=2',
   'lab-11':'preview.webp?v=coast1','lab-13':'preview.webp','lab-14':'preview.webp?v=port1'
  }[w.id];
- const visual=preview?'<img class="mini-auv" src="'+esc(w.url+preview)+'" width="960" height="400" alt="" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.70" max="100" aria-label="Simulasi 3D"></meter><span>64,70%</span></div>':'';
+ const visual=preview?'<img class="mini-auv" src="'+esc(w.url+preview)+'" width="960" height="400" alt="" loading="lazy">':w.id==='article-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.70" max="100" aria-label="Simulasi 3D"></meter><span>64,70%</span></div>':'';
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
  const venue=w.kind==='publication'?'<p class="venue"><cite>'+esc(w.detail)+'</cite></p>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
  return `<article id="${w.id}"${sameYear?' class="same-year"':''}${w===featured?' data-featured':''}${hidden?" hidden":""}${!en&&(project||w.short)?' data-short="'+esc(project?[w.short,w.type].filter(Boolean).join(' '):w.short)+'"':''}>
-          <div class="meta"><time>${w.year}</time> ${project&&w.role?'<span lang="en">'+esc(w.role)+'</span>':esc(w.type)}</div>
+          <div class="meta">${date} ${project&&w.role?'<span lang="en">'+esc(w.role)+'</span>':esc(w.type)}</div>
           <div>${illustration(w)}${project?'':'<h3>'+link+'</h3>'}${venue}${!project&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${project?projectInfo(w,en,link):venue?'':'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
         </article>`;
 }
@@ -124,15 +144,15 @@ let archive=previous.replace(/<div class="project-expertise">.*?<\/div>\n       
  const limit=key==='lab'?1:Number(section.match(/data-preview="(\d+)"/)?.[1] || 3);
  previewCount+=Math.min(limit,items.length);
  const label=section.match(/<h2>(.*?)<\/h2>/)[1].toLowerCase();
- const rows=(key==='projects'?expertise(false)+'\n        ':'')+rowsFor(items,false,limit);
+ const rows=(key==='project'?expertise(false)+'\n        ':'')+rowsFor(items,false,limit);
  const more='<a class="more full-list" href="#'+key+'" aria-label="Lihat semua '+label+' ('+items.length+')">Lihat semua ('+items.length+')</a>';
  if(key==='lab')return section.slice(0,first).replace(/data-preview="\d+"/,'data-preview="'+limit+'"')+'\n        '+rows+'\n        '+more+'\n      </section>';
  const tail=section.slice(last+10).replace(/\s*<a class="more full-list"[^>]*>.*?<\/a>/,'');
  return section.slice(0,first)+rows+'\n        '+more+tail;
 });
-archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' entri</span>');
+archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' karya</span>');
 if(additions.length)write('data/karya.json',JSON.stringify(works,null,2)+'\n');
-write('karya.html',archive);
+write('karya.html',archive.replace(/<div class="scholar"[^>]*>[\s\S]*?<\/div>/,scholarPanel(false)));
 const types={
  ...labTypes,
  'Jurnal':'Journal','Konferensi':'Conference','Hak cipta':'Copyright','Permohonan paten':'Patent application',
@@ -141,11 +161,11 @@ const types={
  'Optika':'Optics','Akustik':'Acoustics','Fotonika interaktif':'Photonics','Satu level':'Single level'
 };
 function englishEntry(w,sameYear=false){
- const original=['publication','projects'].includes(w.kind);
+ const original=['publication','project'].includes(w.kind);
  const link=w.url&&!w.url.startsWith('http')?'../'+w.url:w.url;
  let detail=w.detailEn||w.abstract||w.detail;
  if(w.kind==='publication')detail=w.detail.replace('hlm.','pp.');
- if(w.kind==='projects'){
+ if(w.kind==='project'){
    const months='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ');
    months.forEach((m,i)=>detail=detail.replaceAll(m,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]));
  }
@@ -153,12 +173,12 @@ function englishEntry(w,sameYear=false){
    summary:w.kind==='publication'?w.summaryEn:'',detail},true,false,sameYear);
 }
 // English uses the archive's components, with permanent sections and fragment links.
-const areas={publication:'Publications',copyright:'Patents and copyright',projects:'Projects',record:'Professional Record',artikel:'Articles',lab:'Lab'};
+const areas={publication:'Publications',copyright:'Patents and copyright',project:'Projects',record:'Professional Record',article:'Articles',lab:'Lab'};
 const sections=Object.entries(areas).map(([kind,label])=>{
- const hint=['artikel','lab'].includes(kind)?'<p class="language-note">Full '+(kind==='lab'?'experiments':'articles')+' open in Indonesian.</p>':'';
+ const hint=['article','lab'].includes(kind)?'<p class="language-note">Full '+(kind==='lab'?'experiments':'articles')+' open in Indonesian.</p>':'';
  return `<section id="${kind}" data-category="${kind}">
         <div class="section-title"><h2>${label}</h2>${hint}</div>
-        ${kind==='projects'?expertise(true):''}${rowsFor(group(kind),true)}
+        ${kind==='project'?expertise(true):''}${rowsFor(group(kind),true)}
       </section>`;
 });
 const header=archive.slice(archive.indexOf('<header'),archive.indexOf('</header>')+9)
@@ -182,9 +202,7 @@ ${style}
     <div class="mast">
       <h1>Research &amp; <span>Engineering</span><b>.</b></h1>
       <p>I am a scientist at Indonesia’s National Research and Innovation Agency (BRIN), where I use fiber optic sensors to study hydrodynamics and underwater acoustics. I also have experience in control systems and industrial automation. I earned my bachelor’s degree in Engineering Physics from Institut Teknologi Bandung and am currently pursuing a master’s degree in Electrical Engineering at Universitas Indonesia.</p>
-      <div class="scholar" role="group" aria-label="Google Scholar metrics">
-        <span><strong>20</strong> citations</span><span><strong>3</strong> h-index</span><span><strong>0</strong> i10-index</span>
-      </div>
+      ${scholarPanel(true)}
     </div>
     <nav class="catalog-tools" aria-label="Sections">
       <button type="button" class="section-picker" aria-haspopup="dialog" aria-controls="sections" hidden><span>Sections</span><i class="mr-icon mr-expand" aria-hidden="true"></i></button>
@@ -215,9 +233,13 @@ const pages=[
  ...localPages.map(w=>[w.url,w.title+' — '+author,w.detail,w])
 ];
 for(const [path,title,desc,w] of pages){
- const f=path.endsWith('html')?path:path+'index.html', root=path.startsWith('lab/')||path.startsWith('artikel/')?'../../':'./';
+ const f=path.endsWith('html')?path:path+'index.html', root=path.startsWith('lab/')||path.startsWith('article/')?'../../':'./';
  let s=read(f).replace(/<!-- metadata -->[\s\S]*?<!-- end metadata -->\n?/g,'').replace(/<meta name="description"[^>]*>\s*/g,'').replace(/<title>.*?<\/title>/,'<title>'+esc(title)+'</title>');
- const en=path==='en/', article=w?.kind==='artikel', loc=base+path;
+ const en=path==='en/', article=w?.kind==='article', loc=base+path;
+ if(article){
+   const created=creationDate(w);
+   s=s.replace(/(<div class="byline"><span>[^<]+?) \([^)]+\)<\/span>/,'$1 ('+created.label.replace(' ','&nbsp;')+')</span>');
+ }
  // The signature experience lives on the homepage and keeps its own layout.
  if(path.startsWith('lab/')){
    s=s.replace(/<link rel="stylesheet" href="\.\.\/mobile\.css[^"]*">\n?/g,'');
@@ -242,12 +264,12 @@ for(const [path,title,desc,w] of pages){
  const listing=(path==='karya.html'||en)?[...group('publication'),...localPages].map((item,i)=>({
    '@type':'ListItem',position:i+1,item:item.kind==='publication'?
    {'@type':'ScholarlyArticle',headline:item.title,url:item.url,identifier:item.url.replace(/^https:\/\/doi\.org\//,'')}:
-   {'@type':item.kind==='artikel'?'Article':item.labGroup==='games'?'VideoGame':'LearningResource',name:item.title,url:base+item.url}
+   {'@type':item.kind==='article'?'Article':item.labGroup==='games'?'VideoGame':'LearningResource',name:item.title,url:base+item.url}
  })):null;
  const meta=metadata({path,title,desc,w,source:s,listing});
- if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=30">\n</head>');
+ if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=31">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout47').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work37').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work27');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout50').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work40').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=31':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
  if(f==='index.html'){
