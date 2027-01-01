@@ -409,6 +409,18 @@ const errors=[],replayed=new Set();
  }
  for(const [width,height] of [[1366,768],[1152,720],[1024,650],[820,900],[768,1024],[390,844],[375,667],[360,640],[320,568],[844,390],[667,375],[568,320]]){
  await p.setViewportSize({width,height});
+ if(path==='karya.html'){
+  const uneven=await p.locator('#catalog.overview section').evaluateAll(cards=>cards.filter(card=>{
+   const style=getComputedStyle(card);
+   if(style.paddingLeft!==style.paddingRight)return true;
+   if(!matchMedia('(max-width:640px)').matches)return false;
+   const box=card.getBoundingClientRect();
+   const left=card.querySelector('h2').getBoundingClientRect().left-box.left;
+   const right=box.right-card.querySelector('.full-list').getBoundingClientRect().right;
+   return Math.abs(left-right)>0.5;
+  }).map(card=>card.dataset.category));
+  if(uneven.length)errors.push(['Overview padding',width,uneven]);
+ }
  if(path.startsWith("article/"))await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const report=await p.evaluate(()=>{
  let overflow=0;const html=document.documentElement;

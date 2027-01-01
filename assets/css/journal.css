@@ -46,6 +46,7 @@
   align-items:center;
 }
 #catalog.overview [data-category=project] .meta {display:none}
+#catalog.overview [data-category=project] h3 {text-wrap:balance}
 #catalog.overview [data-category=project] .project-date {
   display:block;grid-area:1/1;margin:0;color:var(--electric);
   font-size:13px;line-height:1.4;
@@ -94,6 +95,8 @@
 @media(max-width:640px){
   #catalog.overview h2 {font-size:clamp(19px,5.4vw,24px);margin:0}
   #catalog.overview .full-list {align-self:center}
+  /* Align the arrow tip with the content edge (3 units of blank space in a 24-unit icon). */
+  #catalog.overview .full-list::after {translate:12.5% 0}
   #catalog.overview section {row-gap:14px}
   #catalog.overview [data-category=copyright] h2 {text-wrap:balance}
   #catalog.overview [data-category] article {margin:0}
@@ -109,8 +112,7 @@
   }
 }
 @media(max-width:360px){
-  #catalog.overview [data-category=project] .work-art {grid-area:1/2;width:23px}
-  #catalog.overview [data-category=project] h3 {grid-column:1/-1}
+  #catalog.overview [data-category=project] .work-art {width:23px}
   #catalog.overview [data-category=record] h2 {font-size:18px}
   #catalog.overview [data-category=record] .full-list {font-size:12px}
 }
