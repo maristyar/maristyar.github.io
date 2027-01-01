@@ -31,7 +31,6 @@
   #play .links > * { display: inline-flex; align-items: center; min-height: 36px }
   #about { padding: 56px 6% }
   #about h2 { margin-bottom: 20px }
-  #about .contact { margin: 32px 0 24px }
 }
 @media (max-width: 540px) {
   #play .steps, #play .links { width: 100%; justify-content: space-between }

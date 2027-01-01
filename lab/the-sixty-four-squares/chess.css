@@ -250,3 +250,5 @@ main h1 { font-size:clamp(32px,4.2vw,52px); margin-bottom:6px }
  #content .entry {font-size:14px;gap:8px;padding-inline:8px}
  .entry .number:has(+small) {font-size:14px}
 }
+
+small[data-coordinate]::before{content:attr(data-coordinate)}

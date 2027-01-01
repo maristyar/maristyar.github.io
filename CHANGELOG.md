@@ -1,0 +1,12 @@
+# Riwayat rilis MR
+
+## 1.0.0 — 1 Januari 2027
+
+Rilis stabil pertama.
+
+- Beranda interaktif From Noise to Knowledge, profil, dan katalog karya dalam bahasa Indonesia dan Inggris.
+- Lima artikel dengan rumus, sitasi, pengaturan ukuran teks, mode fokus, dan penyimpanan posisi baca.
+- Sembilan Games & Puzzles serta sebelas Science Experiments, termasuk Mini PLC & SCADA, ANN, CNN, LSTM dan GRU, kalibrasi sensor, serta klasifikasi kondisi mesin.
+- Kendali keyboard pada grafik kalibrasi dan klasifikasi, serta label aksesibel pada kontrol artikel dan Lab.
+- Dukungan pemasangan aplikasi dan akses offline. Pembaruan aktif setelah seluruh berkas diverifikasi, tanpa menutup semua tab.
+- Sitemap, metadata terstruktur, pratinjau tautan, dan halaman 404 dengan pengalihan alamat lama.

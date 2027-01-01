@@ -29,7 +29,7 @@ const methods={Off:'Open Loop',PD:'Proportional–Derivative',PID:'Proportional�
 const keysByMode={Off:[],PD:['kp','kd'],PID:['kp','ki','kd','kx','kv'],PP:['pole'],LQR:['qx','qa','r'],LQI:['qx','qa','r','qi'],MPC:['qx','qa','r','n']};
 const picker=$('controller');
 function modes(){
- $('modes').innerHTML=controllers.map(({mode},i)=>'<div class="mode '+(i?'b':'a')+'"><b>'+letters[i]+'</b><button aria-haspopup="dialog" aria-label="Pengendali '+letters[i]+', '+methods[mode]+'" data-i="'+i+'">'+modeName(mode)+'<small>'+methods[mode]+'</small></button></div>').join('');
+ $('modes').innerHTML=controllers.map(({mode},i)=>'<div class="mode '+(i?'b':'a')+'"><b>'+letters[i]+'</b><button aria-haspopup="dialog" aria-label="'+modeName(mode)+' '+methods[mode]+', pengendali '+letters[i]+'" data-i="'+i+'">'+modeName(mode)+' <small>'+methods[mode]+'</small></button></div>').join('');
 }
 $('modes').onclick=e=>{
  const button=e.target.closest('button');if(!button)return;
@@ -387,7 +387,7 @@ function explain(){
  if(section==='results'){
   box.innerHTML=table(['Pengendali','Waktu tunak<small>s</small>','Waktu pulih<small>s</small>','Sudut puncak<small>°</small>','Galat akhir<small>cm</small>','Gaya RMS<small>N</small>','Hasil'],runs.map((r,i)=>[
    name(i),r.settled===null?'-':fmt(r.settled),r.recovery===null?'-':fmt(r.recovery),fmt(r.peak,1),fmt(Math.abs(r.last.x-params.ref)*100,1),fmt(r.rms),r.stop?r.stop+' ('+fmt(r.last.t)+' s)':r.settled===null?'Belum tunak':'Tunak'
-  ]))+'<p>Skala X dan Y sama dan tetap selama pemutaran. Titik nol tinggi berada di engsel. Saat kereta mendekati tepi, skala horizontal bergeser mengikuti kereta. Garis putus-putus di rel menandai target. Panah menunjukkan gaya kendali. Geser penanda waktu untuk memeriksa respons atau pilih keterangan dorongan untuk mengatur gangguan.</p><section class="lab-note"><h2>Cara membaca hasil</h2><p>Waktu tunak dihitung sejak simulasi dimulai. Waktu pulih dihitung sejak dorongan berakhir. Keduanya mengukur waktu yang diperlukan agar sudut berada dalam batas ±1° dan galat posisi dalam batas ±2 cm hingga akhir simulasi, setidaknya selama 0,5 s.</p><p>Tanda pisah berarti pengukuran belum tersedia, misalnya karena tidak ada dorongan. Simulasi berhenti saat batang mencapai 90° atau kereta mencapai ujung rel pada ±'+fmt(params.rail)+' m. Panel yang berhenti menampilkan sampel terakhir sementara simulasi lain dapat berlanjut.</p>'+
+  ]))+'<h3>Gerak kereta dan pendulum</h3><p>Skala X dan Y sama dan tetap selama pemutaran. Titik nol tinggi berada di engsel. Saat kereta mendekati tepi, skala horizontal bergeser mengikuti kereta. Garis putus-putus di rel menandai target. Panah menunjukkan gaya kendali. Geser penanda waktu untuk memeriksa respons atau pilih keterangan dorongan untuk mengatur gangguan.</p><section class="lab-note"><h2>Cara membaca hasil</h2><p>Waktu tunak dihitung sejak simulasi dimulai. Waktu pulih dihitung sejak dorongan berakhir. Keduanya mengukur waktu yang diperlukan agar sudut berada dalam batas ±1° dan galat posisi dalam batas ±2 cm hingga akhir simulasi, setidaknya selama 0,5 s.</p><p>Tanda pisah berarti pengukuran belum tersedia, misalnya karena tidak ada dorongan. Simulasi berhenti saat batang mencapai 90° atau kereta mencapai ujung rel pada ±'+fmt(params.rail)+' m. Panel yang berhenti menampilkan sampel terakhir sementara simulasi lain dapat berlanjut.</p>'+
   equations(tex`\theta_{\rm puncak}=\max_k|\theta_k|`,tex`E_x=|x_{\rm akhir}-x_r|`)+
   '<p>Sudut puncak adalah simpangan terbesar dari posisi tegak, termasuk saat awal. Galat akhir mengukur jarak kereta ke target pada sampel terakhir.</p>'+
   equations(tex`u_{\rm RMS}=\sqrt{\frac{1}{n}\sum_{k=1}^{n}u_k^2}`)+
@@ -400,7 +400,7 @@ function explain(){
  }
  if(section==='loop'){
   const optimal=controllers.some(c=>['LQR','LQI','MPC'].includes(c.mode));
-  box.innerHTML='<p>Target posisi '+fmt(params.ref)+' m, batang tegak dan kedua kecepatan nol. Galat adalah selisih antara target dan keadaan aktual. Urutan komponennya ialah posisi, kecepatan, sudut dan laju putar.</p>'+
+  box.innerHTML='<h3>Target dan galat kendali</h3><p>Target posisi '+fmt(params.ref)+' m, batang tegak dan kedua kecepatan nol. Galat adalah selisih antara target dan keadaan aktual. Urutan komponennya ialah posisi, kecepatan, sudut dan laju putar.</p>'+
    equations(tex`r=[x_r\;0\;0\;0]^\top`,'e=r-s')+
    equations(tex`u=\operatorname{sat}(u_c,\pm u_{\max})`,'F=u+d')+
    '<p>Aktuator membatasi perintah pengendali menjadi gaya yang tersedia. Dorongan luar ditambahkan setelah pembatas. Keduanya menentukan gaya total pada kereta. Pengendali tidak mengetahui jadwal dorongan.</p>'+

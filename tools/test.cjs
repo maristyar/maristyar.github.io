@@ -307,6 +307,54 @@ const errors=[],replayed=new Set();
    }
    await p.setViewportSize(viewport);
    await p.click('#defaults');
+ }else if(await p.locator('main.ml').count()){
+   const calibration=path.includes('sensor-calibration');
+   const amount=()=>p.locator(calibration?'#amount':'#count').innerText().then(t=>parseInt(t,10));
+   const before=await amount();
+   if(!calibration)await p.click('#mode button:last-child');
+   await p.locator('#chart').press('ArrowRight');
+   await p.locator('#chart').press('Enter');
+   if(await amount()!==before+1)errors.push('Keyboard point '+path);
+   if(calibration){
+    await p.locator('#chart').press('PageUp');
+    await p.locator('#chart').press('ArrowUp');
+    if(!(await p.innerText('#coordinates')).includes('Titik'))errors.push('Keyboard selection');
+    await p.locator('#chart').press('Escape');
+   }
+   await p.click('#chart');
+   await p.click('#method button:last-child');
+   await p.click('#animate');await p.click('#reset');
+   if(await p.locator('#scores tr').count()!==(path.includes('sensor')?4:5))errors.push('ML comparison');
+ }else if(path==='lab/signal-forecast/'){
+   await p.click('#preset button:nth-child(2)');
+   await p.click('#signal');
+   if(!await p.locator('#scores').innerText().then(s=>s.includes('—')))errors.push('Forecast missing reference');
+   await p.click('#reset');await p.click('#run');await p.click('#run');
+ }else if(path==='lab/digit-cnn/'||path==='lab/handwritten-digit-recognition/'){
+   await p.click('#replay');
+   if(await p.locator('#epochs').getAttribute('max')!=='300')errors.push('Epoch limit');
+
+   if(await p.locator('#units button').count()!==(path.includes('cnn')?6:10))errors.push('ANN neurons');
+   await p.click('#clearPad');await p.click('#sample');
+   if(!await p.locator('#bars .best').count())errors.push('ANN prediction');
+   await p.fill('#epochs','2');await p.click('#run');
+   await p.waitForFunction(()=>document.querySelector('#historyNote').textContent.includes('Epoch 2 dari 2')&&!document.querySelector('#epochs').disabled);
+   await p.click('#restore');
+ }else if(path==='lab/mini-plc-scada/'){
+   const toolbar=()=>p.locator('.toolbar button').evaluateAll(items=>items.map(b=>[b.offsetLeft,b.offsetTop,b.offsetWidth]).join('|'));
+   const initial=await toolbar();
+   await p.click('[data-rate="5"]');await p.click('#run');
+   // At 5x, filling to the 130 kg pump restart threshold takes at least 2.6 s.
+   // Allow for slow frames and read the Indonesian decimal separator.
+   await p.waitForFunction(()=>parseFloat(document.querySelector('#pv').textContent.replace(',','.'))>0,
+     null,{timeout:20000});
+   if(await toolbar()!==initial)errors.push('PLC toolbar running');
+   await p.click('#run');
+   if(await toolbar()!==initial)errors.push('PLC toolbar paused');
+   await p.click('#run');
+   await p.click('#trip');
+   if(!await p.locator('#alarm').isVisible())errors.push('Pump trip');
+   await p.click('#resetSim');
  }else if(await p.locator('main.science-lab').count()){
    if(path.includes('signal-processing')){
     await p.click('.shape');
@@ -373,7 +421,7 @@ const errors=[],replayed=new Set();
  }
  }
  }
- if(document.querySelector('#ocean,#tiles,.match,main:not(.bench) canvas:not(#plot)'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
+ if(document.querySelector('#ocean,#tiles,.match,main:not(.bench,.dc) canvas:not(#plot)'))overflow=Math.max(overflow,html.scrollHeight-innerHeight);
  if(document.querySelector('#play'))overflow=Math.max(overflow,document.querySelector('#play footer').getBoundingClientRect().bottom+scrollY-innerHeight);
  return Math.max(overflow,html.scrollWidth-innerWidth)
  });
@@ -404,7 +452,9 @@ const errors=[],replayed=new Set();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#semua');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#semua');
- if(await p.locator('.lab-group article:visible').getAttribute('id')!==await p.locator('.lab-group[data-group=games] article').first().getAttribute('id'))errors.push('Lab preview');
+ const previews=await p.locator('.lab-group article:visible').evaluateAll(list=>list.map(node=>node.id));
+ const latest=works.filter(w=>['games','science'].includes(w.labGroup)).sort((a,b)=>b.added-a.added)[0];
+ if(previews.length!==1||previews[0]!==latest.id)errors.push(['Lab preview',previews]);
  await p.fill('#query','Pendulum Terbalik');
  if(!await p.locator('#suggest-lab-25').isVisible())errors.push('Science suggestion');
  await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/pendulum-terbalik/index.html');
@@ -415,12 +465,12 @@ const errors=[],replayed=new Set();
  if(await p.locator('#suggestions').isVisible())errors.push('Search dismissal');
  await p.fill('#query','2026');
  const labs=await p.locator('.lab-group article:visible').evaluateAll(nodes=>nodes.map(n=>n.closest('.lab-group').dataset.group));
- if(!labs.length||labs.some(group=>group!=='games'))errors.push('Lab search in Semua');
+ if(!['games','science','signature'].every(group=>labs.includes(group)))errors.push('Lab search in Semua');
  await p.fill('#query','Bragg');
- if(await p.locator('.lab-group article:visible').count())errors.push('Science in Semua');
+ if(!await p.locator('#lab-27').isVisible())errors.push('Science in Semua');
  await p.fill('#query','');
  await go('karya.html#lab');
- const expectedLabs={games:[7,1,11,14,21,9,22,15,13],science:[25,26,27,28,29],signature:[5]};
+ const expectedLabs={games:[22,21,15,13,14,11,7,1,9],science:[35,34,33,32,31,30,29,28,27,26,25],signature:[5]};
  if((await p.locator('.lab-label:visible').allTextContents()).join('|')!=='Games & Puzzles|Science Experiments|Signature')errors.push('Lab group order');
  for(const [key,ids] of Object.entries(expectedLabs)){
    const articles=p.locator('[data-group="'+key+'"] article:visible');

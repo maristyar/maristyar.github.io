@@ -5,14 +5,20 @@ export const author='Maristya Rahmadiansyah';
 const person={
  '@type':'Person','@id':base+'#person',name:author,url:base+'#about',
  jobTitle:'Ilmuwan',affiliation:{'@type':'Organization',name:'Badan Riset dan Inovasi Nasional',alternateName:'BRIN'},
- knowsAbout:['Sensor serat optik','Fotonika','Analisis sinyal'],
+ knowsAbout:['Sensor serat optik','Fotonika','Hidrodinamika','Akustik bawah air','Pengolahan sinyal','Sistem kendali','Otomasi industri'],
  sameAs:['https://orcid.org/0000-0002-9278-9824','https://www.scopus.com/authid/detail.uri?authorId=58127596600',
  'https://www.linkedin.com/in/maristyar/','https://scholar.google.com/citations?user=VkUNF8EAAAAJ']
 };
 const site={'@type':'WebSite','@id':base+'#website',name:author,url:base};
 const topics={
+ 'lab-32':'Klasifikasi Fashion-MNIST dengan Convolutional Neural Network',
+ 'lab-34':'Kalibrasi sensor FBG dengan regresi dan regularisasi',
+ 'lab-35':'Klasifikasi kondisi mesin dengan SVM dan Random Forest',
+ 'lab-33':'Prediksi sinyal dengan Long Short-Term Memory dan Gated Recurrent Unit',
  'lab-27':'Pergeseran spektrum FBG',
  'lab-28':'Penyaringan sinyal dengan FFT',
+ 'lab-31':'Pengenalan tulisan tangan dengan jaringan saraf dan MNIST',
+ 'lab-30':'Regulasi aliran massa dengan PID, PLC dan SCADA',
  'lab-29':'Pola arah larik hidrofon',
  'lab-26':'Kopling daya optik pada diplexer 2D',
  'lab-25':'Simulasi PD, PID, penempatan kutub, LQR, LQI dan MPC',

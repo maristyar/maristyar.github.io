@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine Fault Classification — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../shared/science-base.css?v=formula1">
+<link rel="stylesheet" href="../science-layout.css?v=editorial2">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=formula1">
+<script defer src="../input-range.js?v=3"></script>
+<link rel="stylesheet" href="../shared/ml.css">
+<script defer src="../shared/ml.js"></script>
+<script defer src="models.js"></script>
+<script defer src="lab.js?v=formula1"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=30">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Petakan empat kondisi mesin dari fitur getaran dan bandingkan batas keputusan lima model klasifikasi.">
+<link rel="canonical" href="https://maristyar.github.io/lab/machine-fault-classification/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Machine Fault Classification — Maristya Rahmadiansyah">
+<meta property="og:description" content="Petakan empat kondisi mesin dari fitur getaran dan bandingkan batas keputusan lima model klasifikasi.">
+<meta property="og:url" content="https://maristyar.github.io/lab/machine-fault-classification/">
+<meta property="og:image" content="https://maristyar.github.io/images/machine-fault-classification.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machine Fault Classification — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Machine Fault Classification — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Petakan empat kondisi mesin dari fitur getaran dan bandingkan batas keputusan lima model klasifikasi.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/machine-fault-classification.png">
+<meta name="twitter:image:alt" content="Machine Fault Classification — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/machine-fault-classification/#page","url":"https://maristyar.github.io/lab/machine-fault-classification/","name":"Machine Fault Classification — Maristya Rahmadiansyah","inLanguage":"id","description":"Petakan empat kondisi mesin dari fitur getaran dan bandingkan batas keputusan lima model klasifikasi.","image":"https://maristyar.github.io/images/machine-fault-classification.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Machine Fault Classification","item":"https://maristyar.github.io/lab/machine-fault-classification/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/machine-fault-classification/#work","name":"Machine Fault Classification","url":"https://maristyar.github.io/lab/machine-fault-classification/","inLanguage":"id","description":"Petakan empat kondisi mesin dari fitur getaran dan bandingkan batas keputusan lima model klasifikasi.","image":"https://maristyar.github.io/images/machine-fault-classification.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Hidrodinamika","Akustik bawah air","Pengolahan sinyal","Sistem kendali","Otomasi industri"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/machine-fault-classification/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Klasifikasi kondisi mesin dengan SVM dan Random Forest"}}</script>
+<!-- end metadata -->
+<!-- app -->
+<meta name="application-version" content="1.0.0">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc ml">
+<h1>Machine Fault Classification<span>.</span></h1>
+<p class="lead">Dua fitur getaran, empat kondisi mesin. Di mana batas antara kondisi normal dan gangguan?</p>
+
+<section class="workspace-ml">
+<div><div class="line"><h2>Decision boundary</h2><button id="reset" class="action">Ulangi</button></div>
+<div class="line"><span id="axesNote"></span><span id="count"></span></div>
+<canvas id="chart" tabindex="0" aria-describedby="chartHelp" aria-label="Bidang keputusan klasifikasi mesin. Ketuk untuk menguji titik atau menambah data latih."></canvas>
+<p id="chartHelp" class="note">Panah menggeser titik uji. Dalam mode Tambah data, tekan Enter untuk menambah titik. <span id="coordinates" role="status"></span></p>
+<div class="legend"><span style="--tone:#006b68">Normal</span><span style="--tone:#b5492e">Unbalance</span><span style="--tone:#34599c">Misalignment</span><span style="--tone:#855083">Bearing fault</span></div>
+<div class="lab-choice " id="mode" data-default="0"><button aria-pressed="true">Uji titik</button><button aria-pressed="false">Tambah data</button></div>
+<p class="note">Geser penanda untuk menguji model. Dalam mode Tambah data, ketuk grafik untuk menambah satu titik dengan kelas pilihan.</p>
+<div class="line"><strong id="prediction"></strong><span id="location"></span></div>
+<div class="line label-head"><h3>Kelas titik dan margin SVM</h3></div>
+<div class="lab-choice " id="label" data-default="0"><button aria-pressed="true">Normal</button><button aria-pressed="false">Unbalance</button><button aria-pressed="false">Misalignment</button><button aria-pressed="false">Bearing fault</button></div>
+</div>
+<div><div class="line"><h2>Model</h2></div>
+<div class="lab-choice " id="method" data-default="2"><button aria-pressed="false">Logistic</button><button aria-pressed="false">Linear SVM</button><button aria-pressed="true">RBF SVM</button><button aria-pressed="false">Decision Tree</button><button aria-pressed="false">Random Forest</button></div>
+<div class="line"><h3>Pasangan fitur</h3></div>
+<div class="lab-choice " id="axes" data-default="0"><button aria-pressed="true">RMS / Kurtosis</button><button aria-pressed="false">RMS / Crest</button><button aria-pressed="false">RMS / Frek.</button><button aria-pressed="false">Crest / Kurtosis</button><button aria-pressed="false">Crest / Frek.</button><button aria-pressed="false">Kurtosis / Frek.</button></div>
+<div class="line"><label for="noise">Noise</label><output id="noiseOut"></output></div><input type="range" id="noise" min="0" max="100" step="5" value="25" data-unit="%">
+<div class="line"><label for="minority">Sampel per gangguan</label><output id="minorityOut"></output></div><input type="range" id="minority" min="3" max="24" step="1" value="18" data-unit="">
+</div></section>
+<section class="section pair"><div><h2>Support Vector Machine</h2>
+<div class="line"><label for="cost">Penalti C</label><output id="costOut"></output></div><input type="range" id="cost" min="0.1" max="10" step="0.1" value="2" data-unit="">
+<div class="line"><label for="gamma">Gamma RBF</label><output id="gammaOut"></output></div><input type="range" id="gamma" min="0.1" max="4" step="0.1" value="0.7" data-unit="">
+<p class="note">Lingkaran menandai support vectors. Garis tipis menunjukkan margin kelas pilihan.</p></div>
+<div><h2>Decision Tree dan Random Forest</h2>
+<div class="line"><label for="depth">Kedalaman maksimum</label><output id="depthOut"></output></div><input type="range" id="depth" min="1" max="8" step="1" value="5" data-unit="">
+<div class="line"><label for="trees">Jumlah pohon</label><output id="treesOut"></output></div><input type="range" id="trees" min="1" max="51" step="2" value="21" data-unit="">
+<p class="note">Kedalaman berlaku untuk kedua model. Jumlah pohon hanya mengubah Random Forest.</p></div></section>
+<section class="section"><h2>Perbandingan klasifikasi</h2>
+<table class="compare scores"><thead><tr><th>Model</th><th>Akurasi</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">Persentase pada 120 sampel uji terpisah. Precision, recall, dan F1 dirata-ratakan per kelas dengan bobot sama.</p></section>
+<section class="section pair"><div><div class="line"><h2>Decision Tree</h2><button id="animate" class="action">Telusuri</button></div>
+<p id="path"></p>
+<h2>Voting Random Forest</h2><div id="votes"></div><p id="importance" class="note"></p></div>
+<div><h2>Confusion matrix</h2>
+<table class="compare matrix"><thead><tr><th>Aktual</th><th>N</th><th>U</th><th>M</th><th>B</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="note">Kolom prediksi berurutan dari Normal, Unbalance, Misalignment hingga Bearing fault. Diagonal menunjukkan prediksi benar.</p></div></section>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<p>Pilih RBF SVM dan geser gamma. Amati perubahan wilayah keputusan di sekitar titik latih. Kurangi sampel gangguan dan periksa kelas yang paling sering tertukar. Bandingkan dengan hasil voting Random Forest pada titik yang sama.</p>
+<p>Setiap kelas gangguan memiliki jumlah sampel sesuai penggeser. Kelas normal tetap memiliki 24 sampel awal. Tambahkan hingga 40 titik manual. Mengubah fitur, noise, atau jumlah sampel membuat ulang data.</p></section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Data sintetis meniru sebaran empat fitur getaran. RMS mewakili amplitudo efektif, kurtosis menggambarkan bentuk distribusi, crest factor membandingkan puncak dengan RMS, dan frekuensi menunjukkan komponen dominan. Fitur dibangkitkan langsung dari distribusi per kelas. Simulasi ini tidak mendiagnosis mesin nyata.</p>
+<div class="math">z_j=(x_j-\mu_j)/\sigma_j</div>
+<p>Rata-rata μ dan simpangan baku σ berasal dari data latih. Semua model menerima dua fitur terstandar yang sama.</p>
+<div class="math">p_k=\frac{\exp(w_k^\top z+b_k)}{\sum_j\exp(w_j^\top z+b_j)}</div>
+<p>Multinomial Logistic Regression memilih probabilitas terbesar dari skor linear setiap kelas. Bobot dilatih dengan gradient descent pada cross-entropy.</p>
+<div class="math">f_k(z)=b_k+\sum_i \alpha_i y_i K(z_i,z)</div>
+<p>Support Vector Machine (SVM) melatih satu pemisah per kelas terhadap kelas lainnya. Label biner y bernilai +1 atau −1. Bobot α dibatasi oleh C. Model memilih skor f terbesar. Margin kelas pilihan berada pada f = ±1.</p>
+<div class="math">K_{\rm linear}(u,v)=u^\top v</div>
+<div class="math">K_{\rm RBF}(u,v)=\exp(-\gamma\lVert u-v\rVert^2)</div>
+<p>Kernel linear menggunakan hasil kali titik. Pada Radial Basis Function (RBF), gamma yang lebih besar mempersempit pengaruh tiap sampel.</p>
+<div class="math">G=1-\sum_k p_k^2</div>
+<p>Decision Tree memilih pemisahan yang menurunkan impuritas Gini paling banyak. Di sini p adalah proporsi kelas pada simpul. Random Forest mengambil sampel dengan pengembalian dan mencoba satu fitur acak per simpul. Suara terbanyak menentukan kelas. Feature importance merangkum penurunan impuritas tertimbang.</p>
+<div class="math">P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}</div>
+<p>Precision mengukur bagian prediksi positif yang benar. Recall mengukur bagian kasus positif yang ditemukan. F1 adalah rata-rata harmonik keduanya. TP berarti positif benar, FP positif keliru, dan FN kasus yang terlewat. Nilai dengan penyebut nol dicatat sebagai nol.</p>
+</section>
+<!-- invitation --><div class="discussion">Ingin mengundang saya membawakan topik ini di kelas atau pelatihan? <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->
+</main><script defer src="../../assets/js/offline.js"></script>
+</body></html>

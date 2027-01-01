@@ -169,14 +169,14 @@ function setupTones(p,update){
  tones.forEach((tone,i)=>{
   const n=i+1,row=document.createElement('div');
   row.className='tone';
-  row.innerHTML='<div class="line"><strong>Sinyal '+n+'</strong><button class="shape" aria-haspopup="dialog" aria-label="Bentuk sinyal '+n+'">Sinus</button></div><div class="tone-data"></div>';
+  row.innerHTML='<div class="line"><strong>Sinyal '+n+'</strong><button class="shape" aria-haspopup="dialog" aria-label="Sinus, bentuk sinyal '+n+'">Sinus</button></div><div class="tone-data"></div>';
   rows.append(row);
   const shape=row.querySelector('button');
   shape.onclick=()=>{
    const picker=el('wavePicker');
    el('waveTitle').textContent='Bentuk sinyal '+n;
    choices('waveTypes',names,tone.shape,j=>{
-    tone.shape=j;shape.textContent=names[j];showFields();picker.close();update();
+    tone.shape=j;shape.textContent=names[j];shape.setAttribute('aria-label',names[j]+', bentuk sinyal '+n);showFields();picker.close();update();
    });
    picker.onclick=e=>{if(e.target===picker&&e.target.getBoundingClientRect().top>e.clientY)picker.close()};
    picker.showModal();

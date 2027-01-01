@@ -5,8 +5,6 @@
  #play .brand:after { content:'Maristya'; font-size:14px; margin-left:6px }
  #play .tools { gap:8px }
  #about { padding-block:32px }
- #about .contact { margin:18px 0 }
- #about .social { margin-top:12px }
 }
 .reading-actions,.repeat nav { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px }
 .repeat a,.reading-actions button,.reading-title button { color:var(--electric); font-weight:600 }
@@ -173,7 +171,6 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
  #about .research img { width:15px; height:15px }
  #about .research { row-gap:4px }
  #about .research a { font-size:15px; font-weight:500 }
- #about .social { margin-top:6px }
  #play #music[aria-pressed=false] { background:transparent }
  .tuning .results { border-top:0 }
  section:has(> .tuning) > figure { align-self:center }
@@ -336,4 +333,22 @@ body:has(.reading-actions) main > article { font-size:calc(16px * var(--read-sca
 @media(max-width:360px) and (orientation:portrait){
  #play .panel{column-gap:10px}
  #play .panel .row:not(.final-score) :is(b,output,#metric){font-size:12px}
+}
+
+main .discussion {
+  margin-top:var(--divider-gap, 24px); padding-top:var(--divider-gap, 24px);
+  border-top:1px solid var(--line); color:var(--ink); font:400 15px/1.6 var(--body);
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:0 12px; text-wrap:pretty;
+}
+main .discussion a {
+  display:inline-flex; align-items:center; gap:5px; min-height:44px;
+  color:var(--electric); font:600 15px/1.5 var(--body); text-decoration:none;
+}
+main .discussion a:is(:hover,:focus-visible) { color:var(--accent); text-decoration:none }
+@media(max-width:540px){main .discussion,main .discussion a { font-size:14px }}
+
+/* Align the visible serif strokes with the left edge of the play instructions. */
+@media(min-width:821px) {
+  #play .intro h1 span { position:relative; left:-.045em }
+  #play .intro h1:not(.identity) span+span { left:-.035em }
 }

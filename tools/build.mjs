@@ -27,6 +27,8 @@ ${masks.join('\n')}
 ${classes.join('\n')}
 `);
 
+const appVersion=read('VERSION').trim();
+if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(appVersion))throw Error('Invalid VERSION');
 const works=JSON.parse(read('data/karya.json'));
 const references=JSON.parse(read('data/sitasi.json'));
 const localPages=works.filter(w=>w.url.startsWith('artikel/')||w.url.startsWith('lab/'));
@@ -48,14 +50,13 @@ for(const w of additions)w.added??=++serial;
 const recent=(a,b)=>(b.added||0)-(a.added||0);
 const labGroups={games:'Games & Puzzles',science:'Science Experiments',signature:'Signature'};
 const labTypes={Interaktif:'Interactive',Simulasi:'Simulation',Refleks:'Reflexes',Logika:'Logic',Strategi:'Strategy'};
-// The first Games & Puzzles entry is also the preview on Semua.
-const labOrder=(a,b)=>(a.labOrder??Infinity)-(b.labOrder??Infinity);
-const group=k=>works.filter(w=>w.kind===k).sort(k==='lab'?labOrder:(a,b)=>recent(a,b)||b.year-a.year);
+const group=k=>works.filter(w=>w.kind===k).sort((a,b)=>recent(a,b)||b.year-a.year);
 for(const lab of group('lab')){
  if(!labGroups[lab.labGroup]||!labTypes[lab.type])throw Error('Unknown Lab group or type: '+lab.id);
 }
-const eligible=w=>w.kind!=='lab'||w.labGroup==='games';
-const featured=group('lab').find(eligible);
+// One preview across both groups, independent of the game list order.
+const featured=group('lab').find(w=>['games','science'].includes(w.labGroup));
+if(!featured)throw Error('Missing Lab preview');
 function connections(w){
  if(w.kind!=='lab')return '';
  const links=(w.related||[]).map(id=>{
@@ -86,16 +87,25 @@ function entry(w,en=false,hidden=false,sameYear=false){
  }[w.id];
  const visual=preview?'<img class="mini-auv" src="'+esc(w.url+preview)+'" width="960" height="400" alt="" loading="lazy">':w.id==='artikel-1'?'<div class="mini-chart" aria-label="Daya 1310 nm di jalur tujuan"><span>2D</span><meter value="99.67" max="100" aria-label="Simulasi 2D"></meter><span>99,67%</span><span>3D</span><meter value="64.70" max="100" aria-label="Simulasi 3D"></meter><span>64,70%</span></div>':'';
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
+ const venue=w.kind==='publication'?'<p class="venue"><cite>'+esc(w.detail)+'</cite></p>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
  return `<article id="${w.id}"${sameYear?' class="same-year"':''}${w===featured?' data-featured':''}${hidden?" hidden":""}${!en&&(project||w.short)?' data-short="'+esc(project?[w.short,w.type].filter(Boolean).join(' '):w.short)+'"':''}>
           <div class="meta"><time>${w.year}</time> ${project&&w.role?'<span lang="en">'+esc(w.role)+'</span>':esc(w.type)}</div>
-          <div>${illustration(w)}${project?'':'<h3>'+link+'</h3>'}${!project&&w.kind!=='publication'&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${project?projectInfo(w,en,link):'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
+          <div>${illustration(w)}${project?'':'<h3>'+link+'</h3>'}${venue}${!project&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${project?projectInfo(w,en,link):venue?'':'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
         </article>`;
+}
+function expertise(en){
+ const text=en?
+  'As an Insinyur Profesional Madya (IPM), I design and integrate industrial instrumentation and control systems. At a fuel terminal, I connected flowmeters and batch controllers to the filling system and integrated the PLC with the ERP system. At a sugar mill, I integrated vacuum pan controls with the existing ABB system.</p><p>My experience includes Schneider Electric and Siemens equipment, PLC programming, HMI and SCADA development, OPC integration, process historians and automated reporting. I also prepare tender proposals, detailed engineering design (DED) documents and drawings in AutoCAD, conduct FAT and SAT, commission systems and train engineers and operators.':
+  'Sebagai Insinyur Profesional Madya (IPM), saya merancang dan mengintegrasikan sistem instrumentasi dan kendali untuk industri. Di terminal bahan bakar, saya menghubungkan flowmeter dan batch controller dengan sistem pengisian serta mengintegrasikan PLC dengan ERP. Di pabrik gula, saya memadukan kendali vacuum pan dengan sistem ABB yang sudah beroperasi.</p><p>Saya berpengalaman dengan perangkat Schneider Electric dan Siemens, pemrograman PLC, pengembangan HMI dan SCADA, integrasi OPC, historian, serta pelaporan otomatis. Lingkup pekerjaan saya juga mencakup proposal tender, detailed engineering design (DED), gambar teknik di AutoCAD, FAT, SAT, commissioning, dan pelatihan bagi engineer dan operator.';
+ return '<div class="project-expertise"><p>'+text+'</p></div>';
 }
 function rowsFor(items,en,limit){
  if(items[0]?.kind==='lab'){
    return Object.entries(labGroups).map(([key,label])=>{
-     const rows=items.filter(w=>w.labGroup===key)
+     const members=items.filter(w=>w.labGroup===key);
+     if(key==='games')members.sort((a,b)=>(b.labOrder??Infinity)-(a.labOrder??Infinity));
+     const rows=members
        .map(w=>en?englishEntry(w):entry(w,false,w!==featured)).join('\n');
      return `<div class="lab-group" data-group="${key}" role="group" aria-label="${esc(label)}">
           <div class="lab-label">${esc(label)}</div>
@@ -107,20 +117,20 @@ function rowsFor(items,en,limit){
 }
 let previewCount=0;
 const sectionPattern=/<section data-category="([^"]+)"[^>]*>[\s\S]*?<\/section>/g;
-let archive=previous.replace(sectionPattern,(section,key)=>{
+let archive=previous.replace(/<div class="project-expertise">.*?<\/div>\n        /g,'').replace(sectionPattern,(section,key)=>{
  const first=key==='lab'?section.indexOf('</h2>')+5:section.indexOf('<article'),last=section.lastIndexOf('</article>');
  if(first<0||!group(key).length)throw Error(key);
  const items=group(key);
- const limit=Number(section.match(/data-preview="(\d+)"/)?.[1] || 3);
- previewCount+=Math.min(limit,items.filter(eligible).length);
+ const limit=key==='lab'?1:Number(section.match(/data-preview="(\d+)"/)?.[1] || 3);
+ previewCount+=Math.min(limit,items.length);
  const label=section.match(/<h2>(.*?)<\/h2>/)[1].toLowerCase();
- const rows=rowsFor(items,false,limit);
+ const rows=(key==='projects'?expertise(false)+'\n        ':'')+rowsFor(items,false,limit);
  const more='<a class="more full-list" href="#'+key+'" aria-label="Lihat semua '+label+' ('+items.length+')">Lihat semua ('+items.length+')</a>';
- if(key==='lab')return section.slice(0,first)+'\n        '+rows+'\n        '+more+'\n      </section>';
+ if(key==='lab')return section.slice(0,first).replace(/data-preview="\d+"/,'data-preview="'+limit+'"')+'\n        '+rows+'\n        '+more+'\n      </section>';
  const tail=section.slice(last+10).replace(/\s*<a class="more full-list"[^>]*>.*?<\/a>/,'');
  return section.slice(0,first)+rows+'\n        '+more+tail;
 });
-archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.filter(eligible).length+' entri</span>');
+archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' entri</span>');
 if(additions.length)write('data/karya.json',JSON.stringify(works,null,2)+'\n');
 write('karya.html',archive);
 const types={
@@ -140,7 +150,7 @@ function englishEntry(w,sameYear=false){
    months.forEach((m,i)=>detail=detail.replaceAll(m,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i]));
  }
  return entry({...w,title:original?w.title:w.en,type:w.typeEn||types[w.type]||w.type,url:link,
-   summary:'',detail},true,false,sameYear);
+   summary:w.kind==='publication'?w.summaryEn:'',detail},true,false,sameYear);
 }
 // English uses the archive's components, with permanent sections and fragment links.
 const areas={publication:'Publications',copyright:'Patents and copyright',projects:'Projects',record:'Professional Record',artikel:'Articles',lab:'Lab'};
@@ -148,7 +158,7 @@ const sections=Object.entries(areas).map(([kind,label])=>{
  const hint=['artikel','lab'].includes(kind)?'<p class="language-note">Full '+(kind==='lab'?'experiments':'articles')+' open in Indonesian.</p>':'';
  return `<section id="${kind}" data-category="${kind}">
         <div class="section-title"><h2>${label}</h2>${hint}</div>
-        ${rowsFor(group(kind),true)}
+        ${kind==='projects'?expertise(true):''}${rowsFor(group(kind),true)}
       </section>`;
 });
 const header=archive.slice(archive.indexOf('<header'),archive.indexOf('</header>')+9)
@@ -171,7 +181,7 @@ ${style}
   <main>
     <div class="mast">
       <h1>Research &amp; <span>Engineering</span><b>.</b></h1>
-      <p>At Indonesia’s National Research and Innovation Agency (BRIN), I use fiber optic sensors to measure vibrations from underwater robot thrusters. I studied Engineering Physics at ITB and am pursuing a master’s in Electrical Engineering at Universitas Indonesia.</p>
+      <p>I am a scientist at Indonesia’s National Research and Innovation Agency (BRIN), where I use fiber optic sensors to study hydrodynamics and underwater acoustics. I also have experience in control systems and industrial automation. I earned my bachelor’s degree in Engineering Physics from Institut Teknologi Bandung and am currently pursuing a master’s degree in Electrical Engineering at Universitas Indonesia.</p>
       <div class="scholar" role="group" aria-label="Google Scholar metrics">
         <span><strong>20</strong> citations</span><span><strong>3</strong> h-index</span><span><strong>0</strong> i10-index</span>
       </div>
@@ -184,7 +194,7 @@ ${style}
     <div id="catalog" class="focused">${sections.join('\n      ')}</div>
   </main>
   <footer class="closing">
-    <div><h2>Let’s talk<span>.</span></h2><p>I welcome collaborations in photonics and signal processing.</p></div>
+    <div><h2>Let’s talk<span>.</span></h2><p>Contact me about research collaborations, guest lectures, technical training or industrial automation projects.</p></div>
     <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a>
     <small>© 2026 Maristya Rahmadiansyah. All rights reserved.</small>
   </footer>
@@ -199,9 +209,9 @@ ${style}
 </body>
 </html>`);
 const pages=[
- ['',author,'Maristya Rahmadiansyah, ilmuwan BRIN, mengukur getaran robot bawah air dengan sensor serat optik. Jelajahi publikasi, artikel, dan eksperimen fotonika.'],
+ ['',author,'Maristya Rahmadiansyah, ilmuwan BRIN di bidang sensor serat optik, hidrodinamika dan akustik bawah air. Berpengalaman dalam otomasi industri, PLC dan SCADA.'],
  ['karya.html','Riset dan Rekayasa | '+author,'Publikasi, paten, hak cipta, proyek, artikel dan eksperimen Maristya Rahmadiansyah tentang fotonika, otomasi dan akustik bawah air.'],
- ['en/','Research and engineering | '+author,'Optical sensing, underwater vibrations and signal analysis. Research, projects and experiments by Maristya Rahmadiansyah at BRIN.'],
+ ['en/','Research and engineering | '+author,'Maristya Rahmadiansyah, BRIN scientist working on fiber optic sensing, hydrodynamics and underwater acoustics, with experience in industrial automation.'],
  ...localPages.map(w=>[w.url,w.title+' — '+author,w.detail,w])
 ];
 for(const [path,title,desc,w] of pages){
@@ -235,12 +245,16 @@ for(const [path,title,desc,w] of pages){
    {'@type':item.kind==='artikel'?'Article':item.labGroup==='games'?'VideoGame':'LearningResource',name:item.title,url:base+item.url}
  })):null;
  const meta=metadata({path,title,desc,w,source:s,listing});
- if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=27">\n</head>');
+ if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=30">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout42').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work36').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=27').replace(/reading\.js\?v=\w+/g,'reading.js?v=work27');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout47').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work37').replace(/css\/research\.css\?v=\d+/g,'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work27');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- if(f==='index.html')s=s.replace('game.css?v=layout21','game.css?v=signal5');
+ if(f==='index.html'){
+  if(!s.includes('<small id="app-version">'))throw Error('Missing profile version');
+  s=s.replace('game.css?v=layout21','game.css?v=signal5')
+     .replace(/<small id="app-version">[^<]*<\/small>/,'<small id="app-version">v'+appVersion+'</small>');
+ }
  s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal15');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  s=s.replace(/(icons\/scientist\.svg)(?:\?v=\w+)?(?:#light)?/g,'$1?v=paraf1');
@@ -250,6 +264,10 @@ for(const [path,title,desc,w] of pages){
     .replace(/icons\/ui\/icons\.css(?:\?v=\w+)?/g,'icons/ui/icons.css?v=3');
  const appRoot=en?'../':root;
  if(article||w?.labGroup==='science'){
+   const invite=article?'Ingin mendiskusikan metode atau hasil dalam artikel ini?':'Ingin mengundang saya membawakan topik ini di kelas atau pelatihan?';
+   const end=article?'</article>':'</main>';
+   s=s.replace(/<!-- invitation -->[\s\S]*?<!-- end invitation -->\n?/g,'')
+      .replace(end,'<!-- invitation --><div class="discussion">'+invite+' <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->\n'+end);
   s=s.replace(/<!-- formula -->[\s\S]*?<!-- end formula -->\n?/g,'')
      .replace(/<link rel="stylesheet" href="\.\.\/\.\.\/assets\/css\/game\.css/, `<!-- formula -->
 <link rel="stylesheet" href="../../assets/css/formula.css?v=2">
@@ -258,11 +276,14 @@ for(const [path,title,desc,w] of pages){
 <link rel="stylesheet" href="../../assets/css/game.css`)
      .replace('article.js?v=work24','article.js?v=work25')
      .replace(/article\.css\?v=layout\d+/g,'article.css?v=layout19')
-     .replace(/science-layout\.css\?v=\w+/g,'science-layout.css?v=formula2')
+     .replace(/science-layout\.css\?v=\w+/g,'science-layout.css?v=editorial2')
      .replace(/(experiment\.(?:js|css)|"lab\.js|lab\.css)\?(?:response|v)=\w+/g,'$1?v=formula1');
+  if(w?.id==='lab-30')s=s.replace('lab.js?v=formula1','lab.js?v=tank2').replace(/(station.css|process.js)(?:\?v=\w+)?"/g,'$1?v=tank3"');
+  if(w?.id==='lab-25')s=s.replace('lab.js?v=formula1','lab.js?v=editorial1');
  }
  s=s.replace(/<!-- app -->[\s\S]*?<!-- end app -->\n?/g,'')
    .replace('</head>',`<!-- app -->
+<meta name="application-version" content="${appVersion}">
 <link rel="manifest" href="${appRoot}manifest.webmanifest">
 <link rel="apple-touch-icon" href="${appRoot}assets/icons/mr-180.png">
 <meta name="theme-color" content="#006b68">

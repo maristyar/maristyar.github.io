@@ -199,7 +199,7 @@ el('mix').onclick=()=>setup(variant,true);
 el('home').onclick=()=>view.reset(false,false,model.pyramid);
 el('home').onpointerup=e=>{if(e.pointerType==='touch')view.reset(false,false,model.pyramid)};
 el('letters').onclick=()=>{stop();labels=!labels;el('letters').setAttribute('aria-pressed',labels);render()};
-el('rate').onclick=()=>{rate=rate===1?2:rate===2?.5:1;el('rate').textContent=String(rate).replace('.',',')+'×'};
+el('rate').onclick=()=>{rate=rate===1?2:rate===2?.5:1;el('rate').textContent=String(rate).replace('.',',')+'×';el('rate').setAttribute('aria-label',el('rate').textContent+' Kecepatan animasi')};
 el('auto').onclick=()=>{
   if(playing){stop();render();return}
   if(request)return;

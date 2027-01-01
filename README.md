@@ -8,6 +8,47 @@ Situs statis berbahasa Indonesia dengan katalog bahasa Inggris. Beranda memuat e
 
 Jangan gunakan titik tengah (U+00B7) sebagai pemisah atau ornamen di mana pun, termasuk pada halaman, kartu, tombol, status permainan, metadata, templat, dan dokumentasi. Gunakan kalimat singkat, tanda baca yang sesuai, atau jarak antarelemen. Pengecualian hanya untuk rumus dan notasi yang memang memerlukan simbol tersebut.
 
+Sejajarkan pengantar Proyek dengan tepi dalam kartu pertama dan ikon paling kanan melalui --project-inset. Pertahankan nama aksesibel ikon sosial tanpa label hover. Gunakan tombol bergaris untuk kontak LinkedIn dan tautan visual dengan ikon unduh untuk pemasangan aplikasi. Cantumkan nama lengkap konferensi dan singkatannya di katalog Indonesia dan Inggris. Pada Publikasi, letakkan nama jurnal atau konferensi dalam huruf miring di bawah judul, lalu ringkasan dengan teks utama. Samakan isi profil kedua bahasa. Targetkan tiga baris deskripsi profil Indonesia pada desktop dan biarkan teks mengalir di ponsel. Gunakan --profile-gap untuk jarak antarkelompok tautan, pemasangan aplikasi, dan navigasi kembali.
+
+Profil dan Karya mengarahkan kontak profesional ke LinkedIn. Sesuaikan ajakan diskusi dengan kategori. Di akhir artikel dan simulasi, gunakan satu tautan teks tanpa banner. Hanya cantumkan kontribusi personal yang telah dikonfirmasi.
+
+## Rilis
+
+[VERSION](VERSION) menjadi acuan nomor versi di metadata dan di bawah Kembali ke awal pada Profil. Footer Karya tidak mengulang versi. Pertahankan jarak 24 px di atas dan di bawah kedua CTA utama pada desktop dan ponsel. Lima kelompok dari Publikasi & riset hingga versi memakai `--profile-gap` sebesar 16 px atau 6 px pada layar hingga 480 px. Saat Pasang aplikasi tampil, sisakan 4 px di atas dan bawah area sentuh 44 px pada desktop dan 0 px di ponsel. Pertahankan jarak internal label dan tautan.
+
+Gunakan Git Bash di `/c/xampp/htdocs/mr`, branch `master`, dengan akses push ke `origin`. Siapkan Git, Node.js 24, Chrome atau Edge, Python dan NumPy. Pasang Playwright sekali per komputer dengan `npm install --no-save --package-lock=false playwright`.
+
+### Rilis pertama
+
+Periksa daftar perubahan terlebih dahulu. Perintah kedua menyertakan semua perubahan lokal, termasuk penghapusan dan berkas baru yang tidak diabaikan Git.
+
+```bash
+node tools/release.mjs initial --dry-run
+node tools/release.mjs initial
+```
+
+### Pembaruan tanpa ganti versi
+
+```bash
+node tools/build.mjs && git add -A && git commit -m "Tambah artikel" && git push
+```
+
+Cache offline mengikuti isi berkas. Commit ini tetap tercatat saat rilis berikutnya.
+
+### Rilis berikutnya
+
+```bash
+git add -A && git commit -m "fix: Rapikan jarak profil" && node tools/release.mjs patch
+```
+
+Pilih `patch` untuk perbaikan, `minor` untuk fitur baru yang kompatibel, atau `major` untuk perubahan yang memutus kompatibilitas. Dari 1.0.0 hasilnya masing-masing 1.0.1, 1.1.0 atau 2.0.0. Jika perubahan sudah di-commit, cukup jalankan perintah rilis. Tambahkan `--dry-run` untuk pratinjau lokal tanpa build atau push.
+
+Awalan pesan commit opsional. Gunakan `feat`, `fix`, `perf`, `style`, `content`, `docs`, `refactor`, `test`, `build`, `ci`, `chore` atau `revert` diikuti titik dua untuk mengelompokkan catatan. Contoh `fix(lab): Rapikan tabel` dan `feat!: Ubah format data`. Pesan biasa masuk ke Perubahan lain. Skrip memakai judul commit sejak tag terakhir, kecuali merge. Anda menentukan kenaikan versi lewat perintah rilis.
+
+Skrip mengelola VERSION dan [CHANGELOG.md](CHANGELOG.md), menjalankan build dan pengujian pada salinan sementara, membuat commit dan annotated tag, lalu mengirim master dan tag bersama lewat `git push --atomic`. Tidak perlu push terpisah. Jika push gagal setelah tag lokal dibuat, perbaiki akses atau koneksi dan jalankan `node tools/release.mjs retry` tanpa menambah commit. Periksa deployment GitHub Pages setelah push. Skrip tidak membuat halaman GitHub Releases.
+
+Jalankan `node tools/verify.mjs` untuk pengujian situs lokal dan `node tools/check-release.mjs` untuk simulasi alur Git dengan repositori sementara.
+
 ## Mulai lokal
 
 Gunakan PowerShell dari direktori utama proyek. Dengan Apache XAMPP pada port 8080, buka [Beranda](http://localhost:8080/mr/), [Profil](http://localhost:8080/mr/#about), [Karya](http://localhost:8080/mr/karya.html#semua), atau [English](http://localhost:8080/mr/en/).
@@ -25,6 +66,8 @@ Untuk melihat situs yang sudah ada, cukup jalankan server. Jika Apache tidak akt
 **Kapan perlu build?** Jalankan setelah mengubah data katalog, sitasi, metadata, atau templat Inggris. Untuk perubahan CSS dan JavaScript biasa, muat ulang halaman dan periksa versi aset. Build menulis langsung ke file proyek. Tinjau perubahan lokal sebelum menjalankannya. Jika proses terhenti, sebagian file mungkin sudah berubah.
 
 ## Peta file
+
+Simpan aset khusus eksperimen di folder halamannya. Di `lab/shared/`, `science-base.css` mengatur tata letak dasar simulasi, `ml.js` dan `ml.css` dipakai bersama oleh lab regresi dan klasifikasi. ANN dan CNN memakai `network.js`, `flow.js`, serta `image-classifier.js`. Keduanya berbagi `neural.css` dengan Signal Forecasting. Model dan data latih masing-masing tetap terpisah.
 
 | Yang ingin diubah | Sumber yang disunting |
 | --- | --- |
@@ -67,7 +110,7 @@ Salin satu objek sejenis di `data/karya.json`. Ganti ID, isi, dan relasinya. Gun
 | Artikel | `artikel` | `artikel-1` | 1 |
 | Lab | `lab` | `lab-1` | 1 |
 
-Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Untuk menyisipkan kartu di antara dua entri, tetapkan nilai di antaranya, khusus untuk kategori selain Lab. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Di Semua, hanya Lab dengan `labGroup: "games"` yang tampil, termasuk saat mencari atau memilih tahun. Tanpa filter, kartu Lab menampilkan gim pertama di Games & Puzzles. Saran Cari karya mencakup semua kategori, termasuk Science Experiments dan Signature. Gunakan panah dan Enter untuk membuka pilihan, atau Escape untuk menutup saran.
+Saat menjalankan `node tools/build.mjs`, ID baru dibandingkan dengan katalog di `karya.html` dan otomatis mendapat nomor urut `added` di `data/karya.json`. Biarkan build mengisi kolom ini. Untuk menyisipkan kartu di antara dua entri, tetapkan nilai di antaranya, khusus untuk kategori selain Lab. Jika beberapa entri ditambahkan sekaligus, entri terakhir di JSON menjadi yang terbaru. Mengedit judul atau isi dengan ID yang sama mempertahankan urutannya. Di Semua, tampilkan satu pratinjau Lab terbaru dari gabungan Games & Puzzles dan Science Experiments. Pencarian dan filter tahun mencakup seluruh kelompok. Dahulukan Games & Puzzles, lalu Science Experiments dan Signature. Saran Cari karya mencakup semua kategori, termasuk Science Experiments dan Signature. Gunakan panah dan Enter untuk membuka pilihan, atau Escape untuk menutup saran.
 
 Di Semua, urutan visual kartu adalah Publikasi, Lab, Artikel, Paten dan Hak Cipta, Proyek, lalu Rekam Jejak. Untuk kategori selain Lab, kedua bahasa mengutamakan nomor penambahan terbaru. Entri lama tanpa nomor mengikuti tahun terbaru, lalu urutan JSON.
 
@@ -104,12 +147,12 @@ Untuk publikasi gunakan URL DOI lengkap. Kunci di `data/sitasi.json` harus sama 
 3. Untuk Lab bertingkat, daftarkan konsep dan prediksi di `lab/the-laser-labyrinth/konsep.js`. Gunakan kunci progres unik. Jumlah level bawaan adalah 10. The Laser Labyrinth memakai 42 level melalui atribut `data-levels` pada `.tuning`. Level berikutnya terbuka setelah berhasil. [Mesin optik](lab/the-laser-labyrinth/optics.js) membangun jalur valid sebelum mengacak rakit. Tujuh bab mengenalkan pantulan, kaca transparan, diagonal dan cermin tetap, pembagi sinar, prisma, filter, lalu gabungan komponen. Target putaran tidak membatasi permainan. Petunjuk mencari solusi terpendek dari posisi terkini. Ketuk nomor level untuk bermain Endless. Papan dan kesulitan Endless berlaku selama sesi halaman. Jalankan `node tools/test-laser.cjs` untuk menguji 42 level, 500 seed Endless, petunjuk, Urungkan, dan perpindahan mode.
 4. Tambahkan aturan penyelesaian Lab baru di `tools/test.cjs`. Tes tampilan mengikuti katalog otomatis, sedangkan tes solusi memiliki daftar Lab tersendiri.
 
-Gunakan `labGroup` untuk kategori dan `labOrder` untuk urutan di dalamnya. Build memakai susunan yang sama pada halaman Indonesia dan Inggris. Semua otomatis menampilkan gim pertama sesuai `labOrder` terkecil. Entri tanpa nomor berada di akhir kelompok. Ukuran judul dalam satu daftar tetap seragam.
+Gunakan `labGroup` untuk kategori. Urutan Games & Puzzles mengikuti `labOrder` dari besar ke kecil pada kedua bahasa. Science Experiments mengikuti `added` terbesar terlebih dahulu. Pratinjau di Semua memilih `added` terbesar dari gabungan kedua kelompok, terlepas dari urutan manual.
 
 | Kategori | labGroup | Urutan |
 |---|---|---|
-| Games & Puzzles | `games` | Beneath the Reef, The Laser Labyrinth, Chasing the Light, The Freight Line, The Logic Factory, Three in a Row, The Power of Two, The Sixty-Four Squares, Twist by Twist |
-| Science Experiments | `science` | Pendulum Terbalik |
+| Games & Puzzles | `games` | The Power of Two, The Logic Factory, The Sixty-Four Squares, Twist by Twist, The Freight Line, Chasing the Light, Beneath the Reef, The Laser Labyrinth, Three in a Row |
+| Science Experiments | `science` | Machine Fault Classification, Sensor Calibration, Signal Forecasting, Fashion Classification, Handwritten Digit Recognition, Mini PLC & SCADA, Acoustic Beamforming, Signal Processing, Fiber Bragg Grating, Diplexer DC, Pendulum Terbalik |
 | Signature | `signature` | From Noise to Knowledge |
 
 Pilih label `type` dari Interaktif, Simulasi, Refleks, Logika, atau Strategi sesuai aktivitas utama. Simpan topik dan judul lama dalam `short` agar tetap bisa dicari.
@@ -125,6 +168,20 @@ Pada tahap penyaringan, sapuan cepat dapat menghilangkan sinyal. Target minimum 
 Pastikan area bermain beserta kontrolnya muat satu layar ponsel tanpa menggulir. Gunakan `lab/panel.js` dan `lab/lab.css` untuk dialog dan pemilih bergaya kategori. Di ponsel, kelompokkan Petunjuk, Konsep, Prediksi, Ulangi, dan Kembali ke level 1 dalam Menu. Tampilkan kontrol permainan dan tombol lanjut langsung. Gunakan label reguler dan ruang antarbagian 12–24 px sesuai tinggi layar. Teks panjang hanya bergulir di dalam panel. Hindari alert, prompt, confirm, dan select bawaan peramban.
 
 **Science Experiments**
+
+[Signal Forecasting](lab/signal-forecast/index.html) membandingkan Long Short-Term Memory dan Gated Recurrent Unit, masing-masing satu lapisan dengan 10 unit. Jaringan awal dilatih pada deret sintetis. Browser menerima 32 sampel dan memprediksi 1–24 langkah secara autoregresif. Latihan opsional hanya memakai 31 pasangan pengamatan untuk mengubah bobot keluaran. Untuk gambar bebas, tampilkan prediksi tanpa galat karena tidak ada acuan.
+
+[Machine Fault Classification](lab/machine-fault-classification/index.html) memakai empat kelas getaran sintetis. Pilih dua fitur untuk membandingkan Logistic Regression, Linear SVM, RBF SVM, Decision Tree dan Random Forest. Sampel manual hanya masuk ke data latih. Sebanyak 120 data uji dihasilkan dengan seed terpisah. Margin adalah kontur skor ±1 kelas pilihan. Importance berasal dari penurunan Gini tertimbang.
+
+[Sensor Calibration](lab/sensor-calibration/index.html) menyimulasikan kalibrasi FBG dengan Ordinary Least Squares, Ridge, Lasso dan Elastic Net. Statistik standardisasi hanya dihitung dari sampel latih. Semua model dibandingkan pada 100 sampel uji yang sama. Keduanya memakai `lab/shared/ml.js` untuk interaksi dan grafik. Data sintetis hanya untuk pembelajaran. Jalankan `node tools/test-ml.cjs` untuk memeriksa model dengan kasus terkontrol.
+
+[Fashion Classification](lab/digit-cnn/index.html) mempertahankan URL lama. CNN dilatih pada [Fashion-MNIST dari Zalando Research](https://github.com/zalandoresearch/fashion-mnist) yang disimpan di `tools/datasets/fashion-mnist/`. Skrip `tools/fashion.py` mengunduh data jika belum tersedia dan memverifikasi checksum. Latihan browser memakai 1.000 gambar latih dan 200 gambar uji dari sepuluh kelas. Gunakan Tambah dan Hapus pada kisi 28 × 28 untuk mengedit contoh atau gambar sendiri. CNN memakai enam kernel 5 × 5, stride 2, ReLU, max pooling 2 × 2, dan softmax. Latihan di browser hanya mengubah lapisan keluaran. ANN dan CNN berbagi kanvas 28 × 28, animasi forward pass, dan kontrol latihan 1–300 epoch. Kisi berada di CSS agar tidak masuk ke data piksel. Hormati preferensi pengurangan gerak.
+
+Jalankan `python tools/train-labs.py` untuk melatih CNN, LSTM, dan GRU dengan NumPy. Argumen `cnn` atau `sequence` memilih satu eksperimen. Jalankan `node tools/test-ann.cjs` untuk membandingkan jumlah prediksi benar ANN dan CNN dengan NumPy, sekaligus menguji ramalan dan rentang gate. Lanjutkan dengan `node tools/build.mjs` agar cache offline diperbarui.
+
+[Handwritten Digit Recognition](lab/handwritten-digit-recognition/index.html) menggunakan satu hidden layer dengan arsitektur 784 → 10 (ReLU) → 10 (softmax). Jalankan `python tools/train-ann.py` dengan NumPy untuk melatih ulang pada 60.000 contoh dan menguji 10.000 contoh dari `tools/datasets/mnist/mnist.npz`. Skrip mengunduh MNIST jika belum tersedia dan memeriksa SHA-256. Verifikasi dengan `node tools/test-ann.cjs`, lalu jalankan `node tools/build.mjs`. Browser menjalankan operasi matriks langsung dalam JavaScript tanpa ONNX. Untuk latihan offline, `weights.js` menyertakan bobot, 1.000 contoh latih dan 200 contoh uji. Dataset lengkap tetap di folder tools.
+
+[Mini PLC & SCADA](lab/mini-plc-scada/index.html) menyimulasikan aliran massa keluar tangki air 1.000 kg. Tangki mulai kosong. LSL aktif pada ≤10% dan pulih pada 13%. LSH aktif pada ≥90% dan pulih pada 87%. Faceplate FIC-101 menampilkan SP, PV, MV dan parameter PID. PLC membaca LSL, LSH, dan Coriolis setiap 50 ms. LT-101, PT-101, dan TT-101 menampilkan level, tekanan sebelum katup, dan suhu campuran pada tren 60 detik. Controller PID memakai turunan PV terfilter dan anti-windup. Uji neraca massa, trip, interlock, dan pemulihan dengan `node tools/test-plc.cjs`. Model berjalan lokal tanpa koneksi ke perangkat industri.
 
 [Fiber Bragg Grating](lab/fiber-bragg-grating/index.html) menghitung refleksi dan transmisi 1–5 kisi seragam dengan Coupled Mode Theory. WDM menggunakan pendekatan perkalian transmisi tanpa pantulan berulang. Setiap sensor memiliki periode, indeks efektif, panjang, modulasi, suhu dan regangan tersendiri. [Signal Processing](lab/signal-processing/index.html) menggabungkan hingga lima sinus, gelombang persegi, chirp atau impuls dalam satu detik pada 512, 1.024 atau 2.048 Hz. Bandingkan FFT, spectrogram STFT dan scalogram CWT Morlet. Window berlaku untuk FFT tampilan dan STFT. Low-Pass Filter dan Notch Filter memakai FFT blok asli. [Acoustic Beamforming](lab/acoustic-beamforming/index.html) membandingkan estimasi arah Delay-and-Sum, MVDR dan MUSIC pada data satu sumber sintetis dengan 96 snapshot. Fokus manual hanya memengaruhi pola penerimaan.
 
@@ -159,6 +216,10 @@ Ganti `pendulum-terbalik` dengan nama folder atau ID halaman baru. Langkah prati
 
 ## Perilaku antarmuka
 
+### Navigasi grafik
+
+Pada grafik Sensor Calibration dan Machine Fault Classification, gunakan Tab untuk fokus dan tombol panah untuk memindahkan penanda. Shift memperbesar langkah. Tekan Enter untuk menambah titik. Pada klasifikasi, pilih Tambah data terlebih dahulu. Pada kalibrasi, Page Up dan Page Down memilih titik, lalu Escape melepas pilihan.
+
 ### Konsistensi antarmuka Lab
 
 Gunakan [science-layout.css](lab/science-layout.css) untuk komponen bersama Pendulum Terbalik, Diplexer DC, dan simulasi berikutnya. Muat setelah CSS simulasi. Saat menambah simulasi, sertakan kelas halaman dalam cakupan aturan bersama. Periksa pula [mobile.css](lab/mobile.css) yang dimuat paling akhir oleh build. Simpan aturan khusus permainan satu layar terpisah dari halaman simulasi yang dapat digulir.
@@ -179,7 +240,7 @@ Gunakan [science-layout.css](lab/science-layout.css) untuk komponen bersama Pend
 | Grafik respons | Di ponsel, beri setiap mode keterangan satu baris beserta satuan sumbu. Periksa Sudut, Posisi, Gaya, Lintasan dan Spektrum pada lebar 320 px. Pada desktop, gunakan sisa tinggi panel pengaturan untuk grafik Pendulum. Sisakan 24 px dari tepi bawah tombol dorongan ke garis Perbandingan, termasuk setelah berpindah antara Sistem, Kendali A, dan Kendali B. Untuk mode Stabilisasi dan Swing-up, batas minimum, maksimum, interval, dan jumlah garis grid kedua sumbu wajib sama di desktop dan ponsel untuk data yang sama. Ukuran fisik grafik boleh menyesuaikan layar. Skala Pendulum harus mencakup kedua kurva selama seluruh simulasi dan tetap saat dijeda atau diputar. |
 | Tabel dan rumus | Semua tabel Science Experiments memakai kelas `compare` di `lab/science-layout.css` mengikuti Sensitivitas sensor FBG. Rata tengah, satuan di bawah nama metrik, pemisah horizontal tipis, sorotan hijau hanya untuk baris aktif. Gunakan lebar kolom tetap dan angka tabular. Pada ponsel, tampilkan metrik per baris agar A dan B sejajar. Gunakan lebar yang sama untuk kolom A dan B, ratakan nilainya di tengah, dan letakkan satuan identifikasi pada label metrik. Jaga angka dan pangkat tetap utuh. Render persamaan dan simbol matematis diagram dengan KaTeX lokal. Jelaskan besaran, satuan, asumsi dan batas model. Hindari panah gulir di sisi persamaan. |
 
-Artikel dan Science Experiments menggunakan `assets/css/formula.css` dan `assets/js/formula.js` untuk persamaan blok. Tampilkan satu persamaan per baris di tengah. Hanya artikel yang menampilkan nomor di kanan. Di Lab, tampilkan persamaan tanpa nomor dan gunakan lebar kolom yang sama dengan paragraf (`--reading-width`). Periksa titik tengah rumus terhadap paragraf di sekitarnya. Sesuaikan rumus panjang dengan lebar kolom. Simbol dalam teks dan diagram tidak diberi nomor.
+Artikel dan Science Experiments menggunakan `assets/css/formula.css` dan `assets/js/formula.js` untuk persamaan blok. Tampilkan satu persamaan per baris di tengah. Hanya artikel yang menampilkan nomor di kanan. Di atas 820 px, susun judul di kiri dan narasi di kanan. Untuk lebar 1120 px gunakan 320 px, sela 48 px, dan 752 px. Tabel, grafik dan diagram memakai kedua kolom. Pada lebar 820 px ke bawah gunakan satu kolom. Di Lab, tampilkan persamaan tanpa nomor dan gunakan lebar kolom yang sama dengan paragraf (`--reading-width`). Periksa titik tengah rumus terhadap paragraf di sekitarnya. Sesuaikan rumus panjang dengan lebar kolom. Simbol dalam teks dan diagram tidak diberi nomor.
 
 **Pemeriksaan sebelum menyelesaikan perubahan**
 
@@ -225,7 +286,7 @@ Buka situs lewat HTTPS atau localhost. Pada kunjungan pertama, biarkan situs ter
 
 - Pilih **Pasang aplikasi** di Profil jika browser menawarkan pemasangan. Di iPhone atau iPad gunakan menu Bagikan di Safari lalu Tambahkan ke Layar Utama. Buka aplikasi terpasang sekali saat online dan periksa statusnya.
 - Setelah setiap perubahan konten, aset atau gaya, jalankan `node tools/build.mjs` dan sertakan hasil build dalam publikasi. [Manifest](manifest.webmanifest) memakai jalur relatif agar berfungsi di akar situs maupun di subfolder. Simpan [sw.js](sw.js) di akar proyek. File ini dihasilkan dari [service-worker.js](tools/service-worker.js) dan [offline-build.mjs](tools/offline-build.mjs).
-- Build menghasilkan versi berdasarkan SHA-256 isi file. Service worker memakai ulang aset yang sama, mengunduh perubahan dan memeriksa integritas setiap unduhan. Jika pembaruan gagal, versi aktif tetap tersedia. Setelah semua tab dan jendela MR versi lama ditutup, browser dapat mengaktifkan versi baru dan menghapus cache lama tanpa mengubah progres lokal.
+- Build menghasilkan versi berdasarkan SHA-256 isi file. Service worker memakai ulang aset yang sama, mengunduh perubahan dan memeriksa integritas setiap unduhan. Jika pembaruan gagal, versi aktif tetap tersedia. Versi baru langsung aktif setelah verifikasi selesai. Muat ulang halaman untuk melihat perubahan. Tab lain tidak dimuat ulang otomatis agar simulasi tetap berjalan. Saat pengembangan di localhost, dokumen, CSS, dan JavaScript diambil langsung dari server dengan cadangan cache saat server tidak tersedia.
 - Untuk pengembangan lokal, gunakan **Bypass for network** di DevTools saat perlu melihat perubahan sebelum build. Matikan opsi itu sebelum menguji akses offline.
 
 ## SEO

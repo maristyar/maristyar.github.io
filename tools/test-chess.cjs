@@ -163,7 +163,7 @@ console.log('55 forced mates verified against all replies.');
  assert.deepEqual(errors,[]);
  await p.goto(root+'karya.html#lab');
  const ids=await p.locator('[data-group="games"] article').evaluateAll(nodes=>nodes.map(n=>n.id));
- const games=require('../data/karya.json').filter(w=>w.labGroup==='games').sort((a,b)=>a.labOrder-b.labOrder);
+ const games=require('../data/karya.json').filter(w=>w.labGroup==='games').sort((a,b)=>b.labOrder-a.labOrder);
  assert.deepEqual(ids,games.map(w=>w.id));
  assert.equal(await p.locator('#lab-15 h3 a').getAttribute('href'),'lab/the-sixty-four-squares/index.html');
  console.log('Layout, AI, local play, PGN, review, study, puzzle, saves and catalogue OK.');

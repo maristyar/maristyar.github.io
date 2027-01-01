@@ -187,14 +187,25 @@ catalog.addEventListener('click', event => {
   } catch { /* Keep normal link navigation available. */ }
 });
 
+const invitations = {
+  publication: 'Ingin meneliti sensor serat optik atau pengolahan sinyal bawah air bersama?',
+  copyright: 'Tertarik membahas penerapan teknologi ini dalam riset atau industri?',
+  projects: 'Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?',
+  record: 'Ingin mengundang saya untuk kuliah tamu atau pelatihan teknis?',
+  artikel: 'Ada hasil eksperimen serupa yang ingin Anda diskusikan?',
+  lab: 'Ingin menggunakan simulasi ini dalam perkuliahan atau pelatihan?'
+};
+const closing = document.querySelector('.closing p');
+const generalInvitation = closing.textContent;
 function render() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   const category = current.hash.slice(1);
+  closing.textContent = invitations[category] || generalInvitation;
   catalog.classList.toggle('focused', category !== 'semua');
   const words = query.value.toLowerCase().trim().split(/\s+/);
   saveFilters();
   const matches = works.filter(w => words.every(word => w.text.includes(word)));
-  const belongs = (w, key) => key === 'semua' ? w.category !== 'lab' || w.labGroup === 'games' : w.category === key;
+  const belongs = (w, key) => key === 'semua' || w.category === key;
   const inCategory = matches.filter(w => belongs(w, category));
   const inYear = w => !activeYear || w.year === activeYear;
   const results = inCategory.filter(inYear);

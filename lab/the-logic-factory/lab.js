@@ -40,7 +40,7 @@ function start(n){
  truth.innerHTML='<div><span>'+('ABC'.slice(0,stage.inputs[0].length))+'</span><span>Hasil</span><span>Target</span></div>';
  stage.inputs.forEach((bits,i)=>{
   const button=document.createElement('button');
-  button.innerHTML='<span>'+bits+'</span><span></span><span>'+stage.target[i]+'</span>';
+  button.innerHTML='<span>'+bits+'</span> <span></span> <span>'+stage.target[i]+'</span>';
   button.onclick=()=>{selected=i;draw()};
   truth.append(button);
  });
@@ -78,8 +78,8 @@ function draw(){
    pads+='<circle cx="'+x+'" cy="'+outputY+'" r="12" stroke="#c9ac78" stroke-width="2" fill="'+(values[i]?'#86ffd2':'#163c38')+'"/><text x="'+x+'" y="'+outputY+'" fill="'+(values[i]?'#163c38':'white')+'">'+values[i]+'</text>';
   }
   const chip=board.querySelectorAll('button')[i];
-  chip.innerHTML='<span>'+config[i]+'</span><b>'+values[i]+'</b>';
-  chip.setAttribute('aria-label','Chip '+(i+1)+', '+config[i]+', keluaran '+values[i]+'. Ketuk untuk mengganti gerbang.');
+  chip.innerHTML='<span>'+config[i]+'</span> <b>'+values[i]+'</b>';
+  chip.setAttribute('aria-label',config[i]+' '+values[i]+', chip '+(i+1)+', ganti gerbang');
   chip.classList.toggle('live',!!values[i]);chip.classList.remove('advice');
  });
  const stamp=index<6?'<text x="180" y="39" class="stamp">LOGIC  /  0'+(index+1)+'</text>':'';
@@ -94,7 +94,8 @@ function draw(){
   b.setAttribute('aria-pressed',selected===i);
   b.classList.toggle('hit',tested&&result===stage.target[i]);
   b.classList.toggle('miss',tested&&result!==stage.target[i]);
-  b.setAttribute('aria-label','Masukan '+stage.inputs[i]+', hasil '+result+', target '+stage.target[i]);
+  b.setAttribute('aria-label',[stage.inputs[i],result,stage.target[i]].join(' '));
+  b.setAttribute('aria-description','Masukan '+stage.inputs[i]+', hasil '+result+', target '+stage.target[i]);
  });
  el('message').textContent=tested?(match===results.length?'Semua keluaran cocok.':'Periksa masukan '+stage.inputs[results.findIndex((v,i)=>v!==stage.target[i])]+'. Keluaran berbeda dari target.'):index===41?'Full adder. Kiri jumlah, kanan carry.':index===17?'Half adder. Kiri jumlah, kanan carry.':'Pilih chip, lalu uji rangkaian. Angka di chip mengikuti kolom terpilih.';
  if(tested&&match===results.length&&!won){

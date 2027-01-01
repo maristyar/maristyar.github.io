@@ -1,0 +1,13 @@
+.cnn #bars>div{grid-template-columns:62px 1fr 55px}
+.cnn #answer{font-size:clamp(19px,1.7vw,25px)}
+.cnn .draw .line{flex-wrap:nowrap;gap:4px}
+main.cnn .ink-actions button{padding-inline:6px}
+main.cnn .ink-actions button[aria-pressed=false]{background:white;border-color:#b6ceca}
+main.cnn .ink-actions button[aria-pressed=true]{background:#deefeb;border-color:var(--electric)}
+@media(max-width:360px){
+ main.cnn .ink-actions button{padding-inline:3px;font-size:12px}
+ .cnn .draw .line>span{font-size:11px}
+}
+@media(max-width:550px){
+ .cnn #bars{grid-template-columns:1fr;grid-template-rows:repeat(10,1fr)}
+}

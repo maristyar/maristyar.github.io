@@ -15,7 +15,7 @@ const size=document.createElement('div');
 size.className='text-size';
 size.setAttribute('role','group');
 size.setAttribute('aria-label','Ukuran teks');
-size.innerHTML='<button aria-label="Perkecil teks">A−</button><button aria-label="Ukuran teks awal">100%</button><button aria-label="Perbesar teks">A+</button>';
+size.innerHTML='<button aria-label="A- Perkecil teks">A−</button><button aria-label="Ukuran teks awal">100%</button><button aria-label="A+ Perbesar teks">A+</button>';
 actions.append(size);
 let scale=100;
 try{scale=Number(localStorage.getItem('mr-font'))||100}catch{}
@@ -25,6 +25,7 @@ function resizeText(value){
  document.dispatchEvent(new Event('reading-size'));
  size.children[0].disabled=scale<=90;
  size.children[1].textContent=scale+'%';
+ size.children[1].setAttribute('aria-label',scale+'%, kembalikan ukuran teks ke 100%');
  size.children[2].disabled=scale>=130;
 }
 resizeText(scale);

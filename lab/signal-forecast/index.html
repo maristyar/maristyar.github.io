@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Forecasting — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../shared/science-base.css?v=formula1">
+<link rel="stylesheet" href="../science-layout.css?v=editorial2">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=formula1">
+<script defer src="../input-range.js?v=3"></script>
+<link rel="stylesheet" href="../shared/neural.css">
+<link rel="stylesheet" href="sequence.css">
+<script defer src="model.js"></script>
+<script defer src="recurrent.js"></script>
+<script defer src="lab.js?v=formula1"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=30">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Gambar sinyal dan bandingkan prediksi LSTM dan GRU dari satu sampel ke sampel berikutnya.">
+<link rel="canonical" href="https://maristyar.github.io/lab/signal-forecast/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Signal Forecasting — Maristya Rahmadiansyah">
+<meta property="og:description" content="Gambar sinyal dan bandingkan prediksi LSTM dan GRU dari satu sampel ke sampel berikutnya.">
+<meta property="og:url" content="https://maristyar.github.io/lab/signal-forecast/">
+<meta property="og:image" content="https://maristyar.github.io/images/signal-forecast.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Forecasting — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Signal Forecasting — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Gambar sinyal dan bandingkan prediksi LSTM dan GRU dari satu sampel ke sampel berikutnya.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/signal-forecast.png">
+<meta name="twitter:image:alt" content="Signal Forecasting — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/signal-forecast/#page","url":"https://maristyar.github.io/lab/signal-forecast/","name":"Signal Forecasting — Maristya Rahmadiansyah","inLanguage":"id","description":"Gambar sinyal dan bandingkan prediksi LSTM dan GRU dari satu sampel ke sampel berikutnya.","image":"https://maristyar.github.io/images/signal-forecast.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Signal Forecasting","item":"https://maristyar.github.io/lab/signal-forecast/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/signal-forecast/#work","name":"Signal Forecasting","url":"https://maristyar.github.io/lab/signal-forecast/","inLanguage":"id","description":"Gambar sinyal dan bandingkan prediksi LSTM dan GRU dari satu sampel ke sampel berikutnya.","image":"https://maristyar.github.io/images/signal-forecast.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Hidrodinamika","Akustik bawah air","Pengolahan sinyal","Sistem kendali","Otomasi industri"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/signal-forecast/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Prediksi sinyal dengan Long Short-Term Memory dan Gated Recurrent Unit"}}</script>
+<!-- end metadata -->
+<!-- app -->
+<meta name="application-version" content="1.0.0">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc digit-lab sequence">
+<h1>Signal Forecasting<span>.</span></h1>
+<p class="lead">Seberapa jauh pola 32 sampel bisa memprediksi kelanjutan sinyal?</p>
+<section class="sequence-grid">
+<div>
+<div class="line"><h2>Masukan</h2><button id="reset">Ulangi</button></div>
+<div class="lab-choice" id="preset"><button aria-pressed="true">Sinus</button><button aria-pressed="false">Segitiga</button><button aria-pressed="false">Teredam</button></div>
+<div class="line"><label for="cycles">Siklus</label><output id="cyclesOut"></output></div>
+<input type="range" id="cycles" min="1" max="3.5" step="0.1" value="2">
+<div class="line"><label for="noise">Noise</label><output id="noiseOut"></output></div>
+<input type="range" id="noise" min="0" max="30" value="0">
+<div class="line"><label for="steps">Horizon prediksi</label><output id="stepsOut"></output></div>
+<input type="range" id="steps" min="1" max="24" value="12">
+</div>
+<div>
+<div class="line"><h2 id="source">Sinus</h2><span>Amplitudo / sampel</span></div>
+<canvas id="signal" aria-label="Grafik sinyal. Gambar di sisi kiri atau gunakan tombol panah untuk mengubah sampel." tabindex="0"></canvas>
+<div class="key"><span>Masukan</span><span>Acuan</span><span>LSTM</span><span>GRU</span></div>
+<p id="hint">Gambar di sisi kiri garis batas untuk membuat sinyal sendiri. Pilih pola untuk kembali ke contoh.</p>
+</div>
+</section>
+<section class="section">
+<h2>Galat prediksi</h2>
+<table class="compare"><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>Sampel berikut</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="result"></p>
+<div class="line"><label for="adapt">Latih lapisan keluaran</label><output id="adaptOut"></output></div>
+<input type="range" id="adapt" min="0" max="300" value="0">
+<p>Geser untuk menyesuaikan bobot keluaran dengan 31 pasangan sampel berurutan. Setiap perubahan memulai latihan dari model awal. Kembalikan ke nol untuk membandingkan hasilnya.</p>
+</section>
+<section class="section">
+<div class="line"><h2>Memori jaringan</h2><button id="run">Putar</button></div>
+<div class="line"><label for="time">Langkah</label><output id="stamp"></output></div>
+<input id="time" type="range" min="1" value="32" max="43">
+<div class="memories"><div><h3>Long Short-Term Memory (LSTM)</h3><div id="LSTM"></div></div>
+<div><h3>Gated Recurrent Unit (GRU)</h3><div id="GRU"></div></div></div>
+<p>Setiap kolom mewakili satu dari sepuluh unit. Semakin pekat warna hijau, semakin besar nilai gate. Pada hidden state, jingga menunjukkan nilai negatif.</p>
+</section>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<p>Geser horizon dan amati kapan prediksi mulai bergeser dari acuan. Setelah sampel ke-32, tiap model menggunakan prediksinya sendiri sebagai masukan berikut. Garis vertikal tipis mengikuti langkah yang sedang diperiksa.</p>
+<p>Model dilatih dengan NumPy pada gelombang sinus dan segitiga sintetis dengan amplitudo, fase, frekuensi, dan redaman yang bervariasi. Acuan adalah kelanjutan tanpa noise. Gambar bebas tidak memiliki acuan, sehingga galat tidak ditampilkan.</p>
+<div class="math">\mathrm{MAE}=\frac1H\sum_{k=1}^H|e_k|</div>
+<div class="math">\mathrm{RMSE}=\sqrt{\frac1H\sum_{k=1}^H e_k^2}</div>
+<p>Galat e adalah selisih prediksi dan acuan pada tiap langkah. MAE merata-ratakan nilai mutlak galat selama H langkah. RMSE memberi bobot lebih besar pada kesalahan besar.</p></section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Kedua jaringan menerima sampel x dan hidden state sebelumnya. Setiap gate memiliki bobot W dan bias b sendiri. Fungsi sigmoid membatasi nilainya antara 0 dan 1.</p>
+<div class="math">u_t=[x_t,h_{t-1}],\quad a_t=\sigma(W_a u_t+b_a)</div>
+<p>Pada LSTM, forget gate f menentukan bagian memori lama yang dipertahankan. Input gate i mengatur tambahan dari kandidat g. Output gate o menentukan informasi yang diteruskan.</p>
+<div class="math">g_t=\tanh(W_g u_t+b_g)</div>
+<div class="math">c_t=f_t\odot c_{t-1}+i_t\odot g_t</div>
+<div class="math">h_t=o_t\odot\tanh(c_t)</div>
+<p>Pada GRU, reset gate r mengatur kontribusi riwayat saat membentuk kandidat. Update gate z menentukan porsi hidden state lama yang dipertahankan. Simbol lingkaran bertitik berarti perkalian per elemen.</p>
+<div class="math">g_t=\tanh(W_g[x_t,r_t\odot h_{t-1}]+b_g)</div>
+<div class="math">h_t=z_t\odot h_{t-1}+(1-z_t)\odot g_t</div>
+<div class="math">\hat{x}_{t+1}=v^\top h_t+b</div>
+<p>Latihan lokal memakai gradient descent dengan learning rate 0,08. Setiap epoch mengurangi galat kuadrat prediksi satu langkah pada masukan, sementara bobot semua gate tetap. Galat latih yang rendah belum tentu memperbaiki prediksi jangka panjang.</p>
+<p>Bobot keluaran v dan bias b memetakan hidden state menjadi prediksi satu langkah. Galat dapat menumpuk selama prediksi berulang, terutama pada pola yang berbeda dari data latih. Hasil ini hanya untuk eksperimen sinyal sintetis.</p>
+</section>
+<!-- invitation --><div class="discussion">Ingin mengundang saya membawakan topik ini di kelas atau pelatihan? <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->
+</main><script defer src="../../assets/js/offline.js"></script>
+</body></html>

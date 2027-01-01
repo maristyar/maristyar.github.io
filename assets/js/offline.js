@@ -19,6 +19,7 @@ if('serviceWorker' in navigator && window.isSecureContext){
   window.addEventListener('appinstalled',()=>{install.hidden=true;promptEvent=null});
   install.onclick=async()=>{
    if(!promptEvent){
+    delete status.dataset.ready;
     status.textContent='Pilih Bagikan → Tambahkan ke Layar Utama.';
     return;
    }
@@ -45,7 +46,7 @@ if('serviceWorker' in navigator && window.isSecureContext){
    }
    await navigator.serviceWorker.ready;
    ready=true;
-   if(status)status.textContent='Siap offline';
+   if(status){status.dataset.ready='';status.textContent='Siap offline'}
    showInstall();
   }catch{
    if(status&&!ready)status.textContent='Akses offline belum siap.';

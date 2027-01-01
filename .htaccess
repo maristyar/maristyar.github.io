@@ -1,0 +1,6 @@
+# XAMPP serves this project from /mr/. GitHub Pages uses 404.html directly.
+ErrorDocument 404 /mr/404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^portfolio\.html$ /mr/karya.html [R=301,L]
+</IfModule>

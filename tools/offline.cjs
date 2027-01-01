@@ -38,6 +38,10 @@ const paths=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc
     await page.click('#ocean');
     await page.waitForSelector('#ocean[data-state="running"]',{timeout:3000});
    }
+   if(await page.locator('main.ml').count())assert.ok(await page.locator('#scores tr').count()>=4);
+   if(path==='lab/signal-forecast/')assert.equal(await page.locator('#scores tr').count(),2);
+   if(path==='lab/handwritten-digit-recognition/'||path==='lab/digit-cnn/')assert.equal(await page.locator('#bars .best').count(),1);
+   if(path==='lab/mini-plc-scada/')assert.equal(await page.locator('.station .range-info').count(),6);
    if(path==='lab/pendulum-terbalik/')assert.equal(await page.locator('#scene0').count(),1);
    if(path==='lab/diplexer-dc/')assert.equal(await page.locator('#report tbody tr').count(),2);
    if(path==='karya.html'||path==='en/')assert.ok(await page.locator('#catalog article').count());

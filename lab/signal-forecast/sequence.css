@@ -1,0 +1,24 @@
+.sequence-grid,.memories{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px}
+.sequence input[type=range]{width:100%;height:22px;accent-color:var(--electric);margin:0}
+.sequence .lab-choice button{flex:1}
+#signal{height:244px;touch-action:none;cursor:crosshair;border-radius:8px}
+#signal:focus-visible{outline:2px solid var(--electric)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px}
+.key span:before{content:'';display:inline-block;width:14px;border-top:2px solid;margin:0 5px 4px 0}
+.key span:nth-child(2){color:#526971}
+.key span:nth-child(2):before{border-top-style:dashed}
+.key span:nth-child(3){color:var(--electric)}
+.key span:nth-child(4){color:var(--accent)}
+.sequence p{margin-top:14px}
+.memories{grid-template-columns:1fr 1fr;margin-top:18px}
+.memories h3{margin:0 0 14px}
+.gate{display:grid;grid-template-columns:70px repeat(10,1fr);gap:3px;align-items:center;font-size:13px;margin:5px 0}
+.gate i{height:24px;background:#e5efed;border-radius:3px}
+.sequence #run{min-width:90px}
+.sequence output,.sequence td{font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+ .sequence-grid,.memories{grid-template-columns:minmax(0,1fr);gap:18px}
+ #signal{height:202px}
+ .key{gap:5px 10px;font-size:12px}
+ .sequence .lab-choice button{padding-inline:6px}
+}

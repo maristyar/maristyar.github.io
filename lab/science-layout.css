@@ -16,7 +16,7 @@ main .compare sup{font-size:.72em}
  main .compare,main .compare th{font-size:12px}
 }
 /* Shared spacing for the Pendulum and Diplexer labs. */
-main:is(.bench,.dc){--divider-gap:24px;--reading-width:714px}
+main:is(.bench,.dc){--divider-gap:24px;--reading-width:100%}
 main .lab-note{
  border-top:1px solid var(--line);
  margin-top:var(--divider-gap);
@@ -32,6 +32,25 @@ main .lab-note p,#explain .lab-note p{margin:14px 0 0;font:400 14px/1.6 var(--bo
 @media(max-width:820px){
  main:is(.bench,.dc){--divider-gap:22px}
  main .lab-note h2{font-size:16px}
+}
+
+/* 320 px for headings, 48 px gutter and 752 px for text at 1120 px. */
+@media(min-width:821px){
+ main .lab-note,#explain{
+  display:grid;grid-template-columns:minmax(0,20fr) minmax(0,47fr);
+  column-gap:clamp(24px,4vw,48px);align-items:start;
+ }
+ main .lab-note>h2,#explain>h3{grid-column:1;text-wrap:balance}
+ main .lab-note>:is(p,dl,.math,#math),#explain>:is(p,.math){grid-column:2;min-width:0}
+ main .lab-note>table,#explain>:is(.scroll,.lab-note){grid-column:1/-1;min-width:0}
+ main .lab-note>table:last-child{margin-bottom:0}
+ main .lab-note>h2+p,#explain .lab-note>h2+p{margin-top:0}
+ main.science-lab .lab-note>#metrics{margin:0}
+ #explain>h3{margin:14px 0 0}
+ #explain>h3+p{margin-top:14px}
+ #explain>p:has(+.lab-note){margin-bottom:0}
+ #explain>h3:first-child,#explain>h3:first-child+p{margin-top:0}
+ #explain>h3:has(+.scroll){grid-column:1/-1}
 }
 
 /* Shared action, choice and picker buttons. */

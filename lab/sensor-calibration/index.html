@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Calibration — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../shared/science-base.css?v=formula1">
+<link rel="stylesheet" href="../science-layout.css?v=editorial2">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=formula1">
+<script defer src="../input-range.js?v=3"></script>
+<link rel="stylesheet" href="../shared/ml.css">
+<script defer src="../shared/ml.js"></script>
+<script defer src="lab.js?v=formula1"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=30">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Kalibrasi sensor serat optik dengan OLS, Ridge, Lasso dan Elastic Net. Amati pengaruh suhu dan noise terhadap estimasi regangan.">
+<link rel="canonical" href="https://maristyar.github.io/lab/sensor-calibration/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Sensor Calibration — Maristya Rahmadiansyah">
+<meta property="og:description" content="Kalibrasi sensor serat optik dengan OLS, Ridge, Lasso dan Elastic Net. Amati pengaruh suhu dan noise terhadap estimasi regangan.">
+<meta property="og:url" content="https://maristyar.github.io/lab/sensor-calibration/">
+<meta property="og:image" content="https://maristyar.github.io/images/sensor-calibration.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sensor Calibration — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sensor Calibration — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Kalibrasi sensor serat optik dengan OLS, Ridge, Lasso dan Elastic Net. Amati pengaruh suhu dan noise terhadap estimasi regangan.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/sensor-calibration.png">
+<meta name="twitter:image:alt" content="Sensor Calibration — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/sensor-calibration/#page","url":"https://maristyar.github.io/lab/sensor-calibration/","name":"Sensor Calibration — Maristya Rahmadiansyah","inLanguage":"id","description":"Kalibrasi sensor serat optik dengan OLS, Ridge, Lasso dan Elastic Net. Amati pengaruh suhu dan noise terhadap estimasi regangan.","image":"https://maristyar.github.io/images/sensor-calibration.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Sensor Calibration","item":"https://maristyar.github.io/lab/sensor-calibration/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/sensor-calibration/#work","name":"Sensor Calibration","url":"https://maristyar.github.io/lab/sensor-calibration/","inLanguage":"id","description":"Kalibrasi sensor serat optik dengan OLS, Ridge, Lasso dan Elastic Net. Amati pengaruh suhu dan noise terhadap estimasi regangan.","image":"https://maristyar.github.io/images/sensor-calibration.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Hidrodinamika","Akustik bawah air","Pengolahan sinyal","Sistem kendali","Otomasi industri"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/sensor-calibration/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Kalibrasi sensor FBG dengan regresi dan regularisasi"}}</script>
+<!-- end metadata -->
+<!-- app -->
+<meta name="application-version" content="1.0.0">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc ml">
+<h1>Sensor Calibration<span>.</span></h1>
+<p class="lead">Bisakah sensor Fiber Bragg Grating membedakan regangan dari perubahan suhu?</p>
+
+<section class="workspace-ml">
+<div><div class="line"><h2>Kalibrasi FBG</h2><button id="reset" class="action">Ulangi</button></div>
+<div class="line"><span>Y · Regangan (µε)</span><span>X · Pergeseran (pm)</span></div>
+<canvas id="chart" tabindex="0" aria-describedby="chartHelp" aria-label="Pergeseran panjang gelombang dan regangan. Pilih bidang untuk menambah titik atau geser titik latih."></canvas>
+<p id="chartHelp" class="note">Panah menggeser penanda. Enter menambah titik. Page Up dan Page Down memilih titik untuk digeser. Escape melepas pilihan. <span id="coordinates" role="status"></span></p>
+<div class="legend"><span style="--tone:#006b68">Model pada ΔT = 0</span><span style="--tone:#b5492e">ΔT ≥ 0</span><span style="--tone:#34599c">ΔT < 0</span></div>
+<p>Geser titik latih atau ketuk ruang kosong untuk menambah titik pada suhu acuan. Mengubah pengaturan data akan membuat ulang titik latih.</p>
+<div class="line"><strong id="summary"></strong><span id="amount"></span></div></div>
+<div><div class="line model-heading"><h2>Model</h2><button class="action" id="animate">Putar λ</button></div>
+<div class="lab-choice " id="method" data-default="1"><button aria-pressed="false">OLS</button><button aria-pressed="true">Ridge</button><button aria-pressed="false">Lasso</button><button aria-pressed="false">Elastic Net</button></div>
+<div class="line"><label for="lambda">Regularisasi λ</label><output id="lambdaOut"></output></div><input type="range" id="lambda" min="0" max="1" step="0.01" value="0.05" data-unit="">
+<div class="line"><h2>Data sintetis</h2></div>
+<div class="line"><label for="count">Sampel latih</label><output id="countOut"></output></div><input type="range" id="count" min="16" max="160" step="4" value="64" data-unit="">
+<div class="line"><label for="noise">Noise</label><output id="noiseOut"></output></div><input type="range" id="noise" min="0" max="100" step="1" value="18" data-unit=" pm">
+<div class="line"><label for="correlation">Korelasi suhu dan regangan</label><output id="correlationOut"></output></div><input type="range" id="correlation" min="-0.95" max="0.95" step="0.05" value="0.5" data-unit="">
+<div class="line"><label for="outliers">Outlier</label><output id="outliersOut"></output></div><input type="range" id="outliers" min="0" max="10" step="1" value="1" data-unit="">
+<div class="line"><h2>Fitur</h2></div>
+<div class="lab-choice " id="extras" data-default="0"><button aria-pressed="true">Δλ dan ΔT</button><button aria-pressed="false">+ 2 fitur acak</button></div>
+</div></section>
+<section class="section"><h2>Perbandingan regresi</h2>
+<table class="compare scores"><thead><tr><th>Model</th><th>RMSE latih</th><th>MAE uji</th><th>RMSE uji</th><th>R² uji</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">Galat dalam µε. Keempat model diuji pada 100 sampel terpisah tanpa outlier tambahan.</p></section>
+<section class="section pair"><div><h2>Koefisien terstandar</h2><div id="coeff"></div>
+<p>Hijau menunjukkan pengaruh positif, jingga menunjukkan pengaruh negatif. Amati fitur yang mencapai nol ketika λ naik.</p></div>
+<div><h2>Residual uji</h2><div class="line"><span>Y · Galat (µε)</span><span>X · Regangan (µε)</span></div><canvas id="residual" aria-label="Residual terhadap regangan aktual"></canvas></div></section>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<p>Aktifkan dua fitur acak, kurangi jumlah sampel, lalu pilih Lasso dan tekan Putar λ. Amati kapan koefisien fitur acak menghilang. Bandingkan galat uji dengan Ridge pada λ yang sama. OLS selalu mengabaikan λ.</p>
+<p>Garis menunjukkan prediksi saat perubahan suhu dan fitur acak bernilai nol. Titik di luar garis juga dapat berasal dari pengaruh suhu. Residual memakai semua fitur pada setiap pengamatan.</p></section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Simulasi mengasumsikan respons linear dengan sensitivitas 1,2 pm/µε dan 10 pm/°C. Pergeseran Δλ dipengaruhi regangan ε, perubahan suhu ΔT dan gangguan η. Nilai ini merupakan asumsi simulasi.</p>
+<div class="math">\Delta\lambda=1.2\,\varepsilon+10\,\Delta T+\eta</div>
+<p>Suhu dibangkitkan dari campuran regangan dan variasi independen. Penggeser mengatur korelasi populasi sebelum penambahan titik manual. Noise menentukan simpangan baku gangguan Gaussian. Outlier menambah atau mengurangi 300 pm.</p>
+<div class="math">\hat y = \beta_0+\sum_j \beta_j x_j</div>
+<p>Model mengestimasi regangan dari fitur x. Fitur dan target distandarkan dengan statistik data latih. Prediksi dikembalikan ke µε. Intersep tidak dikenai penalti.</p>
+<div class="math">J=\frac{1}{2n}\sum_i(y_i-\hat y_i)^2+\lambda P(\beta)</div>
+<div class="math">P=\alpha\sum_j|\beta_j|+\frac{1-\alpha}{2}\sum_j\beta_j^2</div>
+<p>Ordinary Least Squares (OLS) meminimalkan galat kuadrat tanpa penalti. Ridge memakai α = 0, Lasso memakai α = 1, dan Elastic Net memakai α = 0,5. Coordinate descent memperbarui satu koefisien tiap langkah.</p>
+<div class="math">e_i=y_i-\hat y_i,\qquad \mathrm{MAE}=\frac1n\sum_i |e_i|</div>
+<div class="math">\mathrm{RMSE}=\sqrt{\frac1n\sum_i e_i^2}</div>
+<div class="math">R^2=1-\frac{\sum_i e_i^2}{\sum_i(y_i-\bar y)^2}</div>
+<p>MAE merata-ratakan besar residual. RMSE lebih peka terhadap galat besar. R² membandingkan model dengan prediksi rata-rata target pada set yang dinilai. R² negatif berarti galat kuadrat model lebih besar.</p>
+</section>
+<!-- invitation --><div class="discussion">Ingin mengundang saya membawakan topik ini di kelas atau pelatihan? <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->
+</main><script defer src="../../assets/js/offline.js"></script>
+</body></html>

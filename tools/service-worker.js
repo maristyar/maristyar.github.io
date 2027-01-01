@@ -35,8 +35,8 @@ async function install(){
   throw error;
  }
 }
-// Let the browser finish all sessions on the old worker before switching.
-self.addEventListener('install',event=>event.waitUntil(install()));
+// Switch only after every asset is verified. Open documents keep their current state.
+self.addEventListener('install',event=>event.waitUntil(install().then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys()){
   if(name.startsWith(prefix)&&name!==version)await caches.delete(name);
@@ -67,6 +67,14 @@ self.addEventListener('fetch',event=>{
  const known=Object.hasOwn(files,path);
  if(!known&&req.mode!=='navigate')return;
  event.respondWith((async()=>{
+  // Local previews should reflect edits immediately, even before a new build.
+  if(known&&['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&
+     ['document','script','style'].includes(req.destination)){
+   try{
+    const fresh=await fetch(req,{cache:'no-store'});
+    if(fresh.ok&&!fresh.redirected)return fresh;
+   }catch{ /* The verified cache is available when the local server is offline. */ }
+  }
   const cache=await caches.open(version);
   if(!known){
    try{return await fetch(req)}

@@ -7,6 +7,13 @@ const rust='var(--accent)';
 const coupler=path('M20 24H48C80 24 76 54 108 54H132C164 54 160 24 192 24H220')+
  path('M20 96H48C80 96 76 66 108 66H132C164 66 160 96 192 96H220',rust)+dot(220,24,5,'currentColor')+dot(220,96,5);
 const drawings={
+ 'lab-32':path('M44 26L60 20Q71 38 82 20L98 26L118 47L100 60L94 53V98H48V53L42 60L24 47Z')+repeat(4,i=>path('M'+(146+i*16)+' 36v48M146 '+(36+i*16)+'h48',rust)),
+ 'lab-34':path('M28 16V100H216M42 92L200 24')+repeat(13,i=>dot(49+i*12,84-i*4.4+Math.sin(i*7.6)*12,3.6,i%2?rust:'currentColor')),
+ 'lab-35':path('M25 90C92 90 88 30 141 51S190 65 216 15')+repeat(15,i=>dot(38+(i*37)%146,28+(i*19)%52+Math.sin(i)*12,3.6,i%2?rust:'currentColor')),
+ 'lab-33':path('M15 60H225','#b4d2ce')+path('M15 60Q30 0 45 60T75 60T105 60T135 60')+path('M135 60Q150 10 165 60T195 60T225 60',rust)+dot(135,60,4),
+
+ 'lab-31':path('M28 33Q49 16 77 25Q52 52 43 94M32 60H68',rust)+repeat(4,i=>repeat(3,j=>path('M118 '+(22+i*25)+'L164 '+(30+j*30),'#9bbebb')))+repeat(4,i=>dot(118,22+i*25,5,'currentColor'))+repeat(3,j=>path('M164 '+(30+j*30)+'L210 60')+dot(164,30+j*30,6,'currentColor'))+dot(210,60,8),
+ 'lab-30':path('M14 15H62V35M29 27V99H96V27M96 84H115M141 84H161M189 84H225M161 72V96L189 72V96ZM175 84V59H166Q175 43 184 59H175')+path('M30 59H95M30 67H95M30 75H95M30 83H95M30 91H95',rust)+dot(128,84,13,'currentColor')+path('M124 79L134 84L124 89Z','white'),
  'lab-27':path('M14 42H226M14 72H226M15 57H72M62 49L72 57L62 65')+repeat(11,i=>path('M'+(90+6*i)+' 44v26',rust))+path('M86 90H28L38 82M28 90L38 98',rust),
  'lab-28':path(wave(3,27))+path('M'+repeat(161,i=>(16+i*1.3)+','+(60+27*Math.sin(i*6*Math.PI/160)+10*Math.sin(i*1.3))+' '),rust),
  'lab-29':repeat(8,i=>dot(22+i*28,99,4,'currentColor'))+path('M120 91Q121 -6 176 12Q204 39 120 91M120 91Q91 44 78 68Q76 83 120 91')+path('M120 91L176 12',rust)+dot(176,12),

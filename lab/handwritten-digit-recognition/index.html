@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwritten Digit Recognition — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../shared/science-base.css?v=formula1">
+<link rel="stylesheet" href="../science-layout.css?v=editorial2">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=formula1">
+<script defer src="../input-range.js?v=3"></script>
+<link rel="stylesheet" href="../shared/neural.css">
+<script defer src="../shared/network.js"></script>
+<script defer src="digits.js"></script>
+<script defer src="weights.js"></script>
+<script defer src="../shared/flow.js"></script>
+<script defer src="../shared/image-classifier.js?v=formula1"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=30">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Tulis angka 0–9, amati aktivasi neuron, lalu latih ulang jaringan saraf dengan sampel MNIST.">
+<link rel="canonical" href="https://maristyar.github.io/lab/handwritten-digit-recognition/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Handwritten Digit Recognition — Maristya Rahmadiansyah">
+<meta property="og:description" content="Tulis angka 0–9, amati aktivasi neuron, lalu latih ulang jaringan saraf dengan sampel MNIST.">
+<meta property="og:url" content="https://maristyar.github.io/lab/handwritten-digit-recognition/">
+<meta property="og:image" content="https://maristyar.github.io/images/handwritten-digit-recognition.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Handwritten Digit Recognition — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Handwritten Digit Recognition — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Tulis angka 0–9, amati aktivasi neuron, lalu latih ulang jaringan saraf dengan sampel MNIST.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/handwritten-digit-recognition.png">
+<meta name="twitter:image:alt" content="Handwritten Digit Recognition — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/handwritten-digit-recognition/#page","url":"https://maristyar.github.io/lab/handwritten-digit-recognition/","name":"Handwritten Digit Recognition — Maristya Rahmadiansyah","inLanguage":"id","description":"Tulis angka 0–9, amati aktivasi neuron, lalu latih ulang jaringan saraf dengan sampel MNIST.","image":"https://maristyar.github.io/images/handwritten-digit-recognition.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Handwritten Digit Recognition","item":"https://maristyar.github.io/lab/handwritten-digit-recognition/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/handwritten-digit-recognition/#work","name":"Handwritten Digit Recognition","url":"https://maristyar.github.io/lab/handwritten-digit-recognition/","inLanguage":"id","description":"Tulis angka 0–9, amati aktivasi neuron, lalu latih ulang jaringan saraf dengan sampel MNIST.","image":"https://maristyar.github.io/images/handwritten-digit-recognition.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Hidrodinamika","Akustik bawah air","Pengolahan sinyal","Sistem kendali","Otomasi industri"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/handwritten-digit-recognition/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Pengenalan tulisan tangan dengan jaringan saraf dan MNIST"}}</script>
+<!-- end metadata -->
+<!-- app -->
+<meta name="application-version" content="1.0.0">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc digit-lab">
+<h1>Handwritten Digit Recognition<span>.</span></h1>
+<p class="lead">Tulis satu angka. Bagaimana 784 piksel berubah menjadi sebuah prediksi?</p>
+<section class="recognize">
+<div class="draw">
+<div class="line"><h2>Masukan</h2></div>
+<canvas id="ink" width="28" height="28" aria-label="Area menulis angka 0 hingga 9 pada kisi 28 × 28. Gunakan tombol contoh untuk memilih digit dengan keyboard."></canvas>
+</div>
+<div class="features">
+<div class="line"><h2>Input layer</h2><span>28 × 28</span></div>
+<canvas id="pixels" width="280" height="280" aria-label="Intensitas piksel yang masuk ke jaringan"></canvas>
+</div>
+<div class="ink-actions">
+<button id="sample">Contoh MNIST</button>
+<button id="undo">Urungkan</button>
+<button id="clearPad">Hapus</button>
+</div>
+<div class="noise-control">
+<div class="line"><label for="noise">Noise</label><output id="noiseValue">0%</output></div>
+<input type="range" id="noise" min="0" max="100" value="0">
+</div>
+<div class="pred">
+<div class="line"><h2>Output layer</h2><span>Softmax</span></div>
+<div id="answer" role="status"></div>
+<div id="bars"></div>
+</div>
+</section>
+<section class="section neurons">
+<div class="line"><h2>Forward pass</h2><button id="replay">Putar ulang</button></div>
+<canvas id="flow" aria-label="Aliran data dari piksel ke aktivasi neuron dan probabilitas kelas"></canvas>
+<p id="flowNote">Setiap batang mewakili satu neuron. Tingginya menunjukkan besar aktivasi relatif terhadap nilai tertinggi di lapisan itu.</p>
+<div class="line"><h2>Hidden layer</h2><span id="architecture"></span></div>
+<p>Pilih neuron untuk melihat bobot dan pengaruh piksel pada aktivasinya.</p>
+<div id="units"></div>
+<div class="inspect">
+<figure><canvas id="weights" width="168" height="168"></canvas><figcaption>Bobot</figcaption></figure>
+<figure><canvas id="products" width="168" height="168"></canvas><figcaption>Bobot × input</figcaption></figure>
+<div><h3 id="unitName"></h3><p id="calculation"></p><p>Hijau menunjukkan nilai positif, jingga nilai negatif. Warna semakin pekat saat magnitudo meningkat.</p></div>
+</div>
+</section>
+<section class="section">
+<div class="line model-line"><h2>Pelatihan</h2><span id="modelName"></span></div>
+<p id="reference"></p>
+<div class="training">
+<div>
+<div class="line"><label for="epochs">Epoch</label><input type="number" id="epochs" min="1" max="300" step="1" value="10"></div>
+<div class="line"><label for="rate">Learning rate</label><input id="rate" type="number" min="0.0001" max="0.1" step="0.0001" value="0.005"></div>
+<div class="lab-choice" id="activation"><button aria-pressed="true">ReLU</button><button aria-pressed="false">Tanh</button><button aria-pressed="false">Sigmoid</button></div>
+<div class="lab-choice" id="optimizer"><button aria-pressed="true">Adam</button><button aria-pressed="false">SGD</button></div>
+<div class="line actions"><button id="run">Latih ulang</button><button id="restore">Model awal</button></div>
+</div>
+<div><div class="line"><h3>Akurasi uji</h3><output id="progress"></output></div>
+<canvas id="curve" aria-label="Akurasi pengujian tiap epoch"></canvas>
+<p id="historyNote" role="status">Latih model baru dari bobot acak dengan 1.000 gambar latih dan 200 gambar uji MNIST. Hasil latihan hanya berlaku di halaman ini.</p></div>
+</div>
+</section>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<p>Goresan pertama menggantikan contoh. Tulis angka dengan jari atau mouse, lalu geser noise. Angka mana yang mulai tertukar? Tekan Contoh MNIST untuk mencoba tulisan lain. Batang terpanjang menunjukkan kelas pilihan model, bukan jaminan prediksi benar.</p>
+<p>Jaringan memiliki satu hidden layer berisi 10 neuron. Luas isi setiap indikator menunjukkan besar aktivasi relatif di lapisan itu. Saat melatih ulang, amati perubahan peta bobot dan bandingkan akurasi pada data uji yang sama.</p>
+</section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Goresan diperkecil agar muat dalam bidang 20 × 20 piksel lalu dipusatkan menurut distribusi tinta. Setiap intensitas x berada di antara 0 dan 1. Noise mencampur input dengan intensitas acak sesuai persentase yang dipilih.</p>
+<div class="math">z_j=b_j+\sum_{i=1}^{784}w_{ji}x_i,\qquad a_j=f(z_j)</div>
+<p>Setiap neuron menjumlahkan hasil kali input dan bobot w, menambahkan bias b, lalu menerapkan fungsi aktivasi f. Model awal memakai ReLU yang mengubah nilai negatif menjadi nol.</p>
+<div class="math">s=Wa+b,\qquad p_k=\frac{\exp(s_k)}{\sum_{j=0}^9\exp(s_j)}</div>
+<p>Lapisan keluaran memakai bobot dan bias tersendiri. Softmax mengubah sepuluh skor s menjadi probabilitas digit 0 hingga 9.</p>
+<div class="math">L=-\log p_y,\qquad \frac{\partial L}{\partial s_k}=p_k-\mathbf{1}_{k=y}</div>
+<p>Cross-entropy memberi penalti jika probabilitas label benar y rendah. Backpropagation meneruskan gradien ke hidden layer. SGD mengurangi bobot searah gradien dengan langkah sebesar learning rate. Adam menyesuaikan langkah berdasarkan riwayat gradien.</p>
+<p>Model hanya belajar dari digit tunggal MNIST. Huruf, coretan, dan beberapa digit sekaligus tetap dapat menghasilkan prediksi yang terlihat meyakinkan. Semua perhitungan interaktif berlangsung di perangkat Anda.</p>
+<p><a href="../../artikel/matematika-di-balik-deep-learning/index.html">Matematika di Balik Deep Learning <i class="mr-icon mr-arrow-right" aria-hidden="true"></i></a></p>
+</section>
+<!-- invitation --><div class="discussion">Ingin mengundang saya membawakan topik ini di kelas atau pelatihan? <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->
+</main>
+<script defer src="../../assets/js/offline.js"></script>
+</body></html>

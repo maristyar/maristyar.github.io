@@ -146,7 +146,7 @@ function draw(move){
   b.dataset.square=sq;
   b.className=[(x+y)%2?'dark':'',sq===selected?'selected':'',options.some(m=>m.to===sq)?'legal':'',last&&[last.from,last.to].includes(sq)?'last':'',hint.includes(sq)?'hint':'',p?.type==='k'&&p.color===game.turn()&&game.inCheck()?'danger':''].join(' ');
   b.setAttribute('aria-label',sq+(p?' '+names[p.type]+' '+side(p.color):' kosong'));
-  b.innerHTML=(p?icon(p.type,p.color):'')+(!x?'<small class="rank">'+sq[1]+'</small>':'')+(y===7?'<small class="file">'+sq[0]+'</small>':'');
+  b.innerHTML=(p?icon(p.type,p.color):'')+(!x?'<small aria-hidden="true" class="rank" data-coordinate="'+sq[1]+'"></small>':'')+(y===7?'<small aria-hidden="true" class="file" data-coordinate="'+sq[0]+'"></small>':'');
   if(move?.to===sq&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const from=cells[flipped?63-SQUARES.indexOf(move.from):SQUARES.indexOf(move.from)];
    const box=b.getBoundingClientRect(),a=from.getBoundingClientRect();

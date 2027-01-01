@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini PLC &amp; SCADA — Maristya Rahmadiansyah</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
+<!-- formula -->
+<link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/formula.js?v=3"></script>
+<!-- end formula -->
+<link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
+<link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
+<link rel="stylesheet" href="../shared/science-base.css?v=formula1">
+<link rel="stylesheet" href="../science-layout.css?v=editorial2">
+<script defer src="../../assets/js/katex.min.js"></script>
+<link rel="stylesheet" href="../experiment.css?v=formula1">
+<script defer src="../input-range.js?v=3"></script>
+<link rel="stylesheet" href="station.css?v=tank3">
+<script defer src="process.js?v=tank3"></script>
+<script defer src="lab.js?v=tank2"></script>
+<link rel="stylesheet" href="../../assets/css/research.css?v=30">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
+<script defer src="../../assets/js/navigation.js?v=1"></script>
+
+<link rel="stylesheet" href="../mobile.css?v=1">
+<!-- metadata -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Kendalikan aliran keluar tangki dengan PID dan amati respons pompa, katup, dan flowmeter Coriolis.">
+<link rel="canonical" href="https://maristyar.github.io/lab/mini-plc-scada/">
+<meta name="author" content="Maristya Rahmadiansyah">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maristya Rahmadiansyah">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Mini PLC &amp; SCADA — Maristya Rahmadiansyah">
+<meta property="og:description" content="Kendalikan aliran keluar tangki dengan PID dan amati respons pompa, katup, dan flowmeter Coriolis.">
+<meta property="og:url" content="https://maristyar.github.io/lab/mini-plc-scada/">
+<meta property="og:image" content="https://maristyar.github.io/images/mini-plc-scada.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mini PLC &amp; SCADA — Maristya Rahmadiansyah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mini PLC &amp; SCADA — Maristya Rahmadiansyah">
+<meta name="twitter:description" content="Kendalikan aliran keluar tangki dengan PID dan amati respons pompa, katup, dan flowmeter Coriolis.">
+<meta name="twitter:image" content="https://maristyar.github.io/images/mini-plc-scada.png">
+<meta name="twitter:image:alt" content="Mini PLC &amp; SCADA — Maristya Rahmadiansyah">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://maristyar.github.io/lab/mini-plc-scada/#page","url":"https://maristyar.github.io/lab/mini-plc-scada/","name":"Mini PLC & SCADA — Maristya Rahmadiansyah","inLanguage":"id","description":"Kendalikan aliran keluar tangki dengan PID dan amati respons pompa, katup, dan flowmeter Coriolis.","image":"https://maristyar.github.io/images/mini-plc-scada.png","isPartOf":{"@type":"WebSite","@id":"https://maristyar.github.io/#website","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://maristyar.github.io/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://maristyar.github.io/karya.html#lab"},{"@type":"ListItem","position":3,"name":"Mini PLC & SCADA","item":"https://maristyar.github.io/lab/mini-plc-scada/"}]},"mainEntity":{"@id":"https://maristyar.github.io/lab/mini-plc-scada/#work","name":"Mini PLC & SCADA","url":"https://maristyar.github.io/lab/mini-plc-scada/","inLanguage":"id","description":"Kendalikan aliran keluar tangki dengan PID dan amati respons pompa, katup, dan flowmeter Coriolis.","image":"https://maristyar.github.io/images/mini-plc-scada.png","author":{"@type":"Person","@id":"https://maristyar.github.io/#person","name":"Maristya Rahmadiansyah","url":"https://maristyar.github.io/#about","jobTitle":"Ilmuwan","affiliation":{"@type":"Organization","name":"Badan Riset dan Inovasi Nasional","alternateName":"BRIN"},"knowsAbout":["Sensor serat optik","Fotonika","Hidrodinamika","Akustik bawah air","Pengolahan sinyal","Sistem kendali","Otomasi industri"],"sameAs":["https://orcid.org/0000-0002-9278-9824","https://www.scopus.com/authid/detail.uri?authorId=58127596600","https://www.linkedin.com/in/maristyar/","https://scholar.google.com/citations?user=VkUNF8EAAAAJ"]},"mainEntityOfPage":{"@id":"https://maristyar.github.io/lab/mini-plc-scada/#page"},"@type":"LearningResource","learningResourceType":"Simulasi interaktif","interactivityType":"active","about":"Regulasi aliran massa dengan PID, PLC dan SCADA"}}</script>
+<!-- end metadata -->
+<!-- app -->
+<meta name="application-version" content="1.0.0">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/mr-180.png">
+<meta name="theme-color" content="#006b68">
+<!-- end app -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html#play"><img src="../../assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt="">Maristya Rahmadiansyah</a>
+<a class="nav-link" href="../../karya.html#lab"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>Lab</a>
+</header>
+<main class="dc station">
+<h1>Mini PLC &amp; SCADA<span>.</span></h1>
+<p class="lead">Bisakah aliran keluar tetap stabil saat tangki terisi dan beban berubah?</p>
+<div class="line toolbar"><strong id="clock">00:00</strong><div class="lab-choice" id="rate"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="5" aria-pressed="false">5×</button></div><button id="resetSim">Ulangi</button><button id="run">Mulai</button></div>
+<div class="workspace">
+<section class="monitor">
+<svg id="plant" viewBox="-4 -4 508 270" role="group" aria-label="Diagram aliran TK-101. Pilih katup, pompa, atau flowmeter.">
+<defs><clipPath id="wall"><rect x="62" y="75" width="144" height="150" rx="18"/></clipPath></defs>
+<g fill="none" stroke="#bdcece" stroke-width="5" stroke-linejoin="round"><path d="M18 42H96V75"/><path d="M206 206H242M282 206H332M368 206H416M456 206H480"/></g>
+<g fill="none" stroke="var(--electric)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 10"><path id="inStream" d="M18 42H96V75"/><path id="outStream" d="M206 206H242M282 206H332M368 206H416M456 206H480"/></g>
+<path d="M471 196L487 206 471 216Z" fill="var(--electric)"/>
+<g clip-path="url(#wall)"><rect x="62" y="75" width="144" height="150" fill="#f5fafa"/><rect id="liquid" x="62" y="225" width="144" height="155" fill="#a3dad2"/><path id="jet" d="M96 75V140" stroke="#59afa4" stroke-width="3" stroke-dasharray="6 6"/></g>
+<rect x="62" y="75" width="144" height="150" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="134" y="248">TK-101</text>
+<g class="target" data-chart="tank" role="button" tabindex="0" aria-label="Tren level LT-101">
+<rect x="102" y="80" width="101" height="66"/>
+<g class="instrument" aria-hidden="true">
+<path d="M107 103H119V129H107Z"/>
+<path id="levelGauge" d="M113 126V126" stroke-width="6" stroke-linecap="butt"/>
+<path d="M119 109H123M119 116H123M119 123H123"/>
+</g>
+<text x="154" y="111">LT-101</text> <text x="154" y="131" class="value" id="level"></text></g>
+<g class="target" data-chart="temperature" role="button" tabindex="0" aria-label="Tren suhu TT-101">
+<rect x="102" y="149" width="101" height="69"/><g class="instrument"><path d="M110 181V166a3 3 0 0 1 6 0v15a6 6 0 1 1-6 0Z"/><path d="M113 174v12"/><circle cx="113" cy="186" r="2" fill="currentColor"/></g><text x="154" y="175">TT-101</text> <text x="154" y="194" id="temp" class="value"></text></g>
+<path d="M297 206V160Q297 154 291 154H258V148" stroke="currentColor" fill="none" stroke-width="1.6"/><circle cx="297" cy="206" r="3" fill="currentColor"/>
+<g class="target" data-chart="pressure" role="button" tabindex="0" aria-label="Tren tekanan PT-101">
+<rect x="213" y="74" width="90" height="74"/><g class="instrument"><path d="M246 97a12 12 0 1 1 24 0Z"/><path d="M258 95l6-6"/><circle cx="258" cy="95" r="1.5" fill="currentColor"/></g><text x="258" y="119">PT-101</text> <text x="258" y="138" id="pressure" class="value"></text></g>
+<g id="ls"><path d="M44 90H70M44 210H70" stroke="currentColor" stroke-width="2"/>
+<circle id="high" cx="44" cy="90" r="5"/><circle id="low" cx="44" cy="210" r="5"/>
+<text x="30" y="77">LSH</text> <text x="30" y="197">LSL</text></g>
+<g class="target" data-select="inlet" tabindex="0" role="button" aria-label="Katup masuk XV-101">
+<rect x="12" y="3" width="80" height="64"/><text x="64" y="22">XV-101</text>
+<path id="xv" d="M49 31V53L79 31V53Z" stroke="currentColor" stroke-width="2"/></g>
+<path id="feedArrow" d="M89 56L96 66L103 56Z" fill="var(--electric)"/>
+<text x="110" y="40" text-anchor="start">Masuk <tspan id="feed" class="value"></tspan></text>
+<g class="target" data-select="pump" tabindex="0" role="button" aria-label="Pompa P-101">
+<rect x="220" y="166" width="84" height="88"/><path d="M245 227H279L262 205Z" fill="currentColor"/>
+<circle id="motor" cx="262" cy="206" r="20" stroke="currentColor" stroke-width="2"/>
+<path id="rotor" d="M262 192V220M248 206H276" stroke="white" stroke-width="4"/><text x="262" y="248">P-101</text></g>
+<g class="target" data-select="valve" role="button" tabindex="0" aria-label="Katup keluar FCV-101">
+<rect x="305" y="135" width="90" height="120"/><text x="350" y="154" id="opening"></text>
+<path d="M333 184Q350 154 367 184Z" fill="currentColor"/><path id="stem" d="M350 183V206" stroke="currentColor" stroke-width="4" stroke-linecap="butt"/>
+<path id="fcv" d="M332 193V219L368 193V219Z" stroke="currentColor" stroke-width="2"/><text x="350" y="248">FCV-101</text></g>
+<g class="target" data-select="meter" role="button" tabindex="0" aria-label="Coriolis FIT-101">
+<rect x="398" y="163" width="78" height="91"/><circle cx="436" cy="206" r="20" fill="white" stroke="currentColor" stroke-width="2"/>
+<path d="M420 205H425V214Q436 221 447 214V205H452" stroke="var(--electric)" stroke-width="3" fill="none"/><text x="436" y="248">FIT-101</text></g>
+<g class="signals" aria-hidden="true">
+<path d="M348 74V82Q348 90 340 90H322Q314 90 314 98V169Q314 177 322 177H334M436 185V98Q436 90 428 90H410Q402 90 402 82V76"/>
+<path d="M330 173L335 177 330 181M398 80L402 75 406 80"/>
+</g>
+<g class="target" data-select="valve" tabindex="0" role="button" aria-label="Pengendali aliran FIC-101">
+<rect x="294" y="15" width="162" height="56"/><text x="375" y="36" id="controller">FIC-101</text>
+<text x="375" y="57" class="value" id="pv"></text></g>
+</svg>
+<div class="line status"><span id="state"></span><span id="alarm" role="status"></span></div>
+<div class="line trend-head"><h2>Tren 60 detik</h2><div id="chartMode" class="lab-choice"><button data-chart="flow" aria-pressed="true">Aliran</button><button data-chart="tank" aria-pressed="false">Level</button><button data-chart="pressure" aria-pressed="false">Tekanan</button><button data-chart="temperature" aria-pressed="false">Suhu</button></div></div>
+<canvas id="trend" role="img" aria-label="Grafik 60 detik terakhir"></canvas>
+<div id="legend"><span>PV</span><span>SP</span></div>
+</section>
+<aside>
+<h2>Faceplate</h2>
+<div class="lab-choice devices" id="devices"><button data-select="valve">FCV</button><button data-select="inlet">XV</button><button data-select="pump">Pompa</button><button data-select="meter">FIT</button></div>
+<div id="panel"></div>
+<div class="section"><h2>Gangguan</h2><div id="loadField"></div><div id="thermal"></div><button id="trip">Trip pompa</button></div>
+</aside></div>
+<section class="lab-note"><h2>Log PLC</h2><div id="log" role="log"></div></section>
+<section class="lab-note"><h2>Cara membaca hasil</h2>
+<p>Tangki mulai kosong. Tekan Mulai untuk mengisi tangki. Pompa Auto mulai bekerja saat level mencapai 13% dan interlock LSL terlepas. Pilih perangkat pada diagram atau faceplate. Grafik Aliran membandingkan SP dan PV dalam kg/s. Pilih LT-101, PT-101, atau TT-101 untuk melihat tren level, tekanan, atau suhu. Di FCV, ubah setpoint (SP) dari 6 menjadi 8 kg/s. Turunkan kapasitas aliran ke 50% dan amati selisih SP dengan pembacaan Coriolis (PV) saat katup terbuka penuh.</p>
+<p>Dalam Auto, XV mengisi tangki dari batas rendah (LSL, 10%) hingga batas tinggi (LSH, 90%). LSH memaksa katup masuk menutup dan LSL menghentikan pompa. Switch kembali normal pada 87% dan 13%. Setelah interlock hilang, pompa Auto berjalan kembali. Dalam Manual, tekan Start lagi.</p>
+<p>Trip menghentikan pompa hingga direset. Pada mode Manual, perintah operator tetap tunduk pada interlock. LT-101 mengukur level kontinu. Interlock tetap menggunakan dua switch terpisah.</p>
+</section>
+<section class="lab-note"><h2>Cara kerja dan batas model</h2>
+<p>Tangki menampung 1.000 kg air. Katup masuk mengalirkan 10 kg/s saat terbuka. Massa air berubah sesuai selisih aliran masuk dan keluar.</p>
+<div class="math">\frac{dm}{dt}=q_{in}-q_{out}</div>
+<p>Saat pompa berjalan, laju keluar bergantung pada fraksi bukaan aktual katup v, faktor kapasitas c, dan fraksi isi tangki h. Saat pompa berhenti, aliran keluar nol.</p>
+<div class="math">q_{out}=12\,v\,c\sqrt{0.8+0.4h}</div>
+<p>PLC menghitung keluaran PID setiap 50 ms. Galat e adalah selisih SP dan PV. Kp merespons galat saat ini, Ki mengoreksi akumulasi galat, dan Kd meredam perubahan PV melalui turunan terfilter.</p>
+<div class="math">u=K_p e+K_i\int e\,dt-K_d\frac{d\,PV}{dt}</div>
+<p>MV adalah perintah bukaan katup. Keluaran dibatasi 0–100% dengan anti-windup. Model orde satu mewakili respons katup (0,7 s) dan Coriolis (0,25 s). Simulasi edukatif ini menyederhanakan kurva pompa, rugi tekanan, dan respons instrumen.</p>
+<p>LT-101 mengukur persentase isi tangki setinggi 2 m. PT-101 mengukur tekanan relatif setelah pompa dan sebelum katup. Model menggunakan tekanan hidrostatik dan kurva pompa sederhana. Satuan tekanan adalah bar(g), sedangkan aliran q dalam kg/s. Nilai b adalah 1 saat pompa aktif dan 0 saat berhenti.</p>
+<div class="math">p=0.1962h+b(2.4-0.006q_{out}^2)</div>
+<p>TT-101 mengukur suhu air yang tercampur merata. Ubah suhu masuk saat XV terbuka untuk melihat responsnya. Model mengabaikan perpindahan panas melalui dinding. Konstanta waktu LT, PT, dan TT berturut-turut 0,4 s, 0,25 s, dan 2 s.</p>
+<div class="math">\frac{dT}{dt}=\frac{q_{in}}{m}(T_{in}-T)</div>
+</section>
+<!-- invitation --><div class="discussion">Ingin mengundang saya membawakan topik ini di kelas atau pelatihan? <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Hubungi saya di LinkedIn <i class="mr-icon mr-external" aria-hidden="true"></i></a></div><!-- end invitation -->
+</main>
+<script defer src="../../assets/js/offline.js"></script>
+</body></html>
