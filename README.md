@@ -11,7 +11,7 @@
 
 <p align="center">
   <strong>From Noise to Knowledge</strong><br>
-  <a href="https://maristyar.github.io/#play"><kbd>&nbsp;▶&nbsp; Mulai eksperimen&nbsp;</kbd></a>
+  <a href="https://maristyar.github.io/#play"><kbd>&nbsp;▶&nbsp; Mulai bermain&nbsp;</kbd></a>
 </p>
 
 <h1 align="center">Maristya Rahmadiansyah</h1>
@@ -29,6 +29,6 @@
 </p>
 
 <p align="center">
-  <sub>Riset, kuliah tamu, dan proyek otomasi</sub><br>
-  <a href="https://www.linkedin.com/in/maristyar/"><kbd>&nbsp;Mari berdiskusi di LinkedIn&nbsp; ↗&nbsp;</kbd></a>
+  <strong>Riset, kuliah tamu, dan proyek&nbsp;otomasi</strong><br>
+  <a href="https://www.linkedin.com/in/maristyar/"><kbd>&nbsp;Hubungi saya di LinkedIn&nbsp; ↗&nbsp;</kbd></a>
 </p>
