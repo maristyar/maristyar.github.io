@@ -1,6 +1,30 @@
-/rekam-jejak/
-/.icon-work/
-/node_modules/
-__pycache__/
-/.backup/
+# Panduan dan dokumen kerja lokal
 /PANDUAN.md
+/private/
+
+# Konfigurasi lokal dan kredensial
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+credentials.json
+service-account*.json
+
+# Dependensi, cache dan hasil pengujian
+node_modules/
+__pycache__/
+*.pyc
+/playwright-report/
+/test-results/
+
+# Berkas sementara dan cadangan
+*.log
+*.bak
+*.tmp
+*~
+~$*
+.DS_Store
+Thumbs.db
