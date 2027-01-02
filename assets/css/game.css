@@ -39,7 +39,7 @@ main{display:grid;grid-template-columns:40% 60%;align-items:center;flex:1;paddin
 
 h1,h2{font:normal clamp(50px,6.55vw,110px)/1.05 var(--display);letter-spacing:-.025em;margin:16px 0 24px}
 em{color:var(--electric);font-weight:400}
-h1 span{display:block;white-space:nowrap}
+h1 span,:where(#play) h2 span{display:block;white-space:nowrap}
 p{line-height:1.6;color:var(--muted);max-width:370px}
 
 .panel{margin-top:32px;max-width:365px}
@@ -96,8 +96,8 @@ main{grid-template-columns:100%;padding:24px 0;gap:16px}
 figure{order:2}
 #plot{height:clamp(260px,39svh,440px)}
 
-h1{font-size:clamp(33px,7.9vw,62px);margin:12px 0;line-height:1.06}
-h1 span{display:inline;white-space:normal}
+h1,:where(#play) h2{font-size:clamp(33px,7.9vw,62px);margin:12px 0;line-height:1.06}
+h1 span,:where(#play) h2 span{display:inline;white-space:normal}
 p{font-size:14px;max-width:100%}
 .mono,.readout{font-size:12px}
 .readout{left:0;right:0}
@@ -132,7 +132,7 @@ input{margin:5px 0}
 .steps span{transition:color .18s}
 .steps .active{color:var(--electric)}
 
-#play h1 em{font-style:normal}
+#play h2 em{font-style:normal}
 #play .row b{font-weight:600}
 
 #fill{transition:transform .18s ease-out}
@@ -176,7 +176,7 @@ to{transform:scaleX(1)}
 }
 #play #plot:focus-visible { outline:2px solid var(--electric); outline-offset:2px; border-radius:12px }
 
-#play h1.identity span{font-size:.82em}
+#play h2.identity span{font-size:.82em}
 #play #action.ready.is-hint{background:transparent;color:var(--electric)}
 #play #action.ready.is-hint::after{display:none}
 #play #copybox p{white-space:pre-line}

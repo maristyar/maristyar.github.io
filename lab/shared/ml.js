@@ -41,7 +41,10 @@ function selected(id){return [...$(id).children].findIndex(b=>b.getAttribute('ar
 function graph(id,xmin,xmax,ymin,ymax){
  const el=$(id),w=el.clientWidth,h=el.clientHeight,c=el.getContext('2d');
  el.width=2*w;el.height=2*h;c.scale(2,2);
- const left=44,right=w-17,top=14,bottom=h-26;
+ c.font='12px sans-serif';
+ const fit=el.hasAttribute('data-fit-axes')&&matchMedia('(max-width:820px)').matches;
+ const left=fit?Math.ceil(c.measureText(ymax).width)+7:44;
+ const right=w-(fit?Math.ceil(c.measureText(xmax).width/2)+1:17),top=14,bottom=h-26;
  const X=x=>left+(x-xmin)/(xmax-xmin)*(right-left);
  const Y=y=>bottom-(y-ymin)/(ymax-ymin)*(bottom-top);
  function point(e){
@@ -59,7 +62,7 @@ function graph(id,xmin,xmax,ymin,ymax){
   c.fillStyle=color;c.strokeStyle=color;c.lineWidth=1.6;
   if(ring)c.stroke();else c.fill();
  }
- c.font='12px sans-serif';c.fillStyle='#526971';
+ c.fillStyle='#526971';
  for(let i=0;i<=4;i++){
   const x=xmin+i*(xmax-xmin)/4,y=ymin+i*(ymax-ymin)/4;
   line([[xmin,y],[xmax,y]],'#d6e5e4');

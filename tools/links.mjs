@@ -1,6 +1,6 @@
 // Validate generated pages and optionally probe external links with HEAD.
 import fs from 'node:fs';
-import {base} from './seo.mjs';
+import {author,base} from './seo.mjs';
 const pages=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const links=new Set(),errors=[];
 const seenTitles=new Set(),seenDescriptions=new Set();
@@ -48,10 +48,17 @@ for(const page of pages){
  const json=one(/<script type="application\/ld\+json">(.*?)<\/script>/g,'JSON-LD');
  if(!json)continue;
  const schema=JSON.parse(json);
+ if(page===base){
+  const heading=one(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g,'profile heading')?.replace(/<[^>]+>/g,'').trim();
+  if(!title?.startsWith(author)||heading?.replace(/\.$/,'')!==author||
+     schema['@type']!=='ProfilePage'||schema.mainEntity?.['@type']!=='Person'||
+     schema.mainEntity?.name!==author)errors.push(file+' inconsistent profile identity');
+ }
  if(schema.url!==page||schema.inLanguage!==text.match(/<html lang="([^"]+)"/)?.[1]||
     schema.image!==one(/<meta property="og:image" content="([^"]*)"/g,'og:image'))errors.push(file+' inconsistent JSON-LD');
  if(file.startsWith('article/')){
   const article=schema.mainEntity;
+  if(!text.includes('<a rel="author" href="../../index.html#about">'+author+'</a>'))errors.push(file+' missing profile link');
   if(article?.['@type']!=='Article'||!article.author?.name||!article.headline||!article.image||
      article.dateModified!==text.match(/<time datetime="([^"]+)"/)?.[1])errors.push(file+' article metadata');
  }

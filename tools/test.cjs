@@ -492,6 +492,20 @@ const errors=[],replayed=new Set();
  await p.fill('#query','penerbangan');
  if(await p.locator('.lab-label:visible').count()!==1||!await p.locator('#lab-11').isVisible())errors.push('Lab topic filter');
 
+ // Simulate an existing installation opening a game directly after the update.
+ const laser=new URL('lab/cermin/',root).pathname;
+ const oldLabKeys=['mr-logic-1','mr-logic-2','mr-chess-1','mr-power-1','mr-garden-best',
+  'mr-freight-pad','mr-photon-distance','mr-auv-distance-v1','mr-log-1-cermin',
+  'mr-lab-1-'+laser,'mr-sequence-v2-'+laser];
+ const upgrade=await browser.newPage({serviceWorkers:'block',storageState:{cookies:[],origins:[{
+  origin:new URL(root).origin,localStorage:[...oldLabKeys.map(name=>({name,value:'{"done":5,"best":[]}'})),{name:'mr-font',value:'110'}]
+ }]}});
+ await upgrade.goto(root+'lab/the-logic-factory/');
+ if(!await upgrade.evaluate(keys=>index===0&&keys.every(k=>localStorage.getItem(k)===null)&&localStorage.getItem('mr-font')==='110',oldLabKeys))errors.push('Lab reset');
+ await upgrade.evaluate(()=>localStorage.setItem('mr-logic-2','{"done":2,"best":[]}'));
+ await upgrade.reload();
+ if(!await upgrade.evaluate(()=>index===2))errors.push('Lab reset repeated');
+ await upgrade.close();
  await go('lab/the-logic-factory/');
  await p.evaluate(()=>{
   start(0);

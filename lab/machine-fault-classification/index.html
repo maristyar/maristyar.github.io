@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/paraf.png?v=white5">
 <!-- formula -->
 <link rel="stylesheet" href="../../assets/css/formula.css?v=2">
+<script defer src="../../assets/js/lab-reset.js"></script>
 <script defer src="../../assets/js/formula.js?v=3"></script>
 <!-- end formula -->
 <link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
@@ -20,7 +21,7 @@
 <link rel="stylesheet" href="../experiment.css?v=formula1">
 <script defer src="../input-range.js?v=3"></script>
 <link rel="stylesheet" href="../shared/ml.css">
-<script defer src="../shared/ml.js"></script>
+<script defer src="../shared/ml.js?v=axes1"></script>
 <script defer src="models.js"></script>
 <script defer src="lab.js?v=formula1"></script>
 <link rel="stylesheet" href="../../assets/css/research.css?v=30">
@@ -71,7 +72,7 @@
 <section class="workspace-ml">
 <div><div class="line"><h2>Decision boundary</h2><button id="reset" class="action">Ulangi</button></div>
 <div class="line"><span id="axesNote"></span><span id="count"></span></div>
-<canvas id="chart" tabindex="0" aria-describedby="chartHelp" aria-label="Bidang keputusan klasifikasi mesin. Ketuk untuk menguji titik atau menambah data latih."></canvas>
+<canvas id="chart" data-fit-axes tabindex="0" aria-describedby="chartHelp" aria-label="Bidang keputusan klasifikasi mesin. Ketuk untuk menguji titik atau menambah data latih."></canvas>
 <p id="chartHelp" class="note">Panah menggeser titik uji. Dalam mode Tambah data, tekan Enter untuk menambah titik. <span id="coordinates" role="status"></span></p>
 <div class="legend"><span style="--tone:#006b68">Normal</span><span style="--tone:#b5492e">Unbalance</span><span style="--tone:#34599c">Misalignment</span><span style="--tone:#855083">Bearing fault</span></div>
 <div class="lab-choice " id="mode" data-default="0"><button aria-pressed="true">Uji titik</button><button aria-pressed="false">Tambah data</button></div>

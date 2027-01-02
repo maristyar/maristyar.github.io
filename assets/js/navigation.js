@@ -1,3 +1,19 @@
+// Escape dismisses a profile label without moving keyboard focus.
+const profileLinks = document.querySelectorAll('.catalog-nav a[target="_blank"]');
+if (profileLinks.length) {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    for (const link of profileLinks) {
+      if (link.matches(':hover,:focus-visible')) link.dataset.dismissed = '';
+    }
+  });
+  for (const link of profileLinks) {
+    const reset = () => delete link.dataset.dismissed;
+    link.addEventListener('pointerenter', reset);
+    link.addEventListener('focus', reset);
+  }
+}
+
 // Hint only the next internal document, never files or external services.
 (() => {
   const root = new URL('../../', document.currentScript.src);

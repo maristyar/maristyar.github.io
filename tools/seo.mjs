@@ -51,7 +51,10 @@ export function metadata({path,title,desc,w,source,listing}){
  const png=existsSync(imagePath)?readFileSync(imagePath):null;
  const image=base+imagePath;
  const page={'@type':'WebPage','@id':loc+'#page',url:loc,name:title,inLanguage:lang,description:desc,image,isPartOf:site};
- if(!path)Object.assign(page,{'@type':'ProfilePage',mainEntity:person});
+ if(!path)Object.assign(page,{'@type':'ProfilePage',mainEntity:{
+  ...person,description:'Ilmuwan BRIN yang meneliti hidrodinamika dan akustik bawah air dengan sensor serat optik.',
+  alumniOf:{'@type':'CollegeOrUniversity',name:'Institut Teknologi Bandung'}
+ }});
  if(listing)Object.assign(page,{'@type':'CollectionPage',author:person,mainEntity:{'@type':'ItemList',itemListElement:listing}});
  if(path){
   const crumbs=[['Beranda',base]];
@@ -77,7 +80,7 @@ export function metadata({path,title,desc,w,source,listing}){
   '<link rel="canonical" href="'+loc+'">'
  ];
  if(listing)for(const [code,url] of Object.entries(alternate))tags.push('<link rel="alternate" hreflang="'+code+'" href="'+base+url+'">');
- if(w)tags.push('<meta name="author" content="'+html(author)+'">');
+ tags.push('<meta name="author" content="'+html(author)+'">');
  const social={
   'og:type':article?'article':'website','og:site_name':author,'og:locale':en?'en_US':'id_ID',
   'og:title':title,'og:description':desc,'og:url':loc,'og:image':image,'og:image:type':'image/png',

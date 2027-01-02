@@ -17,7 +17,7 @@
   .tools { gap: 10px }
   .tools a { min-height: 40px }
   #play main { padding: 20px 0 16px; gap: 16px; align-content: space-evenly }
-  #play h1 { font-size: clamp(27px,8.15vw,60px); margin: 10px 0 12px }
+  #play h2 { font-size: clamp(27px,8.15vw,60px); margin: 10px 0 12px }
   #copybox p { line-height: 1.5; text-wrap: pretty }
   #play figure { margin-inline: calc(-1 * clamp(18px,5vw,38px)); padding: 6px 0 }
   #play .readout { left: clamp(18px,5vw,38px); right: clamp(18px,5vw,38px) }
@@ -30,7 +30,7 @@
   #play footer { padding: 16px 0 10px; gap: 10px; flex-wrap: wrap }
   #play .links > * { display: inline-flex; align-items: center; min-height: 36px }
   #about { padding: 56px 6% }
-  #about h2 { margin-bottom: 20px }
+  #about h1 { margin-bottom: 20px }
 }
 @media (max-width: 540px) {
   #play .steps, #play .links { width: 100%; justify-content: space-between }
@@ -90,7 +90,7 @@
 @media (min-width:821px) {
   #play .copy { padding-left:3% }
   #play .copy p { max-width:100% }
-  #play h1 { font-size:clamp(48px,6.1vw,96px) }
+  #play h2 { font-size:clamp(48px,6.1vw,96px) }
   #play .panel .row { min-height:20px }
 }
 
@@ -101,7 +101,7 @@
   #play figure { height:100%; min-height:0; padding:0 }
   #play #plot { height:100% }
   #play footer { padding:4px 0 8px; gap:4px }
-  #play h1 { font-size:clamp(24px,7vw,46px); margin:5px 0 }
+  #play h2 { font-size:clamp(24px,7vw,46px); margin:5px 0 }
   #play .track { margin:6px 0 }
 }
 @media (max-height:700px) {
@@ -119,7 +119,7 @@
   #play figure { margin:0; height:100%; padding:0 }
   #play #plot { height:100% }
   #play .readout { left:0; right:0 }
-  #play h1 { font-size:clamp(22px,4.4vw,60px); margin:6px 0 }
+  #play h2 { font-size:clamp(22px,4.4vw,60px); margin:6px 0 }
   #play .panel { margin-top:6px; display:grid; grid-template-columns:1fr auto; gap:0 8px }
   #play .track { margin:4px 0 }
   #play #action,#play #feedback { grid-row:3; min-height:0; font-size:12px; line-height:1.25; margin:0 }
@@ -127,7 +127,7 @@
   #play .links > * { min-height:32px }
 }
 @media (max-height:400px) and (orientation:landscape) {
-  #play h1 { font-size:19px; margin:2px 0 }
-  #play h1 span { display:inline }
+  #play h2 { font-size:19px; margin:2px 0 }
+  #play h2 span { display:inline }
   #play #phase,#play .readout { font-size:11px }
 }

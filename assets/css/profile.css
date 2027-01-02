@@ -24,14 +24,14 @@ html.profile-entry { scroll-behavior:auto; background:var(--ink) }
   pointer-events: none;
   mask-image: linear-gradient(90deg, black, transparent 26% 74%, black);
 }
-#about h2 {
+#about h1 {
   font-size: clamp(42px, 6.2vw, 100px);
   margin: 0 0 24px;
   line-height: 1.08;
   letter-spacing: -.025em;
 }
 #about em { color: inherit; font-style: normal }
-#name span { color: var(--accent) }
+#name span { display:inline; color: var(--accent) }
 #about p {
   color: #ffffffcf;
   max-width: 92ch;
@@ -155,7 +155,7 @@ html.profile-entry { scroll-behavior:auto; background:var(--ink) }
   .waves { opacity: .56; mask-image: linear-gradient(90deg, black, transparent 16% 84%, black) }
 }
 @media (max-width: 580px) {
-  #about h2 { font-size: 10.5vw }
+  #about h1 { font-size: 10.5vw }
   #about em { display: inline-block }
   #about p { font-size: 15px }
   .research a { font-size: 17px; gap: 4px }

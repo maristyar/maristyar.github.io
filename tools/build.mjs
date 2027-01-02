@@ -152,6 +152,30 @@ let archive=previous.replace(/<div class="project-expertise">.*?<\/div>\n       
 });
 archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' karya</span>');
 if(additions.length)write('data/karya.json',JSON.stringify(works,null,2)+'\n');
+function catalogHeader(en){
+ const lang=en?'id':'en';
+ const root=en?'../':'./';
+ return `<header class="site-header">
+    <a class="brand" href="${root}index.html#play"><img src="${root}assets/icons/scientist.svg?v=paraf1" width="30" height="30" alt=""><span>${author}</span></a>
+    <nav class="catalog-nav" aria-label="${en?'Language and profile':'Bahasa dan profil'}">
+      <a href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 0l12 9-4.5 3.5a8.5 8.5 0 0 0-15 0Z"/><circle cx="12" cy="16.4" r="7"/></svg>
+      </a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58127596600" target="_blank" rel="noopener noreferrer" aria-label="Scopus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="17" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="white">Sc</text></svg>
+      </a>
+      <a href="https://orcid.org/0000-0002-9278-9824" target="_blank" rel="noopener noreferrer" aria-label="ORCID">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><g fill="white"><circle cx="6.7" cy="6.2" r="1.15"/><path fill-rule="evenodd" d="M6 9h1.5v9H6zm4-3h4a6 6 0 0 1 0 12h-4zm1.6 1.5v9H14a4.5 4.5 0 0 0 0-9z"/></g></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zm7 0h4v2c3-4 9-3 9 4v8h-4v-7c0-5-5-5-5 0v7H9z"/></svg>
+      </a>
+      <a class="language" href="${en?'../karya.html':'en/index.html'}" lang="${lang}" hreflang="${lang}" aria-label="${en?'Bahasa Indonesia':'English'}"><img src="${root}assets/icons/flag-${en?'id':'uk'}.svg" alt="" width="21" height="14">${lang.toUpperCase()}</a>
+      <a class="nav-link" href="${en?'#profile':'./index.html#about'}"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>${en?'Profile':'Profil'}</a>
+    </nav>
+  </header>`;
+}
+archive=archive.replace(/<header class="site-header">[\s\S]*?<\/header>/,catalogHeader(false));
 write('karya.html',archive.replace(/<div class="scholar"[^>]*>[\s\S]*?<\/div>/,scholarPanel(false)));
 const types={
  ...labTypes,
@@ -181,10 +205,6 @@ const sections=Object.entries(areas).map(([kind,label])=>{
         ${kind==='project'?expertise(true):''}${rowsFor(group(kind),true)}
       </section>`;
 });
-const header=archive.slice(archive.indexOf('<header'),archive.indexOf('</header>')+9)
- .replace(/href="\.\/(?:index\.html)?#play"/,'href="../index.html#play"').replace('src="assets/icons/','src="../assets/icons/')
- .replace(/<a class="language"[\s\S]*?<\/nav>/,'<a class="language" href="../karya.html" lang="id" hreflang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia"><i class="mr-icon mr-language" aria-hidden="true"></i><span>Bahasa Indonesia</span><abbr>ID</abbr></a>\n    </nav>')
- .replace('Profil akademik dan profesional','Academic and professional profiles');
 const style=['game','karya','controls','site-header','navigation','research'].map(file=>'<link rel="stylesheet" href="../assets/css/'+file+'.css?v=6">').join('\n');
 write('en/index.html',`<!doctype html>
 <html lang="en">
@@ -197,11 +217,11 @@ ${style}
 <link rel="stylesheet" href="../assets/icons/ui/icons.css?v=2">
 </head>
 <body class="archive continuous" id="profile">
-  ${header}
+  ${catalogHeader(true)}
   <main>
     <div class="mast">
       <h1>Research &amp; <span>Engineering</span><b>.</b></h1>
-      <p>I am a scientist at Indonesia’s National Research and Innovation Agency (BRIN), where I use fiber optic sensors to study hydrodynamics and underwater acoustics. I also have experience in control systems and industrial automation. I earned my bachelor’s degree in Engineering Physics from Institut Teknologi Bandung and am currently pursuing a master’s degree in Electrical Engineering at Universitas Indonesia.</p>
+      <p>I am a scientist at Indonesia’s National Research and Innovation Agency (BRIN), where I use fiber optic sensors to study hydrodynamics and underwater acoustics. I also have experience in control systems and industrial automation. <span class="education">I earned my bachelor’s degree in Engineering Physics from Institut Teknologi Bandung and am currently pursuing a master’s degree in Electrical Engineering at Universitas Indonesia.</span></p>
       ${scholarPanel(true)}
     </div>
     <nav class="catalog-tools" aria-label="Sections">
@@ -227,7 +247,7 @@ ${style}
 </body>
 </html>`);
 const pages=[
- ['',author,'Maristya Rahmadiansyah, ilmuwan BRIN di bidang sensor serat optik, hidrodinamika dan akustik bawah air. Berpengalaman dalam otomasi industri, PLC dan SCADA.'],
+ ['',author+' | Ilmuwan BRIN','Maristya Rahmadiansyah meneliti hidrodinamika dan akustik bawah air dengan sensor serat optik di BRIN. Jelajahi publikasi, paten, dan proyek otomasi industri.'],
  ['karya.html','Riset dan Rekayasa | '+author,'Publikasi, paten, hak cipta, proyek, artikel dan eksperimen Maristya Rahmadiansyah tentang fotonika, otomasi dan akustik bawah air.'],
  ['en/','Research and engineering | '+author,'Maristya Rahmadiansyah, BRIN scientist working on fiber optic sensing, hydrodynamics and underwater acoustics, with experience in industrial automation.'],
  ...localPages.map(w=>[w.url,w.title+' — '+author,w.detail,w])
@@ -238,7 +258,8 @@ for(const [path,title,desc,w] of pages){
  const en=path==='en/', article=w?.kind==='article', loc=base+path;
  if(article){
    const created=creationDate(w);
-   s=s.replace(/(<div class="byline"><span>[^<]+?) \([^)]+\)<\/span>/,'$1 ('+created.label.replace(' ','&nbsp;')+')</span>');
+   s=s.replace(/<div class="byline"><span>.*?<\/span>/,
+    '<div class="byline"><span><a rel="author" href="../../index.html#about">'+esc(author)+'</a> ('+created.label.replace(' ','&nbsp;')+')</span>');
  }
  // The signature experience lives on the homepage and keeps its own layout.
  if(path.startsWith('lab/')){
@@ -269,15 +290,19 @@ for(const [path,title,desc,w] of pages){
  const meta=metadata({path,title,desc,w,source:s,listing});
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=31">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout50').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work40').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=31':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout55').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work40').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=35':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
+ if(en||path==='karya.html')s=s.replace(/navigation\.js\?v=\w+/g,'navigation.js?v=2');
  if(f==='index.html'){
   if(!s.includes('<small id="app-version">'))throw Error('Missing profile version');
-  s=s.replace('game.css?v=layout21','game.css?v=signal5')
+  s=s.replace('game.css?v=layout21','game.css?v=signal6')
+     .replace('controls.css?v=layout21','controls.css?v=signal6')
+     .replace('profile.css?v=release7','profile.css?v=release8')
+     .replace('research.css?v=30','research.css?v=34')
      .replace(/<small id="app-version">[^<]*<\/small>/,'<small id="app-version">v'+appVersion+'</small>');
  }
- s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal15');
+ s=s.replace(/js\/game\.js\?v=\w+/g,'js/game.js?v=signal16');
  if(!s.includes('offline.js'))s=s.replace('</body>','<script defer src="'+(en?'../':root)+'assets/js/offline.js"></script>\n</body>');
  s=s.replace(/(icons\/scientist\.svg)(?:\?v=\w+)?(?:#light)?/g,'$1?v=paraf1');
  s=s.replace(/<link rel="icon"[^>]+>/g,'<link rel="icon" type="image/png" sizes="64x64" href="'+(en?'../':root)+'assets/icons/paraf.png?v=white5">');
@@ -311,6 +336,10 @@ for(const [path,title,desc,w] of pages){
 <meta name="theme-color" content="#006b68">
 <!-- end app -->
 </head>`);
+ // Games read saved data during startup, including on direct visits.
+ const reset='<script'+(w?.labGroup==='games'?'':' defer')+' src="'+appRoot+'assets/js/lab-reset.js"></script>';
+ s=s.replace(/<script(?: defer)? src="[^"]*assets\/js\/lab-reset\.js"><\/script>\n?/g,'')
+    .replace('<script',reset+'\n<script');
  write(f,s);
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(([path])=>'<url><loc>'+base+path+'</loc></url>').join('\n')+'</urlset>\n');
