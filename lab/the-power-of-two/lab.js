@@ -42,9 +42,9 @@ function move(dir){
  const change=Power.move(state,dir);
  if(!change)return;
  previous=state;state=change.state;paint(change);
- if(state.over)showPopup('Papan penuh','Skor '+format(state.score)+'. Keping tertinggi '+format(Math.max(...state.cells))+'.',[['Main lagi',reset],['Urungkan',undo]]);
+ if(state.over)showPopup('Papan penuh','Skor '+format(state.score)+'. Rekor '+format(best)+'. Keping tertinggi '+format(Math.max(...state.cells))+'.',[['Main lagi',reset],['Urungkan',undo]],false,'finish');
  else if(Math.max(...state.cells)>Math.max(...previous.cells)&&Math.max(...state.cells)>=2048)
-  showPopup('Keping '+format(Math.max(...state.cells))+' tercapai','Skor '+format(state.score)+'. Anda masih bisa melanjutkan permainan.',[['Lanjutkan',()=>{}]]);
+  showPopup('Keping '+format(Math.max(...state.cells))+' tercapai','Skor '+format(state.score)+'. Anda masih bisa melanjutkan permainan.',[['Lanjutkan',()=>{}]],false,'win');
 }
 el('restart').onclick=()=>showPopup('Mulai gim baru?','Papan saat ini akan diganti. Rekor tetap tersimpan.',[['Mulai baru',reset]]);
 el('undo').onclick=undo;

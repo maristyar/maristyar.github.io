@@ -58,9 +58,11 @@ function guide(){
   const hint=shield?'Pelampung aktif':matchMedia('(pointer:coarse)').matches?'Usap untuk bergerak. Ketuk untuk jeda.':'Panah untuk bergerak. Spasi untuk jeda.';
   text('hint',hint);
 }
-let speed,stage;
+let speed,stage,streak;
+// Preserve the first five checkpoints, then make smaller gains without a final speed.
+const pace=pos=>pos<=5?10+3*pos:25+2*Math.sqrt(pos-5);
 function seed(){
-  speed=10;stage=0;
+  speed=10;stage=streak=0;
 }
 function text(id,value){if($(id).textContent!==value)$(id).textContent=value}
 function reset(){
@@ -84,15 +86,23 @@ function meters(){
   if($('energy').value!==Math.ceil(power))$('energy').value=Math.ceil(power);
   $('energy').classList.toggle('low',power<=40);
   text('percent',Math.ceil(power)+'%');
-  if(mode!=='ready')text('speed',Math.round(speed)+' m/s');
-  text('checkpoint',mode==='ready'?'Pos 1 di 100 m':stage&&speed<10+3*stage?'Pos '+stage+' dilewati':stage>=5?'Laju maksimal':'Pos '+(stage+1)+' di '+((stage+1)*100)+' m');
+  if(mode!=='ready')text('speed',speedLabel());
+  text('checkpoint',stage&&speed<pace(stage)?'Pos '+stage+' dilewati':'Pos '+(stage+1)+' di '+((stage+1)*100)+' m');
+}
+function speedLabel(){
+  const value=stage>5?Math.round(speed*10)/10:Math.round(speed);
+  return String(value).replace('.',',')+' m/s';
 }
 function setMode(value){
   cancelAnimationFrame(frame);
   mode=value;
   if(mode==='over'){
+    const recordRun=Math.floor(distance)>best;
     best=Math.max(best,Math.floor(distance));
     try{localStorage.setItem(record,String(best))}catch{}
+    const summary=Math.floor(distance)+' m pada '+speedLabel()+'.';
+    gameResult(recordRun?'Rekor baru!':'Daya habis',recordRun?summary:summary+' Rekor '+best+' m.',
+      'Main lagi',toggle,recordRun?'record':'finish','Lihat lintasan');
   }
   canvas.dataset.state=mode;
   controls();guide();
@@ -123,9 +133,10 @@ function recharge(amount,gate=false){
   const before=Math.ceil(power);
   power=Math.min(100,power+amount);
   const delta=Math.ceil(power)-before;
-  feedback((gate?'Lolos  ':'')+(delta?'+'+delta+'%':'Daya penuh'),true);
+  feedback((gate?(streak%3===0?'Bonus 3 gerbang  ':'Lolos  '):'')+(delta?'+'+delta+'%':'Daya penuh'),true);
 }
 function damage(amount,cause){
+  streak=0;
   if(shield){
     shield=false;
     feedback('Pelampung terpakai',true);
@@ -136,7 +147,7 @@ function damage(amount,cause){
 }
 // Generate from the row's checkpoint, not the player's position 90 m behind it.
 function generate(){
-  const tier=Math.min(5,Math.floor(next/100));
+  const tier=Math.floor(next/100);
   const turn=(pattern++ + 2)%10;
   const lanes=[-1,0,1];
   const previous=rows.at(-1);
@@ -162,7 +173,7 @@ function generate(){
   }
   // Keep time for two swipes after a gate. Slalom openings only move one lane.
   const gap=slalom&&turn!==7?16:turn===1&&tier>=3?23:21;
-  next+=Math.max(gap,(10+3*tier)*(slalom ? .70 : .82));
+  next+=Math.max(gap,pace(tier+1)*(slalom ? .70 : .82));
 }
 // Test the entire segment travelled relative to each object's centre, including
 // lane changes starting after the row passed the centre of the plane.
@@ -173,7 +184,8 @@ function contacts(previous,previousLane){
       // Allow for a late gesture while the gate still overlaps the craft.
       if(maneuver===row.action){
         row.hit=true;
-        recharge(5,true);
+        streak++;
+        recharge(streak%3===0?10:5,true);
       }else if(distance-row.z>=Math.min(speed*grace,2.3)){
         row.hit=true;
         damage(row.z<100?35:50,row.action<0?'Pembatas':'Jembatan');
@@ -211,18 +223,17 @@ function contacts(previous,previousLane){
 }
 function advance(dt){
   const previous=distance,previousLane=x;
-  speed=Math.min(10+3*stage,speed+dt*2.4);
+  speed=Math.min(pace(stage),speed+dt*2.4);
   distance+=dt*speed;
   if(maneuver&&(elapsed+=dt)>=duration){
     maneuver=elapsed=0;canvas.dataset.move='cruise';
   }
-  const passed=Math.min(5,Math.floor(distance/100));
-  if(passed>stage)stage=passed;
-  power=Math.max(0,power-dt*(1.6+.4*stage));
+  stage=Math.floor(distance/100);
+  power=Math.max(0,power-dt*(1.6+.4*Math.min(5,stage)));
   x+=(lane-x)*(1-Math.exp(-dt*15));
 
   if(effect&&(effect.age+=dt)>.52)effect=null;
-  if(next-distance<horizon)generate();
+  if(next-distance<Math.max(horizon,3*speed))generate();
   if(power>0)contacts(previous,previousLane);
   while(rows[0]?.z<distance-16)rows.shift();
   if(power<=0)setMode('over');
@@ -517,14 +528,15 @@ function draw(){
   const a=trackX(x,1),b=ground(1);
   const gates=[];
   const upcoming=nextGate();
+  const sight=Math.max(46,speed*1.65);
 
   for(let i=rows.length-1;i>=0;i--){
     const row=rows[i],d=row.z-distance;
-    if(d>46||d< -5)continue;
+    if(d>sight||d< -5)continue;
     // Keep the next instruction clear before bringing another gate into view.
     if(row.action&&!row.hit&&row!==upcoming&&upcoming.z-distance>6)continue;
     const s=perspective(d);
-    ctx.globalAlpha=Math.min(1,(46-d)/10,(d+5)/2);
+    ctx.globalAlpha=Math.min(1,(sight-d)/10,(d+5)/2);
     if(upcoming&&!row.action&&row.z>upcoming.z&&upcoming.action>0){
       const gap=ground(perspective(upcoming.z-distance))-ground(s);
       ctx.globalAlpha*=Math.min(1,Math.max(0,(gap/unit-3.3)/1.4));

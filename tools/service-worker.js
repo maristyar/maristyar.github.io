@@ -17,20 +17,32 @@ async function verify(response,path){
 
 async function install(){
  const target=await caches.open(version);
- const pending=Object.keys(files);
- async function copy(){
+ const phases=[[],[],[]];
+ for(const path of Object.keys(files)){
+  const secondary=/^(article\/|data\/)|katex|\.mp3$/i.test(path);
+  phases[path.startsWith('lab/')?2:secondary?1:0].push(path);
+ }
+ async function copy(pending){
   while(pending.length){
    const path=pending.shift();
    const url=key(path);
    const previous=await caches.match(url,{ignoreVary:true});
-   const response=previous||await verify(await fetch(new URL(path,scope),{cache:'no-store'}),path);
+   const response=previous||await verify(await fetch(new URL(path,scope),{cache:'no-store',priority:'low'}),path);
    await target.put(url,response);
   }
  }
  try{
-  await Promise.all(Array.from({length:5},copy));
+  // Finish each group before the next one. Publish only the complete cache.
+  for(const pending of phases){
+   const batch=Array.from({length:pending===phases[2]?2:5},()=>copy(pending));
+   try{await Promise.all(batch)}
+   catch(error){
+    pending.length=0;
+    await Promise.allSettled(batch);
+    throw error;
+   }
+  }
  }catch(error){
-  pending.length=0;
   await caches.delete(version);
   throw error;
  }

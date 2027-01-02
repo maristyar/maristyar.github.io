@@ -1,6 +1,5 @@
 'use strict';
 
-const english=document.documentElement.lang==='en';
 const sections = [...document.querySelectorAll('[data-category]')];
 const links = [...document.querySelectorAll('.filters a')];
 const query = document.querySelector('#query');
@@ -112,13 +111,19 @@ document.querySelector('#top').onclick = () => {
   document.querySelector('.brand').focus({preventScroll:true});
   window.scrollTo({top:0});
 };
-const works = [...document.querySelectorAll('article')].map(node => ({
-  node,
-  category: node.closest('section').dataset.category,
-  labGroup: node.closest('.lab-group')?.dataset.group,
-  year: (node.querySelector('time').dateTime || node.querySelector('time').textContent).slice(0,4),
-  text: [node.textContent.replace(node.querySelector('.project-date')?.textContent || '',''),node.dataset.short,node.closest('.lab-group')?.getAttribute('aria-label')].join(' ').toLowerCase().replace(/\s+/g, ' ') + ' ' + (node.querySelector('a')?.href || '').toLowerCase()
-}));
+// Match pasted typography and searches such as GPSRTK without changing displayed titles or DOI links.
+const normalize = text => text.toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
+const works = [...document.querySelectorAll('article')].map(node => {
+  const section=node.closest('section'),group=node.closest('.lab-group'),time=node.querySelector('time');
+  const title=node.querySelector('h3').textContent.trim();
+  const label=group?.getAttribute('aria-label') || section.querySelector('h2').textContent.trim();
+  const body=node.textContent.replace(node.querySelector('.project-date')?.textContent || '','');
+  const searchTitle=normalize(title);
+  const joined=searchTitle.includes('-') ? searchTitle.replaceAll('-','') : '';
+  const text=normalize([body,node.dataset.short,group?.getAttribute('aria-label'),joined,node.querySelector('a')?.href].join(' '));
+  return {node,title,label,searchTitle,joined,text,category:section.dataset.category,
+    labGroup:group?.dataset.group,year:(time.dateTime || time.textContent).slice(0,4)};
+});
 
 const params = new URLSearchParams(location.search);
 // Only restore an explicit return from the detail page opened in this tab.
@@ -187,38 +192,39 @@ catalog.addEventListener('click', event => {
   } catch { /* Keep normal link navigation available. */ }
 });
 
-const invitations = {
-  publication: 'Ingin meneliti sensor serat optik atau pengolahan sinyal bawah air bersama?',
-  copyright: 'Tertarik membahas penerapan teknologi ini dalam riset atau industri?',
-  project: 'Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?',
-  record: 'Ingin mengundang saya untuk kuliah tamu atau pelatihan teknis?',
-  article: 'Ada hasil eksperimen serupa yang ingin Anda diskusikan?',
-  lab: 'Ingin menggunakan simulasi ini dalam perkuliahan atau pelatihan?'
-};
 const closing = document.querySelector('.closing p');
 const generalInvitation = closing.textContent;
+function searchWorks() {
+  const words = normalize(query.value).split(' ');
+  return words[0] ? works.filter(w => words.every(word => w.text.includes(word))) : works;
+}
 function render() {
   const current = links.find(link => link.hash === location.hash) || links[0];
   const category = current.hash.slice(1);
-  closing.textContent = invitations[category] || generalInvitation;
+  closing.textContent = current.dataset.invitation || generalInvitation;
   catalog.classList.toggle('focused', category !== 'all');
-  const words = query.value.toLowerCase().trim().split(/\s+/);
   saveFilters();
-  const matches = works.filter(w => words.every(word => w.text.includes(word)));
-  const belongs = (w, key) => key === 'all' || w.category === key;
-  const inCategory = matches.filter(w => belongs(w, category));
-  const inYear = w => !activeYear || w.year === activeYear;
-  const results = inCategory.filter(inYear);
+  const byCategory = new Map(links.map(link => [link.hash.slice(1), []]));
+  const counts = new Map();
+  const inYear = byCategory.get('all');
+  let inCategory = 0;
+  for (const work of searchWorks()) {
+    if (category === 'all' || category === work.category) {
+      inCategory++;
+      counts.set(work.year, (counts.get(work.year) || 0) + 1);
+    }
+    if (activeYear && work.year !== activeYear) continue;
+    inYear.push(work);
+    byCategory.get(work.category).push(work);
+  }
 
   for (const link of links) {
     if (link === current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
     const key = link.hash.slice(1);
-    link.dataset.count = matches.filter(w => inYear(w) && belongs(w, key)).length;
+    link.dataset.count = byCategory.get(key).length;
   }
-  yearLabel.textContent = activeYear || (english?'Year':'Tahun');
-  const counts = new Map();
-  for (const item of inCategory) counts.set(item.year, (counts.get(item.year) || 0) + 1);
+  yearLabel.textContent = activeYear || 'Tahun';
   choices.firstElementChild.setAttribute('aria-pressed', !activeYear);
   for (const [year, option] of years) {
     const count = counts.get(year) || 0;
@@ -230,49 +236,50 @@ function render() {
     if (option.tabIndex !== tab) option.tabIndex = tab;
   }
   categoryLabel.textContent = current.textContent;
-  categorySelect.setAttribute('aria-label', (english?'Category: ':'Kategori: ') + current.textContent);
+  categorySelect.setAttribute('aria-label', 'Kategori: ' + current.textContent);
   for (const [index,option] of [...categories.children].entries()) {
     option.dataset.count = links[index].dataset.count;
     option.setAttribute('aria-pressed', option.value === current.hash);
   }
   const overview = category === 'all' && !query.value.trim() && !activeYear;
   catalog.classList.toggle('overview', overview);
-  let shown = 0;
+  const displayed = new Set();
   const changedView = catalog.dataset.view !== (overview ? 'overview' : 'list');
   catalog.dataset.view = overview ? 'overview' : 'list';
   for (const section of sections) {
     const key = section.dataset.category;
-    const items = results.filter(w => w.category === key);
-    const visible = !overview ? items : key==='lab' ? items.filter(w=>w.node.hasAttribute('data-featured')) : items.slice(0, Number(section.dataset.preview || 3));
+    const items = category === 'all' || category === key ? byCategory.get(key) : [];
+    const visible = !overview ? items : key==='lab' ? items.filter(w=>w.node.hasAttribute('data-featured')) : items.slice(0, Number(section.dataset.preview));
     if (changedView && ['publication', 'copyright', 'project'].includes(key)) {
       for (const title of section.querySelectorAll('h3')) {
         if (overview) title.dataset.tooltip = title.textContent.trim();
         else delete title.dataset.tooltip;
       }
     }
-    shown += visible.length;
+    for (const item of visible) displayed.add(item);
     let lastYear;
     if (['publication','copyright','record'].includes(key)) for (const item of visible) {
       item.node.classList.toggle('same-year', item.year === lastYear);
       lastYear = item.year;
-    }
-    for (const w of works) {
-      if (w.category !== key) continue;
-      const hidden = !visible.includes(w);
-      if (w.node.hidden !== hidden) w.node.hidden = hidden;
     }
     section.hidden = !visible.length && !(key === category && !section.querySelector('article'));
     section.querySelector('.full-list').hidden = !overview;
     const source = section.querySelector('.more:not(.full-list)');
     if (source) source.hidden = overview || category==='all';
   }
+  for (const work of works) {
+    const hidden = !displayed.has(work);
+    if (work.node.hidden !== hidden) work.node.hidden = hidden;
+  }
   clear.hidden = !activeYear && !query.value && category === 'all';
-  const total = results.length;
+  const total = byCategory.get(category).length;
+  const shown = displayed.size;
   catalog.classList.toggle('short', total <= 3);
   document.querySelector('#count').textContent = total
     ? (shown < total ? shown+' dari ' : '') + total + ' karya' + (activeYear ? ' pada '+activeYear : '')
     : 'Tidak ada hasil yang cocok. Coba tahun atau kata lain.';
-  if(!total)offerResults(matches.filter(inYear),inCategory);
+  if(!total)offerResults(inYear,inCategory);
+  return inYear;
 }
 
 // Preserve the query. Relax one filter at a time.
@@ -280,8 +287,8 @@ function offerResults(elsewhere,inCategory){
   const count=document.querySelector('#count');
   const action=document.createElement('button');
   action.type='button';
-  if(activeYear&&inCategory.length){
-    action.textContent='Lihat semua tahun ('+inCategory.length+')';
+  if(activeYear&&inCategory){
+    action.textContent='Lihat semua tahun ('+inCategory+')';
     action.onclick=()=>{activeYear='';refresh();animateCatalog();focusResults()};
   }else if(elsewhere.length){
     const targets=new Set(elsewhere.map(item=>item.category));
@@ -313,7 +320,7 @@ clear.onclick = () => {
 };
 function refresh() {
   revealResults();
-  render();
+  return render();
 }
 // Search across the entire catalogue. The underlying list keeps its category filter.
 const suggestions=document.querySelector('#suggestions');
@@ -335,11 +342,6 @@ function fitSuggestions(){
 window.visualViewport?.addEventListener('resize',fitSuggestions);
 window.visualViewport?.addEventListener('scroll',fitSuggestions);
 let highlighted=-1;
-const candidates=works.map(work=>({
-  ...work,
-  title:work.node.querySelector('h3').textContent.trim(),
-  label:work.node.closest('.lab-group')?.getAttribute('aria-label')||work.node.closest('section').querySelector('h2').textContent.trim()
-}));
 function dismiss(){
   suggestions.hidden=true;
   highlighted=-1;
@@ -361,16 +363,17 @@ function selectSuggestion(item){
   item.node.focus({preventScroll:true});
   item.node.scrollIntoView({block:'center'});
 }
-function suggest(){
+function suggest(matches){
   dismiss();
   if(document.activeElement!==query)return;
-  const term=query.value.trim().toLowerCase();
-  const words=term.split(/\s+/);
+  const term=normalize(query.value);
   const rank=item=>{
-    const title=item.title.toLowerCase();
-    return title.startsWith(term)?0:title.includes(term)?1:item.label.toLowerCase().includes(term)?2:3;
+    const {searchTitle,joined}=item;
+    if(searchTitle.startsWith(term)||joined.startsWith(term))return 0;
+    if(searchTitle.includes(term)||joined.includes(term))return 1;
+    return item.label.toLowerCase().includes(term)?2:3;
   };
-  const pool=candidates.filter(w=>(!activeYear||w.year===activeYear)&&words.every(word=>w.text.includes(word)));
+  const pool=matches ?? searchWorks().filter(w=>!activeYear||w.year===activeYear);
   const rows=term?pool.sort((a,b)=>rank(a)-rank(b)).slice(0,6):
     ['games','science','signature','article'].map(key=>pool.find(w=>(w.labGroup||w.category)===key)).filter(Boolean);
   // Keep cross-category matches discoverable for broad terms such as FBG.
@@ -395,9 +398,9 @@ function suggest(){
   query.setAttribute('aria-expanded','true');
 }
 suggestions.onmousedown=e=>e.preventDefault();
-query.addEventListener('focus',suggest);
-query.addEventListener('click',suggest);
-query.addEventListener('input',()=>{refresh();suggest()});
+query.addEventListener('focus',()=>suggest());
+query.addEventListener('click',()=>suggest());
+query.addEventListener('input',()=>suggest(refresh()));
 query.addEventListener('blur',dismiss);
 query.addEventListener('keydown',event=>{
   if(event.isComposing)return;

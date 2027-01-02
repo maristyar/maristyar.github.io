@@ -277,6 +277,8 @@ function pause(){
  $('run').textContent=index&&index<+$('time').max?'Lanjutkan':index?'Putar ulang':'Mulai simulasi';
  $('run').classList.remove('playing');
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+window.addEventListener('pagehide',()=>{if(playing)pause()});
 function tick(now){
  const i=Math.min(+$('time').max,Math.floor((now-startTime)*rate/20));
  if(i>index){index=i;render()}

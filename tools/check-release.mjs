@@ -56,9 +56,14 @@ try{
  const preview=release('patch','--dry-run');
  assert.match(preview,/Perubahan lain\s+- Rapikan profil/);
  assert.match(preview,/Perbaikan\s+- \[ui\] Perbaiki tombol/);
+ const beforeFailure=git('rev-parse','HEAD'),published=origin('rev-parse','master');
  process.env.MR_TEST_FAIL='1';
  assert.throws(()=>release('patch'));
  delete process.env.MR_TEST_FAIL;
+ assert.equal(git('rev-parse','HEAD'),beforeFailure);
+ assert.equal(origin('rev-parse','master'),published);
+ assert.equal(git('tag','-l','v1.0.1'),'');
+ assert.equal(origin('tag','-l','v1.0.1'),'');
  assert.equal(read('VERSION'),'1.0.0');
  assert.equal(git('status','--porcelain'),'');
  release('patch');

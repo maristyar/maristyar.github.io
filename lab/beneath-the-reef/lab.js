@@ -72,7 +72,10 @@ function advance(dt){
       hit=net?'Jaring':'Karang';
       state='over';record=meters()>best;
       if(record){best=meters();try{localStorage.setItem(key,String(best))}catch{}}
-      update();return;
+      update();
+      gameResult(record?'Rekor baru!':hit+' tersentuh',meters()+' m ditempuh. '+(record?hit+' tersentuh.':'Rekor '+best+' m.'),
+        'Main lagi',action,record?'record':'finish','Lihat lintasan');
+      return;
     }
   }
   if(Math.floor((distance-dx)/22)!==meters())by('distance').textContent=meters()+' m';

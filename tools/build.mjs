@@ -42,7 +42,7 @@ function scholarPanel(en){
       </div>`;
 }
 const references=JSON.parse(read('data/sitasi.json'));
-const localPages=works.filter(w=>w.url.startsWith('article/')||w.url.startsWith('lab/'));
+const localPages=[];
 function creationDate(w,en=false){
  if(!['article','lab'].includes(w.kind))return null;
  if(!Number.isInteger(w.month)||w.month<1||w.month>12)throw Error('Bulan pembuatan (1–12) belum valid: '+w.id);
@@ -50,10 +50,41 @@ function creationDate(w,en=false){
  const label=new Intl.DateTimeFormat(en?'en-US':'id-ID',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(iso+'-01T00:00:00Z'));
  return {iso,label};
 }
-const ids=new Set();
-for(const {id} of works){
- if(!id||ids.has(id))throw Error('ID karya kosong atau ganda: '+id);
- ids.add(id);
+const areas=JSON.parse(read('data/categories.json'));
+const categories=Object.entries(areas);
+const orders=new Set();
+for(const [key,{id,en,preview,order,invitation}] of categories){
+ if(!/^[a-z][a-z-]*$/.test(key)||key==='all'||![id,en,invitation].every(v=>typeof v==='string'&&v.trim())||
+    !Number.isSafeInteger(preview)||preview<1||!Number.isSafeInteger(order)||order<1||orders.has(order))
+  throw Error('Konfigurasi kategori tidak valid: '+key);
+ orders.add(order);
+}
+const ids=new Map(),routes=new Set();
+for(const work of works){
+ const {id,kind,year,added,url}=work;
+ if(!Object.hasOwn(areas,kind))throw Error('Kategori tidak dikenal: '+kind+' ('+id+')');
+ if(typeof year!=='string'||!/^\d{4}$/.test(year))throw Error('Tahun tidak valid: '+id);
+ if(added!==undefined&&(!Number.isFinite(added)||added<0))throw Error('Urutan tidak valid: '+id);
+ if(typeof id!=='string'||!/^[a-z][a-z0-9-]*$/.test(id)||ids.has(id))throw Error('ID karya tidak valid atau ganda: '+id);
+ if(!work.title?.trim()||(!['publication','project'].includes(kind)&&!work.en?.trim()))
+  throw Error('Judul ID atau EN belum lengkap: '+id);
+ if(kind==='publication'){
+  for(const style of ['IEEE','APA','BibTeX']){
+   if(!references[url]?.[style]?.trim())throw Error('Sitasi offline '+style+' belum tersedia: '+id);
+  }
+ }
+ if(kind==='article'||kind==='lab'){
+  const home=kind==='lab'&&work.labGroup==='signature'&&url==='./?lab=1#play';
+  if(!home&&(!/^(article|lab)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url)||!url.startsWith(kind+'/')))
+   throw Error('Rute tidak sesuai kategori: '+id);
+  if(routes.has(url))throw Error('Rute ganda: '+url);
+  routes.add(url);
+  if(!home)localPages.push(work);
+ }
+ ids.set(id,work);
+}
+for(const work of works)for(const id of work.related||[]){
+ if(!ids.has(id))throw Error('Relasi tidak ditemukan: '+work.id+' / '+id);
 }
 for(const {url} of localPages){
  if(!existsSync(url+'index.html'))throw Error('Halaman belum tersedia: '+url+'index.html');
@@ -61,25 +92,24 @@ for(const {url} of localPages){
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 // Stamp new IDs once. Editing existing entries preserves their position.
 const previous=read('karya.html');
-const known=new Set([...previous.matchAll(/<article id="([^"]+)"/g)].map(m=>m[1]));
 let serial=Math.max(0,...works.map(w=>w.added||0));
-const additions=works.filter(w=>!known.has(w.id));
-for(const w of additions)w.added??=++serial;
-const recent=(a,b)=>(b.added||0)-(a.added||0);
+const additions=works.filter(w=>w.added===undefined);
+for(const w of additions)w.added=++serial;
 const labGroups={games:'Games & Puzzles',science:'Science Experiments',signature:'Signature'};
 const labTypes={Interaktif:'Interactive',Simulasi:'Simulation',Refleks:'Reflexes',Logika:'Logic',Strategi:'Strategy'};
-const group=k=>works.filter(w=>w.kind===k).sort((a,b)=>recent(a,b)||b.year-a.year);
+const groups=Object.groupBy(works,w=>w.kind);
+for(const items of Object.values(groups))items.sort((a,b)=>b.added-a.added||b.year-a.year);
+const group=k=>groups[k]??[];
 for(const lab of group('lab')){
  if(!labGroups[lab.labGroup]||!labTypes[lab.type])throw Error('Unknown Lab group or type: '+lab.id);
 }
-// One preview across both groups, independent of the game list order.
-const featured=group('lab').find(w=>['games','science'].includes(w.labGroup));
-if(!featured)throw Error('Missing Lab preview');
+// Select previews across both groups, independent of the game list order.
+const featured=new Set(group('lab').filter(w=>['games','science'].includes(w.labGroup)).slice(0,areas.lab.preview));
+if(!featured.size)throw Error('Missing Lab preview');
 function connections(w){
  if(w.kind!=='lab')return '';
  const links=(w.related||[]).map(id=>{
-   const target=works.find(v=>v.id===id);
-   if(!target)throw Error('Unknown related work: '+id);
+   const target=ids.get(id);
    if(!['article','lab'].includes(target.kind))return '';
    return '<a href="../../'+esc(target.url)+'"><span>'+(target.kind==='lab'?'Lab':'Artikel')+'</span> '+esc(target.title)+'</a>';
  }).join('');
@@ -109,7 +139,7 @@ function entry(w,en=false,hidden=false,sameYear=false){
  const abstract=w.kind==='publication'&&w.originalAbstract?'<details class="paper-abstract"><summary>'+(en?'Abstract':'Abstrak (EN)')+'</summary><p lang="en">'+esc(w.originalAbstract)+'</p></details>':'';
  const venue=w.kind==='publication'?'<p class="venue"><cite>'+esc(w.detail)+'</cite></p>':'';
  const actions=w.kind==='publication'?'<div class="paper-tools">'+abstract+'<button type="button" class="cite-paper" aria-haspopup="dialog">'+(en?'Cite':'Sitasi')+'</button></div>':abstract;
- return `<article id="${w.id}"${sameYear?' class="same-year"':''}${w===featured?' data-featured':''}${hidden?" hidden":""}${!en&&(project||w.short)?' data-short="'+esc(project?[w.short,w.type].filter(Boolean).join(' '):w.short)+'"':''}>
+ return `<article id="${w.id}"${sameYear?' class="same-year"':''}${featured.has(w)?' data-featured':''}${hidden?" hidden":""}${!en&&(project||w.short)?' data-short="'+esc(project?[w.short,w.type].filter(Boolean).join(' '):w.short)+'"':''}>
           <div class="meta">${date} ${project&&w.role?'<span lang="en">'+esc(w.role)+'</span>':esc(w.type)}</div>
           <div>${illustration(w)}${project?'':'<h3>'+link+'</h3>'}${venue}${!project&&w.summary?'<p class="contribution">'+esc(w.summary)+'</p>':''}${project?projectInfo(w,en,link):venue?'':'<p>'+esc(w.detail)+'</p>'}${!en&&w.preview?'<p class="preview-copy">'+esc(w.preview)+'</p>':''}${actions}${en?visual.replace('Daya 1310 nm di jalur tujuan','1310 nm power at the intended output').replaceAll('Simulasi ','Simulation ').replaceAll(',','.'):visual}</div>
         </article>`;
@@ -126,7 +156,7 @@ function rowsFor(items,en,limit){
      const members=items.filter(w=>w.labGroup===key);
      if(key==='games')members.sort((a,b)=>(b.labOrder??Infinity)-(a.labOrder??Infinity));
      const rows=members
-       .map(w=>en?englishEntry(w):entry(w,false,w!==featured)).join('\n');
+       .map(w=>en?englishEntry(w):entry(w,false,!featured.has(w))).join('\n');
      return `<div class="lab-group" data-group="${key}" role="group" aria-label="${esc(label)}">
           <div class="lab-label">${esc(label)}</div>
           ${rows}
@@ -136,20 +166,21 @@ function rowsFor(items,en,limit){
  return items.map((w,i)=>en?englishEntry(w,['publication','copyright','record'].includes(w.kind)&&items[i-1]?.year===w.year):entry(w,false,i>=limit)).join('\n        ');
 }
 let previewCount=0;
-const sectionPattern=/<section data-category="([^"]+)"[^>]*>[\s\S]*?<\/section>/g;
-let archive=previous.replace(/<div class="project-expertise">.*?<\/div>\n        /g,'').replace(sectionPattern,(section,key)=>{
- const first=key==='lab'?section.indexOf('</h2>')+5:section.indexOf('<article'),last=section.lastIndexOf('</article>');
- if(first<0||!group(key).length)throw Error(key);
+const menu=categories.map(([key,{id,invitation}])=>
+ '<a href="#'+key+'" data-invitation="'+esc(invitation)+'">'+esc(id)+'</a>');
+const catalog=categories.map(([key,{id,preview,order,source}])=>{
  const items=group(key);
- const limit=key==='lab'?1:Number(section.match(/data-preview="(\d+)"/)?.[1] || 3);
- previewCount+=Math.min(limit,items.length);
- const label=section.match(/<h2>(.*?)<\/h2>/)[1].toLowerCase();
- const rows=(key==='project'?expertise(false)+'\n        ':'')+rowsFor(items,false,limit);
- const more='<a class="more full-list" href="#'+key+'" aria-label="Lihat semua '+label+' ('+items.length+')">Lihat semua ('+items.length+')</a>';
- if(key==='lab')return section.slice(0,first).replace(/data-preview="\d+"/,'data-preview="'+limit+'"')+'\n        '+rows+'\n        '+more+'\n      </section>';
- const tail=section.slice(last+10).replace(/\s*<a class="more full-list"[^>]*>.*?<\/a>/,'');
- return section.slice(0,first)+rows+'\n        '+more+tail;
+ if(!items.length)throw Error('Kategori kosong: '+key);
+ previewCount+=key==='lab'?featured.size:Math.min(preview,items.length);
+ const rows=(key==='project'?expertise(false)+'\n        ':'')+rowsFor(items,false,preview);
+ const more='<a class="more full-list" href="#'+key+'" aria-label="Lihat semua '+esc(id.toLowerCase())+' ('+items.length+')">Lihat semua ('+items.length+')</a>';
+ const external=source?'\n        <a class="more" hidden href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.label)+'</a>':'';
+ return '<section data-category="'+key+'" data-preview="'+preview+'" style="--overview-order:'+order+'">\n        <h2>'+esc(id)+'</h2>\n        '+rows+'\n        '+more+external+'\n      </section>';
 });
+let archive=previous.replace(/(<nav class="filters"[^>]*>)[\s\S]*?<\/nav>/,(_,open)=>
+ open+'\n        <a href="#all" aria-current="page">Semua</a>\n        '+menu.join('\n        ')+'\n      </nav>')
+ .replace(/(<div id="catalog" class="overview">)[\s\S]*?\n    <\/div>/,(_,open)=>open+'\n      '+catalog.join('\n      ')+'\n    </div>')
+ .replace(/journal\.css\?v=\w+/g,'journal.css?v=cards2');
 archive=archive.replace(/(<span role="status" id="count">).*?<\/span>/, '$1'+previewCount+' dari '+works.length+' karya</span>');
 if(additions.length)write('data/karya.json',JSON.stringify(works,null,2)+'\n');
 function catalogHeader(en){
@@ -197,8 +228,8 @@ function englishEntry(w,sameYear=false){
    summary:w.kind==='publication'?w.summaryEn:'',detail},true,false,sameYear);
 }
 // English uses the archive's components, with permanent sections and fragment links.
-const areas={publication:'Publications',copyright:'Patents and copyright',project:'Projects',record:'Professional Record',article:'Articles',lab:'Lab'};
-const sections=Object.entries(areas).map(([kind,label])=>{
+const sections=categories.map(([kind,{en}])=>{
+ const label=esc(en);
  const hint=['article','lab'].includes(kind)?'<p class="language-note">Full '+(kind==='lab'?'experiments':'articles')+' open in Indonesian.</p>':'';
  return `<section id="${kind}" data-category="${kind}">
         <div class="section-title"><h2>${label}</h2>${hint}</div>
@@ -226,7 +257,7 @@ ${style}
     </div>
     <nav class="catalog-tools" aria-label="Sections">
       <button type="button" class="section-picker" aria-haspopup="dialog" aria-controls="sections" hidden><span>Sections</span><i class="mr-icon mr-expand" aria-hidden="true"></i></button>
-      <div class="filters">${Object.entries(areas).map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')}</div>
+      <div class="filters">${categories.map(([key,{en}])=>'<a href="#'+key+'">'+esc(en)+'</a>').join('')}</div>
       <a id="top" class="nav-link" href="#profile" aria-label="Back to top" data-tooltip="Back to top"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
     </nav>
     <div id="catalog" class="focused">${sections.join('\n      ')}</div>
@@ -293,7 +324,7 @@ for(const [path,title,desc,w] of pages){
  const meta=metadata({path,title,desc,w,source:s,listing});
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=31">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav9').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout56').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work41').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=35':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav9').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout57').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work44').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=35':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
  s=s.replace(/navigation\.js\?v=\w+/g,'navigation.js?v=3');
@@ -329,8 +360,10 @@ for(const [path,title,desc,w] of pages){
      .replace(/science-layout\.css\?v=\w+/g,'science-layout.css?v=editorial2')
      .replace(/(experiment\.(?:js|css)|"lab\.js|lab\.css)\?(?:response|v)=\w+/g,'$1?v=formula1');
   if(w?.id==='lab-30')s=s.replace('lab.js?v=formula1','lab.js?v=tank2').replace(/(station.css|process.js)(?:\?v=\w+)?"/g,'$1?v=tank3"');
-  if(w?.id==='lab-25')s=s.replace('lab.js?v=formula1','lab.js?v=editorial1');
+  if(w?.id==='lab-25'||w?.id==='lab-26')s=s.replace('lab.js?v=formula1','lab.js?v=playback2');
  }
+ s=s.replace(/<link rel="stylesheet" href="\.\.\/result\.css">\n?/g,'');
+ if(w?.labGroup==='games')s=s.replace('</head>','<link rel="stylesheet" href="../result.css">\n</head>');
  s=s.replace(/<!-- app -->[\s\S]*?<!-- end app -->\n?/g,'')
    .replace('</head>',`<!-- app -->
 <meta name="application-version" content="${appVersion}">

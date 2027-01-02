@@ -277,7 +277,7 @@ button#top::before { inset:0 -16px 0 0 }
   display:block; width:100%; height:auto; margin-top:16px; border-radius:8px;
 }
 @media(min-width:961px) {
-  #catalog.overview section:not([data-preview]) article:has(~ article:not([hidden])) h3 {
+  #catalog.overview section:not([data-preview="1"]) article:has(~ article:not([hidden])) h3 {
     min-height:2lh;
   }
   #catalog.overview :is([data-category="article"],[data-category="lab"]) article {

@@ -35,5 +35,10 @@ try{
  process.env.BROWSER ||= existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')?'chrome':'msedge';
  await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
  process.env.SITE_URL='http://127.0.0.1:'+server.address().port+'/';
- for(const file of ['links.mjs',...readdirSync('tools').filter(f=>/^test-.*\.cjs$/.test(f)),'test.cjs','offline.cjs'])await test(file);
+ const defaults='test-lab-defaults.cjs';
+ await test(defaults);
+ if(!process.argv.includes('--lab-defaults')){
+  const suites=readdirSync('tools').filter(f=>/^test-.*\.cjs$/.test(f)&&f!==defaults);
+  for(const file of ['check-build.mjs','links.mjs',...suites,'test.cjs','offline.cjs'])await test(file);
+ }
 }finally{server.close()}

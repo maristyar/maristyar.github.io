@@ -16,7 +16,8 @@
       "article-4",
       "lab-27"
     ],
-    "summaryEn": "With the thruster submerged, peak-to-peak wavelength shifts along the excitation axis reached 0.1005 nm, compared with about 0.0044 nm in air."
+    "summaryEn": "With the thruster submerged, peak-to-peak wavelength shifts along the excitation axis reached 0.1005 nm, compared with about 0.0044 nm in air.",
+    "added": 0
   },
   {
     "id": "publication-2",
@@ -35,7 +36,8 @@
       "article-3",
       "lab-28"
     ],
-    "summaryEn": "Repeated tests yielded a coefficient of variation below 1.3% when the AUV thruster vibration source aligned with the FBG sensor’s Y-axis."
+    "summaryEn": "Repeated tests yielded a coefficient of variation below 1.3% when the AUV thruster vibration source aligned with the FBG sensor’s Y-axis.",
+    "added": 0
   },
   {
     "id": "publication-3",
@@ -53,7 +55,8 @@
     "related": [
       "article-5"
     ],
-    "summaryEn": "In AUV steering simulations, FOPID achieved the lowest RMSE. NN-PID produced the least overshoot but responded more slowly."
+    "summaryEn": "In AUV steering simulations, FOPID achieved the lowest RMSE. NN-PID produced the least overshoot but responded more slowly.",
+    "added": 0
   },
   {
     "id": "publication-4",
@@ -67,7 +70,8 @@
     "summary": "Untuk misi pencarian dan pertolongan, LQRT menjaga lintasan quadrotor lebih stabil daripada LQR dan mengurangi ayunan sudut pitch.",
     "originalAbstract": "Linear Quadratic Regulator (LQR) algorithm with several patterns is commonly used in quadrotors to examine their capabilities in maintaining positions during search and rescue (SAR) missions. The robustness of conventional LQR and Linear Quadratic Regulator Tracker (LQRT) algorithms cascaded with line-of-sight (LOS) guidance law along a square pattern is compared with and without disturbance and presented in this paper. The systems were analyzed using the root-mean-square error (RMSE) value and time domain response. The results indicate that LQR control without disturbance exhibits a faster response time to reaching the set point, yet it produces a higher overshoot. However, LQRT exhibits a faster settling time and a slight overshoot, while slower in reaching the desired position. Conversely, during the disturbance, LQR control ends with marginally stable for the heave, and the RMSE value remains elevated. Additionally, both end with fluctuated pitch angle position, but LQRT outperforms due to a smaller peak-to-peak deviation. Furthermore, LQRT exhibits a more robust response and stability, with no significant RMSE value change. Therefore, LQRT is the optimal choice for quadrotor utilization in SAR missions and can potentially benefit practitioners, particularly when the mission is under uncertain environment.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1109/icramet62801.2024.10809250",
-    "summaryEn": "For simulated search and rescue missions, LQRT tracked the quadrotor’s path more consistently than LQR and reduced pitch oscillations."
+    "summaryEn": "For simulated search and rescue missions, LQRT tracked the quadrotor’s path more consistently than LQR and reduced pitch oscillations.",
+    "added": 0
   },
   {
     "id": "publication-5",
@@ -84,7 +88,8 @@
     "related": [
       "lab-1"
     ],
-    "summaryEn": "A visible light link using an off-the-shelf LED transmitted data at 1 Mbps over 2 m in preliminary tests for vehicle communications."
+    "summaryEn": "A visible light link using an off-the-shelf LED transmitted data at 1 Mbps over 2 m in preliminary tests for vehicle communications.",
+    "added": 0
   },
   {
     "id": "publication-6",
@@ -98,7 +103,8 @@
     "summary": "Dalam simulasi arus laut, kombinasi panduan Line of Sight, kendali prediktif, dan pole placement membantu AUV mempertahankan lintasan saat terkena gangguan.",
     "originalAbstract": "Autonomous Underwater Vehicles (AUVs) have transformed marine operations, from deep-sea exploration to environmental monitoring. However, the unpredictable underwater currents and environmental uncertainties pose formidable challenges, especially for underactuated AUVs. This paper introduces a groundbreaking hybrid control strategy amalgamating Line-of-Sight (LOS), Linear Discrete Model Predictive Control (LDMPC), and the Pole-Placement Method. This triad approach is designed to leverage the unique strengths of each method, offering superior resilience against environmental vagaries. Through rigorous simulations, mainly mimicking ocean current disturbances, our results demonstrate the strategy’s exceptional robustness. The AUV’s trajectory mirrored the desired path in pristine conditions, emphasizing the control strategy’s effectiveness. Despite disturbances, the strategy proved adept at counteracting external disruptions, ensuring steadfast and secure navigation. This research marks a significant stride towards enhancing AUVs’ operational efficiency and safety in intricate marine settings.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1109/icramet60171.2023.10366642",
-    "summaryEn": "In simulated ocean currents, line-of-sight guidance, predictive control and pole placement helped the AUV stay on course despite disturbances."
+    "summaryEn": "In simulated ocean currents, line-of-sight guidance, predictive control and pole placement helped the AUV stay on course despite disturbances.",
+    "added": 0
   },
   {
     "id": "publication-7",
@@ -112,7 +118,8 @@
     "summary": "Dalam simulasi kendali posisi ROV, LQR merespons gangguan lebih cepat daripada PID. Penggunaan LQR pada loop dalam juga meningkatkan ketepatan mengikuti lintasan.",
     "originalAbstract": "Marine biodiversity mapping is crucial for conservation efforts. However, the dynamic underwater environment poses challenges in achieving accurate and stable mapping using remotely operated vehicles (ROVs). This research evaluates three control algorithms, proportional-integral-derivative (PID), model predictive (MPC), and linear quadratic regulator (LQR), for ROV dynamic positioning through simulations. Using a mathematical model of the ROV, the study tests position-hold capabilities and disturbance rejection. The LQR outperforms the other methods, demonstrating rapid response times and effective disturbance recovery. In contrast, MPC shows degraded tracking, and PID exhibits sluggish responses. Introducing a multi-stage control architecture with an inner LQR loop further enhances trajectory tracking. The findings suggest that the LQR, especially when optimized and adaptive, provides superior dynamic positioning for ROVs in maritime applications. Future work aims to implement this control approach in a real-world ROV system.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1109/ic3ina60834.2023.10285745",
-    "summaryEn": "In ROV positioning simulations, LQR responded to disturbances faster than PID. An inner LQR loop further improved trajectory tracking."
+    "summaryEn": "In ROV positioning simulations, LQR responded to disturbances faster than PID. An inner LQR loop further improved trajectory tracking.",
+    "added": 0
   },
   {
     "id": "publication-8",
@@ -126,7 +133,8 @@
     "summary": "Pengukuran di BRIN menunjukkan efikasi lampu LED sekitar 114 lm/W, dua kali lipat lampu fluoresen kompak yang diuji, dengan ketidakpastian pengukuran 4,2%.",
     "originalAbstract": "Light Emitting Diode (LED) luminaires are known to have higher efficacy compared to other types of light sources. Therefore, this type of luminaire has been deployed to replace existing conventional types of light sources as means of energy-saving around the world. LED efficacy is commonly measured using a photometer mounted in a goniophotometer or an integrating sphere system. However, due to the different spectral properties of the LEDs compared with the source used in the photometer calibration, mismatch correction needs to be applied in the measurement process. Due to the arduous process of obtaining the correction, the measurement of luminous flux using a spectroradiometer is proposed in this study. By utilizing this device, the mismatch correction does not need to be applied. The measurements of several commercially available LED and energy-saving compact fluorescent luminaires (CFL) show that current LED has twice the efficacy of the CFLs. The LED shows efficacy in the range of 114 lumen/watt. The measurement uncertainty associated with the efficacy of the LED is 4.2%. It is expected that the quality assurance and the accuracy of LEDs luminaires measurement and testing in Indonesia can be improved by using the integrating sphere with the spectroradiometer measurement method.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1088/1742-6596/2498/1/012038",
-    "summaryEn": "At BRIN, the tested LED luminaires delivered about 114 lm/W, twice the efficacy of the compact fluorescent lamps tested. Measurement uncertainty was 4.2%."
+    "summaryEn": "At BRIN, the tested LED luminaires delivered about 114 lm/W, twice the efficacy of the compact fluorescent lamps tested. Measurement uncertainty was 4.2%.",
+    "added": 0
   },
   {
     "id": "publication-9",
@@ -140,7 +148,8 @@
     "summary": "Uji navigasi luar ruang dengan dua penerima GPS-RTK berbiaya rendah menunjukkan bahwa semakin cepat AGV berbelok, semakin besar galat arah yang terukur.",
     "originalAbstract": "Nowadays, low-cost GPS-RTK device has an accuracy of 1 cm level. Therefore, the device can be used for navigating AGV outdoors autonomously, following the programmed track. Using two low-cost GPS-RTK receivers separated at a distance on the AGV, an absolute bearing value of AGV can be calculated and obtained to follow the path between two setup waypoints. This work evaluates the performance of the low-cost GPS-RTK devices, especially to know the devices' characteristic of updating data rate to track the route at various speeds while turning the curve, which is a critical point in controlling the AGV movements. Experiment results show that higher bearing error occurs as the AGV speed increases when making a turn.",
     "abstractSource": "https://api.openalex.org/works/https://doi.org/10.1109/icitisee57756.2022.10057689",
-    "summaryEn": "Outdoor tests with two low-cost GPS-RTK receivers showed that heading errors grew as the automated guided vehicle took turns at higher speeds."
+    "summaryEn": "Outdoor tests with two low-cost GPS-RTK receivers showed that heading errors grew as the automated guided vehicle took turns at higher speeds.",
+    "added": 0
   },
   {
     "id": "publication-10",
@@ -158,7 +167,8 @@
       "article-1",
       "lab-26"
     ],
-    "summaryEn": "On G.652.D fiber, attenuation affected Q-factor and bit error rate more than chromatic dispersion. The analysis identified five preferred C-band DWDM channels for long-haul transmission."
+    "summaryEn": "On G.652.D fiber, attenuation affected Q-factor and bit error rate more than chromatic dispersion. The analysis identified five preferred C-band DWDM channels for long-haul transmission.",
+    "added": 0
   },
   {
     "id": "copyright-1",
@@ -170,7 +180,8 @@
     "detail": "EC002026067905, 20 Mei 2026",
     "en": "Three-axis FBG time series for locating underwater sound sources.",
     "detailEn": "EC002026067905",
-    "short": "Data FBG untuk pelacakan suara bawah air"
+    "short": "Data FBG untuk pelacakan suara bawah air",
+    "added": 0
   },
   {
     "id": "copyright-2",
@@ -182,7 +193,8 @@
     "detail": "P00202604674 (BRIN), diumumkan 8 September 2026",
     "en": "Underwater acoustic localization with a fibre sensor array and a physics-informed graph neural network.",
     "detailEn": "P00202604674",
-    "short": "Lokalisasi suara dengan FBG dan jaringan graf"
+    "short": "Lokalisasi suara dengan FBG dan jaringan graf",
+    "added": 0
   },
   {
     "id": "copyright-3",
@@ -194,7 +206,8 @@
     "detail": "EC002025132927, 16 September 2025",
     "en": "FertControlPro, version 2.",
     "detailEn": "EC002025132927",
-    "short": "FertControlPro V02"
+    "short": "FertControlPro V02",
+    "added": 0
   },
   {
     "id": "copyright-4",
@@ -205,7 +218,8 @@
     "url": "https://dgip.go.id/berita-resmi/2440/download#page=97",
     "detail": "P00202507136 (BRIN), diajukan 30 Juli 2025",
     "en": "Optical fibre automation for fuel loading in ports.",
-    "detailEn": "P00202507136"
+    "detailEn": "P00202507136",
+    "added": 0
   },
   {
     "id": "copyright-5",
@@ -216,7 +230,8 @@
     "url": "",
     "detail": "000665581, EC00202490262, 23 Agustus 2024",
     "en": "Monitoring and control of a port fuel station.",
-    "detailEn": "000665581"
+    "detailEn": "000665581",
+    "added": 0
   },
   {
     "id": "copyright-6",
@@ -227,7 +242,8 @@
     "url": "",
     "detail": "000649827, 30 Juli 2024",
     "en": "Handling bulk solids with PLC and SCADA.",
-    "detailEn": "000649827"
+    "detailEn": "000649827",
+    "added": 0
   },
   {
     "id": "copyright-7",
@@ -238,7 +254,8 @@
     "url": "https://www.dgip.go.id/uploads/berita_resmi/file/da9760e8432ab3873eb4077be3244d08.pdf#page=77",
     "detail": "P00202406513 (BRIN), diajukan 15 Juli 2024",
     "en": "Aircraft-to-ground communication using submarine optical fibre.",
-    "detailEn": "P00202406513"
+    "detailEn": "P00202406513",
+    "added": 0
   },
   {
     "id": "copyright-8",
@@ -249,7 +266,8 @@
     "url": "https://www.dgip.go.id/uploads/berita_resmi/file/cda006aba062f78a03153c78a6b22690.pdf#page=48",
     "detail": "P00202405985 (BRIN), diajukan 30 Juni 2024",
     "en": "Underwater sensing and communications between two shore stations.",
-    "detailEn": "P00202405985"
+    "detailEn": "P00202405985",
+    "added": 0
   },
   {
     "id": "copyright-9",
@@ -260,7 +278,8 @@
     "url": "",
     "detail": "000556684, 4 Desember 2023",
     "en": "Vacuum pan monitoring and control.",
-    "detailEn": "000556684"
+    "detailEn": "000556684",
+    "added": 0
   },
   {
     "id": "copyright-10",
@@ -271,7 +290,8 @@
     "url": "",
     "detail": "000556677, 4 Desember 2023",
     "en": "Control of a bagasse-fired boiler.",
-    "detailEn": "000556677"
+    "detailEn": "000556677",
+    "added": 0
   },
   {
     "id": "project-1",
@@ -288,7 +308,8 @@
     "location": "Gresik, Jawa Timur",
     "locationEn": "Gresik, East Java",
     "role": "Control System Engineer",
-    "summaryEn": "Developed a monitoring and control system for the urea export warehouse using Schneider Electric Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA. A fiber optic network connects remote I/O modules across the warehouse."
+    "summaryEn": "Developed a monitoring and control system for the urea export warehouse using Schneider Electric Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA. A fiber optic network connects remote I/O modules across the warehouse.",
+    "added": 0
   },
   {
     "id": "project-2",
@@ -305,7 +326,8 @@
     "location": "Gresik, Jawa Timur",
     "locationEn": "Gresik, East Java",
     "role": "Control System Engineer",
-    "summaryEn": "Integrated remote I/O modules across the Phonska V buffer warehouse over a fiber optic network. Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA support centralized monitoring and control of warehouse operations."
+    "summaryEn": "Integrated remote I/O modules across the Phonska V buffer warehouse over a fiber optic network. Modicon M580 Hot Standby PLCs and Advantech WebAccess/SCADA support centralized monitoring and control of warehouse operations.",
+    "added": 0
   },
   {
     "id": "project-3",
@@ -322,7 +344,8 @@
     "location": "Gresik, Jawa Timur",
     "locationEn": "Gresik, East Java",
     "role": "Control System Engineer",
-    "summaryEn": "Built a communications system for fuel trucks that connects to the Liquid Controls MASTERLOAD batch controller via LCP and to the Coriolis flowmeter via Modbus RS-485. Integrated the PLC with the ERP system and implemented AVEVA InTouch HMI, AVEVA Historian and AVEVA Reports for Operations for terminal monitoring, process data storage and reporting."
+    "summaryEn": "Built a communications system for fuel trucks that connects to the Liquid Controls MASTERLOAD batch controller via LCP and to the Coriolis flowmeter via Modbus RS-485. Integrated the PLC with the ERP system and implemented AVEVA InTouch HMI, AVEVA Historian and AVEVA Reports for Operations for terminal monitoring, process data storage and reporting.",
+    "added": 0
   },
   {
     "id": "project-4",
@@ -339,7 +362,8 @@
     "location": "Surabaya, Jawa Timur",
     "locationEn": "Surabaya, East Java",
     "role": "Control System Engineer",
-    "summaryEn": "Extended the marine fuel dispensing system from Mirah Terminal to Berlian and Jamrud terminals. Integrated field devices at both terminals with the central control and monitoring system."
+    "summaryEn": "Extended the marine fuel dispensing system from Mirah Terminal to Berlian and Jamrud terminals. Integrated field devices at both terminals with the central control and monitoring system.",
+    "added": 0
   },
   {
     "id": "project-5",
@@ -356,7 +380,8 @@
     "location": "Surabaya, Jawa Timur",
     "locationEn": "Surabaya, East Java",
     "role": "Control System Engineer",
-    "summaryEn": "Automated marine fuel dispensing at Mirah Terminal using Modicon M580 Hot Standby and Advantech WebAccess/SCADA. Connected truck-mounted dispensing units to the pier over fiber optics and developed a web interface for transactions."
+    "summaryEn": "Automated marine fuel dispensing at Mirah Terminal using Modicon M580 Hot Standby and Advantech WebAccess/SCADA. Connected truck-mounted dispensing units to the pier over fiber optics and developed a web interface for transactions.",
+    "added": 0
   },
   {
     "id": "project-6",
@@ -373,7 +398,8 @@
     "location": "Cicurug, Sukabumi, Jawa Barat",
     "locationEn": "Cicurug, Sukabumi, West Java",
     "role": "Automation Engineer",
-    "summaryEn": "Developed a data acquisition system for real-time monitoring of cleaning in place (CIP). MatrikonOPC collects process data from multiple industrial controllers and devices."
+    "summaryEn": "Developed a data acquisition system for real-time monitoring of cleaning in place (CIP). MatrikonOPC collects process data from multiple industrial controllers and devices.",
+    "added": 0
   },
   {
     "id": "project-7",
@@ -389,7 +415,8 @@
     "location": "Gresik, Jawa Timur",
     "locationEn": "Gresik, East Java",
     "role": "Automation Engineer",
-    "summaryEn": "Integrated a Schneider Electric Modicon M580 PLC with Advantech WebAccess/SCADA to monitor and control material flow along the conveyor line."
+    "summaryEn": "Integrated a Schneider Electric Modicon M580 PLC with Advantech WebAccess/SCADA to monitor and control material flow along the conveyor line.",
+    "added": 0
   },
   {
     "id": "project-8",
@@ -406,7 +433,8 @@
     "location": "Marunda, Bekasi, Jawa Barat",
     "locationEn": "Marunda, Bekasi, West Java",
     "role": "Automation Engineer",
-    "summaryEn": "Upgraded Wonderware software on the operator workstation at the Frac 1 fractionation plant. Automated operational reporting using Dream Report."
+    "summaryEn": "Upgraded Wonderware software on the operator workstation at the Frac 1 fractionation plant. Automated operational reporting using Dream Report.",
+    "added": 0
   },
   {
     "id": "project-9",
@@ -423,7 +451,8 @@
     "locationEn": "Batam, Riau Islands",
     "role": "Instructor",
     "summaryEn": "Trained participants to build industrial monitoring and control applications with Wonderware System Platform.",
-    "short": "instruktur workshop pelatihan otomasi industri"
+    "short": "instruktur workshop pelatihan otomasi industri",
+    "added": 0
   },
   {
     "id": "project-10",
@@ -439,7 +468,8 @@
     "location": "Banyuwangi, Jawa Timur",
     "locationEn": "Banyuwangi, East Java",
     "role": "Automation Engineer",
-    "summaryEn": "Developed vacuum pan controls for sugar crystallization using Modicon M221, Wonderware InTouch and a Schneider Electric Magelis HMI. Integrated the new controls with the plant's existing ABB System 800xA via Modbus TCP."
+    "summaryEn": "Developed vacuum pan controls for sugar crystallization using Modicon M221, Wonderware InTouch and a Schneider Electric Magelis HMI. Integrated the new controls with the plant's existing ABB System 800xA via Modbus TCP.",
+    "added": 0
   },
   {
     "id": "project-11",
@@ -455,7 +485,8 @@
     "location": "Lombok, Nusa Tenggara Barat",
     "locationEn": "Lombok, West Nusa Tenggara",
     "role": "SCADA Engineer",
-    "summaryEn": "Developed a SCADA application in EXOR JMobile for equipment monitoring and process control at the fuel terminal."
+    "summaryEn": "Developed a SCADA application in EXOR JMobile for equipment monitoring and process control at the fuel terminal.",
+    "added": 0
   },
   {
     "id": "project-12",
@@ -471,7 +502,8 @@
     "location": "Ogan Ilir, Sumatera Selatan",
     "locationEn": "Ogan Ilir, South Sumatra",
     "role": "Automation Engineer",
-    "summaryEn": "Developed a boiler monitoring and control system. A Siemens SIMATIC S7-300 PLC executes the control logic, while the SIMATIC WinCC Professional interface displays operating parameters."
+    "summaryEn": "Developed a boiler monitoring and control system. A Siemens SIMATIC S7-300 PLC executes the control logic, while the SIMATIC WinCC Professional interface displays operating parameters.",
+    "added": 0
   },
   {
     "id": "article-1",
@@ -487,7 +519,8 @@
     "related": [
       "publication-10"
     ],
-    "month": 12
+    "month": 12,
+    "added": 0
   },
   {
     "id": "article-2",
@@ -499,7 +532,8 @@
     "detail": "Di satu lokasi, panel terapung lebih dingin. Di lokasi lain, justru lebih panas. Saya menelusuri data angin di Florida dan menguji apa artinya bagi Waduk Cirata dan Sutami.",
     "en": "Are floating solar panels always cooler?",
     "abstract": "Moving a panel onto water changes its ventilation as well as its surroundings. Compare heat-loss coefficients at the same wind speed before attributing a temperature difference to water. The article explores how those assumptions affect energy estimates for Cirata and Sutami.",
-    "month": 12
+    "month": 12,
+    "added": 0
   },
   {
     "id": "article-3",
@@ -514,7 +548,8 @@
     "related": [
       "publication-2"
     ],
-    "month": 2
+    "month": 2,
+    "added": 0
   },
   {
     "id": "article-4",
@@ -529,7 +564,8 @@
     "related": [
       "publication-1"
     ],
-    "month": 2
+    "month": 2,
+    "added": 0
   },
   {
     "id": "article-5",
@@ -544,7 +580,8 @@
     "related": [
       "publication-3"
     ],
-    "month": 1
+    "month": 1,
+    "added": 0
   },
   {
     "id": "lab-1",
@@ -612,7 +649,8 @@
     "en": "Indonesia Endowment Fund for Education (LPDP) Scholarship",
     "detail": "PK-287, Magister Teknik Elektro, Universitas Indonesia (2026–2028)",
     "detailEn": "Master’s in Electrical Engineering, Universitas Indonesia (2026–2028)",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-fbg",
@@ -625,7 +663,8 @@
     "en": "Augmentasi Data Generatif Berbasis Conditional VAE pada Lokalisasi Sumber Akustik Bawah Air Menggunakan Sensor FBG",
     "detail": "Ketua tim pelaksana dalam Rumah Program Kekayaan Intelektual Hasil Riset dan Inovasi Jaringan Detektor Bawah Air di BRIN",
     "detailEn": "Research team lead for BRIN’s Underwater Detector Network Research and Innovation Programme",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-pks-dabn",
@@ -637,7 +676,8 @@
     "title": "Riset dan Pengembangan Sistem Instrumentasi Sensor, Telekomunikasi, dan Kendali Transmisi Listrik Tegangan Tinggi Bawah Laut",
     "en": "Riset dan Pengembangan Sistem Instrumentasi Sensor, Telekomunikasi, dan Kendali Transmisi Listrik Tegangan Tinggi Bawah Laut",
     "detail": "Penanggung jawab kegiatan dalam perjanjian kerja sama antara BRIN dan PT Delta Anugerah Bahari Nusantara",
-    "detailEn": "Project lead under the cooperation agreement between BRIN and PT Delta Anugerah Bahari Nusantara"
+    "detailEn": "Project lead under the cooperation agreement between BRIN and PT Delta Anugerah Bahari Nusantara",
+    "added": 0
   },
   {
     "id": "record-ipm",
@@ -649,7 +689,8 @@
     "en": "Insinyur Profesional Madya (IPM)",
     "detail": "Persatuan Insinyur Indonesia (PII), berlaku 2024–2029",
     "detailEn": "The Institution of Engineers Indonesia (PII), valid 2024–2029",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-lift",
@@ -661,7 +702,8 @@
     "en": "Elevator and Escalator Specialist (Ahli Madya)",
     "detail": "LSP Petakindo Konstruksi Mandiri atas nama BNSP, berlaku 2024–2029",
     "detailEn": "LSP Petakindo Konstruksi Mandiri on behalf of BNSP, valid 2024–2029",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-auv",
@@ -673,7 +715,8 @@
     "en": "Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) untuk Pemetaan Keanekaragaman Hayati Bawah Air",
     "detail": "Koordinator riset dalam Rumah Program Purwarupa Sistem Otonom Kendaraan Listrik di BRIN",
     "detailEn": "Principal investigator for BRIN’s Autonomous Electric Vehicle System Prototype Programme",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-drone",
@@ -685,7 +728,8 @@
     "en": "Drone Berbasis Simultaneous Localization and Mapping (SLAM) untuk Deteksi Manusia dalam Kebakaran",
     "detail": "Subkoordinator teknis bidang sistem kendali di Pusat Riset Elektronika, BRIN",
     "detailEn": "Technical sub-coordinator for control systems at the BRIN Research Center for Electronics",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-multisensor",
@@ -697,7 +741,8 @@
     "en": "Karakterisasi Multi Sensor untuk Monitoring Cepat Perubahan Lingkungan Terintegrasi dengan Jaringan Telekomunikasi Optik Jarak Jauh (>200 km)",
     "detail": "Penanggung jawab pengolahan dan kendali sinyal di BRIN. Riset ini didanai dari dana abadi yang dikelola LPDP.",
     "detailEn": "Signal processing and control lead at BRIN. The research was funded through an endowment managed by LPDP.",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-pkl",
@@ -709,7 +754,8 @@
     "en": "Design and fabrication of an autonomous underwater vehicle",
     "detail": "Pembimbing dua mahasiswa Politeknik Negeri Jakarta dalam praktik kerja lapangan di BRIN (2023–2024)",
     "detailEn": "Internship supervisor for two students from Politeknik Negeri Jakarta at BRIN (2023–2024)",
-    "url": ""
+    "url": "",
+    "added": 0
   },
   {
     "id": "record-auv-2023",
@@ -721,7 +767,8 @@
     "title": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
     "en": "Sistem Kendali dan Navigasi Autonomous Underwater Vehicle (AUV) Berbasis Simultaneous Localization and Mapping (SLAM) Dilengkapi Hybrid Sensor Fusion Method untuk Pemetaan Keanekaragaman Hayati Bawah Air",
     "detail": "Koordinator riset dalam Rumah Program Sistem Otonom Kendaraan Listrik di BRIN",
-    "detailEn": "Principal investigator for BRIN’s Autonomous Electric Vehicle Systems Programme"
+    "detailEn": "Principal investigator for BRIN’s Autonomous Electric Vehicle Systems Programme",
+    "added": 0
   },
   {
     "id": "lab-9",

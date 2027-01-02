@@ -21,6 +21,7 @@ function add(text,fn,cls='option'){
 }
 function sheet(title,...lines){
  delete dialog.dataset.panel;
+ delete dialog.dataset.result;
  $('heading').textContent=title;content.replaceChildren(...lines.map(t=>html('p',t)));
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
@@ -285,6 +286,7 @@ function finish(reason){
  cancel();running=false;result=reason;
  play.setHeader('Result',reason.startsWith('Putih')?'1-0':reason.startsWith('Hitam')?'0-1':'1/2-1/2');
  persist();render();sheet('Partai selesai',reason);
+ dialog.dataset.result='finish';
  add('Tinjau partai',()=>{close();inspect(play.history().length)},'outline');
  if(play.history().length)add('Analisis semua langkah',report);
  add('Partai baru',settings,'solid')
@@ -610,6 +612,12 @@ async function practice(m){
   const why=purpose(g,move);
   persist();render((task.alternative?'Tepat! Alternatif diterima. ':'Tepat! ')+m.san+'. '+(why||explain(m)+'.'),move);
   if(rush){const id=serial;await sleep(280);if(id===serial&&rush)nextTask()}
+  else{
+   sheet((mode==='study'?'Pelajaran ':'Puzzle ')+(indices[mode]+1)+' selesai',$('note').textContent);
+   dialog.dataset.result='win';
+   add(indices[mode]===list().length-1?'Dari awal':'Berikutnya',nextTask,'solid');
+   add('Pembahasan',lessonInfo);
+  }
   return
  }
  busy=true;const id=serial;
@@ -624,11 +632,16 @@ function startRush(){
 }
 function endRush(){
  rush=0;loadTask(indices.puzzle);sheet('Puzzle Rush selesai',score+' puzzle terpecahkan. Rekor Anda '+high+'.');
+ dialog.dataset.result='finish';
  add('Main lagi',startRush,'solid')
 }
 function switchMode(next){
  if(next===mode)return;
- if(rush){endRush();close()}
+ if(rush){
+  endRush();
+  add('Pindah mode',()=>switchMode(next),'outline');
+  return;
+ }
  charge();running=false;cancel();review=null;mode=next;close();
  if(next==='play'){g=play;flipped=config.human==='b';running=!!play.history().length&&!result;tick=performance.now();render();computer()}
  else loadTask(indices[next])

@@ -45,6 +45,10 @@ function status(mode){
   cancelAnimationFrame(frame);state=board.dataset.state=mode;
   controls(mode);
   draw();
+  if(mode==='over'||mode==='won'){
+    gameResult(mode==='won'?'Semua peti terangkut!':'Kereta terhenti',score+' peti diangkut. Rekor '+best+' peti.',
+      'Main lagi',toggle,mode==='won'?'win':'finish');
+  }
   if(mode==='play'){time=performance.now();frame=requestAnimationFrame(loop)}
 }
 function toggle(){

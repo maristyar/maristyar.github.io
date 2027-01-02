@@ -123,6 +123,8 @@ function inspect(){
 function pause(){
  cancelAnimationFrame(frame);playing=false;el('playback').textContent='Telusuri';
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+window.addEventListener('pagehide',pause);
 function seek(value){
  pause();z=Math.round(Math.max(0,Math.min(total,value)));inspect();
 }

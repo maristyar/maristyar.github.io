@@ -19,6 +19,13 @@ __pycache__/
 *.pyc
 /playwright-report/
 /test-results/
+/playwright/.auth/
+storageState.json
+storage-state.json
+localStorage.json
+sessionStorage.json
+trace.zip
+*.har
 
 # Berkas sementara dan cadangan
 *.log

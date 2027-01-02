@@ -8,7 +8,7 @@ const template=fs.readFileSync('tools/service-worker.js','utf8');
 let revision=1,broken=false;
 const downloads=[];
 const server=http.createServer((req,res)=>{
- const path=req.url.slice(1),files={'index.html':'MR '+revision,'same.css':'body{}'};
+ const path=req.url.slice(1),files={'lab/test/model.js':'model '+revision,'article/test/index.html':'article','index.html':'MR '+revision,'same.css':'body{}'};
  if(revision===1)files['obsolete.txt']='removed';
  res.setHeader('Cache-Control','no-store');
  if(path==='sw.js'){
@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
  if(!(path in files)){res.statusCode=404;return res.end()}
  downloads.push(path);
  res.setHeader('Content-Type',path==='index.html'?'text/html':'text/plain');
- res.end(broken?'partial':files[path]);
+ res.end(broken&&path.startsWith('lab/')?'partial':files[path]);
 });
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -49,17 +49,20 @@ const server=http.createServer((req,res)=>{
   const version=()=>p.evaluate(()=>fetch('./').then(r=>r.text()));
   const other=await ctx.newPage();
   await other.goto(root);
+  assert.ok(downloads.indexOf('index.html')<downloads.indexOf('article/test/index.html'),'Home before articles');
+  assert.ok(downloads.indexOf('article/test/index.html')<downloads.indexOf('lab/test/model.js'),'Lab last');
   downloads.length=0;
   revision=2;broken=true;
   assert.equal(await update(),'redundant');
   assert.equal(await version(),'MR 1');
-  assert.deepEqual(downloads,['index.html']);
+  assert.deepEqual(downloads,['index.html','lab/test/model.js']);
+  assert.equal(await p.evaluate(()=>fetch('lab/test/model.js').then(r=>r.text())),'model 1');
   downloads.length=0;
   broken=false;
   revision=3;
   await update();
   await p.waitForFunction(async()=>await (await fetch('./')).text()==='MR 3');
-  assert.deepEqual(downloads,['index.html']);
+  assert.deepEqual(downloads,['index.html','lab/test/model.js']);
   assert.equal(await p.innerText('body'),'MR 1');
   assert.equal(await other.innerText('body'),'MR 1');
   await p.reload();

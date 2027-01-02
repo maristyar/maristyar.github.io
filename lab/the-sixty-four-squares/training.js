@@ -64,6 +64,7 @@ export function classroom({sheet,html,button,content,add,learned,persist,path}){
    }
    const m=game.move({from,to});
    sheet('Gerak '+names[type],'Tepat! '+m.san+' dari '+from+' ke '+to+'.');
+   content.closest('dialog').dataset.result='win';
    diagram(game,'',null,false,m);
    if(round===0)add('Uji sendiri',()=>drill(i,1),'solid');
    else{

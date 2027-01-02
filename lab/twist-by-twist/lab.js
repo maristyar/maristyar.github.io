@@ -110,6 +110,13 @@ function stop(){
   view.draw(model,current(),null,0,labels);
 }
 function seek(pos){stop();index=pos;render()}
+function stageResult(){
+  if(index!==chapter.end||document.querySelector('dialog[open]'))return;
+  const last=index===plan.steps.length;
+  const title=model.flat?flatStage()+' selesai':last?'Semua tahap selesai':'Tahap '+(plan.chapters.indexOf(chapter)+1)+' selesai';
+  const detail=last?'Semua warna sudah cocok.':'Berikutnya, '+plan.steps[index].chapter.title+'.';
+  gameResult(title,detail,el('auto').textContent,()=>el('auto').click(),'win');
+}
 function animate(m,finish){
   const start=performance.now(),duration=(m[1]==='2'?800:580)/rate;
   function frame(now){
@@ -128,6 +135,7 @@ function advance(dir){
     index+=dir;
     if(index===chapter.end)playing=false;
     render();
+    if(dir===1)stageResult();
     if(playing)timer=setTimeout(()=>advance(1),(reduced.matches?950:480)/rate);
   });
 }
@@ -173,6 +181,10 @@ function turn(m,undo=false){
     if(undo)historyMoves.pop();else historyMoves.push(m);
     plan.states[index]=model.step(current(),m);
     render();
+    if(el('cube').dataset.solved==='true'){
+      gameResult(model.flat?flatStage()+' selesai':'Puzzle selesai',historyMoves.length+' putaran. Semua warna sudah cocok.',
+        model.flat?el('solve').textContent:'Acak lagi',model.flat?flatNext:()=>setup(variant,true),'win');
+    }
   });
 }
 function buildTurns(flat,tips=true){
@@ -210,6 +222,7 @@ el('auto').onclick=()=>{
 el('prev').onclick=()=>{if(playing)stop();advance(-1)};
 el('forward').onclick=()=>{if(playing)stop();advance(1)};
 el('timeline').oninput=e=>seek(chapter.start+Number(e.target.value));
+el('timeline').onchange=stageResult;
 const sample=cubeView(el('sample'));
 el('target').onclick=()=>{
   stop();

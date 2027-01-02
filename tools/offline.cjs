@@ -13,6 +13,8 @@ const paths=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc
   await home.waitForFunction(()=>document.getElementById('offlineStatus').textContent==='Siap offline',null,{timeout:60000});
   await home.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const count=await home.evaluate(async()=> (await (await caches.open((await caches.keys())[0])).keys()).length);
+  const manifest=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const files=(\{[\s\S]*?\});/)[1]);
+  assert.equal(count,Object.keys(manifest).length,'Incomplete offline cache');
   console.log('Cached:',count);
   await home.close();
   await context.setOffline(true);
@@ -44,7 +46,28 @@ const paths=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc
    if(path==='lab/mini-plc-scada/')assert.equal(await page.locator('.station .range-info').count(),6);
    if(path==='lab/pendulum-terbalik/')assert.equal(await page.locator('#scene0').count(),1);
    if(path==='lab/diplexer-dc/')assert.equal(await page.locator('#report tbody tr').count(),2);
-   if(path==='karya.html'||path==='en/')assert.ok(await page.locator('#catalog article').count());
+   if(path==='karya.html'||path==='en/'){
+    const papers=require('../data/karya.json').filter(w=>w.kind==='publication');
+    const citations=require('../data/sitasi.json');
+    const actual=await page.evaluate(async()=>{
+     const entries={};
+     const dialog=document.querySelector('.citation-dialog');
+     for(const button of document.querySelectorAll('.cite-paper')){
+      const url=button.closest('article').querySelector('h3 a').href;
+      button.click();
+      const formats=entries[url]={};
+      for(const option of dialog.querySelectorAll('.formats button')){
+       option.click();
+       await Promise.resolve();
+       formats[option.textContent]=dialog.querySelector('pre').textContent;
+      }
+      dialog.close();
+     }
+     return entries;
+    });
+    assert.equal(Object.keys(actual).length,papers.length);
+    for(const {url} of papers)assert.deepEqual(actual[url],citations[url],path+' offline citation '+url);
+   }
   }
   const range=await page.evaluate(async root=>{
    const res=await fetch(root+'assets/audio/orbit-v2.mp3',{headers:{Range:'bytes=1-32'}});

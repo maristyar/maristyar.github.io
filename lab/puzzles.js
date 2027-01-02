@@ -7,7 +7,9 @@ function loadPuzzle(key,fallback){
 function savePuzzle(key,value){
  try{localStorage.setItem(key,JSON.stringify(value))}catch{}
 }
-function showPopup(title,body,options,levels=false){
+function showPopup(title,body,options,levels=false,result=''){
+ if(result)popup.dataset.result=result;
+ else delete popup.dataset.result;
  el('heading').textContent=title;
  popup.querySelector('p').textContent=body;
  const actions=popup.querySelector('div');

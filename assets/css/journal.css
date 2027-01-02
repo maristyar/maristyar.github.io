@@ -12,16 +12,11 @@
   border-radius:18px;
   background:white;
 }
-#catalog.overview [data-category=publication] {order:1}
-#catalog.overview [data-category=lab] {order:2}
-#catalog.overview [data-category=article] {order:3}
-#catalog.overview [data-category=copyright] {order:4}
-#catalog.overview [data-category=project] {order:5}
-#catalog.overview [data-category=record] {order:6}
+#catalog.overview section {order:var(--overview-order)}
 #catalog.overview h2 {font-size:clamp(23px,2.2vw,32px);margin-bottom:20px}
 #catalog.overview article {margin:0 0 18px}
 #catalog.overview article:not([hidden]) ~ article {border:0;padding:0}
-#catalog.overview section:not([data-preview]) article:has(~ article:not([hidden])) h3 {min-height:0}
+#catalog.overview section:not([data-preview="1"]) article:has(~ article:not([hidden])) h3 {min-height:0}
 #catalog.overview .mini-chart {height:auto;margin-top:18px;padding:0;gap:14px 14px;font-size:16px}
 #catalog.overview .mini-chart meter {
   appearance:none;height:22px;border-radius:7px;background:transparent;

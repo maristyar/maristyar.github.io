@@ -101,8 +101,8 @@ function draw(){
  if(tested&&match===results.length&&!won){
   won=true;record.done=Math.max(record.done,index+1);record.best[index]=Math.min(count,record.best[index]??Infinity);
   savePuzzle(key,record);
-  showPopup(index===41?'42 level tuntas':'Rangkaian cocok',count+' perubahan. Minimum '+stage.par+'. Terbaik Anda '+record.best[index]+'.',
-    [[index===41?'Pilih level':'Level berikutnya',()=>index===41?choose():start(index+1)],['Main lagi',()=>start(index)]]);
+  showPopup(index===41?'42 level tuntas':'Level '+(index+1)+' selesai',count+' perubahan. Minimum '+stage.par+'. Terbaik Anda '+record.best[index]+'.',
+    [[index===41?'Pilih level':'Level berikutnya',()=>index===41?choose():start(index+1)],['Main lagi',()=>start(index)]],false,'win');
  }
  el('test').textContent=won?'Lanjut':'Uji';
  el('hint').disabled=won;

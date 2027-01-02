@@ -3,12 +3,28 @@ import fs from 'node:fs';
 import {author,base} from './seo.mjs';
 const pages=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const links=new Set(),errors=[];
+const works=JSON.parse(fs.readFileSync('data/karya.json','utf8'));
+const version=fs.readFileSync('VERSION','utf8').trim();
+const categories=JSON.parse(fs.readFileSync('data/categories.json','utf8'));
+const expected=Object.groupBy(works,w=>w.kind);
 const seenTitles=new Set(),seenDescriptions=new Set();
 if(!pages.length||new Set(pages).size!==pages.length)errors.push('Empty or duplicate sitemap entries');
 if(!fs.readFileSync('robots.txt','utf8').includes('Sitemap: '+base+'sitemap.xml'))errors.push('Incorrect sitemap in robots.txt');
 const filename=url=>decodeURIComponent(url.pathname.slice(1))+(url.pathname.endsWith('/')?'index.html':'');
 for(const page of pages){
  const file=filename(new URL(page)),text=fs.readFileSync(file,'utf8');
+ if(file==='karya.html'||file==='en/index.html'){
+  const menu=text.match(/class="filters"[^>]*>([\s\S]*?)<\/(?:nav|div)>/)?.[1]??'';
+  const keys=[...menu.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);
+  const sections=[...text.matchAll(/<section [^>]*data-category="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  const order=Object.keys(categories);
+  const menuOrder=file==='karya.html'?['all',...order]:order;
+  if(keys.join()!==menuOrder.join()||sections.map(m=>m[1]).join()!==order.join())errors.push(file+' category mismatch');
+  for(const [,kind,body] of sections){
+   const actual=[...body.matchAll(/<article id="([^"]+)"/g)].map(m=>m[1]).sort();
+   if(actual.join()!==expected[kind]?.map(w=>w.id).sort().join())errors.push(file+' incorrect entries in '+kind);
+  }
+ }
  for(const [,href] of text.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/gi)){
   const url=new URL(href,page);
   if(url.origin===new URL(base).origin && href.split(/[?#]/)[0].endsWith('/'))errors.push(file+' folder link '+href);
@@ -34,6 +50,8 @@ for(const page of pages){
   return matches[0]?.[1];
  };
  const title=one(/<title>(.*?)<\/title>/g,'title');
+ if(one(/<meta name="application-version" content="([^"]*)"/g,'application-version')!==version)errors.push(file+' version mismatch');
+ if(page===base&&one(/<small id="app-version">([^<]*)<\/small>/g,'profile version')!=='v'+version)errors.push(file+' profile version mismatch');
  const description=one(/<meta name="description" content="([^"]*)"/g,'description');
  if(seenTitles.has(title)||seenDescriptions.has(description))errors.push(file+' reused title or description');
  seenTitles.add(title);seenDescriptions.add(description);

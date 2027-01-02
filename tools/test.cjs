@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const fs=require('fs'),works=JSON.parse(fs.readFileSync('data/karya.json','utf8'));
+const areas=JSON.parse(fs.readFileSync('data/categories.json','utf8'));
 const root=process.env.SITE_URL||'http://localhost:8080/mr/';
 const errors=[],replayed=new Set();
 (async()=>{
@@ -205,7 +206,7 @@ const errors=[],replayed=new Set();
     await p.waitForFunction(()=>!document.querySelector('#board .point'));
     await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r(true))));
    }
-   await p.waitForSelector('#board.won');await p.click('#solve');
+   await p.waitForSelector('#board.won');await p.click('dialog[data-result=win][open] button[value=play]');
   }
   await p.evaluate(()=>{
    const ivy=ivyModel();
@@ -234,6 +235,7 @@ const errors=[],replayed=new Set();
    if(JSON.stringify(tutorial)!==JSON.stringify(await bounds()))errors.push('Cube layout shift '+size);
    await p.click('#learn');
    await p.click('#forward');await p.waitForFunction(()=>document.querySelector('#timeline').value==='1');
+   if(await p.locator('dialog[data-result][open]').count())await p.keyboard.press('Escape');
    await p.click('#prev');await p.waitForFunction(()=>document.querySelector('#timeline').value==='0');
    await p.click('#target');await p.waitForSelector('#example[open]');await p.keyboard.press('Escape');
    await p.click('#stage');await p.click('#list button:nth-child(2)');
@@ -242,11 +244,14 @@ const errors=[],replayed=new Set();
    await p.click('#formula');await p.click('#groups button');
    for(let i=0;i<7;i++){
     await p.locator('#timeline').press('End');
+    await p.click('dialog[data-result=win][open] button[value=view]');
     if(await p.getAttribute('#cube','data-solved')==='true')break;
     await p.click('#auto');
    }
    await p.waitForSelector('#cube[data-solved=true]',{state:'attached'});
-   await p.click('#mix');await p.click('#auto');await p.waitForFunction(()=>+document.querySelector('#timeline').value>0);await p.click('#auto');
+   await p.click('#mix');await p.click('#auto');await p.waitForFunction(()=>+document.querySelector('#timeline').value>0);
+   if(await p.locator('dialog[data-result][open]').count())await p.keyboard.press('Escape');
+   else await p.click('#auto');
   }
   await p.evaluate(()=>{
    for(const size of [2,3]){
@@ -271,6 +276,10 @@ const errors=[],replayed=new Set();
  }else if(path==='lab/beneath-the-reef/'||path==='lab/chasing-the-light/'||path==='lab/the-logic-factory/'||path==='lab/the-power-of-two/'){
  await p.click('#concept');await p.keyboard.press('Escape');
  }else if(path==='lab/diplexer-dc/'){
+   await p.click('#playback');
+   await p.waitForFunction(()=>document.querySelector('#probe').valueAsNumber<document.querySelector('#probe').max);
+   await p.evaluate(()=>dispatchEvent(new Event('pagehide')));
+   if(await p.innerText('#playback')==='Jeda')errors.push('Diplexer playback after pagehide');
    await p.click('#before');
    if(await p.inputValue('#length')!=='3862')errors.push('Diplexer preset');
    await p.click('#design');
@@ -289,6 +298,9 @@ const errors=[],replayed=new Set();
    await p.setViewportSize(previous);
  }else if(path==='lab/pendulum-terbalik/'){
    await p.click('#run');await p.waitForFunction(()=>Number(document.querySelector('#time').value)>2);
+   await p.evaluate(()=>dispatchEvent(new Event('pagehide')));
+   if(await p.innerText('#run')!=='Lanjutkan')errors.push('Pendulum playback after pagehide');
+   await p.click('#run');
    await p.click('#run');await p.click('#rewind');
    if(await p.locator('#views article').count()!==2)errors.push('Pendulum views');
    const viewport=p.viewportSize();
@@ -468,17 +480,27 @@ const errors=[],replayed=new Set();
  }
  await p.setViewportSize({width:1280,height:800});await go('karya.html#all');
  const categories=await p.locator('#catalog section').evaluateAll(nodes=>nodes.map(n=>n.dataset.category));
- if(await p.locator('#catalog.overview [data-category=record] article:visible').count()!==1)errors.push('Record preview');
- if(categories.join()!=='publication,copyright,project,record,article,lab')errors.push('overview order');
+ if(categories.join()!==Object.keys(areas).join())errors.push('menu order');
+ for(const [kind,area] of Object.entries(areas)){
+  const section=p.locator('#catalog.overview [data-category="'+kind+'"]');
+  const count=works.filter(w=>w.kind===kind&&w.labGroup!=='signature').length;
+  if(await section.locator('article:visible').count()!==Math.min(count,area.preview))errors.push(kind+' preview');
+  if(await section.evaluate(el=>Number(getComputedStyle(el).order))!==area.order)errors.push(kind+' order');
+ }
  const years=await p.locator('.year-list button').evaluateAll(nodes=>nodes.map(n=>Number(n.value)));
  if(years.length!==101||years[0]!==2094||years.at(-1)!==1994)errors.push('year range');
  await p.fill('#query','AUV');await p.locator('.filters a').nth(1).click();await p.reload();
  if((await p.inputValue('#query'))!=='AUV'||await p.locator('#catalog article:visible').count()!==3)errors.push('search');
  await go('karya.html?tema=suara#all');if(await p.locator('#trail,.paths').count()||new URL(p.url()).searchParams.has('tema'))errors.push('legacy topic');
  await go('karya.html#all');
+ await p.fill('#query','tri–axial');
+ if(!await p.locator('#publication-1').isVisible()||!await p.locator('#suggest-publication-1').isVisible())errors.push('Hyphenated title');
+ await p.fill('#query','triaxial');
+ if(!await p.locator('#publication-1').isVisible())errors.push('Unhyphenated title');
+ await p.fill('#query','');await p.keyboard.press('Escape');
  const previews=await p.locator('.lab-group article:visible').evaluateAll(list=>list.map(node=>node.id));
- const latest=works.filter(w=>['games','science'].includes(w.labGroup)).sort((a,b)=>b.added-a.added)[0];
- if(previews.length!==1||previews[0]!==latest.id)errors.push(['Lab preview',previews]);
+ const latest=works.filter(w=>['games','science'].includes(w.labGroup)).sort((a,b)=>b.added-a.added||b.year-a.year).slice(0,areas.lab.preview);
+ if(previews.length!==latest.length||latest.some(w=>!previews.includes(w.id)))errors.push(['Lab preview',previews]);
  await p.fill('#query','Pendulum Terbalik');
  if(!await p.locator('#suggest-lab-25').isVisible())errors.push('Science suggestion');
  await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForURL('**/pendulum-terbalik/index.html');
@@ -584,7 +606,7 @@ const errors=[],replayed=new Set();
  await p.clock.runFor(3500);
  const best=await p.innerText('#best');
  if(await p.getAttribute('#ocean','data-state')!=='over'||parseInt(best)<18)errors.push('AUV collision');
- await tap('#ocean');
+ await tap('dialog[data-result][open] button[value=play]');
  if(await p.innerText('#distance')!=='0 m')errors.push('AUV restart');
  await p.reload();
  if(await p.innerText('#best')!==best)errors.push('AUV record');
@@ -600,6 +622,7 @@ const errors=[],replayed=new Set();
  const finish=parseInt(await p.innerText('#best'));
  if(await p.getAttribute('#track','data-state')!=='over'||!(finish>=29&&finish<36))errors.push('photon finish');
  const record=await p.innerText('#best');
+ await p.waitForSelector('dialog[data-result][open] button[value=play]:focus');
  await p.keyboard.press('Space');
  if(await p.innerText('#percent')!=='100%')errors.push('photon replay');
  await p.reload();

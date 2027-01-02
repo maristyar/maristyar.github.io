@@ -1,0 +1,56 @@
+{
+  "publication": {
+    "id": "Publikasi",
+    "en": "Publications",
+    "preview": 3,
+    "order": 1,
+    "invitation": "Ingin meneliti sensor serat optik atau pengolahan sinyal bawah air bersama?",
+    "source": {
+      "url": "https://scholar.google.com/citations?user=VkUNF8EAAAAJ&hl=en",
+      "label": "Lihat publikasi di Google Scholar"
+    }
+  },
+  "copyright": {
+    "id": "Paten dan Hak Cipta",
+    "en": "Patents and copyright",
+    "preview": 3,
+    "order": 4,
+    "invitation": "Tertarik membahas penerapan teknologi ini dalam riset atau industri?",
+    "source": {
+      "url": "https://www.linkedin.com/in/maristyar/",
+      "label": "Lihat profil di LinkedIn"
+    }
+  },
+  "project": {
+    "id": "Proyek",
+    "en": "Projects",
+    "preview": 3,
+    "order": 5,
+    "invitation": "Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?",
+    "source": {
+      "url": "https://www.linkedin.com/in/maristyar/",
+      "label": "Lihat profil di LinkedIn"
+    }
+  },
+  "record": {
+    "id": "Rekam Jejak",
+    "en": "Professional Record",
+    "preview": 1,
+    "order": 6,
+    "invitation": "Ingin mengundang saya untuk kuliah tamu atau pelatihan teknis?"
+  },
+  "article": {
+    "id": "Artikel",
+    "en": "Articles",
+    "preview": 1,
+    "order": 3,
+    "invitation": "Ada hasil eksperimen serupa yang ingin Anda diskusikan?"
+  },
+  "lab": {
+    "id": "Lab",
+    "en": "Lab",
+    "preview": 1,
+    "order": 2,
+    "invitation": "Ingin menggunakan simulasi ini dalam perkuliahan atau pelatihan?"
+  }
+}

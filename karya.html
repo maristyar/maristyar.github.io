@@ -6,7 +6,7 @@
   <title>Riset dan Rekayasa | Maristya Rahmadiansyah</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/paraf.png?v=white5">
   <link rel="stylesheet" href="assets/css/game.css?v=layout21">
-  <link rel="stylesheet" href="assets/css/karya.css?v=layout56">
+  <link rel="stylesheet" href="assets/css/karya.css?v=layout57">
   <link rel="stylesheet" href="assets/css/controls.css?v=layout21">
   <link rel="stylesheet" href="assets/css/site-header.css?v=layout16">
   <script defer src="./assets/js/lab-reset.js"></script>
@@ -17,13 +17,13 @@
     }
   </script>
   <style>.filter-pending main, .filter-pending .closing { visibility:hidden }</style>
-  <script defer blocking="render" src="assets/js/karya.js?v=work41"
+  <script defer blocking="render" src="assets/js/karya.js?v=work44"
     onload="document.documentElement.classList.remove('filter-pending')"
     onerror="document.documentElement.classList.remove('filter-pending')"></script>
   <link rel="stylesheet" href="assets/css/navigation.css?v=nav9">
 <link rel="stylesheet" href="assets/icons/ui/icons.css?v=3">
 <link rel="stylesheet" href="./assets/css/research.css?v=35">
-<link rel="stylesheet" href="assets/css/journal.css?v=cards1">
+<link rel="stylesheet" href="assets/css/journal.css?v=cards2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
 <script defer src="./assets/js/citations.js?v=work24"></script>
@@ -99,12 +99,12 @@
     <div class="catalog-tools">
       <nav class="filters" aria-label="Kategori karya">
         <a href="#all" aria-current="page">Semua</a>
-        <a href="#publication">Publikasi</a>
-        <a href="#copyright">Paten dan Hak Cipta</a>
-        <a href="#project">Proyek</a>
-        <a href="#record">Rekam Jejak</a>
-        <a href="#article">Artikel</a>
-        <a href="#lab">Lab</a>
+        <a href="#publication" data-invitation="Ingin meneliti sensor serat optik atau pengolahan sinyal bawah air bersama?">Publikasi</a>
+        <a href="#copyright" data-invitation="Tertarik membahas penerapan teknologi ini dalam riset atau industri?">Paten dan Hak Cipta</a>
+        <a href="#project" data-invitation="Perlu menghubungkan instrumen lapangan, PLC, dan SCADA di fasilitas Anda?">Proyek</a>
+        <a href="#record" data-invitation="Ingin mengundang saya untuk kuliah tamu atau pelatihan teknis?">Rekam Jejak</a>
+        <a href="#article" data-invitation="Ada hasil eksperimen serupa yang ingin Anda diskusikan?">Artikel</a>
+        <a href="#lab" data-invitation="Ingin menggunakan simulasi ini dalam perkuliahan atau pelatihan?">Lab</a>
       </nav>
       <details class="picker" id="category">
         <summary><span id="category-label">Semua</span><i class="mr-icon mr-expand" aria-hidden="true"></i></summary>
@@ -128,7 +128,7 @@
       <button id="clear" hidden>Hapus filter <i class="mr-icon mr-clear" aria-hidden="true"></i></button>
     </div>
     <div id="catalog" class="overview">
-      <section data-category="publication">
+      <section data-category="publication" data-preview="3" style="--overview-order:1">
         <h2>Publikasi</h2>
         <article id="publication-1" data-short="Uji akselerometer FBG pada pendorong bawah air">
           <div class="meta"><time>2026</time> Jurnal</div>
@@ -173,7 +173,7 @@
         <a class="more full-list" href="#publication" aria-label="Lihat semua publikasi (10)">Lihat semua (10)</a>
         <a class="more" hidden href="https://scholar.google.com/citations?user=VkUNF8EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Lihat publikasi di Google Scholar</a>
       </section>
-      <section data-category="copyright">
+      <section data-category="copyright" data-preview="3" style="--overview-order:4">
         <h2>Paten dan Hak Cipta</h2>
         <article id="copyright-1" data-short="Data FBG untuk pelacakan suara bawah air">
           <div class="meta"><time>2026</time> Hak cipta</div>
@@ -218,7 +218,7 @@
         <a class="more full-list" href="#copyright" aria-label="Lihat semua paten dan hak cipta (10)">Lihat semua (10)</a>
         <a class="more" hidden href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
       </section>
-      <section data-category="project">
+      <section data-category="project" data-preview="3" style="--overview-order:5">
         <h2>Proyek</h2>
         <div class="project-expertise"><p>Sebagai Insinyur Profesional Madya (IPM), saya merancang dan mengintegrasikan sistem instrumentasi dan kendali untuk industri. Di terminal bahan bakar, saya menghubungkan flowmeter dan batch controller dengan sistem pengisian serta mengintegrasikan PLC dengan ERP. Di pabrik gula, saya memadukan kendali vacuum pan dengan sistem ABB yang sudah beroperasi.</p><p>Saya berpengalaman dengan perangkat Schneider Electric dan Siemens, pemrograman PLC, pengembangan HMI dan SCADA, integrasi OPC, historian, serta pelaporan otomatis. Lingkup pekerjaan saya juga mencakup proposal tender, detailed engineering design (DED), gambar teknik di AutoCAD, FAT, SAT, commissioning, dan pelatihan bagi engineer dan operator.</p></div>
         <article id="project-3" data-short="Pengembangan terminal AKPI di JIIPE Industri">
@@ -320,7 +320,7 @@
         <a class="more full-list" href="#project" aria-label="Lihat semua proyek (12)">Lihat semua (12)</a>
         <a class="more" hidden href="https://www.linkedin.com/in/maristyar/" target="_blank" rel="noopener noreferrer">Lihat profil di LinkedIn</a>
       </section>
-      <section data-category="record" data-preview="1">
+      <section data-category="record" data-preview="1" style="--overview-order:6">
         <h2>Rekam Jejak</h2>
         <article id="record-lpdp">
           <div class="meta"><time>2026</time> Beasiswa</div>
@@ -364,7 +364,7 @@
         </article>
         <a class="more full-list" href="#record" aria-label="Lihat semua rekam jejak (10)">Lihat semua (10)</a>
       </section>
-      <section data-category="article" data-preview="1">
+      <section data-category="article" data-preview="1" style="--overview-order:3">
         <h2>Artikel</h2>
         <article id="article-1">
           <div class="meta"><time datetime="2026-12">Desember 2026</time> Fotonika</div>
@@ -388,7 +388,7 @@
         </article>
         <a class="more full-list" href="#article" aria-label="Lihat semua artikel (5)">Lihat semua (5)</a>
       </section>
-      <section data-category="lab" data-preview="1">
+      <section data-category="lab" data-preview="1" style="--overview-order:2">
         <h2>Lab</h2>
         <div class="lab-group" data-group="games" role="group" aria-label="Games &amp; Puzzles">
           <div class="lab-label">Games &amp; Puzzles</div>
