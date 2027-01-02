@@ -1,5 +1,11 @@
 # Riwayat rilis MR
 
+## 1.1.2 — 2 Januari 2027
+
+### Perbaikan
+
+- Improve navigation, tooltip consistency and article loading stability
+
 ## 1.1.1 — 2 Januari 2027
 
 ### Dokumentasi
