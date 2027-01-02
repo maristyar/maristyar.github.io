@@ -16,7 +16,7 @@
   });
   function sync() {
     button.setAttribute('aria-pressed', String(!track.paused));
-    button.title = track.paused ? 'Putar musik Orbit' : 'Jeda musik Orbit';
+    button.dataset.tooltip = track.paused ? 'Putar musik Orbit' : 'Jeda musik Orbit';
   }
 
   track.addEventListener('playing', sync);
@@ -30,7 +30,7 @@
       await track.play();
     } catch {
       sync();
-      button.title = 'Musik belum dapat diputar. Coba lagi';
+      button.dataset.tooltip = 'Musik belum dapat diputar. Coba lagi';
     }
   });
 })();

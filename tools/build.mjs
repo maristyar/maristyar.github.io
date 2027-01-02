@@ -171,7 +171,7 @@ function catalogHeader(en){
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zm7 0h4v2c3-4 9-3 9 4v8h-4v-7c0-5-5-5-5 0v7H9z"/></svg>
       </a>
       <a class="language" href="${en?'../karya.html':'en/index.html'}" lang="${lang}" hreflang="${lang}" aria-label="${en?'Bahasa Indonesia':'English'}"><img src="${root}assets/icons/flag-${en?'id':'uk'}.svg" alt="" width="21" height="14">${lang.toUpperCase()}</a>
-      <a class="nav-link" href="${en?'#profile':'./index.html#about'}"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>${en?'Profile':'Profil'}</a>
+      <a class="nav-link" href="${root}index.html#about"><i class="mr-icon mr-arrow-left" aria-hidden="true"></i>${en?'Profile':'Profil'}</a>
     </nav>
   </header>`;
 }
@@ -227,7 +227,7 @@ ${style}
     <nav class="catalog-tools" aria-label="Sections">
       <button type="button" class="section-picker" aria-haspopup="dialog" aria-controls="sections" hidden><span>Sections</span><i class="mr-icon mr-expand" aria-hidden="true"></i></button>
       <div class="filters">${Object.entries(areas).map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')}</div>
-      <a id="top" class="nav-link" href="#profile" aria-label="Back to top"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
+      <a id="top" class="nav-link" href="#profile" aria-label="Back to top" data-tooltip="Back to top"><i class="mr-icon mr-arrow-up" aria-hidden="true"></i></a>
     </nav>
     <div id="catalog" class="focused">${sections.join('\n      ')}</div>
   </main>
@@ -258,6 +258,9 @@ for(const [path,title,desc,w] of pages){
  const en=path==='en/', article=w?.kind==='article', loc=base+path;
  if(article){
    const created=creationDate(w);
+   // Keep the mobile menu closed while deferred article scripts are loading.
+   s=s.replace(/<details class="contents"(?: open)?>(<summary>.*?<\/summary>)(?:<script data-contents>.*?<\/script>)?/,
+    '<details class="contents">$1<script data-contents>document.currentScript.parentElement.open=!matchMedia("(max-width:820px)").matches</script>');
    s=s.replace(/<div class="byline"><span>.*?<\/span>/,
     '<div class="byline"><span><a rel="author" href="../../index.html#about">'+esc(author)+'</a> ('+created.label.replace(' ','&nbsp;')+')</span>');
  }
@@ -290,10 +293,10 @@ for(const [path,title,desc,w] of pages){
  const meta=metadata({path,title,desc,w,source:s,listing});
  if(!en&&!s.includes('css/research.css'))s=s.replace('</head>','<link rel="stylesheet" href="'+root+'assets/css/research.css?v=31">\n</head>');
  if(!s.includes('rel="preload" as="font"'))s=s.replace('</head>', ['ibm-plex-sans-latin-wght-normal','ibm-plex-serif-latin-400-normal'].map(name=>'<link rel="preload" as="font" type="font/woff2" crossorigin href="'+(en?'../':root)+'assets/fonts/'+name+'.woff2">').join('\n')+'\n</head>');
- s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav8').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout55').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work40').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=35':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
+ s=s.replace('</head>',meta+'\n</head>').replace(/(levels|konsep)\.(js|css)\?v=\w+/g,'$1.$2?v=layout13').replace('konsep.js?v=layout13','konsep.js?v=layout16').replace('levels.js?v=layout13','levels.js?v=layout15').replace(/navigation\.css\?v=\w+/g,'navigation.css?v=nav9').replace(/karya\.css\?v=\w+/g,'karya.css?v=layout56').replace(/(game|controls)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/site-header\.css\?v=\w+/g,'site-header.css?v=layout16').replace(/article\.css\?v=\w+/g,'article.css?v=layout18').replace(/(lab)\.css\?v=\w+/g,'$1.css?v=layout21').replace(/karya\.js\?v=\w+/g,'karya.js?v=work41').replace(/css\/research\.css\?v=\d+/g,en||path==='karya.html'?'css/research.css?v=35':'css/research.css?v=30').replace(/reading\.js\?v=\w+/g,'reading.js?v=work28');
  s=s.replace('js/article.js?v=work23','js/article.js?v=work24').replace(/science\.(css|js)\?v=\w+/g,'science.$1?v=14');
  if(!s.includes('js/navigation.js'))s=s.replace('</head>','<script defer src="'+(en?'../':root)+'assets/js/navigation.js?v=1"></script>\n</head>');
- if(en||path==='karya.html')s=s.replace(/navigation\.js\?v=\w+/g,'navigation.js?v=2');
+ s=s.replace(/navigation\.js\?v=\w+/g,'navigation.js?v=3');
  if(f==='index.html'){
   if(!s.includes('<small id="app-version">'))throw Error('Missing profile version');
   s=s.replace('game.css?v=layout21','game.css?v=signal6')
@@ -321,8 +324,8 @@ for(const [path,title,desc,w] of pages){
 <script defer src="../../assets/js/formula.js?v=3"></script>
 <!-- end formula -->
 <link rel="stylesheet" href="../../assets/css/game.css`)
-     .replace('article.js?v=work24','article.js?v=work25')
-     .replace(/article\.css\?v=layout\d+/g,'article.css?v=layout19')
+     .replace('article.js?v=work24','article.js?v=work26')
+     .replace(/article\.css\?v=layout\d+/g,'article.css?v=layout20')
      .replace(/science-layout\.css\?v=\w+/g,'science-layout.css?v=editorial2')
      .replace(/(experiment\.(?:js|css)|"lab\.js|lab\.css)\?(?:response|v)=\w+/g,'$1?v=formula1');
   if(w?.id==='lab-30')s=s.replace('lab.js?v=formula1','lab.js?v=tank2').replace(/(station.css|process.js)(?:\?v=\w+)?"/g,'$1?v=tank3"');

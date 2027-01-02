@@ -17,6 +17,18 @@ const errors=[],replayed=new Set();
  if(path.startsWith('lab/')&&await p.locator('link[href^="../mobile.css"]').count()!==1)errors.push('Lab layout '+path);
  if(!await p.locator('link[rel="icon"][href$="icons/paraf.png?v=white5"]').count())errors.push('Paraf '+path);
  if(path==='en/'&&await p.locator('#catalog article:visible').count()!==works.length)errors.push('English catalogue');
+ if(path==='en/'||path==='karya.html'){
+  await p.setViewportSize({width:1280,height:800});
+  const profile=await p.locator('.catalog-nav .nav-link').evaluate(a=>a.href);
+  if(profile!==new URL('index.html#about',root).href)errors.push(path+' profile destination');
+  for(const button of [p.locator('.catalog-nav a[target]').first(),p.locator('#top')]){
+   await button.hover();
+   const tip=p.locator('#mr-tooltip');
+   if(!await tip.isVisible()||!(await tip.innerText()).includes(await button.getAttribute('aria-label')))errors.push(path+' tooltip');
+   await p.keyboard.press('Escape');
+   if(await tip.isVisible())errors.push(path+' tooltip dismissal');
+  }
+ }
  const info=await p.evaluate(()=>{
  const perf=performance.getEntriesByType('navigation')[0];
  return [Math.round(perf.domContentLoadedEventEnd),Math.round(perf.loadEventEnd),document.querySelectorAll('article').length,document.querySelectorAll('.experiment').length]});

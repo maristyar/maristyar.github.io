@@ -47,7 +47,7 @@
    $(kinds[m]).querySelectorAll('i').forEach((cell,j)=>{
     const x=values[j];
     cell.style.backgroundColor='rgba('+(x<0?'181,73,46':'0,107,104')+','+(.06+.94*Math.abs(x))+')';
-    cell.title='Unit '+(j%10+1)+' · '+fmt(x);
+    cell.dataset.tooltip='Unit '+(j%10+1)+', '+fmt(x);
    });
   });
   draw();

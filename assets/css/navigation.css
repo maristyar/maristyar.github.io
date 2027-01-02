@@ -1,3 +1,19 @@
+@media(hover:hover) and (pointer:fine) {
+  #counter[data-tooltip] { pointer-events:auto; cursor:help }
+}
+#mr-tooltip, body main .input-range[role="tooltip"] {
+  background:var(--ink); color:white; padding:7px 11px; border-radius:7px;
+  font:500 13px/1.4 var(--body); box-shadow:0 3px 10px #102c391a;
+}
+#mr-tooltip {
+  position:fixed; z-index:1000; width:max-content; max-width:min(38ch,calc(100vw - 24px));
+  inset:0 auto auto 0; text-align:left; overflow-wrap:anywhere;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #mr-tooltip, .input-range[role="tooltip"] { animation:tooltip-in .14s ease-out }
+  @keyframes tooltip-in { from { opacity:0 } }
+}
+
 @keyframes masuk {
   from { opacity:0; transform:translateY(16px) }
   to { opacity:1; transform:none }

@@ -185,7 +185,7 @@ function render(message='',move){
    const mark=html('span','','turn-mark');
    mark.setAttribute('role','img');
    mark.setAttribute('aria-label','Giliran '+name);
-   mark.title='Giliran '+name;
+   mark.dataset.tooltip='Giliran '+name;
    bar.append(mark)
   }
   bar.dataset.side=col;

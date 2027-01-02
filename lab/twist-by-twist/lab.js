@@ -187,7 +187,7 @@ function buildTurns(flat,tips=true){
   for(const suffix of flat?['2']:['',"'"])for(const f of faces){
     const b=document.createElement('button'),m=f+suffix;
     b.textContent=display(m);b.onclick=()=>turn(m);
-    b.title=model.ivy?ivyMove(m):model.pyramid?pyramidMove(m):flat?'Balik '+flatSides[f]:faceName[f]+(suffix?' berlawanan arah jam':' searah jarum jam');
+    b.dataset.tooltip=model.ivy?ivyMove(m):model.pyramid?pyramidMove(m):flat?'Balik '+flatSides[f]:faceName[f]+(suffix?' berlawanan arah jam':' searah jarum jam');
     el('turns').append(b);
   }
 }

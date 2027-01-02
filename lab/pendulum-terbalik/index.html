@@ -12,7 +12,7 @@
 <!-- end formula -->
 <link rel="stylesheet" href="../../assets/css/game.css?v=layout21">
 <link rel="stylesheet" href="../../assets/css/controls.css?v=layout21">
-<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav8">
+<link rel="stylesheet" href="../../assets/css/navigation.css?v=nav9">
 <link rel="stylesheet" href="../../assets/css/site-header.css?v=layout16">
 <link rel="stylesheet" href="../../assets/icons/ui/icons.css?v=3">
 <link rel="stylesheet" href="lab.css?v=formula1">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../assets/css/research.css?v=30">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../../assets/fonts/ibm-plex-serif-latin-400-normal.woff2">
-<script defer src="../../assets/js/navigation.js?v=1"></script>
+<script defer src="../../assets/js/navigation.js?v=3"></script>
 <link rel="stylesheet" href="../mobile.css?v=1">
 <!-- metadata -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -72,17 +72,17 @@
 </div>
 <div id="views"></div>
 <div class="transport">
-<button id="run" class="primary">Mulai simulasi</button><button id="rewind" title="Kembali ke awal" aria-label="Kembali ke awal"><i class="mr-icon mr-restart"></i></button>
+<button id="run" class="primary">Mulai simulasi</button><button id="rewind" data-tooltip="Kembali ke awal" aria-label="Kembali ke awal"><i class="mr-icon mr-restart"></i></button>
 <input type="range" id="time" min="0" max="500" step="1" value="0" aria-label="Waktu simulasi">
 <output id="clock" for="time">0,00 s</output>
-<button id="speed" title="Kecepatan pemutaran">1×</button>
+<button id="speed" data-tooltip="Kecepatan pemutaran">1×</button>
 </div>
 <div class="graph-head"><h2>Respons</h2><div class="lab-choice" id="signals">
 <button data-key="deg" aria-pressed="true">Sudut</button><button data-key="x">Posisi</button><button data-key="u">Gaya</button></div></div>
 <div class="chart-label"><p id="axis"></p><p id="handoff"></p></div>
 <svg aria-describedby="axis" id="graph" role="img" aria-label="Grafik terhadap waktu"></svg>
 <div id="legend"></div>
-<button id="pulse" title="Atur gangguan" aria-live="polite"></button>
+<button id="pulse" data-tooltip="Atur gangguan" aria-live="polite"></button>
 </section>
 <aside>
 <div class="line"><h2>Pengaturan</h2><button id="defaults">Reset</button></div>

@@ -157,7 +157,7 @@ function draw(){
   const state=filter?(a===1?'merah':'biru'):a===null?'transparan':'sudut '+(a*22.5-90)+' derajat';
   t.btn.setAttribute('aria-disabled',String(win||t.btn.disabled));
   t.btn.setAttribute('aria-label',names[t.kind]+', '+where+', '+state+(hits.has(t.p)?', terkena sinar':'')+(i===hint?', putar berikutnya':''));
-  t.btn.title=names[t.kind]+' / '+state;
+  t.btn.dataset.tooltip=names[t.kind]+' / '+state;
   if(i===hint)$('tip').textContent='Ketuk '+names[t.kind].toLowerCase()+' di '+where+'.'
  });
  const paths=[[[X(board.source),672],point(board.source),0]];

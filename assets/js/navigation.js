@@ -1,18 +1,47 @@
-// Escape dismisses a profile label without moving keyboard focus.
-const profileLinks = document.querySelectorAll('.catalog-nav a[target="_blank"]');
-if (profileLinks.length) {
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    for (const link of profileLinks) {
-      if (link.matches(':hover,:focus-visible')) link.dataset.dismissed = '';
-    }
-  });
-  for (const link of profileLinks) {
-    const reset = () => delete link.dataset.dismissed;
-    link.addEventListener('pointerenter', reset);
-    link.addEventListener('focus', reset);
+// One floating label also covers controls created after the page loads.
+(() => {
+  const selector = '[data-tooltip],.catalog-nav a[target="_blank"]';
+  const tip = document.createElement('div');
+  tip.id = 'mr-tooltip';
+  tip.setAttribute('role','tooltip');
+  let active;
+  function hide() {
+    if (!active) return;
+    if (active.getAttribute('aria-describedby') === tip.id) active.removeAttribute('aria-describedby');
+    tip.remove();
+    active = null;
   }
-}
+  function show(event) {
+    const target = event.target.closest(selector);
+    if (!target || target === active || event.pointerType === 'touch') return;
+    if (event.type === 'focusin' && !event.target.matches(':focus-visible')) return;
+    if (target.matches('input:focus')) return;
+    hide();
+    active = target;
+    tip.textContent = target.dataset.tooltip || target.getAttribute('aria-label') + ' ↗';
+    if (!target.hasAttribute('aria-describedby') && !target.hasAttribute('aria-label')) {
+      target.setAttribute('aria-describedby',tip.id);
+    }
+    (target.closest('dialog[open]') || document.body).append(tip);
+    const r = target.getBoundingClientRect();
+    const x = r.left + (r.width - tip.offsetWidth) / 2;
+    const y = r.bottom + tip.offsetHeight + 8 <= innerHeight ? r.bottom : r.top - tip.offsetHeight;
+    tip.style.left = Math.max(8,Math.min(x,document.documentElement.clientWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = Math.max(8,y) + 'px';
+  }
+  function leave(event) {
+    if (active && !active.contains(event.relatedTarget) && !tip.contains(event.relatedTarget)) hide();
+  }
+  document.addEventListener('pointerover',show);
+  document.addEventListener('focusin',show);
+  document.addEventListener('pointerout',leave);
+  document.addEventListener('focusout',hide);
+  document.addEventListener('pointerdown',hide);
+  document.addEventListener('keydown',event => { if (event.key === 'Escape') hide(); });
+  document.addEventListener('scroll',hide,true);
+  window.addEventListener('resize',hide);
+  window.addEventListener('blur',hide);
+})();
 
 // Hint only the next internal document, never files or external services.
 (() => {

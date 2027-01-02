@@ -73,12 +73,12 @@ function syncContents() {
   }
 }
 
-function setLayout() {
+// Respect a reader who already opened or closed the menu during loading.
+syncContents();
+compact.addEventListener('change', () => {
   contents.open = !compact.matches;
   syncContents();
-}
-setLayout();
-compact.addEventListener('change', setLayout);
+});
 window.addEventListener('scroll', syncContents, { passive: true });
 window.addEventListener('load', syncContents);
 // Fit each expression to its own column, including formulas nested in lists.

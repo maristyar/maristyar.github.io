@@ -246,8 +246,8 @@ function render() {
     const visible = !overview ? items : key==='lab' ? items.filter(w=>w.node.hasAttribute('data-featured')) : items.slice(0, Number(section.dataset.preview || 3));
     if (changedView && ['publication', 'copyright', 'project'].includes(key)) {
       for (const title of section.querySelectorAll('h3')) {
-        if (overview) title.title = title.textContent.trim();
-        else title.removeAttribute('title');
+        if (overview) title.dataset.tooltip = title.textContent.trim();
+        else delete title.dataset.tooltip;
       }
     }
     shown += visible.length;
@@ -318,7 +318,7 @@ function refresh() {
 // Search across the entire catalogue. The underlying list keeps its category filter.
 const suggestions=document.querySelector('#suggestions');
 query.setAttribute('aria-keyshortcuts','/');
-query.title='Cari karya (/)';
+query.dataset.tooltip='Cari karya (/)';
 document.addEventListener('keydown',event=>{
   if(event.key!=='/'||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||
      event.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;
