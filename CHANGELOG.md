@@ -1,5 +1,19 @@
 # Riwayat rilis MR
 
+## 1.1.1 — 2 Januari 2027
+
+### Dokumentasi
+
+- Redesign GitHub welcome page
+
+### Tampilan dan format
+
+- card of karya
+
+### Perbaikan
+
+- Refine bilingual navigation, mobile layouts, Lab experience and SEO
+
 ## 1.1.0 — 1 Januari 2027
 
 ### Dokumentasi
